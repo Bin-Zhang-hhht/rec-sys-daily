@@ -1,0 +1,139 @@
+{
+  "abstract": "One practical application of generative recommendation (GR) is in local lifestyle services, where user needs are closely tied to location and time. In this context, semantic identifiers (SIDs) must capture both behavioral and geographic relationships, while the generator must account for preferences and accessibility that vary by location and time. Therefore, we present MT-STAR, a spatio-temporally aware generative recommendation framework with three components. First, we construct a collaborative geospatial SID (CoGeo-SID), whose prefixes reflect both geographic proximity and relationships inferred from user interactions. Second, we design a progressive learning method that aligns new contextual tokens with domain-specific knowledge and enhances the generator's ability to perceive user interests. Third, we introduce beam-guided preference optimization (BGPO), which adjusts the relative ranking of candidates based on behavioral preferences while taking into account request-dependent spatiotemporal accessibility. Offline experiments show a 35.79% relative improvement in Order-Recall@30 over conventional dense retrieval. Incorporating the geographic penalty reduces the proportion of out-of-range candidates in the top 30 from 6.43% to 2.57%. In an online A/B test, MT-STAR achieves a 0.26% relative uplift in UV_CTCVR over the control group. MT-STAR has been fully deployed across Meituan's hotel business and now serves tens of millions of users. One practical application of generative recommendation (GR) is in local lifestyle services, where user needs are closely tied to location and time. In this context, semantic identifiers (SIDs) must capture both behavioral and geographic relationships, while the generator must account for preferences and accessibility that vary by location and time. Therefore, we present MT-STAR, a spatio-temporally aware generative recommendation framework with three components. First, we construct a collaborative geospatial SID (CoGeo-SID), whose prefixes reflect both geographic proximity and relationships inferred from user interactions. Second, we design a progressive learning method that aligns new contextual tokens with domain-specific knowledge and enhances the generator's ability to perceive user interests. Third, we introduce beam-guided preference optimization (BGPO), which adjusts the relative ranking of candidates based on behavioral preferences while taking into account request-dependent spatiotemporal accessibility. Offline experiments show a 35.79% relative improvement in Order-Recall@30 over conventional dense retrieval. Incorporating the geographic penalty reduces the proportion of out-of-range candidates in the top 30 from 6.43% to 2.57%. In an online A/B test, MT-STAR achieves a 0.26% relative uplift in UV_CTCVR over the control group. MT-STAR has been fully deployed across Meituan's hotel business and now serves tens of millions of users.",
+  "arxiv_id": "2611.36946",
+  "authors": [
+    "Yingbin Mo",
+    "Wenjia Yi",
+    "Qihang Li",
+    "Peng Zhang",
+    "Xiuqi Zheng",
+    "Jialu Wang",
+    "Tao Feng",
+    "Qingsong Hua",
+    "Wei Lin"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对本地生活与酒店推荐，SID 前缀应同时编码协同行为关系和地理邻近性；CoGeo-SID 的粗粒度关系正则可作为地理感知生成式召回的基础设计。",
+      "将地理可达性约束内嵌到生成训练中，比仅对生成结果做后过滤更有利于在降低超范围候选比例的同时保持订单召回，适合对配送/到店距离敏感的业务。",
+      "渐进式 token 对齐加辅助属性监督有助于新业务 token 与预训练模型建立联系，可用于新增业务线或新场景的生成式召回冷启动与迁移。",
+      "生成式召回作为主召回通道并绕过预排序，需要低延迟推理引擎和较大的束宽支持；线上 UV_CTCVR 提升 0.26%，业务收益显著但幅度有限，需结合订单量、曝光结构和长期目标综合评估。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "提出协同地理 SID（CoGeo-SID）：将协同文本嵌入与多尺度地理嵌入结合，并在粗粒度量化码上加入双向协同对比损失和距离加权地理对齐损失，以同时保留行为相关性与地理邻近性。",
+      "提出渐进式上下文偏好学习：先通过领域条件生成将新业务 token 与预训练知识对齐，再解冻模型联合训练请求条件 SID 生成与辅助属性预测，使上下文偏好显式化。",
+      "提出束引导偏好优化（BGPO）：把束搜索漏掉的已观测正例加入候选，进行完整路径级和首个分歧 token 级比较，并引入请求相关的地理可达性损失，降低超范围非正例的完整路径概率，同时豁免已观测正例。",
+      "在美团酒店业务完成部署，离线与在线评估显示检索质量和业务指标提升。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "3.2 Collaborative-Geospatial SID Construction"
+      },
+      {
+        "page": 3,
+        "section": "3.3 Progressive Contextual Preference Learning"
+      },
+      {
+        "page": 3,
+        "section": "3.4 Spatio-Temporal Beam-Guided Preference Optimization"
+      },
+      {
+        "page": 4,
+        "section": "4.1 Experimental Setup"
+      },
+      {
+        "page": 4,
+        "section": "4.2 Experimental Results"
+      },
+      {
+        "page": 5,
+        "section": "5.1 Online Deployment"
+      },
+      {
+        "page": 6,
+        "section": "5.2 A/B Test"
+      },
+      {
+        "page": 6,
+        "section": "7 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "DSSM",
+        "TIGER",
+        "GNPR-SID",
+        "GeoGR"
+      ],
+      "datasets": [
+        "MT-STAR 数据集：基于美团酒店列表页自然流量请求构建，连续 8 天数据，前 7 天训练、第 8 天测试；训练集约 1500 万请求，测试集约 20 万请求；测试集按行为类型划分为点击子集和订单子集。"
+      ],
+      "findings_zh": [
+        "MT-STAR 在六个离线指标上均为最优：Click Recall@30 76.42%、Click Recall@100 89.02%、Click NDCG@30 49.90%、Order Recall@30 88.21%、Order Recall@100 95.82%、Order NDCG@30 57.83%。",
+        "相对传统稠密检索 DSSM，Order Recall@30 取得 35.79% 的相对提升（DSSM 64.96% 到 MT-STAR 88.21%）。",
+        "消融显示 CoGeo-SID 对 Click 和 Order Recall@30 的增益最大；渐进式课程在相同标识符下进一步提升两种行为的召回；BGPO 最明显的增益在 Order NDCG@30，召回变化较小。",
+        "CoGeo-SID 的 CSD 为 2.44 km、CNR@5 为 19.26%；去掉 BCC 后 CSD 降至 2.06 km 但 CNR@5 降至 13.71%；去掉 DWGA 后 CNR@5 升至 20.13% 但 CSD 增至 5.29 km。",
+        "token 对齐在原始位置 token 下将目标 POI 到最近 top-30 候选的平均距离降低 2.20 km；在同城替换 token 后优势缩小到 0.29 km。",
+        "BGPO 带地理可达性目标时 FarRatio@30 为 2.57%、Order Recall@30 为 88.21%；不带 GA 时 FarRatio@30 为 6.43%、Order Recall@30 为 88.07%；不带 GA 再加距离过滤为 2.55% 和 88.13%。",
+        "在线 A/B 测试中，OC 相对提升 1.74%、UV_CTCVR 相对提升 0.26%，均标记 p < 0.05；列表页前五个展示位置中，MT-STAR 召回候选贡献超过 90% 的曝光和超过 97% 的订单。",
+        "SLM 推理引擎达到 41.71% MFU；在 10 QPS 下平均/P90 延迟为 11/14 ms，在 60 QPS 下为 19/33 ms，均低于 SGLang 的 6.82% MFU 和对应延迟。"
+      ],
+      "metrics": [
+        "Click Recall@30",
+        "Click Recall@100",
+        "Click NDCG@30",
+        "Order Recall@30",
+        "Order Recall@100",
+        "Order NDCG@30",
+        "FarRatio@30",
+        "CSD (km)",
+        "CNR@5 (%)",
+        "OC",
+        "UV_CTCVR",
+        "MFU",
+        "P90 latency"
+      ]
+    },
+    "limitations_zh": [
+      "论文没有独立局限性章节；离线评估只使用美团酒店列表页的单一八天数据集，未报告公开数据集或跨业务、跨场景泛化实验。",
+      "在线 A/B 主要报告 OC 和 UV_CTCVR 两个指标，未给出更细粒度的长期生态、公平性或多样性影响。",
+      "结论提出未来工作将用过程奖励模型提供更细粒度监督，并探索相关性、可达性和覆盖等多业务目标的统一优化，说明当前 BGPO 仍主要依赖候选/路径级偏好信用和请求级地理可达性约束。"
+    ],
+    "method_zh": "MT-STAR 包含三步。第一步构造 CoGeo-SID：用 Qwen3-Embedding-8B 在协同 POI 对上对比学习得到文本嵌入，用 G-MSF 编码器将城市局部坐标的多尺度 Fourier 特征与城市嵌入结合得到地理嵌入，拼接归一化后输入 RQ-VAE；在粗量化层加入双向协同对比损失和距离加权地理对齐损失。第二步进行渐进式上下文偏好学习：先冻结预训练参数，训练新业务 token 与 POI 描述、位置、请求上下文之间的条件生成；再解冻模型，联合优化加权 NTP 的 SID 生成损失与辅助属性交叉熵损失。第三步用 BGPO 优化：由当前策略束搜索构造候选并补入漏掉的点击/下单 SID，用 actor 的教师强制对数概率计算路径级和 token 级偏好信用；路径级比较完整 SID，token 级比较首个离开正例前缀树的 token 与延续正例路径的 token；同时对超出请求地理范围的非正例候选施加序列级 unlikelihood 地理可达性损失；最终联合负 clipped PPO 目标、正例 NLL 锚定和地理可达性损失。",
+    "problem_zh": "本地生活服务中的推荐需求与地理位置和时间紧密相关：语义标识（SID）既要保留行为关系，也要保留地理邻近关系；生成器还要感知随位置和时间变化的偏好与可达性。将文本、行为和地理信息结合到连续嵌入后，离散化未必能保留这些关系，而 SID 前缀会决定束搜索中哪些候选组能存活。论文据此提出三个挑战：离散化后保留检索结构、学习新业务 token 含义与请求级上下文偏好、在有限束搜索下同时对齐候选偏好与地理可达性。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.8770000000000001,
+  "id": "arxiv-2611.36946",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-11-30T18:35:08.545300Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-11-27T06:00:17Z",
+  "relevance_score": 0.92,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "MT-STAR 面向美团本地生活服务提出时空感知的生成式推荐框架，通过协同地理语义ID、渐进学习与束搜索引导的偏好优化提升候选召回并降低超范围候选比例。",
+  "targets": [],
+  "tasks": [],
+  "title": "MT-STAR: Spatio-Temporally Aware Generative Recommendation for Meituan's Local-Life Services",
+  "url": "https://arxiv.org/abs/2611.36946v1"
+}

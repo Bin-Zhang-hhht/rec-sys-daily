@@ -1,0 +1,136 @@
+{
+  "abstract": "Large language models have enabled a new generation of agentic recommender systems, where recommendation can be formulated as an interactive decision-making process. However, most existing approaches learn either from offline training on historical interaction data or through reward-guided optimization, making it difficult to learn continually from post-deployment interactions. This limitation is amplified in dynamic recommendation environments, where evolving user preferences and interaction patterns generate rich and structured feedback that is difficult to faithfully capture with scalar reward proxies alone. This raises a fundamental question: how can rich interaction trajectories be transformed into reusable knowledge for continual improvement? To address this issue, we propose Online Experience-Driven Agentic Recommendation (OEAR), which introduces experience as an intermediate form of reusable knowledge that bridges interaction and model improvement. OEAR extracts transferable experiences from runtime agent interactions and internalizes them into agent backbones through on-policy experience distillation. Across successive learning rounds, updated agents generate new interaction trajectories that in turn provide supervision for subsequent improvement, forming a closed interaction-learning loop. Extensive experiments on three benchmarks show that OEAR consistently outperforms existing baselines in both recommendation and user simulation, with performance improving progressively over successive online learning rounds. Large language models have enabled a new generation of agentic recommender systems, where recommendation can be formulated as an interactive decision-making process. However, most existing approaches learn either from offline training on historical interaction data or through reward-guided optimization, making it difficult to learn continually from post-deployment interactions. This limitation is amplified in dynamic recommendation environments, where evolving user preferences and interaction patterns generate rich and structured feedback that is difficult to faithfully capture with scalar reward proxies alone. This raises a fundamental question: how can rich interaction trajectories be transformed into reusable knowledge for continual improvement? To address this issue, we propose Online Experience-Driven Agentic Recommendation (OEAR), which introduces experience as an intermediate form of reusable knowledge that bridges interaction and model improvement. OEAR extracts transferable experiences from runtime agent interactions and internalizes them into agent backbones through on-policy experience distillation. Across successive learning rounds, updated agents generate new interaction trajectories that in turn provide supervision for subsequent improvement, forming a closed interaction-learning loop. Extensive experiments on three benchmarks show that OEAR consistently outperforms existing baselines in both recommendation and user simulation, with performance improving progressively over successive online learning rounds.",
+  "arxiv_id": "2611.36008",
+  "authors": [
+    "Xin Xia",
+    "Junliang Yu",
+    "Min Gao",
+    "Hongzhi Yin",
+    "Shane Culpepper"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可将部署后的真实交互作为持续学习数据流，把用户接受、拒绝、强度和文本理由转化为可复用经验，减少对频繁人工标注和全量离线重训的依赖。",
+      "双代理结构适合需要模拟用户反馈或反馈稀疏的场景，但用户模拟器若用于训练或评估，需要与真实反馈校准，并监控模拟偏差对推荐策略的影响。",
+      "经验回放验证与失败模式检索使更新更有针对性，适合偏好快速变化、候选集动态变化的推荐业务；轻量 LoRA 更新有利于控制单轮训练成本。",
+      "线上落地应配套遗忘率、首轮命中率、平均目标轮次和用户满意度等监控，并采用灰度发布与回滚机制，避免持续更新造成行为漂移。",
+      "经验库和纠正标签可为运营与算法团队提供可解释的诊断信号，帮助定位流行度偏置、风格不匹配、历史偏好重叠弱等失败模式。",
+      "该框架更可能先用于交互式、多轮决策型推荐或用户模拟辅助训练场景；对低延迟、强合规或反馈极稀疏的业务，需要额外评估成本、安全与冷启动风险。"
+    ],
+    "business_transferability": 0.68,
+    "contributions_zh": [
+      "提出 OEAR 在线学习框架，将部署后交互纳入学习闭环，使 agentic 推荐系统不再只依赖静态离线监督或奖励引导优化。",
+      "提出经验驱动的学习范式：从推荐侧和用户侧轨迹中提取可迁移经验，通过回放验证经验是否改善源决策，再将验证后的经验内化到模型参数中作为持久能力。",
+      "设计基于失败模式与纠正标签匹配的经验检索机制，并用 on-policy 经验蒸馏将经验条件行为迁移给学生模型，使推理时无需显式注入经验。",
+      "在三个推荐基准上验证 OEAR 在推荐和用户模拟任务上均优于 SASRec、AFL、iAgent、RecoWorld，并展示多轮在线学习中的递进提升、消融效果、目标推荐效率与遗忘率分析。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "3 Preliminaries"
+      },
+      {
+        "page": 3,
+        "section": "4 Proposed Method"
+      },
+      {
+        "page": 4,
+        "section": "4.2 Experience Replay"
+      },
+      {
+        "page": 4,
+        "section": "4.3 Experience Internalization"
+      },
+      {
+        "page": 5,
+        "section": "5.2 Overall Performance Comparison"
+      },
+      {
+        "page": 6,
+        "section": "5.3 Effectiveness of Progressive Online Learning"
+      },
+      {
+        "page": 6,
+        "section": "5.4 Ablation Study"
+      },
+      {
+        "page": 7,
+        "section": "5.7 Catastrophic Forgetting Analysis"
+      },
+      {
+        "page": 8,
+        "section": "Appendix A Additional Prompts"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "AFL",
+        "iAgent",
+        "RecoWorld"
+      ],
+      "datasets": [
+        "LastFM",
+        "MovieLens (ML100k)",
+        "Instruments"
+      ],
+      "findings_zh": [
+        "OEAR 在三个数据集的推荐 HitRatio@1 上均取得最佳结果：LastFM 0.1900、ML100k 0.1578、Instruments 0.2713，优于表中最佳基线 RecoWorld 的 0.1248、0.1075、0.1854。",
+        "OEAR 在用户模拟 F1 上同样在三个数据集取得最佳结果：LastFM 0.2084、ML100k 0.1816、Instruments 0.2877，优于 AFL、iAgent 和 RecoWorld。",
+        "从 Round 1 到 Round 6，推荐与用户模拟性能在三个数据集上逐步提升，说明框架能持续积累并内化交互经验，而不是一次性适配。",
+        "消融实验显示完整 OEAR 最佳；仅保留目标物品的 Target Only、随机经验分配、移除 UserAgent 训练或移除 RecAgent 训练均造成性能下降，表明验证经验、相关性检索和双向代理共同演化均有贡献。",
+        "提取器模型规模实验显示，策略主干为 Qwen3-4B 时，使用同规模 Qwen3-4B 作为提取与回放模型效果最好；Qwen3-1.7B 中等下降，Qwen3-8B 下降更大，作者解释为经验知识与策略模型行为空间的对齐更重要。",
+        "目标推荐效率分析显示，训练后的 RecAgent 在 LastFM 和 ML100k 上降低了平均目标轮次并提高了首轮目标推荐比例。",
+        "LastFM 上六轮在线训练的遗忘率在 3.29% 到 4.23% 之间小幅波动，未呈现累积上升趋势，说明持续改进未明显覆盖此前成功的推荐行为。"
+      ],
+      "metrics": [
+        "HitRatio@1",
+        "F1",
+        "Avg. Target Turn",
+        "First-Turn TR",
+        "Forgetting Rate"
+      ]
+    },
+    "limitations_zh": [
+      "论文未设置专门的局限性章节，也未系统讨论失败案例或部署风险。",
+      "实验仅覆盖 LastFM、MovieLens/ML100k 和 Instruments 三个公开数据集，且策略主干固定为 Qwen3-4B 并使用 LoRA 轻量更新，未展示跨更多领域、更大模型或生产规模负载的结果。",
+      "在线设置固定为按时间划分六个轮次，且每轮 D_k^T 与 D_k^T' 比例为 1:1；论文未报告对不同轮次长度、数据划分比例或更强分布漂移的敏感性分析。",
+      "框架依赖 LLM 进行经验提取、回放验证、失败标签标注、经验检索以及 UserAgent 反馈生成；论文未报告这些环节的推理成本、延迟、在线安全或用户模拟偏差风险。",
+      "尽管 OEAR 在三项基准上领先，但绝对指标仍不高，例如用户模拟 F1 最高为 0.2877，推荐 HitRatio@1 最高为 0.2713，距离高可靠生产推荐仍有差距。"
+    ],
+    "method_zh": "OEAR 将推荐建模为 RecAgent 与 UserAgent 的多轮交互过程。RecAgent 基于用户历史、候选集和交互记忆给出推荐项及理由；UserAgent 输出 like/dislike、接受强度和文本反馈，交互记忆随轮次更新。每个完整会话轨迹被用于经验提取：由代理自身作为提取器，分别生成推荐侧经验和用户侧经验。随后进入经验回放验证：将经验重新注入其源决策上下文并重放，推荐侧比较目标物品首次被推荐的轮次是否提前，用户侧比较接受强度是否朝期望方向变化；只有回放得分为正的经验进入验证经验库。内化阶段不直接在同一源轨迹上蒸馏，而是在新的学生生成轨迹上构造 on-policy 前缀；根据当前前缀的主导失败标签检索匹配的已验证经验，教师模型在相同前缀外额外获得检索经验与目标物品作为特权信息，学生仅看到前缀和自身生成历史。训练目标为 token 级 reverse KL 蒸馏损失，并以回放得分加权。在线学习中，每轮将新暴露的交互上下文划分为轨迹生成子集与内化子集，当前代理生成轨迹、提取并验证经验、检索并蒸馏更新参数，更新后的代理进入下一轮，形成交互—学习闭环。",
+    "problem_zh": "现有 agentic 推荐系统主要依赖离线历史数据训练，或通过奖励引导优化；部署后的交互虽然能影响当前推荐行为，却难以系统性转化为模型能力的持续提升。奖励代理会压缩推荐交互中丰富的结构化反馈，而直接把原始轨迹用于监督又容易拟合会话特定噪声。论文要解决的问题是：如何把部署后产生的多轮交互轨迹转化为可复用知识，并内化到推荐代理中，形成持续改进闭环。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.783,
+  "id": "arxiv-2611.36008",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-11-30T18:35:08.545300Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-11-26T12:33:41Z",
+  "relevance_score": 0.78,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "OEAR 将运行时交互轨迹提炼为可复用经验并通过同策略经验蒸馏内化到智能体骨干，形成推荐智能体持续在线学习的闭环。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Experience-Driven Online Learning for Agentic Recommender Systems",
+  "url": "https://arxiv.org/abs/2611.36008v1"
+}
