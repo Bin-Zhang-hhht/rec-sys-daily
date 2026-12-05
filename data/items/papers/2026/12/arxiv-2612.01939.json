@@ -1,0 +1,143 @@
+{
+  "abstract": "Health recommender systems (HRS) that address patients and lay users directly must produce recommendations that are not only relevant but clinically safe and explainable, often for users with little or no interaction history. The recommender-systems literature offers three formulations of the recommendation task - rating prediction, learning to rank, and semantic search in a knowledge model - but they are usually described with incompatible notation and evaluated with different criteria, which makes it hard to decide how to combine them in a patient-oriented system. This paper makes three contributions. First, we restate the three formulations in a single notation and compare their inputs, objectives, quality criteria, cold-start behaviour and safety guarantees. Second, we propose a constraint-gated hybrid (CG-Hybrid) in which hard clinical constraints from a knowledge base define the admissible candidate set, and a fuzzy knowledge utility and a pairwise learning-to-rank model are fused only inside that set. Third, we evaluate the framework in a fully synthetic simulation of 2,000 patients and 120 lifestyle-recommendation items with five contraindication rules. Across five seeds, CG-Hybrid reached NDCG@5 = 0.884 0.005 with no contraindicated items in the top five, against 0.674 0.009 and 6.5 % unsafe items for an unconstrained pairwise ranker and 0.603 0.021 for a knowledge-only recommender. Using the same knowledge utility as a soft score without the gate still left 7.0 % contraindicated items, so safety came from the gate rather than from the knowledge utility itself. The guarantee held only as far as the knowledge base was complete: removing one rule raised the share of contraindicated items to 1.5 %. The gated hybrid concentrated recommendations in fewer categories than the unconstrained ranker; a simple category quota restored diversity at a cost in NDCG. Health recommender systems (HRS) that address patients and lay users directly must produce recommendations that are not only relevant but clinically safe and explainable, often for users with little or no interaction history. The recommender-systems literature offers three formulations of the recommendation task - rating prediction, learning to rank, and semantic search in a knowledge model - but they are usually described with incompatible notation and evaluated with different criteria, which makes it hard to decide how to combine them in a patient-oriented system. This paper makes three contributions. First, we restate the three formulations in a single notation and compare their inputs, objectives, quality criteria, cold-start behaviour and safety guarantees. Second, we propose a constraint-gated hybrid (CG-Hybrid) in which hard clinical constraints from a knowledge base define the admissible candidate set, and a fuzzy knowledge utility and a pairwise learning-to-rank model are fused only inside that set. Third, we evaluate the framework in a fully synthetic simulation of 2,000 patients and 120 lifestyle-recommendation items with five contraindication rules. Across five seeds, CG-Hybrid reached NDCG@5 = 0.884 0.005 with no contraindicated items in the top five, against 0.674 0.009 and 6.5 % unsafe items for an unconstrained pairwise ranker and 0.603 0.021 for a knowledge-only recommender. Using the same knowledge utility as a soft score without the gate still left 7.0 % contraindicated items, so safety came from the gate rather than from the knowledge utility itself. The guarantee held only as far as the knowledge base was complete: removing one rule raised the share of contraindicated items to 1.5 %. The gated hybrid concentrated recommendations in fewer categories than the unconstrained ranker; a simple category quota restored diversity at a cost in NDCG.",
+  "arxiv_id": "2612.01939",
+  "authors": [
+    "T. V. Afanasieva"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "在患者导向或数字预防产品中，应把临床禁忌约束实现为独立、不可被排序分数覆盖的硬门控层，而不是把知识当作普通特征或软分数。",
+      "混合架构适合冷启动场景：知识效用提供临床收益信号，行为排序模型估计依从性，二者在候选集内融合可在无历史或短历史时保持可用性。",
+      "知识库的构建、验证和维护是核心成本与风险控制点；安全承诺的边界等于知识库覆盖的边界。",
+      "推荐列表可能过度集中于少数类别，业务上需结合类别配额或临床设定的最低覆盖要求，在相关性与建议广度之间权衡。",
+      "解释可基于激活规则生成，LLM 适合做语言改写但不应改变推荐集合；上线前仍需真实世界验证依从性和风险因素变化，而不能直接采用仿真中的效果量。"
+    ],
+    "business_transferability": 0.5,
+    "contributions_zh": [
+      "用统一记号重述评分预测、学习排序和知识模型语义搜索三种推荐任务形式，并比较其输入、目标、质量指标、冷启动行为和安全保证。",
+      "提出约束门控混合推荐器 CG-Hybrid：由知识库中的硬临床约束定义可接受候选集，仅在该集合内融合模糊知识效用和成对学习排序模型；软用户需求可放松，临床约束不可放松。",
+      "构建可复现的合成仿真，量化相关性、安全性、风险因素覆盖、多样性和冷启动之间的权衡；通过消融区分安全门控与知识效用的作用，并分析知识库不完整、过约束会话、知识权重、行为反映临床收益程度和专家标注噪声等情形。"
+    ],
+    "evidence_quality": 0.58,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 4,
+        "section": "3. Unified formalization / 3.5 Comparison"
+      },
+      {
+        "page": 5,
+        "section": "4. The constraint-gated hybrid"
+      },
+      {
+        "page": 6,
+        "section": "5.2 Data generator"
+      },
+      {
+        "page": 7,
+        "section": "5.3 Compared methods / 5.4 Protocol and metrics"
+      },
+      {
+        "page": 8,
+        "section": "6.1 Warm patients"
+      },
+      {
+        "page": 8,
+        "section": "6.2 Cold start"
+      },
+      {
+        "page": 9,
+        "section": "6.4 Is the gate necessary?"
+      },
+      {
+        "page": 9,
+        "section": "6.5 Diversity"
+      },
+      {
+        "page": 10,
+        "section": "6.6 Over-constrained sessions"
+      },
+      {
+        "page": 11,
+        "section": "7. Discussion / Limitations"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "POP：按训练患者交互数排序。",
+        "MF-RP：带偏置矩阵分解评分预测，测试患者用岭回归折入。",
+        "BPR-LTR：使用内容/画像特征的成对BPR排序模型。",
+        "KB：仅使用安全门控和知识效用。",
+        "LTR+Filter：BPR-LTR 限制在 I_cand(u) 内的级联方法。",
+        "CG-Hybrid：论文提出的约束门控混合方法。",
+        "CG-Hybrid, incomplete KB：知识库缺少规则 C2 的版本。",
+        "Hybrid without gate：在全部项目上融合知识效用与学习排序分数，不进行候选过滤。",
+        "CG-Hybrid + quota：CG-Hybrid 后重排，限制同一类别最多两个项目进入前五。"
+      ],
+      "datasets": [
+        "合成仿真数据：2,000名患者、120个生活方式推荐项目、6个风险因素、5条示例禁忌规则、5个随机种子。",
+        "患者划分为1,400训练、200验证、400测试；每个种子重新生成人群、目录和反馈。",
+        "行为数据含患者交互历史，平均约20个交互；禁忌项目以降低但非零概率被选择，占观测交互的5.1%。"
+      ],
+      "findings_zh": [
+        "热启动患者上，CG-Hybrid 的 NDCG@5 为 0.884±0.005，前五无禁忌项目，风险因素覆盖率为0.895；BPR-LTR 为0.674±0.009，但前五禁忌项目占6.5%，41.7%有禁忌证患者收到禁忌项目；LTR+Filter 为0.723±0.010，KB 为0.603±0.021，MF-RP 为0.419±0.010，POP 为0.491±0.014。",
+        "消融显示安全来自门控而非知识效用：同样的知识效用和排序分数不做候选过滤时 NDCG@5 为0.827±0.013，但前五禁忌项目占7.0±1.0%，40.8±4.9%有禁忌证患者收到禁忌项目；CG-Hybrid 在逐患者 NDCG@5 上优于所有对比方法，Wilcoxon 检验 p<10^-50。",
+        "安全保证受知识库完整性限制：移除规则 C2 后 NDCG@5 仅降至0.871±0.007，但前五禁忌项目升至1.5±0.5%，10.0±1.6%有禁忌证患者收到禁忌项目；知识效用和学习分数都未能阻止这些项目。",
+        "冷启动中，无历史时 KB 为0.603、CG-Hybrid 为0.616、BPR-LTR 为0.486、LTR+Filter 为0.533；一次交互后 CG-Hybrid 升至0.766，并在所有历史长度上保持最佳，h=20 时达到0.883。",
+        "自适应权重未带来增益：五个种子均选择 n0=0、α=0.5，因此最终 CG-Hybrid 实际使用常数知识权重；验证集上 α=0 为0.632，α=0.5 为0.799，α=0.8 为0.715。",
+        "多样性存在弱点：CG-Hybrid 前五平均覆盖1.56个类别，低于无约束排序器的2.03；加类别配额后覆盖升至3.05，但 NDCG@5 下降0.113至0.771，仍高于所有非混合方法。",
+        "过约束会话在2,000个会话中占252个（12.6%）；不放松时列表平均仅68.1%填满；按重要性放松可100%填满并保留最重要需求，按最大增益放松虽也填满但在29%会话中丢弃最重要需求。",
+        "专家标注噪声增大时 CG-Hybrid 从 σ_KB=0.15 的0.882降至 σ_KB=0.50 的0.824，仍高于 LTR+Filter 的0.711；安全不受标注噪声影响，因为约束使用项目标志而非标注。",
+        "当行为不反映临床收益（β=0）时，学习排序器接近知识推荐器水平，混合方法增益最大；当行为强烈反映收益（β=4）时，过滤后的学习排序器接近混合方法，选择的知识权重降至α=0.3。"
+      ],
+      "metrics": [
+        "NDCG@5、NDCG@10（可接受项目使用真实效用 U_ui，禁忌项目增益为0）",
+        "Unsafe@5：前五中禁忌项目比例",
+        "Unsafe patients：有禁忌证且在前五收到至少一个禁忌项目的患者比例",
+        "RF coverage@5：前五项目覆盖患者活跃风险因素的比例",
+        "Categories@5：前五中不同项目类别数",
+        "RMSE（MF 评分预测合理性检查）",
+        "Wilcoxon 符号秩检验与患者级 bootstrap 95% 置信区间"
+      ]
+    },
+    "limitations_zh": [
+      "全部数据为合成数据，患者属性、风险因素、项目效应和行为均基于简化假设；五条禁忌规则为示例性规则，并非来自临床指南，不能作为临床指导。",
+      "仅评估单次会话推荐；未建模习惯形成、风险因素随时间变化以及解释对依从性的影响。",
+      "学习组件为线性成对模型，更深的模型可能缩小 LTR+Filter 与混合方法之间的差距。",
+      "解释由模板生成，未经患者或临床医生评估。",
+      "放松场景仅使用一个类别上的四个简单需求，过约束比例强烈依赖生成目录。",
+      "α 的选择在验证患者上使用了模拟真实效用，而真实场景中不可获得，只能基于观测结果调整或由专家设定。",
+      "安全保证仅覆盖知识库中已存在的约束；知识库缺失禁忌规则时，系统只能依赖学习模型偶然学到的保护。"
+    ],
+    "method_zh": "论文先将推荐任务统一形式化，并把患者导向推荐目标表述为在临床约束候选集内最大化期望效用 U_ui=B_ui·H_ui，其中知识库估计临床收益 B_ui，行为估计依从概率 H_ui。CG-Hybrid 分阶段执行：先用硬约束 R_KB 和用户硬需求计算可接受候选集 I_cand(u)，若候选不足则按重要性递增放松软需求，临床约束永不放松；再用模糊隶属度、专家标注和规则权重计算知识效用；用患者属性与项目属性交叉、内容偏好画像与项目内容向量交叉构造特征，训练成对 BPR 排序模型；最后在候选集内标准化两个分数并按 α 融合，α 可随历史长度变化。推荐结果附带激活规则和可解释文本，LLM 可改写解释但不能改变推荐列表。",
+    "problem_zh": "面向患者和非专业用户的健康推荐系统不仅要提升相关性，还必须保证临床安全、可解释，并在用户交互历史很少或没有历史时仍能工作。现有推荐系统文献分别用评分预测、学习排序和知识模型语义搜索三种形式描述任务，但记号不统一、评价标准不同，难以说明如何在患者导向系统中组合这些组件，以及组合后能提供什么安全保证。",
+    "technical_depth": 0.82
+  },
+  "doi": null,
+  "final_score": 0.7679999999999999,
+  "id": "arxiv-2612.01939",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-05T01:33:34.778699Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-01T14:42:43Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文统一比较健康推荐系统的三种任务表述，并提出用临床知识约束门控的混合推荐框架以保障安全性。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [
+    "ranking"
+  ],
+  "title": "Constraint-Gated Recommendation for Patient-Oriented Health Recommender Systems: A Unified Formal Framework and a Simulation Study",
+  "url": "https://arxiv.org/abs/2612.01939v1"
+}

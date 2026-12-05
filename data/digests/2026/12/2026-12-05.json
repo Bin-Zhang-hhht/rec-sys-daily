@@ -1,0 +1,56 @@
+{
+  "blogs": [],
+  "date": "2026-12-05",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.01219",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出结构扩散量化SDQ，为生成式推荐学习稳定且由粗到细的语义ID。"
+    },
+    {
+      "item_id": "arxiv-2612.00284",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出近似倒排索引ARI，用于YouTube直播推荐中兼顾新鲜度、覆盖率和低计算成本的检索。"
+    },
+    {
+      "item_id": "arxiv-2612.03208",
+      "rank": 3,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出意图引导语义正则化IntReg，利用LLM用户意图约束行为驱动的序列推荐训练。"
+    },
+    {
+      "item_id": "arxiv-2612.04785",
+      "rank": 4,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文针对无重叠用户的跨域推荐提出基于LLM的伪监督构建与耦合用户分组强化学习框架。"
+    },
+    {
+      "item_id": "arxiv-2611.40294",
+      "rank": 5,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文构建智能体推荐系统基准ARSBench，并提出Antidote防御框架以提升检索多样性和证据整合、缓解评论注入操纵。"
+    },
+    {
+      "item_id": "arxiv-2611.40810",
+      "rank": 6,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：提出Omni-SID，在冻结的全模态嵌入之上学习保留检索排序的语义分词器，兼顾重建、近边界查询间隔与部分视图前缀一致性，服务于生成式推荐与多模态检索。"
+    },
+    {
+      "item_id": "arxiv-2612.03251",
+      "rank": 7,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出分层条件转移记忆HCTM，将生成式推荐解耦为转移检索与上下文偏好推断。"
+    },
+    {
+      "item_id": "arxiv-2611.40864",
+      "rank": 8,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文以综述视角梳理基于码本语义ID（RQ-VAE、K-means等分词加生成器）的两阶段生成式推荐管线，指出其在目标错配、身份与共享张力等方面的五大裂痕并给出研究议程。"
+    },
+    {
+      "item_id": "arxiv-2611.41084",
+      "rank": 9,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出Jev-GR，用决策LLM自回归预测语义ID并提升生成式推荐的召回与排序。"
+    },
+    {
+      "item_id": "arxiv-2612.01939",
+      "rank": 10,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文统一比较健康推荐系统的三种任务表述，并提出用临床知识约束门控的混合推荐框架以保障安全性。"
+    }
+  ]
+}

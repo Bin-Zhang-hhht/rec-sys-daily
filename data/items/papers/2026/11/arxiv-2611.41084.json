@@ -1,0 +1,156 @@
+{
+  "abstract": "Large language models (LLMs) have spurred interest in generative recommenders that use item descriptions alongside interaction histories to predict what a user will choose next. Generative recommenders retrieve items by predicting semantic identifiers (SIDs) one symbol at a time. Users who reach the same SID prefix face the same catalog-valid continuations, yet their histories can favor different subtrees. An observed item's path supplies a ranking signal only at prefixes with competing continuations. We propose Jev-GR, which encodes a user's historical SIDs, their corresponding item descriptions, and the current prefix with a Qwen backbone and an OpenJev-initialized adapter. A depth-specific projection scores the valid next symbols from one shared prefix state. Supervised fine-tuning averages each target's loss over its branching positions, and beam search ranks unseen items by the cumulative log probabilities of their paths. On the Amazon Industrial and Scientific and Tools and Home Improvement (5-core) datasets, Jev-GR achieves Recall@20 of 0.0893 and 0.0453, respectively, compared with 0.0721 and 0.0349 for the strongest baseline on each dataset. Ablation study shows that Recall and NDCG fall on both datasets when the adapter is frozen or the loss is normalized by the full SID length. Large language models (LLMs) have spurred interest in generative recommenders that use item descriptions alongside interaction histories to predict what a user will choose next. Generative recommenders retrieve items by predicting semantic identifiers (SIDs) one symbol at a time. Users who reach the same SID prefix face the same catalog-valid continuations, yet their histories can favor different subtrees. An observed item's path supplies a ranking signal only at prefixes with competing continuations. We propose Jev-GR, which encodes a user's historical SIDs, their corresponding item descriptions, and the current prefix with a Qwen backbone and an OpenJev-initialized adapter. A depth-specific projection scores the valid next symbols from one shared prefix state. Supervised fine-tuning averages each target's loss over its branching positions, and beam search ranks unseen items by the cumulative log probabilities of their paths. On the Amazon Industrial and Scientific and Tools and Home Improvement (5-core) datasets, Jev-GR achieves Recall@20 of 0.0893 and 0.0453, respectively, compared with 0.0721 and 0.0349 for the strongest baseline on each dataset. Ablation study shows that Recall and NDCG fall on both datasets when the adapter is frozen or the loss is normalized by the full SID length.",
+  "arxiv_id": "2611.41084",
+  "authors": [
+    "Jingyu Li",
+    "Chenhao He",
+    "Qiuyi Xin",
+    "Pengcheng Zhang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "互补品场景（如炉具→配套燃料罐）是明确业务价值点：仅靠内容相似度的 SID 会把用户带回同类商品，而用描述文本+历史路径在分叉处打分可以偏向“能用得上”的互补分支，适合做捆绑销售与配件推荐。",
+      "把检索拆成“树上的逐步决策”带来可运营性：每个前缀的候选集由目录固定，运营可对特定分支注入规则或调权，也便于解释“为什么进入这个子树”。",
+      "成本是首要落地障碍：约 1 秒/用户的离线打分无法直接用于高 QPS 在线排序，现实路径是把它用作召回后的重排器、离线批算或对候选束做小规模深度重排。",
+      "2B 级骨干加 LoRA 的架构可用开源权重与单张 4090 复现，适合中小团队在垂直品类（工业用品、工具五金等文本描述丰富、SKU 相对可控的目录）做试点。",
+      "对深度比对宽度更敏感这一结论有工程含义：扩展码本宽度收益有限，应优先调好语义层数与束宽，从成本角度看也应把算力投在层数/束宽而非更大码本。",
+      "分叉归一化的训练技巧与具体模型无关，可迁移到已有的 SID 生成式召回模型训练流程中，属于低风险、可快速验证的改进项。"
+    ],
+    "business_transferability": 0.4,
+    "contributions_zh": [
+      "将下一 SID 符号预测形式化为“逐候选决策训练能否迁移到个性化兄弟分支排序”的检验问题，并提出在固定 Qwen 骨干、打分规则与目录的前提下比较已发布适配器与全新初始化适配器的方案。",
+      "提出 Jev-GR 推荐器：用配对的历史 SID 与其商品描述文本，加上当前前缀，由共享前缀状态在分叉处对合法子符号打分；并提出 SID-only、text-only 与 paired 三种历史设置的对照，以及跨商品置换完整编码以检验目录分组价值的实验设计。",
+      "在 Amazon Industrial and Scientific 与 Tools and Home Improvement（5-core）两个数据集、6 项指标上优于 SASRec、BERT4Rec、TIGER、LETTER-TIGER 等基线；消融显示冻结 OpenJev 适配器或按完整 SID 长度归一化损失都会使 Recall 与 NDCG 下降。",
+      "给出 SID 宽度与深度的敏感性分析（J=128/255，Q=2/3/4），发现三本残差码本最优，且框架对深度比对宽度更敏感，并报告了训练/推理墙钟成本。"
+    ],
+    "evidence_quality": 0.6,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "2 Related Work (2.2 Open decision backbones, 2.5 Where a path becomes difficult)"
+      },
+      {
+        "page": 4,
+        "section": "3.1 Constructing semantic identifiers"
+      },
+      {
+        "page": 5,
+        "section": "3.2 Catalog branches"
+      },
+      {
+        "page": 5,
+        "section": "4.1 Transferring OpenJev to a shared prefix"
+      },
+      {
+        "page": 6,
+        "section": "4.2 Ranking the children of a prefix"
+      },
+      {
+        "page": 6,
+        "section": "4.3 Supervised fine-tuning at catalog forks"
+      },
+      {
+        "page": 7,
+        "section": "4.4 Retrieving unseen items by path probability"
+      },
+      {
+        "page": 7,
+        "section": "5.1 Experimental setup"
+      },
+      {
+        "page": 8,
+        "section": "5.2 Overall Performance (Table 1)"
+      },
+      {
+        "page": 8,
+        "section": "5.3 Ablation study (Table 2)"
+      },
+      {
+        "page": 9,
+        "section": "5.4 Sensitivity to SID width and depth (Table 2)"
+      },
+      {
+        "page": 10,
+        "section": "5.5 Time Cost Analysis (Table 3)"
+      },
+      {
+        "page": 10,
+        "section": "6 Conclusion"
+      },
+      {
+        "page": 10,
+        "section": "7 Future works"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "BERT4Rec",
+        "TIGER",
+        "LETTER-TIGER"
+      ],
+      "datasets": [
+        "Amazon Industrial and Scientific（预处理后 9,331 用户、5,285 商品）",
+        "Amazon Reviews 2014 Tools and Home Improvement 5-core 子集（16,638 用户）"
+      ],
+      "findings_zh": [
+        "Jev-GR 在两个数据集、两个 cutoff 的 8 项 Recall/NDCG 比较中全部第一：Industrial 上 R@10/R@20 为 0.0648/0.0893，Tools 上为 0.0308/0.0453。",
+        "相对最强基线的 Recall@20 提升为 Industrial 23.9%（0.0893 对 0.0721）、Tools 29.8%（0.0453 对 0.0349）；相对 TIGER，NDCG@20 由 0.0374 升至 0.0505（Industrial）、0.0153 升至 0.0194（Tools）。",
+        "冻结 OpenJev 适配器使指标明显下降：NDCG@20 由 0.0505 降至 0.0290（Industrial）、0.0194 降至 0.0135（Tools）。",
+        "把损失除以完整 SID 长度 D 而非分叉数 max{1,B(s)}，R@20 降至 0.0866/0.0435，NDCG@20 降至 0.0347/0.0170，NDCG 的相对跌幅大于 Recall。",
+        "SID 宽度从 J=128 增至 255 未带来一致的检索增益（Industrial R@20 0.0893→0.0894，Tools R@10 降至 0.0297）；深度 Q=3 最优，Q=2/4 时 NDCG@20 为 0.0339/0.0337（Industrial）与 0.0165/0.0167（Tools）。",
+        "成本差异显著：Jev-GR 在 Industrial 训练 64.1 分钟/7 epoch、Tools 106.5 分钟/6 epoch，测试耗时 2 小时 32 分与 4 小时 29 分，而 TIGER 为 23 秒与 71 秒；每用户测试时间约 980 ms 对 2.46/4.27 ms。"
+      ],
+      "metrics": [
+        "Recall@10",
+        "Recall@20",
+        "NDCG@10",
+        "NDCG@20",
+        "Hits@10",
+        "Hits@20"
+      ]
+    },
+    "limitations_zh": [
+      "推理成本极高：测试阶段每用户约 980 ms，整库测试需 2.5–4.5 小时，比 TIGER 慢两个数量级，论文未给出加速或在线部署方案。",
+      "评测范围有限：仅两个 Amazon 品类，每个用户只有一个留出目标，且按验证集 NDCG@10 选检查点；未报告显著性检验或方差/多种子结果。",
+      "训练目标是沿路径的局部选择似然，而检索按完整路径累积概率排序，二者存在不一致；作者把用 GSPO 做路径级对齐列为未来工作，说明该问题尚未解决。",
+      "论文在贡献中提出“已发布适配器 vs 全新初始化适配器（matched Qwen 初始化）”的对照，但实验只报告了冻结适配器与可训练适配器的消融，无法据此判定 OpenJev 决策训练本身的贡献。",
+      "同样地，SID-only / text-only / paired 历史对照以及跨商品置换完整编码的实验被表述为“拟议的比较”，正文未给出相应结果，因此目录分组与文本配对各自的价值未被实证分离。",
+      "两处最强增益来自与序列模型的对比，但 Jev-GR 使用的骨干（Qwen3.5-2B）与基线参数量/预训练规模差异巨大，文本未给出同规模参数量对照。",
+      "分叉计数 B(s) 是目录与目标路径的静态属性，不随策略学习变化，论文也承认“20 路分支可能对某用户很容易、2 路分支可能区分两个同样合理的商品”，说明该加权只是粗粒度的难度代理。"
+    ],
+    "method_zh": "Jev-GR 分四步。(1) 用冻结文本编码器对商品描述做均值池化并归一化，再用残差 k-means（RQ-KMeans）逐层量化，得到每层 J 个质心索引组成的语义码；若多个商品共享同一语义码，则追加一个按 item-ID 排序的秩符号作为身份后缀，从而得到统一深度 D 的路径，并在拟合推荐器前固定该映射。(2) 提示 π_u 由最近 L 条历史按时间顺序列出 SID 及其对应商品描述（同序）构成，再接起始 token 与该前缀的逐层 SID token；取最后一个隐状态 h_p 作为该前缀的共享状态，骨干为冻结的 Qwen，低秩适配器 Δ 由 OpenJev-2B 初始化。(3) 每个深度 t 有独立的投影 W_t、b_t，logits 只在目录允许的子集 C(p) 上做 softmax，因此兄弟比较等价于 (w_{t,a}-w_{t,b})^T h_p + b 的符号；训练时把真实路径 s_{<D} 一次性拼到提示后做因果前向，损失为各目标在分叉位置上的平均，即除以 max{1,B(s)}（B(s) 为路径上合法子数大于 1 的位置数），只更新适配器、SID 输入嵌入与各深度投影。(4) 检索时用束搜索累积路径对数概率，先在全目录子节点上算局部概率再过滤已全部看过的子树以保留原分数，按累积分数对未见过商品排序。",
+    "problem_zh": "生成式推荐用语义标识符（SID）逐符号检索商品，但在同一个 SID 前缀上，所有用户面对相同的合法候选分支，而各自的历史（尤其是商品描述中的互补属性，如炉具的螺纹接口）可能指向不同子树。已有 SID 生成模型（如 TIGER）只做序列似然训练，没有把“在分叉处对合法兄弟候选排序”当作显式决策问题；同时一次交互只暴露最终商品，路径上只有存在竞争分支的位置才提供偏好信号，其余位置被强制通过、损失恒为零。本文要解决的是：如何利用逐候选的决策训练（OpenJev）迁移到个性化兄弟分支排序，并在训练中对分叉位置做合理加权。",
+    "technical_depth": 0.72
+  },
+  "doi": null,
+  "final_score": 0.8019999999999999,
+  "id": "arxiv-2611.41084",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-05T01:33:34.778699Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-11-30T12:48:11Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出Jev-GR，用决策LLM自回归预测语义ID并提升生成式推荐的召回与排序。",
+  "targets": [],
+  "tasks": [],
+  "title": "Jev-GR: Autoregressive Semantic ID Prediction with a Decision LLM for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2611.41084v2"
+}

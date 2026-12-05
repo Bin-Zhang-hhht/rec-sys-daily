@@ -1,0 +1,168 @@
+{
+  "abstract": "Generative recommendation (GR) with Semantic-ID (SID) represents each item as a short sequence of semantic tokens. These tokens introduce dual-role dependencies: fine-grained token transitions capture reusable structures shared across instances, whereas next-item selection demands dynamic contextual inference over user history. Standard dense Transformers entangle both roles within uniform computations, lacking an explicit retrieval pathway for recurrent structural patterns. Our empirical investigation reveals that existing GR models fail to fully exploit such reusable transitions, hindering their representational capacity. To address this, we propose Hierarchical Conditional Transition Memory (HCTM), which decouples generation into retrieval-augmented transition lookup and context-dependent preference inference. HCTM integrates an encoder-side Item-Internal Token Memory with a decoder-side Prefix-Conditioned Transition Memory, fusing retrieved memories into hidden states via context-conditioned residual gating. Extensive experiments across three benchmark datasets demonstrate that HCTM consistently outperforms competitive baselines. In-depth analyses further confirm that the performance gains stem directly from selective transition retrieval, while the memory substantially accelerates training convergence. Generative recommendation (GR) with Semantic-ID (SID) represents each item as a short sequence of semantic tokens. These tokens introduce dual-role dependencies: fine-grained token transitions capture reusable structures shared across instances, whereas next-item selection demands dynamic contextual inference over user history. Standard dense Transformers entangle both roles within uniform computations, lacking an explicit retrieval pathway for recurrent structural patterns. Our empirical investigation reveals that existing GR models fail to fully exploit such reusable transitions, hindering their representational capacity. To address this, we propose Hierarchical Conditional Transition Memory (HCTM), which decouples generation into retrieval-augmented transition lookup and context-dependent preference inference. HCTM integrates an encoder-side Item-Internal Token Memory with a decoder-side Prefix-Conditioned Transition Memory, fusing retrieved memories into hidden states via context-conditioned residual gating. Extensive experiments across three benchmark datasets demonstrate that HCTM consistently outperforms competitive baselines. In-depth analyses further confirm that the performance gains stem directly from selective transition retrieval, while the memory substantially accelerates training convergence.",
+  "arxiv_id": "2612.03251",
+  "authors": [
+    "Mingjia Yin",
+    "Hao Wang",
+    "Xinrui Miao",
+    "Luankang Zhang",
+    "Yawen Li",
+    "Feijiang Li",
+    "Peiwen Li",
+    "Xin Li",
+    "Enhong Chen"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "在已有 SID 生成式推荐（TIGER 类）栈上，可用很小的参数增量（约 4.8%）与可接受的吞吐代价（训练 -7.8%、测试 -8.6%）换取一致的排序指标提升，属于较低风险的增量式改造。",
+      "显式记忆对高频重复转移的增益随频次单调上升，适合交互重复性强、热门品与固定搭配明显的电商/内容场景；对长尾未见转移基本无损。",
+      "收敛加速（约 2.1× 步数）与训练初期即获得的损失下降可降低离线训练与调参成本，对算力预算受限的团队有直接价值。",
+      "训练集统计索引（源前缀→后继前缀）可离线构建并作为可解释的结构先验资产，便于与业务规则、人工干预或冷启动先验结合。",
+      "由于同源前缀常有一对多后继（最高概率后继仅约 13% 概率质量），记忆只能作为候选召回/先验，最终排序仍需上下文化模型，业务上不应把查表结果当作确定性映射直接上线。",
+      "对未登录或新物品（SID 前缀未在索引中出现）依赖主干模型的上下文推断能力，因此需要保证主干容量不被削弱；同时索引须随训练数据更新节奏重建。"
+    ],
+    "business_transferability": 0.6,
+    "contributions_zh": [
+      "提出 HCTM（Hierarchical Conditional Transition Memory），把生成过程解耦为检索增强的转移查表与依赖上下文的偏好推断。",
+      "设计编码器侧 Item-Internal Token Memory：以相邻 token 二元组为地址，通过哈希映射到可训练记忆表检索物品内部结构表征。",
+      "设计解码器侧 Prefix-Conditioned Transition Memory：以最近一个完整历史物品的前两个 SID 码为键，检索 top-K 后继前缀候选并按归一化混合权重聚合为残差向量。",
+      "提出上下文条件门控（context-conditioned gating），用当前隐状态生成门控系数动态调制两路记忆信号，并以残差形式注入各自模块的第一层与最后一层 Transformer。",
+      "系统性实证研究（四个研究问题）揭示 SID 转移模式的集中性、显式查表的预测力、稠密 Transformer 对高频转移的利用不足，以及一源多后继的歧义性。",
+      "在 Beauty、Sports、Toys 三个基准上一致优于传统序列模型、生成式基线与记忆增强基线 DeepSeek-Engram，并给出转移频次分层分析、收敛加速分析（约 2.1×）与效率基准。"
+    ],
+    "evidence_quality": 0.72,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2 Problem Formulation: Generative Recommendation"
+      },
+      {
+        "page": 2,
+        "section": "3 Preliminary: Missing Memory Pathway in Dense Transformers"
+      },
+      {
+        "page": 3,
+        "section": "4 An Empirical Study of SID Transition Patterns"
+      },
+      {
+        "page": 4,
+        "section": "5 Method (5.2 Item-Internal Token Memory; 5.3 Prefix-Conditioned Transition Memory; 5.4 Context-Conditioned Gating; 5.5 Residual Architecture Integration)"
+      },
+      {
+        "page": 6,
+        "section": "6 Experimental Setup"
+      },
+      {
+        "page": 6,
+        "section": "7 Results (7.1 Main Results; 7.2 Ablation Study)"
+      },
+      {
+        "page": 7,
+        "section": "8 Analysis (8.1 Where Does Explicit Memory Help; 8.2 Can Explicit Memory Accelerate Convergence)"
+      },
+      {
+        "page": 8,
+        "section": "9 Related Work"
+      },
+      {
+        "page": 9,
+        "section": "Appendix D Implementation Details"
+      },
+      {
+        "page": 10,
+        "section": "Appendix E Additional Test-Set Metrics (Table 6)"
+      },
+      {
+        "page": 10,
+        "section": "Appendix F Efficiency and Complexity (Table 7)"
+      },
+      {
+        "page": 11,
+        "section": "Appendix G Protocol for the Convergence Experiment"
+      },
+      {
+        "page": 11,
+        "section": "Appendix H Supplementary Experiments (H.1-H.3)"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Caser",
+        "GRU4Rec",
+        "SASRec",
+        "LETTER",
+        "OneRec",
+        "TIGER",
+        "DeepSeek-Engram（适配到 TIGER 的扁平局部 token 查表控制）"
+      ],
+      "datasets": [
+        "Amazon Beauty",
+        "Amazon Sports",
+        "Amazon Toys（均采用 GRID 的 SID 与划分）"
+      ],
+      "findings_zh": [
+        "主结果：HCTM 在三个数据集上全面优于 TIGER，Beauty NDCG@10 0.0406 对 0.0355、HR@10 0.0684 对 0.0638；Sports 0.0220 对 0.0197；Toys 0.0404 对 0.0327、HR@10 0.0698 对 0.0605，多数指标带 p<0.05 显著性标记。",
+        "消融（Toys NDCG@10）：完整 Item/Prefix 为 0.040431，仅 Prefix 为 0.039444，仅 Item 为 0.033105，TIGER 为 0.032657，说明 Prefix 记忆贡献主要增益；常数门控降为 0.038962，说明上下文条件门控优于均匀注入。",
+        "结构对齐放置最优（Item/Prefix 0.040431），但反向 Prefix/Item 达 0.038165 仍具竞争力，作者明确表示消融支持该配置最佳、并不能证明反向放置普遍有害。",
+        "频次分层分析：HCTM 在所有已见转移分箱上优于 TIGER，且零化解码器转移记忆钩子后的边际贡献随训练转移频次单调上升；在未见转移上仅有可忽略的损失。",
+        "收敛分析：在 memory-hit 通道上 HCTM 从第 0 步起即有更低损失，约用四分之一步数达到 TIGER 的最终损失，早停加速约 2.1×；在 memory-miss 通道上两条曲线先重合后分离，HCTM 下降更陡；记忆运行在第 1050 步早停，TIGER 在第 2200 步。",
+        "效率基准：HCTM 参数量 13,761,211 对 TIGER 13,128,064（+4.8%），训练吞吐低 7.8%，测试生成吞吐低 8.6%，训练峰值显存 5.56 对 5.21 GiB，推理峰值显存基本持平（1.814 对 1.811 GiB）。",
+        "实证诊断：Toys 上 top 5% 频繁模式覆盖 30.50% 物品内与 13.50% 物品间出现；无参数全 SID 转移查表的 exact-item NDCG@10 与 TIGER 相当；给定完整源 SID 时最可能后继仅占 12.93% 概率质量，说明一源多后继歧义是主要瓶颈。"
+      ],
+      "metrics": [
+        "NDCG@5",
+        "NDCG@10",
+        "HR@5",
+        "HR@10",
+        "MRR@5",
+        "MRR@10",
+        "teacher-forced joint top-1 前缀准确率（按训练转移频次分层）",
+        "teacher-forced NLL 收敛曲线",
+        "参数量/训练与测试吞吐/峰值显存"
+      ]
+    },
+    "limitations_zh": [
+      "消融显示反向的 Prefix/Item 分配仍具竞争力（0.038165），因此“结构对齐放置最优”只是最佳观测配置，作者自述并未证明反向放置普遍有害。",
+      "组件消融与互补性结论一致但作者明确表示该消融本身不足以确立两路记忆的互补性；Item 记忆的单独增益很小（0.033105 对 TIGER 0.032657）。",
+      "收敛实验只使用单一随机种子；两次运行的早停步数不同（1050 对 2200），比较在等步数下进行。",
+      "评测仅覆盖三个 Amazon 基准数据集，其中的诊断分析主文只展示 Toys 的代表性结果，其余放在附录。",
+      "显式记忆在未见转移上带来可忽略但非零的性能损失。",
+      "解码器粗粒度索引仅由训练划分编译，每个源键最多存 8 个后继前缀且构建后固定，候选支撑不可动态扩展。",
+      "存在架构开销：参数增加 4.8%，训练与测试吞吐分别下降 7.8% 与 8.6%。",
+      "无参数查表虽具竞争力但不能独立解决一对多歧义，说明单纯记忆通路不足，必须依赖上下文推断。"
+    ],
+    "method_zh": "HCTM 在 TIGER 式编码器-解码器主干上增加两条结构与功能对齐的记忆通路。编码器侧 Item-Internal Token Memory 对每个物品内部位置 j∈{2,3,4} 构造 bigram 地址 a=(s_{j-1},s_j)，用确定性哈希 h(·) 映射到 B_tok 槽的可训练表 V_tok 中取回 m=V_tok[h(a)]；实现上采用 4096 行哈希表，层级偏移 ID 为 z=c+256ℓ，哈希以 h0=17、h_{r+1}=(1,000,003·h_r+z_{t-r}+97(r+1)) mod 4096 递推，仅对同一 Semantic Item 内的相邻 token 有效，并在编码器首末块之后注入。解码器侧 Prefix-Conditioned Transition Memory 以源物品前缀 p_{i-1}=(s_{i-1,1},s_{i-1,2}) 为寻址键，从仅由训练集构建的索引中取回至多 K=8 个按训练频次排序的后继前缀候选，每个候选槽带一个初始化为训练后继概率对数的可学习分数，softmax 得到混合权重 π，候选值来自按 SID 层级分离的可学习嵌入表，聚合为 Δ_{i,ℓ}=Σ_j π_{a_i,j} e_j^(ℓ)。两路记忆均通过门控 g_t,r=σ(W_r h_t + b_r)、m̃=g⊙m 调制，并作为残差 h_t^(ℓ)←h_t^(ℓ)+m̃ 注入编码器/解码器各自第 1 层与第 L 层；整个模型仍以标准的逐 token 自回归交叉熵端到端训练，所有查表只使用预测时可见的信息（编码器只用可见历史物品内部的 token 模式，解码器用最近完整历史物品前缀）。",
+    "problem_zh": "基于 Semantic-ID（SID）的生成式推荐把每个物品表示为若干语义 token 组成的短序列，因此依赖关系具有双重角色：物品内部的 token 组合与物品之间的转移模式是可跨实例复用的结构性规律，而下一个物品的确定又必须依赖用户历史与当前解码上下文进行动态消歧。标准稠密 Transformer 没有为可复用模式提供显式查表通路，只能在统一的稠密计算中同时重建不变结构并推断上下文偏好，二者争夺同一表征容量。作者通过实证研究发现：SID 序列在物品内 bigram 与物品间转移两个层级都存在高度集中的重复模式；仅基于训练集计数的无参数转移查表即可取得与 TIGER 相当的 NDCG@10；TIGER 的准确率随转移频次单调上升但在高频转移上仍明显落后于查表；而同一源 SID 前缀的最可能后继仅占 12.93% 的條件概率质量，说明查表只能圈定候选、最终仍需上下文化推断。",
+    "technical_depth": 0.78
+  },
+  "doi": null,
+  "final_score": 0.8345,
+  "id": "arxiv-2612.03251",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-05T01:33:34.778699Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-02T06:27:58Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出分层条件转移记忆HCTM，将生成式推荐解耦为转移检索与上下文偏好推断。",
+  "targets": [],
+  "tasks": [],
+  "title": "Hierarchical Conditional Transition Memory for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.03251v1"
+}

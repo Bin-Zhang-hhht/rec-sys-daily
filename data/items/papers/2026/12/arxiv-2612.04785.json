@@ -1,0 +1,176 @@
+{
+  "abstract": "Cross-Domain Recommendation is essential for enabling cross-sell in multi-service platforms; however, limited user overlap and strict cross-service data-sharing constraints often result in little to no ground-truth supervision for cross-domain learning. To bridge this gap, we propose an LLM-based framework for cross-domain recommendation in the non-overlapping user scenario. First, we propose an agentic pipeline that constructs cross-domain pseudo supervision, which is unavailable in the non-overlapping user scenario, by leveraging a user's source-domain history to generate a target-domain item recommendation. Using this dataset, we further propose Coupled User-GRouped REinforcement Learning (CURE), which induces coupling between in- and cross-domain gradient updates via user-level joint normalization, thereby calibrating synthetic cross-domain updates against reliable in-domain signals. We provide a theoretical analysis showing that user-level coupling stabilizes policy updates under imperfect pseudo supervision and improves cross-domain generalization. Experiments on Amazon Reviews and MovieLens show consistent gains over baselines in cross-domain recommendation, while also improving in-domain performance. An online A/B test demonstrates a statistically significant 56% lift in click-through rate over existing ML methods. We released our data and code to support reproducibility: https://github.com/cpark88/CURE. Cross-Domain Recommendation is essential for enabling cross-sell in multi-service platforms; however, limited user overlap and strict cross-service data-sharing constraints often result in little to no ground-truth supervision for cross-domain learning. To bridge this gap, we propose an LLM-based framework for cross-domain recommendation in the non-overlapping user scenario. First, we propose an agentic pipeline that constructs cross-domain pseudo supervision, which is unavailable in the non-overlapping user scenario, by leveraging a user's source-domain history to generate a target-domain item recommendation. Using this dataset, we further propose Coupled User-GRouped REinforcement Learning (CURE), which induces coupling between in- and cross-domain gradient updates via user-level joint normalization, thereby calibrating synthetic cross-domain updates against reliable in-domain signals. We provide a theoretical analysis showing that user-level coupling stabilizes policy updates under imperfect pseudo supervision and improves cross-domain generalization. Experiments on Amazon Reviews and MovieLens show consistent gains over baselines in cross-domain recommendation, while also improving in-domain performance. An online A/B test demonstrates a statistically significant 56% lift in click-through rate over existing ML methods. We released our data and code to support reproducibility: https://github.com/cpark88/CURE.",
+  "arxiv_id": "2612.04785",
+  "authors": [
+    "Hyeongjun Yun",
+    "Taesan Kim",
+    "Dongjoon Hong",
+    "Junui Hong",
+    "Jihoon Oh",
+    "Kijung Park",
+    "MinCheol Cho",
+    "Kihyuk Song",
+    "Jaegul Choo",
+    "Chung Park"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "直接对应交叉销售场景：用用户在 A 业务（如设备商城/内容域）的历史，为其在 B 业务（如电商域）推荐商品，可在用户身份无法跨服务打通（合规/同意缺失）的前提下创造增量收入；作者所在公司即存在此类多服务平台并存的现实约束。",
+      "架构上「重离线、轻在线」：用多智能体 LLM 流水线一次性造约15万条伪监督（约 $3.4K），再蒸馏到 Gemma-3-4B-it 这类小模型上线（vLLM 下约 0.14s/样本、8GB 显存，线上实测 138ms/call），使 LLM 推荐的推理成本进入可接受区间。",
+      "在线 A/B 的可信度较高：CTR 14.07% vs 传统 ML 9.04%，且设置了同样展示理由的 GRPO 对照组以剥离「理由新颖性」效应，仍显著领先，说明收益来自优化方法而非 UI 变化；CVR 从 1.93% 提升到 2.90% 对收入更直接。",
+      "隐私与合规是差异化卖点：方法不要求跨平台的用户身份匹配或用户级信息共享，只做语义层面的跨域迁移，有助于降低跨平台推荐的隐私风险。",
+      "工程可迁移性强：奖励校准、用户级分组、联合归一化都作用在标量奖励上，计算复杂度与 vanilla GRPO 同阶，可在既有 GRPO/RLHF 训练栈上增量实现，不需要新增前向/反向开销。",
+      "风险面：伪监督质量决定上限，需要有 Meta-Judge 之类的过滤与人工抽检（论文报告与人类多数投票 75.0% 一致、κ=0.4775）；同时需按常规 recommender 风险治理隐私、公平性、流行度偏差、过度个性化与用户控制等问题。"
+    ],
+    "business_transferability": 0.8,
+    "contributions_zh": [
+      "提出 Agentic Synthetic Data Generation Pipeline (ASP)：多智能体流水线，用源域用户历史构造非重叠场景下原本不存在的跨域伪监督。域内样本生成 ground-truth 商品的理由；跨域样本先检索语义相关的目标域候选、再选出商品并生成理由。",
+      "提出 Coupled User-GRouped Reinforcement Learning (CURE)：在 GRPO 基础上把同一用户锚定历史下的域内（真实标签）与跨域（伪标签）输出合并为单一用户组，做联合组内归一化，使跨域更新被可靠的域内信号锚定。",
+      "设计自适应跨域奖励校准：用域内奖励的一二阶矩（均值、标准差）对跨域奖励做仿射变换，使两组奖励在兼容尺度上比较，避免伪监督的原始尺度偏差污染共享归一化。",
+      "设计面向推荐的奖励函数：Verified Groundedness Reward（生成商品与监督标签精确匹配的二值指标）加 Formatting Reward（<item>/<think> 标签格式是否合规）。",
+      "给出理论分析：在伪奖励噪声模型下证明用户级耦合把均值漂移噪声的方差按 (n_cr/N)^2 缩小（Lemma 1），并给出合并标准差下界（Lemma 2），进而证明耦合归一化对均值漂移引起的更新扰动的期望平方范数不超过未耦合情形（Theorem 1）。",
+      "在 Amazon Reviews 五个域与 MovieLens 32M 上验证跨域与域内性能均优于基线，并通过真实生产环境的在线 A/B 测试验证收益。"
+    ],
+    "evidence_quality": 0.85,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 2,
+        "section": "1 Introduction (含 Figure 1 用户重叠率)"
+      },
+      {
+        "page": 3,
+        "section": "3.1 Agentic Synthetic Data Generation Pipeline (ASP)"
+      },
+      {
+        "page": 4,
+        "section": "3.2 Coupled User-Grouped Reinforcement Learning / 3.2.1 Training Process / 3.2.2 Reward Design"
+      },
+      {
+        "page": 5,
+        "section": "4 Theoretical Analysis (Lemma 1, Lemma 2, Theorem 1)"
+      },
+      {
+        "page": 6,
+        "section": "5.3 Cross-Domain Scenario (R1) / Table 1"
+      },
+      {
+        "page": 7,
+        "section": "5.4 In-Domain Scenario (R2) / Table 2"
+      },
+      {
+        "page": 8,
+        "section": "5.5 Ablation Study (R3) / Table 3"
+      },
+      {
+        "page": 9,
+        "section": "5.6 Online A/B Test (R4) / Table 4"
+      },
+      {
+        "page": 10,
+        "section": "5.7 Study on Pseudo-Label Reliability of ASP (R5) / 5.8 Backbone Robustness / 5.9 Sparse-Transfer"
+      },
+      {
+        "page": 14,
+        "section": "Appendix A Dataset (Table 9, Table 10) 与 ASP 成本说明"
+      },
+      {
+        "page": 16,
+        "section": "Appendix B Reproducibility and Implementation Details (Table 11)"
+      },
+      {
+        "page": 18,
+        "section": "Appendix D Extended Ablation Study on ASP Submodules / Appendix E Rationale Quality Evaluation"
+      },
+      {
+        "page": 21,
+        "section": "Appendix H ASP Implementation Details / H.3 Cost and Deployment Efficiency (Table 14, Table 15)"
+      },
+      {
+        "page": 23,
+        "section": "Appendix I Online A/B Test Details / Appendix J Time Complexity"
+      },
+      {
+        "page": 26,
+        "section": "Limitations / Societal Impact"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "CF-Rec：SASRec、BERT4Rec、NextItNet、SINE、GRU4Rec、FOSSIL、STAMP（仅用于域内对比）",
+        "LLM-Rec：Rec-SAVER、SumRec、S-DPO、CAPO、Rec-R1、Intuitor、TWiCERec、VUG、ALCDR、TCPLP",
+        "消融变体：(A) Base Gemma-3-4B-it、(B) 仅 SFT、(C) 仅域内 GRPO、(D) 域内+跨域但不分组不校准、(E) 分组但不校准、(F) 完整 CURE",
+        "在线基线：Popularity、传统 ML 模型、vanilla GRPO 的 LLM 推荐模型",
+        "骨干替换基线：Qwen-4B-Instruct-2507 与 Gemma-3-4B-it 两种 backbone 下对比 Rec-SAVER、Rec-R1"
+      ],
+      "datasets": [
+        "Amazon Reviews 2023：Fashion、Clothing Shoes and Jewelry、Grocery and Gourmet Food、Health and Household、CDs and Vinyl 五个域（训练集约1.1万–2.1万用户/域）",
+        "MovieLens 32M (ml-32m)",
+        "构造的域对：Fashion↔Clothing、Grocery↔Health、CDs↔ml-32m（含反向），共6个域内+6个跨域设定",
+        "跨域评测集：仅出现在源域、末次交互落在目标域的用户（Fashion→Clothing 1,546 用户、Clothing→Fashion 1,728、Grocery→Health 1,590、Health→Grocery 1,948）",
+        "稀疏迁移/冷启动压力测试的新目标域：All Beauty（8,367用户/3,049商品）、Musical Instruments（10,846用户/4,213商品）",
+        "在线 A/B 测试覆盖真实跨服务域的非重叠用户（2025年8月–12月）"
+      ],
+      "findings_zh": [
+        "跨域推荐（表1）：CURE 在多数域对上领先，例如 Fashion→Clothing 的 HR@1 为 9.83（次优 ALCDR 7.80）、HR@5 22.12、N@5 16.55；Health→Grocery 的 HR@1 为 7.65、N@5 12.55；CDR 场景下 CF 类方法因无共享交互而不可用。",
+        "域内推荐（表2）：CURE 在多数域上同时刷新最好成绩，如 Fashion HR@1 16.75 / HR@5 43.12 / N@5 30.90，Clothing HR@1 9.47、CDs HR@1 17.51，MovieLens 上 HR@1 3.17、N@5 8.19，说明方法并非牺牲域内换跨域。",
+        "消融（表3）：(B) 仅 SFT 已显著优于 (A) Base；(C) 仅域内 GRPO 相对 (B) 的增益不稳定；(D) 朴素混合跨域样本带来的增益有限甚至不如 (C)；(E) 用户级分组普遍优于 (D)；(F) 分组+校准取得最大且最一致的提升（如 Fashion→Clothing HR@1 从 7.37 到 9.83，N@5 从 16.51 到 16.55；Clothing→Fashion N@5 从 10.15 到 13.21），说明收益不只来自分组，而来自把跨域奖励对域内信号做显式校准。",
+        "受控扰动实验（图4）：向 ASP 跨域奖励注入 N(0,1) 高斯噪声后，耦合归一化下每用户均值漂移的分布明显比未耦合（vanilla GRPO）更集中，与 Lemma 1 / Theorem 1 的方差缩减结论一致。",
+        "ASP 伪标签可靠性（RQ5）：在严格的源到目标协议下 ASP 的 HR@1 为 Fashion→Clothing 25.00%、Clothing→Fashion 14.88%、Grocery→Health 17.65%、Health→Grocery 31.43%，说明伪标签足以作为教师信号。",
+        "ASP 子模块消融（附录D）：去掉 Meta-Judge 后性能一致下降，Amazon Fashion 平均 HR@1 从 16.8 降到 9.8，Fashion→Clothing HR@1 从 9.8 降到 6.7，说明元判定在过滤噪声伪标签上作用关键。",
+        "理由质量（附录E，600 样本）：CURE 在两个域上高分（2–3分）占比最高（Grocery 94.66%、Health 96.33%），说明优化推荐奖励未引发明显的理由质量退化/奖励劫持。",
+        "骨干鲁棒性（表5/表6）：换成 Qwen-4B-Instruct-2507 后 CURE 在跨域与域内多数设定仍优于 Rec-SAVER 与 Rec-R1，说明增益不依赖单一 backbone。",
+        "稀疏迁移压力测试（表8）：在完全用户不相交的新目标域上，All Beauty HR@1 25.87 / HR@5 51.18 / NDCG@5 39.30，优于 Rec-SAVER 与 Rec-R1；Musical Instruments 也具竞争力，显示一定零样本迁移能力。",
+        "在线 A/B（表4）：CURE 的 CTR 为 14.07%（vs ML 9.04%、Popularity 9.37%、GRPO 12.88%），相对 ML 基线提升约 55.7%（摘要中表述为 56% 相对提升，Z=42.23, p<0.001），相对同样展示理由的 GRPO 模型仍提升 +1.18%p（Z=3.20, p<0.001，95%CI [0.48%p,1.88%p]）；CVR 2.90% 高于所有基线；延迟 138ms/call，处于与其它方案相当的量级。"
+      ],
+      "metrics": [
+        "HR@1",
+        "HR@5",
+        "NDCG@5 (N@5)",
+        "在线 CTR（点击率）与 CVR（每次曝光转化率）",
+        "推理延迟（ms/call）",
+        "理由质量：4分制人工/独立 LLM 评分（0–3）与高分占比（2–3分）、QWK 一致性",
+        "ASP 伪标签可靠性：同源到目标协议下的 HR@1",
+        "元判定与人类多数投票的一致性（simple agreement、Cohen's Kappa、Fleiss' Kappa）"
+      ]
+    },
+    "limitations_zh": [
+      "ASP 依赖 LLM 生成的伪监督，本身可能引入噪声；论文以验证实验、消融与奖励校准来论证其信号可用且鲁棒，但噪声仍是固有风险。",
+      "ASP 存在不可忽视的一次性生成成本：约 $0.022975/样本，15万样本约 $3.4K，单样本延迟约15秒、显存 21GB+，官方也承认依赖商用 LLM API 时成本偏高（需靠离线摊销与上线后持续用真实反馈更新来摊薄）。",
+      "跨域评测仍依赖公开数据集中的少量重叠轨迹来构造 ground-truth（Amazon 重叠用户<1%），真实工业环境中这部分监督几乎完全不可得，离线跨域结论的外部有效性受限。",
+      "纯冷启动推荐不在论文的主要范围内，方法对有限用户历史的鲁棒性主要来自每次输入多 rollout 的奖励归一化，而非来自稠密用户画像。",
+      "在线实验受算力成本限制，LLM-Rec 流量被人为压低，分组样本量不均衡虽不影响无偏性但影响统计功效；线上部署的模型是为满足产品与业务约束定制的变体。",
+      "论文自述后续工作方向之一是如何在部署后持续用真实用户反馈更新模型，说明持续学习闭环尚未完全解决。"
+    ],
+    "method_zh": "整体为「离线造数据 + 在线小模型服务」两段式。第一阶段 ASP：给定域内训练集 S^d 与锚定历史 I^d，(1) 域内情形用生成式 LLM 生成 ground-truth 商品 i_+^d 的理由 r_+^d，并以 i_+^d 加随机负例构造规模 M 的候选集 C^d；(2) 跨域情形无 ground-truth 且候选空间巨大，先用 SBERT 类句向量对用户历史编码，在目标域商品向量库中做语义检索得到 M 个候选 C^{d̃}，再由生成式 LLM 选出最相关商品并生成理由。生成样本经 Scoring LLM 以 7 分制评估合理性/相关性，低于4分则连同改写提示退回生成端重写（配合 memory 工具避免重复，重试上限10次，超限丢弃）；再由 Meta-Judge LLM 给出 True/False 有效性判定，False 同样退回重生成。三个模块刻意使用不同模型（生成 GPT-4.1、评分 Gemma-3-27B-it、元判定 GPT-4.1-mini）构成多样化推理集成。第二阶段先做 SFT（仅用域内样本，输出理由+商品），再做 CURE：对每个用户构造共享锚定历史的两类 prompt（域内 q_u^in、跨域 q_u^cr），GRPO 每 prompt 采样 K=16 个输出，把域内与跨域输出合并为单一用户组 O_u = O_u^in ∪ O_u^cr（每用户约32条），保证同一用户的全部样本在同一 mini-batch 内。奖励 ρ = ρ^vg（生成商品与监督标签精确匹配的二值指示）+ ρ^fmt（格式二值）。由于域内奖励来自真实标签、跨域来自含噪伪标签，先按用户组计算两组奖励的经验均值与标准差，用 a=σ^in/(σ^cr+ε)、b=μ^in−aμ^cr 将跨域奖励仿射校准到域内奖励的前两阶矩，再在整个用户组内做统一标准化得到优势 A_{u,j}。因此任一样本的优势都依赖同组所有奖励，形成显式耦合（论文给出 Jacobian 表达式）。论文还从理论上刻画：耦合使伪奖励噪声的均值漂移从 b_u^unc=(1/n_cr)Σε_j 变为 b_u^cpl=(1/N)Σε_j，方差缩小 (n_cr/N)^2，且合并标准差不低于 α 倍跨域标准差，故均值漂移诱导的更新扰动被衰减。计算复杂度与 vanilla GRPO 同阶，额外开销仅为标量级操作。",
+    "problem_zh": "跨域推荐（CDR）是多业务平台交叉销售的核心技术，但真实场景下不同服务域之间的用户重叠极少（论文图1显示 Amazon 各域间的用户重叠率普遍低于2%，多数在0.2%–1.9%之间），加之跨服务数据共享受限，导致跨域学习几乎得不到 ground-truth 监督。已有 CDR 研究大多假设用户重叠、可充当跨域桥梁，与工业实际不符。论文因此要解决「非重叠用户场景」下的跨域推荐：仅凭用户在源域的历史序列，为其在目标域候选中推荐商品，并生成自然语言理由。",
+    "technical_depth": 0.85
+  },
+  "doi": null,
+  "final_score": 0.8865000000000001,
+  "id": "arxiv-2612.04785",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-05T01:33:34.778699Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "reinforcement_learning"
+  ],
+  "published_at": "2026-12-03T01:08:22Z",
+  "relevance_score": 0.93,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文针对无重叠用户的跨域推荐提出基于LLM的伪监督构建与耦合用户分组强化学习框架。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "CURE: Coupled User-Grouped Reinforcement Learning for Cross-Domain Recommendation with Non-Overlapping Users",
+  "url": "https://arxiv.org/abs/2612.04785v1"
+}

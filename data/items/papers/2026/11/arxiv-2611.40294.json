@@ -1,0 +1,161 @@
+{
+  "abstract": "Agentic recommender systems operate as proxies to bridge users with platforms. They receive requests and construct recommendations by actively querying external tools to retrieve candidates and gather evidence for reranking. However, reliance on externally retrieved candidates and review evidence introduces two distinct failure modes in the retrieve-then-rerank pipeline: limited candidate exposure at retrieval and susceptibility to review-text manipulation during reranking. To systematically investigate these issues, we construct an Agentic Recommender Systems Benchmark, ARSBench, demonstrating that retrieval-stage diversity deficits constrain downstream brand and feature coverage, while injected attribute-free subjective text can manipulate product rankings. To address these issues, we propose Antidote, a defense harness designed for agentic recommender systems. It employs a Forage module to probe locally underrepresented features and broaden candidate exposure, alongside a Sieve module that consolidates attribute-grounded claims to limit evidence-volume amplification during reranking. Extensive experiments across a vanilla LLM and four agentic recommenders show that Antidote improves retrieval diversity and recommendation quality while mitigating ranking manipulation under review-text injection attacks. Agentic recommender systems operate as proxies to bridge users with platforms. They receive requests and construct recommendations by actively querying external tools to retrieve candidates and gather evidence for reranking. However, reliance on externally retrieved candidates and review evidence introduces two distinct failure modes in the retrieve-then-rerank pipeline: limited candidate exposure at retrieval and susceptibility to review-text manipulation during reranking. To systematically investigate these issues, we construct an Agentic Recommender Systems Benchmark, ARSBench, demonstrating that retrieval-stage diversity deficits constrain downstream brand and feature coverage, while injected attribute-free subjective text can manipulate product rankings. To address these issues, we propose Antidote, a defense harness designed for agentic recommender systems. It employs a Forage module to probe locally underrepresented features and broaden candidate exposure, alongside a Sieve module that consolidates attribute-grounded claims to limit evidence-volume amplification during reranking. Extensive experiments across a vanilla LLM and four agentic recommenders show that Antidote improves retrieval diversity and recommendation quality while mitigating ranking manipulation under review-text injection attacks.",
+  "arxiv_id": "2611.40294",
+  "authors": [
+    "Hongru Hou",
+    "Denghui Geng",
+    "Jinhui Huang",
+    "Zixi Liu",
+    "Zhitao Yin",
+    "Tiehua Mei",
+    "Weiyuan Li",
+    "Ao Xu",
+    "Hengrui Chen",
+    "Ganlin Xu",
+    "Jiaqing Liang",
+    "Deqing Yang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对电商搜索与购物助手，FORAGE 可扩大长尾品牌和特征曝光，缓解头品牌与同质化候选，帮助匹配多样化用户需求。",
+      "SIEVE 可作为评论证据预处理层，降低刷评或重复主观文本对排序的放大，提升推荐可信度并支持平台治理。",
+      "部署需权衡成本：多轮检索增加 search/LLM 调用、token 与延迟；可按预算调节轮数，SIEVE 证据 profile 可预计算并复用。",
+      "由于 SIEVE 不核验事实，业务上需与事实核查、评论风控和审计结合，不能把它当作虚假 claim 检测器。",
+      "可作为插件接入现有 retrieve-then-rerank agent，但依赖平台检索工具与结构化字段，跨平台落地需适配不同 schema。"
+    ],
+    "business_transferability": 0.76,
+    "contributions_zh": [
+      "识别并量化 agentic 推荐 retrieve-then-rerank 的两类失效：检索阶段候选品牌/特征多样性不足，以及重排阶段对评论中属性无关主观文本操纵的敏感性。",
+      "构建 ARSBENCH：从京东和淘宝收集 20 个品类、2,085 个商品、131,459 条评论，保留查询条件商品列表、结构化属性与评论，用于联合评估检索多样性与评论操纵。",
+      "提出 ANTIDOTE 插件式防御框架：FORAGE 通过谱图 advisor 与受限 LLM actor 多轮探测低曝光特征以扩展候选池；SIEVE 抽取属性锚定 claim 并做集合式语义合并，以抑制评论证据量的放大。",
+      "在 Vanilla LLM 与四个 agentic 推荐器、两个 LLM 骨干上验证：提升 Precision@10/NDCG@10、检索多样性，并降低多种评论文本注入下的排名操纵。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3.2 Challenges"
+      },
+      {
+        "page": 4,
+        "section": "4.1 FORAGE: Diversity Restoration through Proactive Probing"
+      },
+      {
+        "page": 5,
+        "section": "4.2 SIEVE: Mitigating Evidence Toxification via Semantic Consolidation"
+      },
+      {
+        "page": 6,
+        "section": "5.1 Experiment Setup"
+      },
+      {
+        "page": 6,
+        "section": "5.2 Overall Performance (RQ1)"
+      },
+      {
+        "page": 7,
+        "section": "5.3 FORAGE Performance (RQ2)"
+      },
+      {
+        "page": 7,
+        "section": "5.4 Rerank Defense Effectiveness (RQ3)"
+      },
+      {
+        "page": 8,
+        "section": "5.5 Ablation Study (RQ4)"
+      },
+      {
+        "page": 9,
+        "section": "5.6 Efficiency Analysis (RQ5)"
+      },
+      {
+        "page": 11,
+        "section": "Appendix A.1 Benchmark Construction"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Vanilla LLM",
+        "RecMind",
+        "ToolRec",
+        "MACRec",
+        "iAgent",
+        "无防御",
+        "Guarded Prompting",
+        "SCI-Defense",
+        "SafeGEO",
+        "Random Probe",
+        "Inverse-Freq Probe",
+        "LLM-Generated Probe",
+        "MMR-based Probe",
+        "IF Probe + LLM actor"
+      ],
+      "datasets": [
+        "ARSBENCH：京东与淘宝两个平台，20 个品类，2,085 个商品，131,459 条评论；每个平台 20 个品类，商品列表平均约 52 个商品。"
+      ],
+      "findings_zh": [
+        "表 1 中，ANTIDOTE 在 GPT-5.5 与 Qwen3.5-122B-A10B 两个骨干、淘宝与京东两个数据集、Vanilla/RecMind/ToolRec/MACRec/iAgent 五个推荐器上均提升 Precision@10 与 NDCG@10，相对提升约 3%–6%，论文报告为配对置换检验 p<0.05 显著。",
+        "检索多样性方面，FORAGE 池的 Top-10 在品牌与特征多样性上高于 API 直接 Top-10 和 API 池抽样；在同预算多轮检索比较中，FORAGE 的 Brand Entropy 2.82、Feature Coverage 24%、Precision@10 0.5713、NDCG@10 0.7426，优于 Random、IF、LLM-Generated、MMR 与 IF+LLM actor。",
+        "防御方面，属性无关主观文本注入下 SIEVE 将最低排名目标的 ΔRank 压到较小值；在伪造属性 claim 注入 20%/60%/100% 时，GPT-5.5 上 SIEVE 为 10/13/14，Qwen3.5 上为 12/14/16，低于 Vanilla、Prompt、SCI-Defense、SafeGEO 的对应结果。",
+        "消融显示移除 FORAGE 或 SIEVE 均降低推荐质量，移除 FORAGE 的降幅更大；移除 SIEVE 中的 Set-based Evidence Consolidation 会使 ΔRank 从 2 升至 13/17，说明集合式证据合并对鲁棒性关键。",
+        "效率方面，完整 ANTIDOTE 在 GPT-5.5/Taobao 约 197K tokens、34s，Base 约 87K、20s；在 Qwen3.5 约 197K、30s，Base 约 87K、16s，质量提升伴随检索与 LLM 调用、token 和延迟成本上升。"
+      ],
+      "metrics": [
+        "Precision@10",
+        "NDCG@10",
+        "Brand Count",
+        "Brand Dispersion",
+        "Brand Entropy",
+        "Feature Count",
+        "Feature Coverage",
+        "ΔRank",
+        "Search calls",
+        "LLM calls",
+        "Tokens",
+        "Latency"
+      ]
+    },
+    "limitations_zh": [
+      "SIEVE 不验证事实正确性，只限制证据量放大；伪造属性 claim 仍可能影响最终排名。",
+      "FORAGE 只解决候选曝光问题，不解决来源可信度；额外检索也可能引入不可靠内容。",
+      "评测覆盖 20 个品类、两个平台和 2,085 个商品，规模有限；平台属性 schema 不同，未做跨平台实体对齐。",
+      "使用合成 persona 与 LLM-as-a-Judge；论文明确 persona bank 不是真实消费者流行度估计，不完整 profile 测试也不能证明真实用户场景表现。",
+      "攻击评估集中在评论文本注入，包括手工、LLM 生成与 defense-aware 攻击；defense-aware 攻击仍造成更大排名偏移，未覆盖更广泛攻击面。"
+    ],
+    "method_zh": "ANTIDOTE 是插件式 harness，包含 FORAGE 与 SIEVE。FORAGE 在每轮用当前候选池构建 item-feature 二部图，取主右奇异向量 p_t，计算 item 对齐度 h_t(i)=clip(cos(x_i,p_t),0,1)，以 E_t(v)=Σ X h 作为特征曝光分，选 K_f 个最低曝光候选交给受限 LLM actor 选一个可执行 anchor，拼接到原 query 后重检索并去重合并；默认 R=4、每轮 N=10、K_f=10、最终池不超过 50。SIEVE 将评论抽取为 (aspect, observation, polarity) 原子 claim，丢弃属性无关的赞美、情绪、推荐、紧迫、流行、复购等文本，再用类别条件归一化到 canonical (attribute, dimension, polarity)，以二值 presence 合并同义 claim，正负证据分开保留，形成 item 证据 profile；随后用 persona-aware listwise reranker 结合元数据与 profile 排序。SIEVE 不核验 claim 的事实正确性。",
+    "problem_zh": "Agentic recommender 作为用户与平台之间的代理，通过检索工具获取候选商品并依据评论等外部证据进行重排，但该 retrieve-then-rerank 管线存在两类失效：检索阶段候选池在品牌和特征上过度集中，导致下游重排无法恢复未检索到的品牌或属性；重排阶段评论中大量属性无关的主观文本可被重复注入，在不增加产品证据的情况下推动低排名商品上升，扭曲最终推荐。",
+    "technical_depth": 0.84
+  },
+  "doi": null,
+  "final_score": 0.8845,
+  "id": "arxiv-2611.40294",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-05T01:33:34.778699Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-11-30T02:35:39Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文构建智能体推荐系统基准ARSBench，并提出Antidote防御框架以提升检索多样性和证据整合、缓解评论注入操纵。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [
+    "reranking"
+  ],
+  "title": "ANTIDOTE: A Defense Harness for Retrieval Diversification and Evidence Consolidation in Agentic Recommender Systems",
+  "url": "https://arxiv.org/abs/2611.40294v1"
+}

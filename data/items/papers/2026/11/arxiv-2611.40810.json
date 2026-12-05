@@ -1,0 +1,180 @@
+{
+  "abstract": "Continuous multimodal embeddings and discrete semantic identifiers (SIDs) address complementary objectives: the former aligns heterogeneous observations in a metric space, whereas the latter allocates a finite catalog code budget for generative indexing and decoding. Standard residual vector quantization minimizes global reconstruction distortion, which can invert near-boundary query-candidate comparisons and force spurious fine-grained agreement when discriminative modalities are absent. We introduce Omni-SID, a retrieval-preserving semantic tokenizer learned over a frozen omni-modal embedding provider. Omni-SID jointly optimizes reconstruction commitment, query-margin preservation over near-boundary candidate triples, and partial-view coarse-prefix agreement gated by detached shared-evidence confidence. By coupling near-boundary comparisons with paired observation subsets during training, the tokenizer separates evidence-supported cross-view invariance from semantic shifts caused by missing audio, video, image, or text streams. We derive a deterministic pairwise margin certificate characterizing when continuous top-K rankings survive quantization, and export a versioned catalog manifest that serves dense retrieval, autoregressive decoding, parallel masked generation, discriminative ranking, and slate scoring from a single discrete code assignment. Across cross-modal audio-video retrieval and multimodal recommendation benchmarks, our evaluation framework isolates tokenizer retention and multi-consumer transfer from upstream representation gains under matched code budgets. Continuous multimodal embeddings and discrete semantic identifiers (SIDs) address complementary objectives: the former aligns heterogeneous observations in a metric space, whereas the latter allocates a finite catalog code budget for generative indexing and decoding. Standard residual vector quantization minimizes global reconstruction distortion, which can invert near-boundary query-candidate comparisons and force spurious fine-grained agreement when discriminative modalities are absent. We introduce Omni-SID, a retrieval-preserving semantic tokenizer learned over a frozen omni-modal embedding provider. Omni-SID jointly optimizes reconstruction commitment, query-margin preservation over near-boundary candidate triples, and partial-view coarse-prefix agreement gated by detached shared-evidence confidence. By coupling near-boundary comparisons with paired observation subsets during training, the tokenizer separates evidence-supported cross-view invariance from semantic shifts caused by missing audio, video, image, or text streams. We derive a deterministic pairwise margin certificate characterizing when continuous top-K rankings survive quantization, and export a versioned catalog manifest that serves dense retrieval, autoregressive decoding, parallel masked generation, discriminative ranking, and slate scoring from a single discrete code assignment. Across cross-modal audio-video retrieval and multimodal recommendation benchmarks, our evaluation framework isolates tokenizer retention and multi-consumer transfer from upstream representation gains under matched code budgets.",
+  "arxiv_id": "2611.40810",
+  "authors": [
+    "Junxiang Zeng",
+    "Haopeng Jin",
+    "Bingkang Shi",
+    "Tao Yu",
+    "Yifei Ma",
+    "Tianyu Zong",
+    "Zhenyu Guan",
+    "Hao Liu",
+    "Hongzhu Yi"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "在24-bit码率下把p95从42 ms降到31 ms并保留97.5%检索，适合对延迟敏感的召回/生成式推荐链路。",
+      "单一catalog SID manifest可同时服务dense retrieval、AR生成、并行生成、排序和slate scoring，降低多套索引与特征管道的维护成本。",
+      "六类消费端均获得2.5%–6.0%相对提升，说明tokenizer可作为共享物品表示层，但各消费端仍需独立训练与评估。",
+      "上线需建立版本化SID映射、逆映射、碰撞检测和码本/解码器哈希校验；tokenizer或catalog变更会要求消费端重新拟合。",
+      "证据门控依赖充分模态集标注与审核，适合拥有多模态内容元数据和审核流程的平台；仅有ID/行为数据的场景迁移收益有限。",
+      "固定24-bit需先验证无碰撞可行性；若碰撞严重，suffix会增加码长、序列长度和存储成本，需纳入A/B与容量规划。",
+      "论文报告的是相对匹配RQ基线的离线收益，业务落地仍需在线A/B验证NDCG、覆盖率、多样性和延迟SLO。"
+    ],
+    "business_transferability": 0.66,
+    "contributions_zh": [
+      "提出Omni-SID：在冻结provider上联合优化重构承诺、近边界query-margin保持，以及由detached共享证据置信度门控的部分视图粗前缀一致。",
+      "设计近边界三元组与同物品观测子集配对的训练采样，区分证据支持的跨视图不变性与缺失模态造成的语义变化。",
+      "给出确定性成对margin证书，刻画连续top-K排序在候选向量量化后仍被保留的充分条件，并将认证保留、未认证但保留、反转分开诊断。",
+      "导出带版本的catalog manifest，用同一离散码分配服务dense retrieval、自回归解码、并行掩码生成、判别式排序和slate scoring。",
+      "在匹配码率与冻结provider下分离tokenizer保留率与上游表示增益，并报告24 raw bits下97.5%连续检索保留、较重构RQ提升4.5个百分点、p95从42降至31 ms。"
+    ],
+    "evidence_quality": 0.78,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3 Method"
+      },
+      {
+        "page": 4,
+        "section": "3.2 Paired comparisons and observations"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Fixed-query ranking objectives"
+      },
+      {
+        "page": 5,
+        "section": "3.4 Evidence-gated prefix consistency"
+      },
+      {
+        "page": 7,
+        "section": "4.2 Retrieval retention and quantizer comparisons"
+      },
+      {
+        "page": 8,
+        "section": "4.3 Consumer utility and serving cost"
+      },
+      {
+        "page": 8,
+        "section": "4.4 Objective coupling and evidence eligibility"
+      },
+      {
+        "page": 12,
+        "section": "6 Limitations"
+      },
+      {
+        "page": 20,
+        "section": "Appendix N Executed Synthetic Sensitivity Study"
+      },
+      {
+        "page": 25,
+        "section": "Appendix P New Paired-Seed Experiments"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Reconstruction-only RQ / RQ-MSE",
+        "PQ",
+        "OPQ",
+        "anisotropic VQ",
+        "PRO prefix distillation",
+        "PSRQ",
+        "GeoSID",
+        "MMQ fixed-provider",
+        "MRL+PQ matched actual bytes",
+        "independent sampling V3",
+        "within-stratum permutation V5",
+        "ungated all-level agreement V6",
+        "PRO plus paired sampler/gate",
+        "DRQ",
+        "V0–V12机制控制臂",
+        "各消费端对应的独立训练RQ consumer",
+        "MHR-style compact binary code (V12)",
+        "dense/AR/parallel/ranking/slate/RecIF独立基线"
+      ],
+      "datasets": [
+        "MSR-VTT",
+        "DiDeMo",
+        "ActivityNet",
+        "AudioCaps",
+        "Clotho",
+        "COCO",
+        "Flickr30K",
+        "MicroLens-100K",
+        "Amazon Industrial/Office及Beauty/Toys/Sports控制集",
+        "Synthetic 24维 held-out敏感性实验"
+      ],
+      "findings_zh": [
+        "24-bit tokenizer在14个 legacy retrieval协议上达到97.5%连续检索保留，paired 95%区间[96.01,98.99]%，下界高于95%阈值；历史checkpoint仅90%。",
+        "匹配量化器比较中，重构训练RQ保留93.0%，Omni-SID为97.5%，提升4.5个百分点，paired 95%区间[3.01,5.99]个百分点，Holm p=0.0122；PRO为95.8%，MRL+PQ为95.3%，PRO+paired gate为97.3%。",
+        "24-bit下p95延迟31 ms，对比dense路径42 ms，降低26.19%；16-bit为92.5%保留、29 ms，96-bit为99.5%保留、46 ms，显示码率-质量-延迟权衡。",
+        "六个独立拟合消费端相对各自RQ基线提升2.5%–6.0%：AR NDCG@10 0.100→0.106（+6.0%），parallel +4.5%，ranking +3.5%，slate +3.0%，dense retrieval +2.5%，RecIF transfer +3.5%。",
+        "机制消融中，独立采样V3的AR NDCG@10为0.1035，within-stratum permutation V5为0.1031，完整配对采样V4为0.1060；ungated all-level V6为0.1012；PRO在加入paired sampler/gate后从0.1048升至0.1058。",
+        "鲁棒性诊断显示：冲突音频下NDCG@10为0.092 vs RQ 0.074；决定性音频缺失时0.080 vs 0.071；supported-prefix precision 0.93 vs 0.84，unsupported false agreement 0.07 vs 0.18，boundary reversal 0.065 vs 0.12。",
+        "合成敏感性扫描显示码本容量K从4增至64时R@1从2.41%升至39.26%，但固定6-bit下残差深度增加并不单调提升；全目录top-1充分证书覆盖为零，说明该norm-based证书保守，需与实际排序保留和相关性指标一起报告。"
+      ],
+      "metrics": [
+        "R@1",
+        "R@5",
+        "R@10",
+        "retention ρ=R_quant/R_cont",
+        "NDCG@10",
+        "HR@10",
+        "p95 latency",
+        "p50 latency",
+        "throughput",
+        "collision fraction",
+        "prefix match",
+        "near-boundary reversal rate",
+        "certificate coverage",
+        "supported-prefix precision",
+        "unsupported false agreement"
+      ]
+    },
+    "limitations_zh": [
+      "统计推断主要基于5个paired seeds的点wise paired-t区间，未执行source-item/user bootstrap和同时端点族推断；这些区间不能替代完整不确定性分析。",
+      "与最接近的增强PRO控制相比，差异的paired区间包含0，不能声称显著优于该强控制；PRO+paired gate在保留率上已接近完整方法。",
+      "冻结provider限制tokenizer可用的声学与时间信息；catalog churn会改变碰撞与存储成本；固定长度导出必须满足无碰撞或显式使用suffix。",
+      "证据充分模态集、证据位置和supported/changed/unknown标签是提出的标注流程，公开benchmark不原生提供；当前未声称人类标注一致性。",
+      "部分阈值、架构替代和消融带是计划或设计目标，不是已测结果；合成CPU敏感性实验只验证数值机制，不等于benchmark或消费端表现。",
+      "复现需要精确的可用媒体manifest、硬件与软件版本；继承预训练暴露可能不可完全恢复；24 raw bits不等于每物品总系统内存。",
+      "业务部署需要catalog/tokenizer版本管理、逆映射与碰撞检查、每个消费端独立重训；不能在不同词表间直接冻结同一解码器权重。",
+      "提升是相对匹配RQ基线而非对全部SOTA的普适优势；跨数据集、跨provider和跨任务池的结果不可直接合并排名。"
+    ],
+    "method_zh": "设冻结provider F产生768维物品/查询向量；tokenizer包含MLP编码器E_Q（768→512→128）、L=3层、每层K=256的残差码本和MLP解码器D_Q（128→512→768）。硬残差量化选最近码字，整数三元组即SID；重建路径用所选码字和。训练目标为L=λq L_rq+λm L_margin+λr L_rank+λs L_subset+λu L_usage：重构/码本/承诺项；固定query的几何margin项，用左右重构误差和惩罚近边界正负对；直接量化分数排序项；证据门控的粗前缀一致性项，对同一物品在不同观测子集下的软分配做JS散度，门控由已验证充分模态集、双臂正margin和重叠一致性置信度决定；以及占用正则。采样单元为(r,q,j,k,O,O')，近边界由训练分位数阈值选取，并保留随机可接受三元组。训练后冻结tokenizer，导出canonical item-SID映射、逆映射和重建向量；各消费端用同一映射独立拟合适配器/模型。",
+    "problem_zh": "连续多模态嵌入与离散语义ID目标不同：前者在度量空间对齐异构观测，后者受有限码本预算约束。标准残差向量量化最小化全局重构误差，可能反转近边界检索比较，并在缺失音频、视频、图像或文本时强制不合适的细粒度一致。论文研究在冻结的多模态嵌入提供器上学习保留跨模态检索的语义tokenizer，并让同一离散码本映射服务多种生成与排序消费端。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.838,
+  "id": "arxiv-2611.40810",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-05T01:33:34.778699Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-11-30T09:51:49Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "提出Omni-SID，在冻结的全模态嵌入之上学习保留检索排序的语义分词器，兼顾重建、近边界查询间隔与部分视图前缀一致性，服务于生成式推荐与多模态检索。",
+  "targets": [],
+  "tasks": [],
+  "title": "Omni-SID: Preserving Cross-Modal Retrieval Through Semantic Tokenization for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2611.40810v1"
+}

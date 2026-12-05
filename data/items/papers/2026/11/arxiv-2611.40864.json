@@ -1,0 +1,108 @@
+{
+  "abstract": "Codebook-based semantic IDs (SIDs), short discrete code sequences produced by quantization over item representations, made generative recommendation practical by turning catalog-scale retrieval into low-cardinality generation. Yet the same interface now concentrates the field's hardest questions. We revisit the canonical two-stage pipeline for SID-based recommendation - item tokenization using RQ-VAE, K-means variants, or related methods, followed by training a generator to emit the resulting codes - as a past-present-future story. Our thesis is that these identifiers succeeded as an enabling interface, but not yet as a stable theory of item identity for recommendation: a single SID must simultaneously preserve behaviorally useful similarity, protect identity under head-tail skew, survive catalog drift, align with language-model generators, and remain decodable under production constraints. We organize the present literature around five recurring fractures - objective mismatch, identity-versus-sharing tension, static codes in dynamic settings, LLM alignment tax, and serving feedback into identifier design - and argue that SID utility is regime-dependent: model capacity, catalog scale, and interaction density jointly determine whether semantic structure helps or is redundant. We close with a research agenda centered on recommendation-native tokenization, adaptive identity, explicit alignment protocols, and co-design of tokenization with serving. Codebook-based semantic IDs (SIDs), short discrete code sequences produced by quantization over item representations, made generative recommendation practical by turning catalog-scale retrieval into low-cardinality generation. Yet the same interface now concentrates the field's hardest questions. We revisit the canonical two-stage pipeline for SID-based recommendation - item tokenization using RQ-VAE, K-means variants, or related methods, followed by training a generator to emit the resulting codes - as a past-present-future story. Our thesis is that these identifiers succeeded as an enabling interface, but not yet as a stable theory of item identity for recommendation: a single SID must simultaneously preserve behaviorally useful similarity, protect identity under head-tail skew, survive catalog drift, align with language-model generators, and remain decodable under production constraints. We organize the present literature around five recurring fractures - objective mismatch, identity-versus-sharing tension, static codes in dynamic settings, LLM alignment tax, and serving feedback into identifier design - and argue that SID utility is regime-dependent: model capacity, catalog scale, and interaction density jointly determine whether semantic structure helps or is redundant. We close with a research agenda centered on recommendation-native tokenization, adaptive identity, explicit alignment protocols, and co-design of tokenization with serving.",
+  "arxiv_id": "2611.40864",
+  "authors": [
+    "Danil Gusak",
+    "Evgeny Frolov"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "将SID生成定位为发现、冷启动和探索通道，而非替代暖物品精排；与稠密或业务感知排序器互补更稳妥。",
+      "评估SID方案需同时看强离线基线（如全目录CE SASRec）、在线A/B、延迟、约束解码和缓存维护成本，避免仅凭小基准提升上线。",
+      "tokenizer应与decoder及serving协同设计：可变长码、约束解码、并行/扩散生成需与前缀trie、缓存和延迟预算一起权衡。",
+      "上线报告应明确模型容量、目录规模和交互密度等regime，否则离线结论难以迁移到生产。",
+      "若使用LLM生成器，应对齐成本单独核算，并显式报告SID嵌入初始化、冻结/解冻策略和辅助对齐任务。"
+    ],
+    "business_transferability": 0.7,
+    "contributions_zh": [
+      "提出五类反复出现的断裂点框架：目标错配（F1）、共享与身份张力（F2）、静态码与动态目录（F3）、LLM对齐税（F4）、服务约束反馈（F5）。",
+      "对2023—2026年124篇非综述论文做评估实践审计，揭示LOO切分普遍、基准单一、强基线缺失、显著性与方差报告不足、代码释放率低等问题。",
+      "在公开SID流水线上用Amazon Beauty做对照复现，发现全目录交叉熵训练的SASRec常优于所报告的SID方法。",
+      "给出面向推荐原生充分性、自适应多视图身份、显式对齐协议、序列可预测性、tokenizer-decoder-serving协同设计和regime-aware基准的研究议程。"
+    ],
+    "evidence_quality": 0.6,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "3 Present: Five Fractures in the Pipeline"
+      },
+      {
+        "page": 4,
+        "section": "4 Benchmarking and Evidence Quality"
+      },
+      {
+        "page": 4,
+        "section": "Table 1"
+      },
+      {
+        "page": 5,
+        "section": "5 Future: From Semantic Compression to Identity Contracts"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "TIGER",
+        "LETTER",
+        "RPG",
+        "EAGER",
+        "LIGER",
+        "OpenOneRec",
+        "SASRec（论文原基线）",
+        "SASRec+CE（全目录交叉熵）"
+      ],
+      "datasets": [
+        "Amazon Beauty（Amazon-2014 5-core Beauty）"
+      ],
+      "findings_zh": [
+        "在Amazon Beauty的公开SID流水线中，原论文SASRec基线较弱；改用全目录交叉熵的SASRec+CE后，N@10与R@10通常高于论文提出的SID方法。",
+        "Table 1显示，相对SASRec+CE，各SID方法的N@10变化为-5.38%至-28.87%，R@10变化为-1.34%至-25.96%；SASRec+CE报告5个随机种子的均值。",
+        "审计124篇非综述论文：20%报告在线A/B，88%离线使用留一法式切分，仅12%使用全局时间切分；60%未报告显著性、置信区间或多轮方差，6.5%同时报告显著性和方差；40%释放可用代码或工件。",
+        "工业部署报告真实在线收益，但清晰收益多出现在发现与冷启动场景，暖物品排序任务上的提升通常更小。"
+      ],
+      "metrics": [
+        "N@10",
+        "R@10"
+      ]
+    },
+    "limitations_zh": [
+      "作为立场/诊断论文，未提出新的SID模型或训练算法，主要贡献是框架、审计和研究议程。",
+      "未直接估计论文公式(1)中的ΔI，因此无法判定瓶颈在tokenization还是generation；许多论断是解释性或方向性的。",
+      "审计覆盖124篇非综述论文，仅20%有在线A/B；只有两个工业系统公开基准数据，学术到生产迁移仍多为假设。",
+      "复现实验仅限Amazon Beauty公开流水线，不能代表大规模工业目录；表内比较也受原流水线配置影响。",
+      "静态码过期速度、对齐税的可分离成本、服务约束下的最优码设计仍未被清晰测量。"
+    ],
+    "method_zh": "论文为立场/诊断性综述：以“过去—现在—未来”回顾RQ-VAE、K-means等两阶段SID流水线，提出F1—F5五类断裂点；审计124篇2023—2026非综述论文的评估实践；并在公开SID流水线上用Amazon Beauty做SASRec+CE对照复现，最后提出研究议程。",
+    "problem_zh": "代码本语义ID（SID）把目录级检索转成低基数序列生成，是生成式推荐得以实用化的关键接口；但同一接口集中了目标错配、共享与身份冲突、目录漂移、LLM对齐成本和服务约束等未解问题，且评估协议与强基线不足使进展难以归因。",
+    "technical_depth": 0.55
+  },
+  "doi": "10.1145/3773078.3831806",
+  "final_score": 0.808,
+  "id": "arxiv-2611.40864",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-05T01:33:34.778699Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-11-30T10:21:29Z",
+  "relevance_score": 0.96,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文以综述视角梳理基于码本语义ID（RQ-VAE、K-means等分词加生成器）的两阶段生成式推荐管线，指出其在目标错配、身份与共享张力等方面的五大裂痕并给出研究议程。",
+  "targets": [],
+  "tasks": [],
+  "title": "Codebook-Based Semantic IDs in Generative Recommendation: Enabling Interface, Emerging Bottleneck",
+  "url": "https://arxiv.org/abs/2611.40864v1"
+}

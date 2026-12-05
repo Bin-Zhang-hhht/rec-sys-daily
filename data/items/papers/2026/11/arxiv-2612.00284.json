@@ -1,0 +1,148 @@
+{
+  "abstract": "Live streams are available only while a creator is broadcasting, creating a distinct content-retrieval problem for recommendations. Retrieving relevant live streams at scale requires freshness, coverage across long-tail watch histories, and low compute cost. Existing approximate nearest-neighbor (ANN) architectures cannot satisfy all three requirements at once: batch indexes go stale, while streaming scans demand high serving compute. We present Approximate Reverse Indexing (ARI), which exploits the asymmetry between serving query rates and candidate publish rates. At publish time, ARI matches active streams against a shared static seed index and writes them to key-value posting lists, keeping serving compute low while maintaining freshness. To satisfy coverage, ARI adds a 1-NN lookup over the same seed index at query time. We deployed ARI in YouTube Live's recommendation system, where it more than doubled item hit rate and increased live-stream views by 1.30% and daily engaged users by 1.16% over an exact reverse-indexing baseline using five times fewer seeds, while keeping serving compute independent of active corpus size. Live streams are available only while a creator is broadcasting, creating a distinct content-retrieval problem for recommendations. Retrieving relevant live streams at scale requires freshness, coverage across long-tail watch histories, and low compute cost. Existing approximate nearest-neighbor (ANN) architectures cannot satisfy all three requirements at once: batch indexes go stale, while streaming scans demand high serving compute. We present Approximate Reverse Indexing (ARI), which exploits the asymmetry between serving query rates and candidate publish rates. At publish time, ARI matches active streams against a shared static seed index and writes them to key-value posting lists, keeping serving compute low while maintaining freshness. To satisfy coverage, ARI adds a 1-NN lookup over the same seed index at query time. We deployed ARI in YouTube Live's recommendation system, where it more than doubled item hit rate and increased live-stream views by 1.30% and daily engaged users by 1.16% over an exact reverse-indexing baseline using five times fewer seeds, while keeping serving compute independent of active corpus size.",
+  "arxiv_id": "2612.00284",
+  "authors": [
+    "Joseph Zhu",
+    "Nicholas Yang",
+    "Hongxi Jin",
+    "Haoteng Yin",
+    "Hui Miao"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对直播、突发新闻、短视频等短暂内容推荐，发布时反向索引把昂贵的在线ANN扫描转为廉价KV读取，使服务计算不随活跃语料规模增长。",
+      "10K–20K量级的精选种子配合1-NN路由即可获得高覆盖和长尾触达，5倍减少种子与fan-out可显著缓解KV存储与计算压力。",
+      "上线前可用VCD/CCD、viewer/corpus coverage作为离线护栏；频道限流与领域原生直播种子有助于提升创作者多样性和冷启动曝光。",
+      "τ与种子组合需要谨慎调参：过松的Hop-1门控或过多长尾种子会牺牲CTR或短期活跃，需通过在线A/B验证。",
+      "若业务具备共享嵌入空间、读写请求严重不对称和KV基础设施，该架构可迁移到其他短暂库存或新鲜内容检索场景。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "提出Approximate Reverse Indexing（ARI）：在发布路径把活跃直播流匹配到共享静态种子索引并写入TTL KV倒排表，在服务路径用1-NN种子路由替代精确视频ID匹配。",
+      "用viewer cosine distance（VCD）与corpus cosine distance（CCD）形式化观看需求覆盖与活跃语料覆盖之间的种子选择权衡，把种子选择转化为离线策略。",
+      "在YouTube Live与Shorts上做离线评估和生产A/B测试，显示ARI接近穷举k-NN召回、以5倍更少种子超过ERI，并提升直播观看与活跃用户指标。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "I. INTRODUCTION"
+      },
+      {
+        "page": 2,
+        "section": "III. TECHNICAL OVERVIEW"
+      },
+      {
+        "page": 3,
+        "section": "IV. SEED SELECTION POLICY AND COST IMPLICATIONS"
+      },
+      {
+        "page": 3,
+        "section": "V-A. Experimental Setup"
+      },
+      {
+        "page": 4,
+        "section": "V-C. Study 2: Approaching Exhaustive k-NN via Two Knobs"
+      },
+      {
+        "page": 4,
+        "section": "V-D. Study 3: Seed Selection with VCD and CCD"
+      },
+      {
+        "page": 5,
+        "section": "V-E. Production Serving Cost and Latency"
+      },
+      {
+        "page": 5,
+        "section": "V-F. Online Production Experiments"
+      },
+      {
+        "page": 6,
+        "section": "VII. CONCLUSION"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Static ANN",
+        "Dynamic ANN",
+        "ERI",
+        "Popular",
+        "Cap≤1/channel",
+        "Pop.+Unif. 60/40",
+        "Long-Watch",
+        "Uniform Random",
+        "Spherical k-Means"
+      ],
+      "datasets": [
+        "30天YouTube Live快照：top-viewed切片加20K流均匀哈希无偏样本，每条流有256维多模态单位向量和观看数",
+        "离线基准：从无偏样本留出N=4,200条活跃候选，构造800条观看者查询，每条H=15条按观看加权历史",
+        "YouTube Live生产A/B：14天用户分流实验，覆盖数千万日活用户",
+        "YouTube Shorts生产冷启动阶段评估"
+      ],
+      "findings_zh": [
+        "ARI用10K种子在各项覆盖指标上超过ERI用50K种子；20K种子时≥99.9%请求可返回至少20条活跃候选。",
+        "增大发布时fan-out K_rev可把pool recall@10提升到90%以上且不增加Hop-1搜索成本；把候选池从M=50扩到M=100可在高fan-out下恢复超过80%的穷举top-10，binary NDCG@50在各K_rev下均高于ERI。",
+        "每频道限1个种子同时降低VCD与CCD、提升语料覆盖与可提名不同直播流数，并在固定fan-out下把R10@50提高20.2个百分点；Uniform Random进一步降CCD但抬高VCD，Long-Watch会恶化VCD与R10@50。",
+        "YouTube Live生产中ARI的Hop-1种子命中率为48.9%，ERI为23.0%；ARI搜索成本1.00×、KV成本-0.63×、净+0.37×，组合p95低于10 ms。",
+        "14天A/B中ARI相对ERI使Live-Stream Views +1.30%、daily Engaged Users +1.16%；Dedicated Live Feed +1.46%，Mixed-Format Feed +1.23%。",
+        "冷启动直播观看提升更明显：登出用户+6.69%、新用户+2.70%；top-100创作者曝光集中度下降2.49%。",
+        "YouTube Shorts上5倍种子与fan-out压缩使共享KV计算分别下降2.25%和3.05%，CPU中性且用户满意度中性到正向。",
+        "在线消融显示：用长观看种子替换一半view-ranked种子使每次观看会话时长+4.8%（覆盖54.4%路由流量），但平均同时在线观众-23.7%、10分钟活跃用户-0.77%；将τ从0.5放宽到0.35使CTR-0.37%。"
+      ],
+      "metrics": [
+        "viewer coverage",
+        "corpus coverage",
+        "VCD",
+        "CCD",
+        "pool recall@10",
+        "binary NDCG@50",
+        "R10@50",
+        "item hit rate",
+        "serving compute相对值",
+        "p95延迟",
+        "Live-Stream Views",
+        "daily Engaged Users",
+        "cold-start live-stream views",
+        "top-100 creator impression concentration"
+      ]
+    },
+    "limitations_zh": [
+      "ARI依赖共享的item-to-item嵌入空间、高读写不对称和KV存储；论文称这些条件满足时可推广到突发新闻、短视频和短暂库存。",
+      "论文明确Static ANN在可接受日级新鲜度时足够，Dynamic ANN适合小N或低Q场景，ARI并非所有场景都最优。",
+      "合成Spherical k-Means虽可降低CCD，但缺少视频ID和创作者元数据，不能直接用于KV提名，因此实践中仍需真实视频种子。",
+      "离线基准使用精确最近邻而非生产ScaNN，以隔离两跳近似误差；缩小池平均每倒排表7.4条，低于生产L_max=50，未充分压测容量上限。",
+      "跨格式VoD/Shorts到直播的历史使生产per-item hit rate低于同格式离线覆盖，尽管请求覆盖仍达98.9%。",
+      "种子策略存在明显权衡：过度追求语料覆盖会抬高VCD并损害相关性；放宽τ或加入过多长尾种子可能降低CTR或10分钟活跃用户。",
+      "生产证据主要来自YouTube Live与Shorts，跨平台、跨内容域的泛化仍需验证。"
+    ],
+    "method_zh": "ARI共享一个每日构建的静态量化ScaNN种子索引：发布时异步worker对每条活跃直播流查询K_rev个最近种子，将(c, sim(c,s))写入每个种子的有界KV倒排表并设置TTL；服务时Hop 1对用户H条观看历史做批量1-NN种子查询，按阈值τ过滤并按种子去重、以最大相似度加权；Hop 2一次批量读取这些种子的KV倒排表，过滤已看/已结束流，用α_u(s)·sim(s,c)打分、跨种子去重后返回top-M候选。该设计使服务计算与活跃语料规模N无关，并保持服务任务无状态。",
+    "problem_zh": "直播流是短暂内容，推荐系统必须在分钟级新鲜度、对长尾观看历史的覆盖以及工业级QPS下的低服务计算之间同时取得平衡；现有静态ANN、动态ANN和精确反向索引ERI都无法同时满足这些约束。",
+    "technical_depth": 0.84
+  },
+  "doi": null,
+  "final_score": 0.923,
+  "id": "arxiv-2612.00284",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-05T01:33:34.778699Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-11-30T19:59:56Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出近似倒排索引ARI，用于YouTube直播推荐中兼顾新鲜度、覆盖率和低计算成本的检索。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Approximate Reverse Indexing for Ephemeral Content Retrieval",
+  "url": "https://arxiv.org/abs/2612.00284v1"
+}

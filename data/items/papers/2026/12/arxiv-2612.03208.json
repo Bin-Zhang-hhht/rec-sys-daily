@@ -1,0 +1,123 @@
+{
+  "abstract": "Large Language Model (LLM)-enhanced Sequential Recommendation (SR) leverages rich item semantics to alleviate the long-tail problem. A prominent paradigm, LLM-as-Extractor, initializes item embeddings in SR models with LLM-generated representations, offering both efficiency and performance gains. However, existing methods have two limitations: (i) LLM semantics gradually deteriorate during behavior-driven training, and (ii) item-level representations fail to capture higher-level user intents shared across items and users, which can provide robust guidance under sparse interactions. To address these limitations, we propose Intent-guided semantic Regularization (IntReg), which leverages natural-language user intents as semantic guidance in training SR models. Specifically, IntReg first constructs a domain-specific intent pool. Each user sequence is then represented as a context-dependent mixture of intents, yielding a semantic distribution over candidate items. This distribution is kept frozen and used to regularize the collaborative prediction with sequence-adaptive strength, thereby preserving LLM semantics throughout behavior-driven SR training. Extensive experiments on four real-world datasets show that IntReg consistently outperforms existing LLM-as-Extractor models, achieving gains of up to 14.5% in N@10 overall and up to 22.4% in H@10 for tail items. The code is available at https://github.com/HyeYoung1218/IntReg. Large Language Model (LLM)-enhanced Sequential Recommendation (SR) leverages rich item semantics to alleviate the long-tail problem. A prominent paradigm, LLM-as-Extractor, initializes item embeddings in SR models with LLM-generated representations, offering both efficiency and performance gains. However, existing methods have two limitations: (i) LLM semantics gradually deteriorate during behavior-driven training, and (ii) item-level representations fail to capture higher-level user intents shared across items and users, which can provide robust guidance under sparse interactions. To address these limitations, we propose Intent-guided semantic Regularization (IntReg), which leverages natural-language user intents as semantic guidance in training SR models. Specifically, IntReg first constructs a domain-specific intent pool. Each user sequence is then represented as a context-dependent mixture of intents, yielding a semantic distribution over candidate items. This distribution is kept frozen and used to regularize the collaborative prediction with sequence-adaptive strength, thereby preserving LLM semantics throughout behavior-driven SR training. Extensive experiments on four real-world datasets show that IntReg consistently outperforms existing LLM-as-Extractor models, achieving gains of up to 14.5% in N@10 overall and up to 22.4% in H@10 for tail items. The code is available at https://github.com/HyeYoung1218/IntReg.",
+  "arxiv_id": "2612.03208",
+  "authors": [
+    "Hye-young Kim",
+    "Seongmin Park",
+    "Jongwuk Lee"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对已有 LLM-as-Extractor 序列推荐系统，IntReg 可作为低推理成本的训练期增强：语义视图只在训练时使用，推理仍由轻量 SR 主干完成。",
+      "在电商和本地生活场景，意图级语义可补充稀疏协同信号，尤其有助于长尾物品和短历史用户的推荐命中。",
+      "自然语言意图池便于业务审阅和解释推荐依据；上线前应检查偏见、隐私与领域适配。",
+      "方法已在 GRU4Rec、BERT4Rec、SASRec 上验证，可与现有 SR 主干结合，适合作为模型升级或正则化组件。"
+    ],
+    "business_transferability": 0.82,
+    "contributions_zh": [
+      "指出 LLM-as-Extractor 范式的两个关键局限：LLM 语义在行为驱动训练中逐步退化，且 LLM 知识仅停留在单个物品级别，未利用跨物品共享的用户意图。",
+      "提出 IntReg，用自然语言意图从冻结 LLM 表示中构造序列特定的语义指导，并以序列自适应强度正则化协同预测，在训练中持续保留 LLM 语义。",
+      "在四个真实数据集和三种 SR 主干上验证，IntReg 一致优于现有 LLM-as-Extractor 模型，整体 N@10 最高提升 14.5%，长尾物品 H@10 最高提升 22.4%。"
+    ],
+    "evidence_quality": 0.9,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "4 Proposed Method: IntReg"
+      },
+      {
+        "page": 5,
+        "section": "4.5 Adaptive Semantic Regularization"
+      },
+      {
+        "page": 5,
+        "section": "5 Experimental Settings"
+      },
+      {
+        "page": 6,
+        "section": "6.1 Overall Performance"
+      },
+      {
+        "page": 7,
+        "section": "6.2 Group Performance"
+      },
+      {
+        "page": 7,
+        "section": "6.3 In-depth Analysis"
+      },
+      {
+        "page": 8,
+        "section": "Ethics Statement"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Vanilla",
+        "LLM2X",
+        "LLMEmb",
+        "AlphaFuse",
+        "AlphaRec",
+        "FCRLLM",
+        "ACE"
+      ],
+      "datasets": [
+        "Beauty",
+        "Toys",
+        "Sports",
+        "Yelp"
+      ],
+      "findings_zh": [
+        "IntReg 在所有数据集、三种主干和全部 48 个数据集-主干-指标组合上均优于最强基线，相对提升最高 14.5%。",
+        "在 BERT4Rec 上 Toys 的 H@10 提升 13.0%，Yelp 的 N@10 提升 14.5%。",
+        "按物品流行度分组，头部物品性能与最强基线相当，尾部物品 H@10 在 Beauty 和 Toys 分别提升 14.7% 和 22.4%；按用户活跃度分组，尾部用户 H@10 分别提升 5.3% 和 3.3%，头部用户分别提升 4.1% 和 2.1%。",
+        "消融显示嵌入归一化、意图池、目标条件聚合、意图混合和自适应强度均有贡献；移除意图池性能下降最明显。",
+        "替换为 NV-Embed-v2 或 Qwen3-Embedding-8B 时 IntReg 仍最优，H@10 分别最高提升 8.1% 和 6.0%；tau_int 在 Beauty 上于 5 附近最佳，tau_mix 全范围优于 LLM2X，lambda 在 1 到 2.5 附近饱和。"
+      ],
+      "metrics": [
+        "H@10",
+        "H@20",
+        "N@10",
+        "N@20"
+      ]
+    },
+    "limitations_zh": [
+      "论文未设专门的局限性章节；伦理声明指出冻结 LLM 和 LLM 生成的意图池可能反映语言模型中的社会或文化偏见。",
+      "交互历史的使用带来推荐系统常见的隐私问题。",
+      "作者建议训练前检查自然语言意图池，并定期评估推荐结果中的偏见或有害输出。",
+      "从方法设计看，意图池按领域生成并做跨类别验证，迁移到新领域时需要重新构建和校验。"
+    ],
+    "method_zh": "IntReg 首先用 LLM 按领域生成 120 个初始自然语言意图，并通过跨类别验证保留至少可服务三个类别的意图，形成意图池；再用同一文本嵌入模型编码物品与意图，并做标准化和重缩放以对齐尺度。协同视图用 PCA 将 LLM 物品嵌入压缩到 SR 隐空间，作为 SR 主干初始化，经序列编码器得到 u_col 和物品分布 P_col，并以 next-item 交叉熵训练。语义视图在冻结 LLM 空间中计算每个意图的条件物品分布 P(v|c_j)，以目标物品为语义线索对历史物品加权得到 u_sem，再计算序列的意图混合权重 beta(s)，聚合得到 P_sem。训练时以 KL(P_sem||P_col) 为正则项，并用 g(s)=softplus(MLP(detach(u_col))) 为每个序列自适应赋权，总损失为 L_rec + E[g L_reg - lambda log g]。推理时只用协同视图，语义视图仅作为训练监督，因此不增加推理计算。",
+    "problem_zh": "现有 LLM-as-Extractor 序列推荐仅把 LLM 物品表示用于初始化，行为驱动训练会逐步破坏 LLM 语义结构；同时物品级表示无法显式刻画跨物品、跨用户共享的高层用户意图，稀疏交互和长尾物品尤受影响。",
+    "technical_depth": 0.9
+  },
+  "doi": "10.1145/3862322.3863886",
+  "final_score": 0.9155,
+  "id": "arxiv-2612.03208",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-05T01:33:34.778699Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-02T05:44:30Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出意图引导语义正则化IntReg，利用LLM用户意图约束行为驱动的序列推荐训练。",
+  "targets": [],
+  "tasks": [],
+  "title": "Intent-guided Semantic Regularization for LLM-enhanced Sequential Recommendation",
+  "url": "https://arxiv.org/abs/2612.03208v1"
+}

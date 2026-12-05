@@ -1,0 +1,172 @@
+{
+  "abstract": "Residual Quantization (RQ) has been widely adopted for constructing item semantic IDs in generative recommendation. While previous efforts have focused on incorporating collaborative information through elaborate training objectives, the residual quantization strategy itself has rarely been examined. In particular, RQ still suffers from two fundamental limitations. (I) Hierarchy: residual quantization greedily encodes as much information as possible at each stage, yet provides no principled guarantee of the desired coarse-to-fine hierarchy. (II) Stability: RQ-based quantizers are known to be sensitive to codebook initialization and checkpoint cherry-picking, resulting in unstable performance and poor reproducibility. In this paper, we propose Structure Diffusion Quantization (SDQ), which interprets residual quantization stages as discretized graph diffusion at different time steps. SDQ offers three key advantages. First, based on Dirichlet energy, SDQ formally characterizes the common information encoded at each quantization stage, enabling an energy-guided hierarchical organization of semantic IDs. Second, it directly incorporates structural priors into quantization, facilitating collaborative information injection without elaborate loss designs. Third, it improves data utilization by providing broader supervision to code vectors on average, leading to more stable optimization and faster convergence. By enforcing forward--backward consistency in graph diffusion, SDQ-KMeans and SDQ-VAE substantially outperform their RQ-based counterparts in hierarchical structure, training stability, and downstream recommendation performance. Residual Quantization (RQ) has been widely adopted for constructing item semantic IDs in generative recommendation. While previous efforts have focused on incorporating collaborative information through elaborate training objectives, the residual quantization strategy itself has rarely been examined. In particular, RQ still suffers from two fundamental limitations. (I) Hierarchy: residual quantization greedily encodes as much information as possible at each stage, yet provides no principled guarantee of the desired coarse-to-fine hierarchy. (II) Stability: RQ-based quantizers are known to be sensitive to codebook initialization and checkpoint cherry-picking, resulting in unstable performance and poor reproducibility. In this paper, we propose Structure Diffusion Quantization (SDQ), which interprets residual quantization stages as discretized graph diffusion at different time steps. SDQ offers three key advantages. First, based on Dirichlet energy, SDQ formally characterizes the common information encoded at each quantization stage, enabling an energy-guided hierarchical organization of semantic IDs. Second, it directly incorporates structural priors into quantization, facilitating collaborative information injection without elaborate loss designs. Third, it improves data utilization by providing broader supervision to code vectors on average, leading to more stable optimization and faster convergence. By enforcing forward--backward consistency in graph diffusion, SDQ-KMeans and SDQ-VAE substantially outperform their RQ-based counterparts in hierarchical structure, training stability, and downstream recommendation performance.",
+  "arxiv_id": "2612.01219",
+  "authors": [
+    "Cong Xu",
+    "Zihan Liao",
+    "Lingxiao Wei",
+    "Jun Wang",
+    "Wei Zhang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "SDQ-KMeans接近即插即用，可在现有RQ-KMeans流程上以较小额外开销提升SID质量，适合快速验证和部署。",
+      "通过图扩散直接注入协同结构先验，可减少对复杂辅助损失和精细超参的依赖，降低语义ID训练与调参成本。",
+      "更高的数据利用率和更耦合的码本更新可缓解码本初始化敏感和检查点挑选问题，有利于线上模型复现与稳定迭代。",
+      "SDQ-VAE收敛轮数显著更少，尽管单轮扩散更贵，整体量化训练墙钟时间仍可能低于RQ-VAE；但下游生成式模型训练仍是主要成本。",
+      "大规模场景下全图推理成本高，可用Leiden社区采样作为保留局部结构的替代；若追求最可靠效果，仍建议全图推理。"
+    ],
+    "business_transferability": 0.74,
+    "contributions_zh": [
+      "将残差量化阶段解释为不同时间步上的离散图扩散，提出结构扩散量化（SDQ），并证明无结构先验时SDQ退化为标准RQ。",
+      "基于Dirichlet能量刻画各量化阶段编码的“公共信息”，通过前向扩散耗散低能量公共信息、反向恢复锐化细节，形成能量引导的粗到细SID层次。",
+      "从理论上分析图扩散下的能量耗散、SDQ-VAE码本梯度与码本数据利用率（DUR），说明反向恢复可扩大码本监督并耦合码向量更新，从而提升优化稳定性。",
+      "实例化SDQ-KMeans与SDQ-VAE，采用DOPRI5数值离散和训练子图采样，在层次性、稳定性、数据利用率和下游推荐性能上验证优势。"
+    ],
+    "evidence_quality": 0.88,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2 Preliminaries"
+      },
+      {
+        "page": 3,
+        "section": "3.1 SDQ: Continuous Perspective"
+      },
+      {
+        "page": 4,
+        "section": "3.2 SDQ: Discretization"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Application: SDQ-KMeans & SDQ-VAE"
+      },
+      {
+        "page": 5,
+        "section": "3.4 Theoretical Analysis"
+      },
+      {
+        "page": 6,
+        "section": "4.1 Experimental Setup"
+      },
+      {
+        "page": 6,
+        "section": "4.2 Overall Recommendation Performance"
+      },
+      {
+        "page": 7,
+        "section": "4.3 Empirical Analysis"
+      },
+      {
+        "page": 8,
+        "section": "4.4 Ablation Study"
+      },
+      {
+        "page": 9,
+        "section": "5 Related Work"
+      },
+      {
+        "page": 10,
+        "section": "6 Conclusion"
+      },
+      {
+        "page": 11,
+        "section": "D.2 Wall-Clock Efficiency"
+      },
+      {
+        "page": 11,
+        "section": "D.3 MicroLens"
+      },
+      {
+        "page": 11,
+        "section": "E Limitations"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "MF",
+        "LightGCN",
+        "Caser",
+        "GRU4Rec",
+        "SASRec",
+        "BERT4Rec",
+        "ETEGRec",
+        "LETTER",
+        "DIGER",
+        "R3-VAE",
+        "PQ-KMeans",
+        "RQ-KMeans",
+        "PQ-VAE",
+        "STE",
+        "Gumbel",
+        "Rotation",
+        "SimVQ"
+      ],
+      "datasets": [
+        "Amazon Beauty",
+        "Amazon Toys",
+        "Amazon Sports",
+        "MicroLens-50K",
+        "MicroLens-100K",
+        "MicroLens-1M"
+      ],
+      "findings_zh": [
+        "在Beauty、Toys、Sports的12个数据集-指标组合上，SDQ-KMeans均优于PQ-KMeans和RQ-KMeans，相对最强KMeans基线提升2.2%–13.5%。",
+        "SDQ-VAE在全部12个设置上优于PQ-VAE及所有RQ-VAE变体，相对最强VAE基线提升10.2%–27.8%。",
+        "稳定性方面，RQ-KMeans在全部12个结果单元中超过相对标准差阈值；SDQ-VAE没有出现被标红的偏差，稳定性接近传统推荐基线。",
+        "SDQ表现出低能量到高能量的粗到细层次，而RQ没有；SDQ的DUR显著高于RQ，且P^T B^T B P更稠密，体现码向量间的非对角耦合监督。",
+        "DOPRI5在表2的全部12个HR@10/NDCG@10设置中最佳；移除反向恢复会降低SDQ-VAE性能；将RQ损失替换为SDQ损失可进一步提升NDCG@10。",
+        "SDQ-VAE比RQ-VAE收敛所需训练轮数少得多，但DOPRI5带来额外每轮开销；表8显示SDQ-VAE墙钟量化训练时间仍低于所有RQ-VAE变体。",
+        "在MicroLens-50K/100K/1M上，SDQ-VAE的NDCG@10分别为2.80、1.98、0.92，均高于RQ-VAE的1.86、0.55、0.08。"
+      ],
+      "metrics": [
+        "HR@5",
+        "HR@10",
+        "NDCG@5",
+        "NDCG@10",
+        "Data Utilization Ratio (DUR)",
+        "归一化Dirichlet能量",
+        "收敛速度/训练轮数",
+        "墙钟训练时间"
+      ]
+    },
+    "limitations_zh": [
+      "扩散时间表采用人工设定的阶段规则t1=K-k，虽简单稳健，但对图密度、谱性质或层次粒度需求差异较大的数据集可能次优；未来可学习数据自适应或阶段自适应的扩散时间。",
+      "SDQ依赖准确的前向-反向数值积分；高阶或自适应求解器可降低离散误差但增加传播成本，尤其与mini-batch图卷积结合时，实际扩展性仍可改进。",
+      "推理时随机子图采样会明显损害性能，说明任意节点子集会丢弃必要的结构先验；全图推理最可靠但大规模成本高，Leiden社区采样只是折中方案。"
+    ],
+    "method_zh": "SDQ在每个量化阶段k先对残差矩阵R_k做前向图扩散平滑，在扩散空间中做最近邻码本选择，再用反向扩散把选中码向量映射回原空间并从残差中减去；阶段扩散时间设为t1=K-k，早期阶段平滑更强。连续过程由归一化图拉普拉斯驱动，前向扩散单调耗散Dirichlet能量，反向恢复提升能量。实现上用Euler、RK4或DOPRI5离散，实验默认DOPRI5以降低前向-反向离散误差。SDQ-KMeans在平滑残差上独立运行KMeans；SDQ-VAE采用编码器-MLP-SDQ-解码器结构，损失包含重建、码本项和commitment项，并在最终量化阶段使用Sinkhorn正则。训练时对当前mini-batch用户历史诱导的子图做扩散，推理默认全图，也可用Leiden社区采样降低大规模推理开销。",
+    "problem_zh": "生成式推荐依赖语义ID（SID）对物品做离散化，而残差量化（RQ）是主流方案。论文指出RQ存在两个关键问题：其一，RQ逐阶段贪心编码，缺乏对粗到细层次结构的原理性保证；其二，RQ逐物品独立编码，忽略物品-物品图结构，导致码本初始化敏感、检查点挑选不稳定、复现性差。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.927,
+  "id": "arxiv-2612.01219",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-05T01:33:34.778699Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-01T07:58:12Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出结构扩散量化SDQ，为生成式推荐学习稳定且由粗到细的语义ID。",
+  "targets": [],
+  "tasks": [],
+  "title": "Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.01219v1"
+}
