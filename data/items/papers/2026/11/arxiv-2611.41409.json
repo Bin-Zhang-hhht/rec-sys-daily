@@ -1,0 +1,181 @@
+{
+  "abstract": "Generative recommenders retrieve next items by predicting discrete semantic IDs (SIDs), yet existing decoders face an acute tension among index resolution, decoding efficiency, and multi-intent expressiveness. Autoregressive decoders serialize long codes across multiple backbone passes and risk pruning valid targets via beam search. Parallel decoders score flat codes in one pass, but predicting a single set of position-wise marginals breaks intra-item codeword coupling and can tie unsupported \"ghost\" tuples with plausible purchases. We introduce LAMP (Language-Aligned Multi-Intent Parallel Decoding), a single-pass generative recommender that preserves codeword coupling by scoring each candidate's complete ID under multiple learned intent slots before pooling via LogSumExp. During training, a soft winner-take-all mixture loss concentrates gradients on slots that better explain the observed target, while two training-only bidirectional language objectives -- next-title prediction and item-text-to-SID alignment through the shared code head -- anchor slot specialization in discrete code space at zero inference cost. Across three Amazon domains and three seeds, LAMP improves NDCG@10 by 25.0-29.9% over RPG; on the same Qwen3-0.6B backbone, it outperforms MiniOneRec-SFT-AR by 89.2-127.9% while cutting single-request p95 latency by 4.7x-11.9x and raising batched throughput by 13.4x-78.3x. Controlled ablations confirm that bidirectional grounding significantly widens the four-slot advantage over single-readout baselines across all three domains, while item-text alignment yields its largest lifts on low-frequency targets (+37.5-71.8%). LAMP further transfers to training-free SimHash IDs, improves on Toys from 0.6B to 4B parameters, and ranks a resampled one-million-item catalog in 24.0 ms at p95. Generative recommenders retrieve next items by predicting discrete semantic IDs (SIDs), yet existing decoders face an acute tension among index resolution, decoding efficiency, and multi-intent expressiveness. Autoregressive decoders serialize long codes across multiple backbone passes and risk pruning valid targets via beam search. Parallel decoders score flat codes in one pass, but predicting a single set of position-wise marginals breaks intra-item codeword coupling and can tie unsupported \"ghost\" tuples with plausible purchases. We introduce LAMP (Language-Aligned Multi-Intent Parallel Decoding), a single-pass generative recommender that preserves codeword coupling by scoring each candidate's complete ID under multiple learned intent slots before pooling via LogSumExp. During training, a soft winner-take-all mixture loss concentrates gradients on slots that better explain the observed target, while two training-only bidirectional language objectives -- next-title prediction and item-text-to-SID alignment through the shared code head -- anchor slot specialization in discrete code space at zero inference cost. Across three Amazon domains and three seeds, LAMP improves NDCG@10 by 25.0-29.9% over RPG; on the same Qwen3-0.6B backbone, it outperforms MiniOneRec-SFT-AR by 89.2-127.9% while cutting single-request p95 latency by 4.7x-11.9x and raising batched throughput by 13.4x-78.3x. Controlled ablations confirm that bidirectional grounding significantly widens the four-slot advantage over single-readout baselines across all three domains, while item-text alignment yields its largest lifts on low-frequency targets (+37.5-71.8%). LAMP further transfers to training-free SimHash IDs, improves on Toys from 0.6B to 4B parameters, and ranks a resampled one-million-item catalog in 24.0 ms at p95.",
+  "arxiv_id": "2611.41409",
+  "authors": [
+    "Yixuan Xu",
+    "Yuheng Chen",
+    "Fan Zhang",
+    "Hailin Liu",
+    "Zhixi Xiong",
+    "Chao Yang",
+    "Yang Xiang",
+    "Chenji Pan",
+    "Can Yang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "单次骨干前向加精确全目录打分可显著降低生成式推荐的在线延迟并提高批处理吞吐，适合对实时性和GPU成本敏感的推荐 serving。",
+      "多意图槽与LogSumExp池化有助于处理历史中存在多种合理购买意图的模糊场景，可能提升推荐列表的多样性与早期排序质量。",
+      "物品文本到SID对齐对低频/长尾物品收益最大，可用于缓解冷门商品监督稀疏问题，对长尾供给丰富的电商平台有直接价值。",
+      "离散SID索引紧凑：100万物品、每物品32个一字节码约32 MB，而每物品512维FP16向量约1,024 MB，有利于降低目录索引内存。",
+      "标题预测与文本到SID对齐仅在训练时使用，推理不增加计算，适合作为现有生成式推荐训练流程的增量模块。",
+      "对于数千万级以上目录，应把精确多槽重排与图索引/短名单召回结合；同时优先优化历史编码（提示压缩、前缀缓存）以降低主导延迟。",
+      "上线前需在真实流量做A/B，验证离线NDCG提升能否转化为点击、转化和收入，并监控延迟、显存及长尾商品覆盖。",
+      "训练时间较自回归基线快2.2×–3.3×，可降低模型迭代成本；但需注意其依赖Qwen3类语言骨干和高质量标题/类目文本。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "提出LAMP（Mix-MTP）：单次骨干前向中，用多个因果意图槽分别对候选物品的完整SID打分，再通过LogSumExp池化进行精确全目录排序，从而在并行解码中保留物品内码字耦合。",
+      "形式化分析单峰并行SID解码的秩一分解与“幽灵”打平问题，并用soft winner-take-all混合损失把每个目标完整码的梯度路由到更能解释该目标的槽，同时用批级正则鼓励槽使用均衡。",
+      "设计仅训练时使用的双向语言接地：历史到下一物品标题预测，以及物品标题与细粒度类别到SID的对齐；两者通过共享码头锚定离散码空间，推理时不增加计算。",
+      "在三个Amazon域、三个随机种子上报告全目录排序精度、延迟、吞吐、显存、训练时间、码长/槽数/损失权重敏感性、tokenizer泛化、骨干与目录规模扩展等系统性结果。"
+    ],
+    "evidence_quality": 0.88,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2 Preliminaries"
+      },
+      {
+        "page": 3,
+        "section": "3 Language-Aligned Multi-Intent Parallel Decoding"
+      },
+      {
+        "page": 3,
+        "section": "3.1 Multi-Intent Parallel Code Prediction"
+      },
+      {
+        "page": 4,
+        "section": "3.2 Soft Winner-Take-All Mixture Training"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Training-Only Bidirectional Language Grounding"
+      },
+      {
+        "page": 5,
+        "section": "3.4 Single-Pass Exact Full-Catalog Ranking"
+      },
+      {
+        "page": 5,
+        "section": "4.1 Experimental Setup"
+      },
+      {
+        "page": 6,
+        "section": "4.2 Overall Performance (RQ1)"
+      },
+      {
+        "page": 6,
+        "section": "4.3 Synergy, Mechanism Ablations, and Tokenizer Generality (RQ2)"
+      },
+      {
+        "page": 7,
+        "section": "4.4 Frequency Breakdown and Sensitivity Analysis (RQ3 & RQ4)"
+      },
+      {
+        "page": 8,
+        "section": "4.5 Backbone Scaling, Catalog Scaling, and Serving Efficiency (RQ5)"
+      },
+      {
+        "page": 9,
+        "section": "5 Related Work"
+      },
+      {
+        "page": 10,
+        "section": "6 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "RPG",
+        "MiniOneRec-SFT-AR",
+        "RQ4-AR控制",
+        "Caser",
+        "GRU4Rec",
+        "HGN",
+        "BERT4Rec",
+        "SASRec",
+        "FDSA",
+        "S³-Rec",
+        "RecJPQ",
+        "VQ-Rec",
+        "TIGER",
+        "HSTU",
+        "RQ4 tokenizer",
+        "OPQ32 tokenizer",
+        "SimHash tokenizer"
+      ],
+      "datasets": [
+        "Amazon Reviews 2014 — Toys and Games（19,412用户，11,924物品）",
+        "Amazon Reviews 2014 — Beauty（22,363用户，12,101物品）",
+        "Amazon Reviews 2014 — Sports and Outdoors（35,598用户，18,357物品）"
+      ],
+      "findings_zh": [
+        "在统一全目录协议下，LAMP在三个域的R@5、R@10、N@5、N@10上均优于RPG与MiniOneRec-SFT-AR；NDCG@10相对RPG提升29.9%（Toys）、25.0%（Beauty）、29.9%（Sports），相对同Qwen3-0.6B骨干的MiniOneRec-SFT-AR提升127.9%、95.8%、89.2%。",
+        "单请求p95为20.52–22.97 ms，较MiniOneRec-SFT-AR的104.93–244.34 ms快4.7×–11.9×；批处理8/32时吞吐提升13.4×–78.3×（匹配且可运行设置），训练时间快2.2×–3.3×。",
+        "双向语言接地使四槽相对单读出的增益在所有域扩大：交互项Toys +0.418 [0.176,0.661]、Beauty +0.809 [0.568,1.047]、Sports +0.601 [0.450,0.757]；Toys上四槽+混合损失NDCG@10为6.535，高于四槽均值CE 5.703（+0.832）与最后槽CE 5.823。",
+        "低频目标从物品文本到SID对齐中受益最大：在训练中出现1–5次的目标上，加对齐后NDCG@10绝对提升1.211/0.865/0.383点，相对提升37.5%/50.1%/71.8%，覆盖各域27–31%的测试请求。",
+        "槽数消融：1/2/4/8槽的Toys NDCG@10为5.664/6.320/6.535/6.436；码长消融：M=4/8/16/32/64为2.944/5.067/6.181/6.535/6.629，M=4时48.99%物品共享ID，M=32时11,924物品占11,911个不同元组。",
+        "Tokenizer泛化：Toys上OPQ32为6.535，SimHash原始文本向量为6.413，SimHash PCA向量为6.614，RQ4为4.992；同标题历史与Qwen3骨干的RQ4-AR为3.526。",
+        "规模与部署：0.6B/1.7B/4B骨干的Toys NDCG@10为6.535/6.597/6.784，单请求p95为23.0/25.3/39.5 ms；100万重采样物品目录精确全排序端到端p95为23.99 ms，SID查找+混合打分与排序合计2.18 ms，峰值显存3.86 GiB。"
+      ],
+      "metrics": [
+        "Recall@5",
+        "Recall@10",
+        "NDCG@5",
+        "NDCG@10",
+        "单请求p95延迟（ms）",
+        "批处理吞吐（req/s）",
+        "峰值保留显存（GiB）",
+        "训练墙钟时间（min）",
+        "跨槽Top-10重叠率",
+        "Jensen–Shannon散度",
+        "有效槽数"
+      ]
+    },
+    "limitations_zh": [
+      "实验仅在三个Amazon离线域上完成，没有在线A/B或真实生产流量验证，业务收益仍属离线推断。",
+      "100万物品目录实验是从18,357物品的Sports目录重采样码构造，并非真实百万级物品、真实交互分布的工业目录。",
+      "历史编码是主要延迟来源；在Sports上约21.7 ms p95，作者将提示压缩与前缀缓存列为未来工作，当前尚未降低该成本。",
+      "对数千万至数亿物品的工业目录，精确全目录打分仍需图索引等候选生成机制配合；论文只提出该方向，未给出大规模图索引实验。",
+      "语言到SID对齐只覆盖训练可见物品；对首次交互前的新物品如何检索被列为未来方向，尚未验证。",
+      "部分历史基线来自RPG已发表协议，受控直接比较仅限RPG、MiniOneRec-SFT-AR与LAMP所在的下区块；跨协议数字不宜直接等同。",
+      "tokenizer泛化与多项消融主要在Toys或单种子设置下报告，跨域、跨seed的稳健性证据有限。",
+      "实现中历史与目标标题截断为16个token，缺失标题需回退到类别叶节点或Unknown，可能限制长标题或元数据不完整场景。",
+      "精确排序成本随目录规模N、槽数K和码长M增长；论文验证到100万重采样物品，更大规模下的端到端延迟与显存未测试。"
+    ],
+    "method_zh": "LAMP把用户有序标题历史x_text与K个可学习意图槽[q1,…,qK]拼接输入因果语言模型；各槽可关注历史、自身及前序槽，从而形成不同上下文。每个槽通过共享无偏置分类头W一次性预测M个码位，候选i在槽k下的完整ID得分为各码位对数概率的平均s_k(i|x)。训练使用soft winner-take-all混合损失L_mix，以温度β_train和槽责任r_bk把目标完整码的梯度更多地分配给更能解释该目标的槽，并用L_bal=KL(r̄||U_K)平衡槽使用。训练时额外加入两个辅助目标：由原生语言头从历史与意图槽预测下一物品标题L_title；用同一W从物品标题与细粒度类别预测其SID的L_align，为低频物品提供密集的文本到码监督。推理时去掉辅助任务，单次骨干前向得到K个槽状态，对全目录每个物品按S(i|x)=log Σ_k π_k exp(β_eval s_k(i|x))池化，精确排序返回Top-10。",
+    "problem_zh": "生成式推荐通过预测离散语义ID（SID）检索下一物品，但现有解码器在索引分辨率、解码效率和多意图表达之间存在尖锐矛盾：自回归解码需要多次串行骨干前向，且前缀约束的beam搜索可能过早剪掉有效目标；并行解码一次预测扁平码的各位置边缘概率，破坏物品内码字耦合，可能把不支持的“幽灵”元组与真实目标打平；同时量化码字对预训练语言模型不透明，仅靠下一物品监督对低频物品的码组合更新稀疏，限制了多槽解码的潜力。",
+    "technical_depth": 0.92
+  },
+  "doi": null,
+  "final_score": 0.9075,
+  "id": "arxiv-2611.41409",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-06T00:32:07.819284Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-11-30T15:32:56Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "提出LAMP单次并行解码生成式推荐器，在多意图槽位下对候选完整语义ID打分以保持码字耦合，NDCG@10显著提升且大幅降低延迟。",
+  "targets": [],
+  "tasks": [],
+  "title": "LAMP: Language-Aligned Multi-Intent Parallel Decoding of Semantic IDs for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2611.41409v1"
+}

@@ -1,0 +1,154 @@
+{
+  "abstract": "Modern recommender systems leverage heterogeneous recommendation pathways to capture different aspects of user preferences, while large language models (LLMs) offer new opportunities for contextual understanding and personalized decision-making. However, richer recommendation evidence does not necessarily translate into better recommendations: relevant items may be overlooked during candidate selection, while retrieved items may remain under-ranked due to insufficient contextual preference modeling. This raises a central challenge for agentic multi-path recommendation: how to effectively coordinate heterogeneous recommendation evidence and translate it into personalized decisions. To address this challenge, we propose Agent-R, a multi-agent recommendation framework that connects two complementary processes: candidate consideration and contextual preference refinement. Specifically, a Planning Agent coordinates heterogeneous recommendation pathways to adapt candidate selection under a fixed budget, while a Ranking Agent leverages user memory, contextual information, and existing recommendation signals to refine personalized rankings. Extensive experiments across diverse recommendation domains demonstrate that Agent-R improves candidate coverage and ranking quality, achieving an average relative improvement of 17.8% in Recall@10 over the strongest multi-route fusion baselines. Further analyses reveal how candidate adaptation and contextual ranking contribute to final recommendations by discovering relevant items and refining personalized preferences. Modern recommender systems leverage heterogeneous recommendation pathways to capture different aspects of user preferences, while large language models (LLMs) offer new opportunities for contextual understanding and personalized decision-making. However, richer recommendation evidence does not necessarily translate into better recommendations: relevant items may be overlooked during candidate selection, while retrieved items may remain under-ranked due to insufficient contextual preference modeling. This raises a central challenge for agentic multi-path recommendation: how to effectively coordinate heterogeneous recommendation evidence and translate it into personalized decisions. To address this challenge, we propose Agent-R, a multi-agent recommendation framework that connects two complementary processes: candidate consideration and contextual preference refinement. Specifically, a Planning Agent coordinates heterogeneous recommendation pathways to adapt candidate selection under a fixed budget, while a Ranking Agent leverages user memory, contextual information, and existing recommendation signals to refine personalized rankings. Extensive experiments across diverse recommendation domains demonstrate that Agent-R improves candidate coverage and ranking quality, achieving an average relative improvement of 17.8% in Recall@10 over the strongest multi-route fusion baselines. Further analyses reveal how candidate adaptation and contextual ranking contribute to final recommendations by discovering relevant items and refining personalized preferences.",
+  "arxiv_id": "2612.01134",
+  "authors": [
+    "Wei Yang",
+    "Zihan Lin",
+    "Zhishan Jiang",
+    "Yiqun Chen",
+    "Yu Xia",
+    "Rui Zhong",
+    "Jiaxin Mao",
+    "Cheng Chen",
+    "Huan Ren"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对拥有多路召回/多专家排序的推荐平台，优先做证据协调与固定预算候选适配，而不是直接用 LLM 替换现有推荐模型；这可在不改底层模型的情况下提升候选覆盖。",
+      "评估召回路径时应看边际互补价值而非单路准确率；较弱路径也可能贡献基模型漏掉的相关物品，适合纳入候选池并用校准证据协调。",
+      "上下文排序和用户记忆对有历史行为的用户有增益，但融合强度需按领域在验证集上选择，不能全站统一使用同一先验权重。",
+      "LLM 排序增加在线 GPU 成本，业务上可缓存 Memory/Planning 的离线结果，并对候选级打分做批量优化；选择性排序可在约一半预算下保留大部分收益。",
+      "上线时应监控新发现候选的排序利用率，避免只提升 Recall 却未进入 Top-k；同时保留既有成功推荐，防止激进重排造成体验回退。",
+      "LLM Planner 的增量有限，业务落地可先采用静态调权或轻量策略，再逐步验证用户级 agent 规划的收益。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "提出以决策为中心的多路 agentic 推荐视角，将推荐拆分为候选考虑（candidate consideration）与上下文偏好精炼（contextual preference refinement）两个互补决策。",
+      "提出 Agent-R 框架：Planning Agent 基于用户级检索诊断协调多路证据，确定性 Candidate Executor 在固定预算下构造候选列表；Memory Agent 与可训练 Ranking Agent 利用用户记忆、物品属性、推荐证据和候选阶段排序先验进行个性化排序。",
+      "在五个推荐领域上验证 Agent-R 在候选覆盖和排序质量上的提升，相对最强多路融合基线在 Recall@10 上平均相对提升 17.8%，并分析新发现候选与已有候选对最终推荐的贡献。",
+      "通过互补性、消融、失败解决流程、排序先验、LLM Planning 增量价值、选择性排序与推理效率等分析，揭示异构路径协调和上下文排序分别解决不同失效来源。"
+    ],
+    "evidence_quality": 0.88,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 4,
+        "section": "4 Method"
+      },
+      {
+        "page": 6,
+        "section": "5.1 RQ1: Overall Recommendation Effectiveness"
+      },
+      {
+        "page": 7,
+        "section": "5.2 RQ2: Disentangling Candidate Consideration and Preference Refinement"
+      },
+      {
+        "page": 8,
+        "section": "5.4 RQ4: From Candidate Discovery to Ranking Utility"
+      },
+      {
+        "page": 9,
+        "section": "6 Conclusion"
+      },
+      {
+        "page": 15,
+        "section": "C.8 Does LLM-based Planning Improve Candidate Coverage?"
+      },
+      {
+        "page": 16,
+        "section": "C.9 Can Selective Contextual Ranking Reduce Inference Cost?"
+      },
+      {
+        "page": 17,
+        "section": "C.10 Inference Cost and Accuracy-Efficiency Trade-off"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "BPR",
+        "LightGCN",
+        "SGL",
+        "NCL",
+        "DiffRec",
+        "Qwen-Emb",
+        "Mem-Ret",
+        "Pop",
+        "RRF",
+        "CombMNZ",
+        "Val-W",
+        "LambdaMART",
+        "LLMRank",
+        "Direct LLM Fusion",
+        "Pure Ranker",
+        "Static Uniform",
+        "Static DEV-Tuned",
+        "LLM Planner"
+      ],
+      "datasets": [
+        "Software",
+        "Industrial",
+        "DoubanBook",
+        "KuaiRec",
+        "MicroLens"
+      ],
+      "findings_zh": [
+        "Agent-R 在五个数据集 20 个指标中取得 18 个最佳结果；相对最强多路融合基线，Recall@10 平均相对提升 17.8%。",
+        "消融显示移除候选适配会降低 Recall@50（如 Software 从 0.3185 降至 0.2980，Industrial 从 0.0950 降至 0.0800）；移除 Ranking Agent 不改变 Recall@50，但降低 NDCG@10（Software 从 0.0851 降至 0.0790）。",
+        "异构路径具有低重叠和互补性：平均 off-diagonal Jaccard@50 仅 0.073；较弱路径也可能召回基推荐器漏掉的相关物品；五路 oracle union 相比 base route 在四个数据集上提升 Recall@50 47.8%–98.1%。",
+        "候选适配能发现新的相关物品，但新物品未必自动进入 Top-10；上下文偏好精炼可提升其排序利用率，例如 KuaiRec 上新发现相关物品进入 Top-10 的比例从 0% 提升到 68.2%。",
+        "Direct LLM Fusion 在四个数据集上均低于 Agent-R；上下文分数与排序先验相关性弱，但最终分数与先验强相关，说明上下文排序提供额外信息而非简单复制原排序。",
+        "失败解决分析显示候选适配恢复被排除的相关物品，上下文精炼提升被低估候选；Agent-R 在四个数据集上保留超过 80% 的既有 Top-10 相关物品。",
+        "LLM Planner 相对静态策略的增量有限，仅在 Software 上相对 Uniform 有显著提升；候选覆盖的主要收益来自多路校准证据协调。",
+        "选择性上下文排序在约 50% Ranking Agent 推理预算下保留 KuaiRec 82%、MicroLens 91% 的 NDCG@10 提升，显著优于同预算随机选择。",
+        "推理优化后 p50 延迟为 65–95 ms、p95 不超过 110 ms，吞吐相比原始实现提升约 2.5–3.8 倍；但 Agent-R 仍比经典 CPU 融合方法成本更高。"
+      ],
+      "metrics": [
+        "Recall@10",
+        "Recall@50",
+        "NDCG@10",
+        "NDCG@50"
+      ]
+    },
+    "limitations_zh": [
+      "Planning Agent 的增量贡献有限，未能在所有数据集上稳定优于静态证据调整策略，说明当前 LLM planning 机制仍有改进空间。",
+      "上下文排序与排序先验的融合收益具有领域依赖性：先验融合在 Software 和 Industrial 有益，但在 KuaiRec 和 MicroLens 上上下文单独排序更强。",
+      "候选发现与排序精炼的交互效应是评估层面的现象，不是因果证据；排序器在 adapted candidate 分布上训练。",
+      "选择性上下文排序是事后 gating 分析，使用缓存模型输出模拟，未测量端到端服务延迟；其优势在 Software 和 Industrial 上不明显。",
+      "Agent-R 的在线推理成本高于经典融合方法；尽管优化后延迟和吞吐改善，仍需额外 GPU 计算。",
+      "多路 union coverage 不受 50 候选预算限制，代表潜在覆盖而非预算匹配的推荐性能。"
+    ],
+    "method_zh": "Agent-R 使用五条推荐路径（NCL、DiffRec、Qwen3-Embedding-4B、Mem-Ret、Popularity）。先将各路候选统一表示为路径内排序、跨路径一致性和历史偏好兼容性等证据，并用验证集等渗校准。Planning Agent 读取用户级诊断状态，输出受约束的证据权重调整；确定性 Candidate Executor 保留参考路径前 h 个候选，并按协调分数接纳最多 b 个互补候选，构造 K=50 的候选列表。Memory Agent 用冻结 LLM 生成短期与长期用户记忆；Ranking Agent 用 LLM 对每个候选独立打分，输入包括用户记忆、物品属性、推荐证据和候选在 adapted slate 中的位置，最终分数为排序先验加 α·tanh(上下文分数)。Ranking Agent 用 listwise 目标与上下文分数正则训练，采用 LoRA 和标量预测头，检索路径与其他 agent 冻结。",
+    "problem_zh": "多路推荐系统会产生 collaborative、生成式、语义、记忆等多种异构推荐证据，但更丰富的证据并不必然带来更好的最终推荐：在固定候选预算下，相关物品可能在排序前被排除；即使被召回，也可能因上下文偏好建模不足而排序偏低。论文的核心问题是：LLM agent 如何协调异构推荐证据，并将其转化为候选选择与个性化排序两类决策。",
+    "technical_depth": 0.85
+  },
+  "doi": null,
+  "final_score": 0.9115,
+  "id": "arxiv-2612.01134",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-06T00:32:07.819284Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-01T07:00:01Z",
+  "relevance_score": 0.97,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "提出Agent-R多智能体推荐框架，由规划智能体协调异构推荐路径进行候选选择、排序智能体结合用户记忆与上下文精化个性化排序，Recall@10平均相对提升17.8%。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Agent-R: Making More Evidence Matter in Agentic Multi-Path Recommendation",
+  "url": "https://arxiv.org/abs/2612.01134v1"
+}

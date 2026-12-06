@@ -1,0 +1,121 @@
+{
+  "abstract": "Large language models (LLMs) are increasingly used to generate synthetic user profiles that become training edges for recommender systems, yet the preference claims in these profiles are rarely checked against the user's own behaviour. We propose HAFAR (Hallucination-Aware Filtering and Augmentation Refinement), a pre-training filter that audits each LLM-generated claim against the user's own interaction history before any synthetic edge enters the training graph. HAFAR combines a four-category claim taxonomy (Supported, Contradicted, Unverifiable, Label-Unstable) built on an explicit evidence function, a per-user H-score, and a three-gate filter on user reliability, claim support, and cross-seed stability. On MovieLens-1M, naive augmentation raises Average Recommendation Popularity (ARP) by 62.1 units and lowers Long-Tail Coverage (LTC) by 0.025 (p < 0.001 for ARP), while normalised discounted cumulative gain (NDCG@10) rises by 0.009, so an accuracy-only comparison would select the harmful configuration. HAFAR removes 91.3% of the ARP increase, restores LTC to the no-augmentation level, and leaves NDCG@10 not significantly different from it (p = 0.45). On Amazon-Books, naive augmentation raises ARP by 17.7 units and lowers NDCG@10; the filtered condition reduces ARP below the baseline, but it also changes the item-selection rule and the training length, so we do not attribute that gain to filtering alone. In a three-period retraining simulation, the ARP excess of naive augmentation persists in every period on Amazon-Books and is confined to the first period on MovieLens-1M. The filter acts on the training data and needs no change to the recommender, although we evaluate LightGCN only. Large language models (LLMs) are increasingly used to generate synthetic user profiles that become training edges for recommender systems, yet the preference claims in these profiles are rarely checked against the user's own behaviour. We propose HAFAR (Hallucination-Aware Filtering and Augmentation Refinement), a pre-training filter that audits each LLM-generated claim against the user's own interaction history before any synthetic edge enters the training graph. HAFAR combines a four-category claim taxonomy (Supported, Contradicted, Unverifiable, Label-Unstable) built on an explicit evidence function, a per-user H-score, and a three-gate filter on user reliability, claim support, and cross-seed stability. On MovieLens-1M, naive augmentation raises Average Recommendation Popularity (ARP) by 62.1 units and lowers Long-Tail Coverage (LTC) by 0.025 (p < 0.001 for ARP), while normalised discounted cumulative gain (NDCG@10) rises by 0.009, so an accuracy-only comparison would select the harmful configuration. HAFAR removes 91.3% of the ARP increase, restores LTC to the no-augmentation level, and leaves NDCG@10 not significantly different from it (p = 0.45). On Amazon-Books, naive augmentation raises ARP by 17.7 units and lowers NDCG@10; the filtered condition reduces ARP below the baseline, but it also changes the item-selection rule and the training length, so we do not attribute that gain to filtering alone. In a three-period retraining simulation, the ARP excess of naive augmentation persists in every period on Amazon-Books and is confined to the first period on MovieLens-1M. The filter acts on the training data and needs no change to the recommender, although we evaluate LightGCN only.",
+  "arxiv_id": "2612.05834",
+  "authors": [
+    "Faisal Baber",
+    "Dmitry I. Ignatov",
+    "Majid Sohrabi"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "在把 LLM 生成画像注入推荐训练图之前，先做用户级与声明级质量审计，可把幻觉治理前移到数据层，避免依赖模型结构改动。",
+      "推荐系统评估不能只看 NDCG/HR；应同时监控 ARP、LTC、Gini、CC，否则可能把提高准确率但加剧流行度偏差的配置误判为更优。",
+      "H-score 与三门槛过滤可作为合成数据供应商或内部 LLM 数据管线的质量门禁，但 τ、λ 等阈值需按数据集和业务场景调参。",
+      "对稀疏用户，Unverifiable 比例高，过滤可能退化为最小历史长度要求；上线前需在目标 LLM、推荐模型和真实流量上做 A/B 验证。"
+    ],
+    "business_transferability": 0.58,
+    "contributions_zh": [
+      "在 MovieLens-1M 和 Amazon-Books 上实证 naive LLM 画像增强的危害：MovieLens-1M 上 ARP 增加 62.1 个单位、LTC 下降 0.0254，NDCG@10 反而上升 0.0087（p=0.006）；Amazon-Books 上 ARP 增加 17.68、LTC 下降 0.0020、NDCG@10 下降 0.0029。",
+      "提出四类幻觉 taxonomy（Supported、Contradicted、Unverifiable、Label-Unstable），基于用户历史定义证据函数 E(u,n,v) 与 per-user H-score；MovieLens-1M 上 S/C/U/LC 为 59.4%/25.9%/3.9%/10.7%，Amazon-Books 为 48.1%/3.0%/45.7%/3.2%。",
+      "提出三门槛预训练 H-filter：Gate 1 按用户 H-score 阈值筛选，Gate 2 仅保留 liked_genre 且标签为 S 的声明，Gate 3 要求跨 seed 共识至少 50%；MovieLens-1M 上 C2 挽回 91.3% 的 ARP 增量并把 LTC 恢复到 C0 水平，NDCG@10 与 C0 无显著差异（p=0.45）。",
+      "进行三周期重训练反馈模拟：Amazon-Books 上 naive 增强的 ARP 超额在每个周期都持续，MovieLens-1M 上仅在第一个重训练周期可检测到；C2 在 Amazon-Books 每个周期均低于 C1，在 MovieLens-1M 第一个周期低于 C1。"
+    ],
+    "evidence_quality": 0.78,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "3.4 Evidence Function, H-Score, and Filter Objective"
+      },
+      {
+        "page": 1,
+        "section": "4.1 Step 1: Diagnosing the Harm of Naïve LLM Augmentation"
+      },
+      {
+        "page": 1,
+        "section": "4.3 Step 3: The Three-Gate Pre-Training H-Filter"
+      },
+      {
+        "page": 1,
+        "section": "6.1 RQ1: Harm of Naïve LLM Augmentation"
+      },
+      {
+        "page": 1,
+        "section": "6.3 RQ3: H-Filter Recovery Without Accuracy Loss"
+      },
+      {
+        "page": 1,
+        "section": "6.4 RQ4: Temporal Persistence and Its Mitigation"
+      },
+      {
+        "page": 1,
+        "section": "6.5 Limitations"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "C0：无增强基线，仅在观测交互 G 上训练 LightGCN",
+        "C1：naive 增强，使用未过滤的 seed-42 LLM 画像构造 G_syn 并训练 G ∪ G_syn",
+        "C2：HAFAR 三门槛过滤增强，训练 G ∪ G_filtered"
+      ],
+      "datasets": [
+        "MovieLens-1M",
+        "Amazon-Books"
+      ],
+      "findings_zh": [
+        "MovieLens-1M 上 C1 相对 C0 显著提高 ARP（+62.1，p≤0.0005）、降低 LTC（-0.0254，p=0.0015），同时 NDCG@10 上升 0.0087（p=0.006），说明仅按准确率选择会选中有害增强。",
+        "Amazon-Books 上 C1 相对 C0 提高 ARP 17.68（p≤0.0005）、降低 LTC 0.0020（p≤0.0005）、降低 NDCG@10 0.0029（p=0.0003），Gini 也显著上升。",
+        "MovieLens-1M 上 C2 的 ARP 为 1724.7，接近 C0 的 1719.4，显著低于 C1 的 1781.5（C2 vs C1 p=0.0005；C2 vs C0 p=0.75）；LTC 为 0.0769，与 C0 的 0.0768 无显著差异（p=1.0）；NDCG@10 为 0.2121，与 C0 无显著差异（p=0.45）。",
+        "Amazon-Books 上 C2 在六项指标上均优于 C0 和 C1，但论文明确指出 C2 与 C1 在 item-selection rule 上不同，且单周期 C0/C1 与 C2 的训练长度不同，因此不能把该收益单独归因于过滤。",
+        "三周期模拟中，Amazon-Books 的 C1 ARP 在三期均高于 C0（156.7/154.7/150.4 对 146.4/149.2/143.4），C2 均低于 C1（136.2/141.2/136.9）；MovieLens-1M 的 C1 仅在第一个重训练周期明显高于 C0（1646.1 对 1279.3），第二、三周期差异不显著（p=0.796、p=0.946）。"
+      ],
+      "metrics": [
+        "NDCG@10",
+        "HR@10",
+        "ARP",
+        "LTC",
+        "CC",
+        "Gini",
+        "Wilcoxon signed-rank test",
+        "paired permutation test"
+      ]
+    },
+    "limitations_zh": [
+      "全部实验仅使用 Mistral-7B-Instruct-v0.3，未验证更大或不同训练方式的 LLM 上幻觉率与 taxonomy 分布是否泛化。",
+      "推荐 backbone 仅使用 LightGCN，未在 SASRec、SimGCL 等其他架构上复现。",
+      "反馈回路模拟使用确定性点击规则，不能完全代表真实用户行为，周期效应在真实在线环境中可能放大或缩小。",
+      "主比较中每个配置只训练一次，无法给出条件间差异的置信区间；少数重复训练显示同一名义设置下 ARP 可有数十个单位波动。",
+      "τ 阈值在 test split 上检查并选择，MovieLens-1M 的 Gate 1 证据还使用了验证集和测试集评分，因此 C2 结果不是干净的 held-out 估计。",
+      "Amazon-Books 的 C2 与 C1 比较混杂了 item-selection rule 和训练长度差异，不能作为过滤器效应的单独估计；部分周期消融产生零合成对，无法解释门槛贡献。",
+      "非显著差异不能证明等价；taxonomy 标签基于固定证据阈值，未与人工判断进行验证；也未与 post-hoc reranking 或 LLM-based filters 做对比。"
+    ],
+    "method_zh": "HAFAR 在训练前审计 LLM 生成的每条偏好声明：先用用户自身交互历史计算证据函数 E(u,n,v)，将声明标为 Supported、Contradicted、Unverifiable 或 Label-Unstable，并聚合为 per-user H-score；再用三门槛过滤合成边——Gate 1 要求 H(u) ≤ τ，Gate 2 仅保留 liked_genre 且标签为 S 的声明，Gate 3 要求该声明在至少 50% 的有效生成 seed 中出现；最后在 G ∪ G_filtered 上从零训练 LightGCN。",
+    "problem_zh": "LLM 生成的用户画像常被直接转换为推荐系统的合成训练边，但画像中的偏好声明很少与用户自身交互历史核验。幻觉性偏好会静默改变嵌入空间、抬高流行度偏差并压低长尾覆盖，而仅看准确率指标可能反而选中这种有害配置。",
+    "technical_depth": 0.82
+  },
+  "doi": null,
+  "final_score": 0.809,
+  "id": "arxiv-2612.05834",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-06T00:32:07.819284Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-03T14:45:56Z",
+  "relevance_score": 0.88,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出 HAFAR 预训练过滤器，依据四类声明分类、用户级 H 分数与三重门控审查 LLM 生成画像中的偏好声明，在 MovieLens-1M 上消除 91.3% 的流行度上升并恢复长尾覆盖，且不显著影响 NDCG@10。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems",
+  "url": "https://arxiv.org/abs/2612.05834v1"
+}

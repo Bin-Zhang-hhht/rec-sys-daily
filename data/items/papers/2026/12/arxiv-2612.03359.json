@@ -1,0 +1,192 @@
+{
+  "abstract": "Industrial recommendation systems increasingly use LLM-generated content as input, but the generators are still trained primarily with language-level objectives that ignore the retrieval outcomes their content induces. Attributed conversions appear to provide the missing supervision, but each conversion reflects a specific interaction. The resulting signal is sparse and does not generalize across the broader candidate set. We propose Reinforcement Learning from Ecosystem Feedback (RLEF), which combines attributed conversions with qualified off-loop engagement and turns them into a rank-based reward over the serving candidate index. For mobile app advertising on a major platform, we post-train an LLM generator with on-policy rollouts scored by the frozen production encoder and serving-time candidate index, rewarding profiles that rank feedback targets ahead of hard-negative competitors. Across five independent offline runs, RLEF improves recall@200 by 10.6% over a strong reward-filtered distillation baseline. Reward-source controls show that ecosystem feedback supplies most of the gain, while evaluations with nine dense encoders show transfer beyond the training embedding space. We deployed in two stages. A first launch introduced the semantic-profile path with a zero-shot generator and lifted the App Ads topline metric by 2.1% and conversion rate by 1.0%. A follow-up launch of the RLEF-trained generator, with an updated candidate ordering, added a further 2.79% and 0.8%, respectively. Industrial recommendation systems increasingly use LLM-generated content as input, but the generators are still trained primarily with language-level objectives that ignore the retrieval outcomes their content induces. Attributed conversions appear to provide the missing supervision, but each conversion reflects a specific interaction. The resulting signal is sparse and does not generalize across the broader candidate set. We propose Reinforcement Learning from Ecosystem Feedback (RLEF), which combines attributed conversions with qualified off-loop engagement and turns them into a rank-based reward over the serving candidate index. For mobile app advertising on a major platform, we post-train an LLM generator with on-policy rollouts scored by the frozen production encoder and serving-time candidate index, rewarding profiles that rank feedback targets ahead of hard-negative competitors. Across five independent offline runs, RLEF improves recall@200 by 10.6% over a strong reward-filtered distillation baseline. Reward-source controls show that ecosystem feedback supplies most of the gain, while evaluations with nine dense encoders show transfer beyond the training embedding space. We deployed in two stages. A first launch introduced the semantic-profile path with a zero-shot generator and lifted the App Ads topline metric by 2.1% and conversion rate by 1.0%. A follow-up launch of the RLEF-trained generator, with an updated candidate ordering, added a further 2.79% and 0.8%, respectively.",
+  "arxiv_id": "2612.03359",
+  "authors": [
+    "Ziwei Guan",
+    "Shivani Modi",
+    "Buyun Zhang",
+    "Liang Luo",
+    "Zhengyu Zhang",
+    "Jingjing Zhang",
+    "Tongyi Tang",
+    "Maksym Omelchenko",
+    "Abhinandan Kelgere Ramesh",
+    "Hongnan Wang",
+    "Wenqian Ye",
+    "Junlan Lu",
+    "Yang Cao",
+    "Pan Chen",
+    "Xinyue Zhu",
+    "Xiao Liu",
+    "Li Li",
+    "Liquan Huang",
+    "Aidong Zhang",
+    "Wenlin Chen",
+    "Qin Huang",
+    "Ellie Dingqiao Wen"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "部署成本可控：因为encoder、候选索引和排序栈保持冻结，post-training后的生成器只需离线重刷profile即可通过现有serving接口上线，不需要新奖励模型、并行检索栈或请求路径中的LLM推理。",
+      "奖励信号来源可复用现有资产：用已部署的检索器与既有归因/互动日志构造可验证奖励，实测比LLM-judge类奖励强约4倍（生态反馈+0.0211 vs 最好的judge奖励+0.0056），提示在推荐/广告场景应优先投资结果型奖励而非模型自评。",
+      "LLM在系统中的定位应是离线语义转换层：它不直接检索或排序，规避延迟与serving量级约束，同时保留工程师可检查的纯文本中间产物。",
+      "迁移性意味着可跨embedding供应商：生成器学到的profile改动在9个未参与训练的encoder上均带来4.3%–8.5%的提升，降低了对单一embedding模型的锁定风险。",
+      "上线节奏可采用两级：先以zero-shot生成器验证语义profile路径（+2.1% topline），再叠加RLEF训练生成器与候选排序更新（再+2.79%），便于归因与风险控制。",
+      "需要配套质量护栏：输出惩罚约束长度/格式/重复，否则生成会撞长度上限；同时judge格式分下降提示需保留格式监控。",
+      "合规与公平需并行监控：off-loop互动须按适用数据政策与隐私控制使用，生成器只接收公开商店元数据、不接触用户属性或历史；并持续跟踪候选覆盖率、Gini与top-1%份额等集中度指标。"
+    ],
+    "business_transferability": 0.72,
+    "contributions_zh": [
+      "把冻结的生产检索器（encoder + 服务时候选索引 + 排序栈）变成可验证的RL环境：用部署时的候选索引对生成profile打分，只更新生成器，无需对encoder或索引求梯度，可直接沿用现有serving接口上线。",
+      "提出DR-DCG（Dense Retrieval Discounted Cumulative Gain）奖励：以加权目标（归因转化 + 合规的off-loop互动）在冻结embedding空间中相对硬负例竞争者的排名计算奖励，替代学习型奖励模型，减少反复优化下的奖励利用（reward exploitation）。",
+      "离线结果：从同一SFT检查点出发的5次独立运行，recall@200相对提升10.6%（0.221±0.003 对 0.19977），5/5全部正向；提升覆盖各召回截断与nDCG@200，并迁移到9个未参与训练的dense encoder（45/45正向）。",
+      "线上两级部署：先用zero-shot生成器的语义profile路径把App Ads topline指标提升2.1%、转化率提升1.0%；再用RLEF训练的生成器（配更新后的候选排序）额外带来2.79% topline与0.8%转化率，四项提升均统计显著。",
+      "奖励来源对照显示生态反馈优于LLM-judge类奖励：retrieval quality、advertising value、all-dimensions、text quality分别只恢复约26%、25%、15%、-5%的生态反馈增益。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2 Related Work"
+      },
+      {
+        "page": 3,
+        "section": "3 Environment Overview"
+      },
+      {
+        "page": 4,
+        "section": "4 Retrieval Architecture"
+      },
+      {
+        "page": 5,
+        "section": "5 Reinforcement Learning from Ecosystem Feedback"
+      },
+      {
+        "page": 6,
+        "section": "6.1 Experimental Setup"
+      },
+      {
+        "page": 7,
+        "section": "6.2 Offline Retrieval Results"
+      },
+      {
+        "page": 8,
+        "section": "6.3 Profile Quality and Encoder Transfer"
+      },
+      {
+        "page": 8,
+        "section": "6.4 Component Ablations"
+      },
+      {
+        "page": 9,
+        "section": "6.5 Industrial-Scale Evaluation and Deployment"
+      },
+      {
+        "page": 9,
+        "section": "7 Conclusion"
+      },
+      {
+        "page": 10,
+        "section": "Appendix A Additional Offline Evaluation"
+      },
+      {
+        "page": 13,
+        "section": "Appendix F Per-Run Results"
+      },
+      {
+        "page": 16,
+        "section": "Appendix I Transfer Across Dense Encoders"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "固定SFT检查点（0.19977 recall@200）",
+        "Base checkpoint（SFT与RLEF之前的生成器）",
+        "Raw store metadata（直接嵌入商店原始描述）",
+        "Popularity baseline（对所有seed返回同一头部item列表）",
+        "w/o DR-DCG reward（改用加权余弦相似度奖励）",
+        "Standard GRPO, z-clip 4（标准差归一化优势、逐响应长度归一化）",
+        "w/o output penalties",
+        "w/o SFT initialization（从base模型初始化，KL参考为base）",
+        "RLAIF奖励源对照：text quality、retrieval quality、advertising value、all dimensions",
+        "Attributed-conversion-only 评估（以归因转化为评估目标）与tail diagnostic（移除500个最高互动app）"
+      ],
+      "datasets": [
+        "某大型社交平台移动应用广告的生产检索系统：数万个seed app的训练池与不相交的held-out评估池（主评估用其中固定随机样本）",
+        "1000个SFT seed app（与RLEF训练和评估seed均不相交，教师生成8候选/seed，保留5个最高DR-DCG再最远点采样3个）",
+        "服务时（serving-time）候选索引与engagement日志（非公开），训练与评估目标取自不重叠时间窗，评估目标取更晚窗口",
+        "公共DRAMA encoder作为训练奖励编码器与服务索引的embedding空间",
+        "9个未参与奖励训练的dense encoder：e5-large-v2、embeddinggemma-300m、bge-m3、mxbai-embed-large、bge-large-en-v1.5、multilingual-e5-large、nomic-embed-v1.5、qwen3-embedding-0.6b、mpnet-base-v2",
+        "LLM-judge文本质量评估：每个模型对500个app、两种候选顺序、四个维度，共8000次judge调用",
+        "线上14天用户随机化A/B实验（App Ads流量，两次部署）"
+      ],
+      "findings_zh": [
+        "主结果：5次独立运行从同一固定SFT检查点（0.19977）出发，recall@200均值0.221±0.003，相对提升10.6%，绝对+0.021±0.003，5/5均正向；相对5次SFT重训均值0.2004±0.0024则为绝对+0.0205、相对10.2%。",
+        "增益覆盖整个排序列表：Recall@10 0.030→0.038、@50 0.083→0.101、@100 0.125→0.149、@200 0.186→0.221（Base→RLEF），nDCG@200 0.060→0.072、MRR 0.074→0.085，且各截断与nDCG均优于raw store metadata（raw的MRR 0.087略高）。",
+        "Popularity在recall@50–200上最高（@200为0.239 vs 0.221），但无seed特定语义信号，在顺序敏感指标上落后（nDCG@200 0.069 vs 0.072，MRR 0.043 vs 0.085）；在移除500个最高互动app的tail diagnostic上popularity recall@200为0，而base 0.2253→0.2733，配对增益0.0480，95% CI [0.0422, 0.0538]。",
+        "限制在归因转化目标上评估时，recall@200从0.0399升至0.0489（相对+22.5%），配对绝对差0.0090，95% CI [0.0056, 0.0123]。",
+        "迁移：9个未参与奖励训练的dense encoder上全部5/5运行正向（45个正向比较），相对增益4.3%–8.5%（DRAMA为10.0%），绝对增益恢复DRAMA的41%–80%。",
+        "独立LLM-judge（500 apps）：SFT相对Base在specificity 123.0、retrieval relevance 109.9、format 129.9、overall 122.8；RLEF相对SFT在specificity 107.6 [103.7,111.5]、retrieval relevance 106.5 [103.0,110.1]继续提升，但format降至92.2 [89.1,95.3]，overall 103.4 [99.5,107.4]（含持平）。",
+        "奖励源对照：生态反馈+0.0211为100%，retrieval quality +0.0056（26%）、advertising value +0.0052（25%）、all dimensions +0.0032（15%）、text quality −0.0010（−5%），说明模型内部评分标准无法替代观测到的检索结果。",
+        "组件消融：去掉DR-DCG改用加权余弦使recall@200从0.221降至0.207（相对base的lift减少40.0%），是最大算法贡献项；标准GRPO z-clip 4为0.219（−5.7%）、w/o SFT init为0.216（−14.3%）、w/o output penalties为0.222（+2.9%），但无惩罚时5次运行生成都撞到长度上限。",
+        "线上：第一次上线（zero-shot生成器+语义profile路径）topline +2.1%（95% CI [0.61%,3.59%]）、转化率+1.0%；第二次上线（RLEF训练生成器+更新候选排序）在此基础上再+2.79%（95% CI [1.05%,4.56%]）与转化率+0.8%，四项均显著。",
+        "分布诊断：full post-training使归一化唯一候选覆盖从1.00升至1.05、Gini从0.564降至0.546，top-1%份额0.020→0.021基本不变。"
+      ],
+      "metrics": [
+        "Recall@10/50/100/200（engagement加权，200对齐部署KNN深度K=200）",
+        "nDCG@200",
+        "Mean Reciprocal Rank (MRR)",
+        "DR-DCG奖励值（z-score校准后）",
+        "独立LLM-judge parity score（specificity、retrieval relevance、format、overall；100为持平）",
+        "候选检索分布诊断：归一化唯一候选覆盖率、Gini系数、top-1%份额",
+        "线上：App Ads topline指标与app-event转化率（conversion rate）",
+        "配对bootstrap置信区间、跨run标准差与Δ/σ"
+      ]
+    },
+    "limitations_zh": [
+      "可复现性受限：候选索引与互动日志非公开，只公开了DRAMA encoder；论文以固定业务参数给出方法细节，但无法在公开数据上完全复现线上效果。",
+      "未与使用同一奖励、预算匹配的替代优化方案比较，例如on-policy rejection sampling+SFT、偏好优化，也未与适配的query-rewriting方法比较，作者将其列为未来工作。",
+      "线上证据仅两次14天A/B实验；第二次上线同时更换了生成器与候选排序，两个变化未解耦，因此增益不能完全归因于RLEF训练的生成器。",
+      "文本质量上存在权衡：RLEF在specificity与retrieval relevance上优于SFT，但judge的format评分下降（92.2），overall 103.4的置信区间包含持平；输出惩罚能约束长度与多余bullet，但不能保住judge的格式分。",
+      "recall@200上静态popularity基线（0.239）仍高于RLEF（0.221），说明engagement加权召回中头部app占较大权重；RLEF的优势体现在顺序敏感指标与tail诊断上。",
+      "奖励只依赖历史engagement与归因结果，可能延续历史交互的集中度；虽然本文诊断显示覆盖变宽、Gini下降，但该风险在原则上仍存在。",
+      "架构约束：encoder与索引被有意冻结，未探索微调encoder或联合优化索引的收益；训练为单步bandit、每次一个完整profile，未建模多轮或序列决策。",
+      "方法依赖固定的归因窗口与既有的affinity管线、以及可用的合规off-loop互动信号，缺少这些组件的数据环境难以直接套用。"
+    ],
+    "method_zh": "RLEF把语义profile生成器当作策略π_θ，把冻结的生产encoder E与服务时候选索引C当作不可微环境，只做单步contextual bandit：动作是完整的profile文本，奖励由该文本在C中的排名决定。目标构建：把归因转化与合规的off-loop互动（在广告归因路径之外、按适用数据政策与隐私控制使用的互动信号）合并，在<user, seed app, candidate app, event type>粒度聚合，按天去重并施加固定事件类型权重，用户在seed内的贡献先做L1归一化再跨用户求和，每个seed保留权重最高的50个目标并重新归一化；奖励时剔除不在索引中的目标与seed本身后再次归一化。奖励：对候选集C_a（剔除seed）按与E(y)的余弦相似度排序，DR-DCG = Σ g_a(c_k)/log2(k+1)，其中目标取权重、非目标为0，因此靠前的非目标候选自然充当硬负例，无需额外负采样。校准：用固定256-app标定集（seed 42）估计μ0=0.0682、σ0=0.012做z-score并clip到[-10,10]；输出惩罚P_out含重复trigram（0.5）、超80词长度（0.15）、bullet数不为3的指示（1.0）及多余bullet的1.5倍分级惩罚，最终R=z−P_out。优化：GRPO的Dr. GRPO变体，组内均值中心化优势（不除以组内标准差），ε=0.2、β=0.04、最大生成长度110 token、G=8、每优化步32个seed app共256条rollout、lr 1e-5（5步warmup后恒定）、梯度累积8、bfloat16、150步优化；SFT初始化由更大教师模型生成并经DR-DCG奖励过滤+最远点采样得到3000条样本，采用completion-only loss。部署时生成器离线刷新profile，冻结encoder重新嵌入并经KNN物化候选，线上接口与排序栈不变，请求路径不增加LLM推理。",
+    "problem_zh": "工业推荐/广告检索中，LLM生成的语义profile已成为检索输入，但生成器仍主要用语言级目标（如SFT的token级模仿）训练，忽略了其文本所引发的检索结果，文本质量好不等于召回或转化更好。用下游结果做监督面临三个困难：(1) 归因转化信号稀疏，且只覆盖系统已曝光过的item；(2) 需要把生成的描述映射为与生产检索空间中目标排名绑定的标量奖励；(3) 生产encoder与候选索引是共享的固定组件，只能更新生成器。",
+    "technical_depth": 0.86
+  },
+  "doi": "10.1145/3862322.3863742",
+  "final_score": 0.853,
+  "id": "arxiv-2612.03359",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-06T00:32:07.819284Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "reinforcement_learning"
+  ],
+  "published_at": "2026-12-02T08:05:31Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出 RLEF，利用归因转化与站外合格互动构建基于服务候选索引的排序奖励，对 LLM 生成器做后训练，使 recall@200 提升 10.6% 并在移动应用广告线上两阶段部署中带来指标增益。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval",
+  "url": "https://arxiv.org/abs/2612.03359v1"
+}

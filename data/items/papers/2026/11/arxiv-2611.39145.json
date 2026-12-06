@@ -1,0 +1,149 @@
+{
+  "abstract": "While recommender systems that combine collaborative embeddings with side features have achieved strong results on rating prediction, there remains a gap in improving prediction accuracy and robustness to sparse rating matrices, along with a need to explain how much each source contributes to a given prediction. To address these challenges, we propose a two-stage approach evaluated on MovieLens 100K and 1M. In the first stage, a Collaborative Attention Autoencoder (CAAE) learns user and movie embeddings. In the second stage, a predictor builds four interaction branches from these embeddings and the side features, and we compare two branch-aggregation mechanisms, an independent softmax gate (AFIN) and self-attention across branches before pooling (AFINca), each evaluated with frozen and fine-tuned encoders. Fine-tuned AFIN achieves the lowest RMSE, 0.9073 on ML-100K and 0.8497 on ML-1M, and cross-branch attention yields no accuracy gain. Branch-zeroing ablations show that AFIN's weights do not track branch importance, since the collaborative branch receives a middling weight yet zeroing it raises RMSE by about 17\\%. In AFINca, the weights align better with the ablation effects, but all effects are small and spread across branches. Branch weights should therefore be validated by intervention before being interpreted as importance. The source code is publicly available at: https://github.com/ComputationIASBS/RecSys. While recommender systems that combine collaborative embeddings with side features have achieved strong results on rating prediction, there remains a gap in improving prediction accuracy and robustness to sparse rating matrices, along with a need to explain how much each source contributes to a given prediction. To address these challenges, we propose a two-stage approach evaluated on MovieLens 100K and 1M. In the first stage, a Collaborative Attention Autoencoder (CAAE) learns user and movie embeddings. In the second stage, a predictor builds four interaction branches from these embeddings and the side features, and we compare two branch-aggregation mechanisms, an independent softmax gate (AFIN) and self-attention across branches before pooling (AFINca), each evaluated with frozen and fine-tuned encoders. Fine-tuned AFIN achieves the lowest RMSE, 0.9073 on ML-100K and 0.8497 on ML-1M, and cross-branch attention yields no accuracy gain. Branch-zeroing ablations show that AFIN's weights do not track branch importance, since the collaborative branch receives a middling weight yet zeroing it raises RMSE by about 17\\%. In AFINca, the weights align better with the ablation effects, but all effects are small and spread across branches. Branch weights should therefore be validated by intervention before being interpreted as importance. The source code is publicly available at: https://github.com/ComputationIASBS/RecSys.",
+  "arxiv_id": "2611.39145",
+  "authors": [
+    "Sina Heydari",
+    "Amirreza Abbasi",
+    "Mohsen Hooshmand",
+    "Amirhossein Dadashzadeh Taromi"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可解释性面板不可直接当作“重要度”对外展示：若产品侧要把门控权重呈现给用户或审核方，必须先做分支置零/遮挡类干预校验，否则可能高亮一个删掉也无所谓的分支（AFIN 中主导分支置零误差仅升约 1%–2%）。",
+      "在产品中优先保证协同分支的可用性：协同分支权重不高却贡献了约 17% 的误差敏感度，工程上（特征缺失、降级、缓存策略）应把它当作关键路径保护，而不是按权重排序做资源分配。",
+      "更复杂的注意力聚合不一定划算：分支间自注意力在精度上没有超出随机种子波动的收益，却增加参数与延迟，静态评分预测场景可优先选择更简单的门控方案。",
+      "用评分损失微调预训练嵌入是低成本、稳定的增益（RMSE 改善约 0.7%，ML-1M 上从 0.8559 降到 0.8497），适合在已有自编码器表示上做增量迭代而非重建管线。",
+      "按用户活跃度分层监控权重与误差，可识别冷用户场景下模型是否真的更多依赖侧特征；AFINca 权重对活跃度几乎不敏感，意味着它难以作为“数据量变化时的自适应信号”使用。",
+      "四个具名分支（协同、特征亲和、双向交叉）使预测可被拆解为业务可读的交互类型，便于向业务方说明“这次推荐主要来自历史行为还是人口属性/内容属性”，但需附带干预验证的说明。",
+      "受限于数据集每用户至少 20 条评分，本方法目前不适合直接用于完全新用户的冷启动投放，需与显式冷启动策略配合。"
+    ],
+    "business_transferability": 0.6,
+    "contributions_zh": [
+      "提出两阶段推荐流程：第一阶段用 Collaborative Attention Autoencoder (CAAE) 从稀疏评分矩阵学习 128 维用户与电影嵌入，并在编码器与解码器之间加入基于侧特征与协同嵌入的相似度注意力，使低活跃度行可以借用相似用户/电影的信息。",
+      "第二阶段把每个用户-电影对分解为四个交互分支（协同分支 b1、特征亲和分支 b2、用户嵌入×电影特征的交叉分支 b3、电影嵌入×用户特征的交叉分支 b4），显式量化每种交互类型的贡献。",
+      "提出并对比两种分支聚合机制：AFIN（输入条件化的独立 softmax 门控）与 AFINca（分支间自注意力后再门控池化），并分别在冻结编码器与微调编码器两种设置下评估。",
+      "引入解释性分析组合：分支主导率、平均分支权重、权重随用户活跃度四分位的变化、冷启动偏移，以及分支置零消融（置零后重归一化、不重训），以检验权重是否反映模型依赖。",
+      "实证发现 AFIN 的门控权重与干预重要性不一致：协同分支 b1 权重居中（冻结 0.26、微调 0.22），但置零后 RMSE 上升约 16.66%/17.56%；而主导分支（冻结 b3、微调 b2）置零影响不超过 2.09%/1.25%。",
+      "与十个已发表协同过滤基线比较，微调 AFIN 的最低 RMSE 运行在 ML-100K（0.9073）与 ML-1M（0.8497）上均为最低，ML-1M 的 MAE（0.6657）排名第二。"
+    ],
+    "evidence_quality": 0.7,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 2,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 6,
+        "section": "3.7 Research Gap and Contribution"
+      },
+      {
+        "page": 8,
+        "section": "4.3 Representation Learning (Algorithm 1, Eq. 6–7)"
+      },
+      {
+        "page": 9,
+        "section": "4.5 Interaction Branches (Eq. 8) / 4.5.1 AFIN / 4.5.2 AFINca"
+      },
+      {
+        "page": 11,
+        "section": "4.6 Explainability (Eq. 12–17)"
+      },
+      {
+        "page": 12,
+        "section": "5.3 Experimental Setup / Table 3 / Table 4"
+      },
+      {
+        "page": 14,
+        "section": "5.5 Comparative Results / Table 5"
+      },
+      {
+        "page": 16,
+        "section": "5.6.5 Branch-zeroing ablation / Table 6"
+      },
+      {
+        "page": 17,
+        "section": "6 Discussion (RQ1–RQ4)"
+      },
+      {
+        "page": 18,
+        "section": "7 Conclusion and Limitations"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "HGAR (Qian et al. 2020)",
+        "ΓUICF (Aljunid and Huchaiah 2021)",
+        "EBCR (Du et al. 2021)",
+        "PPPCF (Cheng et al. 2023)",
+        "Time-based CF (Jain et al. 2023)",
+        "ExtKNNCF (Nguyen et al. 2023)",
+        "UASim (Belmessous et al. 2024)",
+        "RBM+KNN (Alam and Ahmed 2025)",
+        "SVD (Hafeez et al. 2026)",
+        "BayesNCF-v2 (Wang 2026)"
+      ],
+      "datasets": [
+        "MovieLens 100K（官方 u1 划分）",
+        "MovieLens 1M（测试集约 100,000 条评分，训练集 15% 作验证）"
+      ],
+      "findings_zh": [
+        "微调一致优于冻结：AFIN 在 ML-1M/ML-100K 上 RMSE 分别下降 0.0066/0.0067（MAE 下降 0.0064/0.0060）；AFINca 下降 0.0076/0.0125，且均超过种子标准差（0.0008–0.0040）。",
+        "AFINca 相对 AFIN 无精度增益：冻结时 AFIN 在 ML-1M 优于 AFINca 0.0010、ML-100K 优 0.0054；微调后 ML-1M 完全持平（0.8513/0.8513），ML-100K 仅 AFINca 领先 0.0004，落在种子波动内。",
+        "11 个随机种子下结果稳定：ML-100K 测试 RMSE 标准差 0.0019–0.0040，ML-1M 0.0008–0.0012。",
+        "AFIN 权重与干预重要性不一致（RQ1）：冻结时分支 3 主导约 8 万/10 万样本、平均权重最高（约 0.34），置零仅使 RMSE 升 2.09%；分支 1 主导样本不足 1 万，置零却使 RMSE 升 0.1428（16.66%）。微调后分支 2 主导约 8.5 万样本、权重最高（0.31），置零仅升 1.25%，而分支 1 置零升 17.56%（MAE 0.1252 对 0.0036）。",
+        "AFINca 的权重排序与置零排序更接近（冻结 4,1,3,2；微调 3,4,1,2），但所有分支置零造成的 RMSE 变化均小于 1%（最大 0.89%，最小 0.16%），说明预测依赖分散、无单一不可或缺分支；且注意力先于池化，被置零分支的信息可能已转移到其他 token。",
+        "用户活跃度响应不同：冻结 AFIN 中协同分支对冷用户权重更高（+0.064）、特征亲和分支对暖用户更高（−0.098），与协同过滤理论预期相反；AFINca 的权重在四个活跃度四分位上近乎平坦（最大冷启动偏移仅约 0.011–0.016）。",
+        "微调改变主导分支但未带来稳定内部解释：AFIN 主导分支由 3 变 2，AFINca 由 4 变 3，而 AFIN 中置零最重要的仍是分支 1。",
+        "与基线比较：微调 AFIN 最低 RMSE 运行在 ML-100K 为 0.9073（比最强基线 HGAR 低 0.0137），MAE 0.7107；ML-1M RMSE 0.8497（仅比 ΓUICF 0.8506 低 0.0009），MAE 0.6657 排第二。作者指出基线数值取自原文、划分与预处理不同，比较为指示性而非决定性。"
+      ],
+      "metrics": [
+        "RMSE",
+        "MAE",
+        "分支主导率 π_k（式 12）",
+        "平均分支权重 w̄_k（式 13）",
+        "按用户活跃度四分位的平均权重（式 14）",
+        "冷启动偏移 Δ_k^cold（式 15）",
+        "分支置零后的 ΔRMSE/ΔRMSE(%)/ΔMAE（式 17）"
+      ]
+    },
+    "limitations_zh": [
+      "两个数据集都要求每个用户至少 20 条评分，因此未评估没有任何评分记录的未见用户，冷启动只以低活跃度作为代理。",
+      "基线结果直接取自各自原论文，数据划分与预处理可能不同，比较只能视为指示性；ML-1M 上相对最佳基线的差距很小（0.0009），不构成决定性优势。",
+      "AFIN 与 AFINca 的交互维度分别为 1536 与 256，参数规模不匹配，比较未控制模型容量。",
+      "冻结设置下验证集评分被纳入编码器输入用于模型选择；两种设置下训练样本自身的评分都出现在其编码器输入行中（测试评分未泄漏）。",
+      "分支置零是一种敏感性分析而非因果归因，会产生模型训练时未遇到的门控配置。",
+      "未测量分支向量范数，权重效应与向量幅度效应在消融中混杂（贡献为 α_k·b_k）。",
+      "AFINca 中置零作用于自注意力之后的池化权重，小幅度 RMSE 变化无法区分“分支不承重”与“信息已在其他分支中”。",
+      "未做显著性检验，两个架构微调后的差异在种子标准差之内。"
+    ],
+    "method_zh": "方法分两阶段。第一阶段 CAAE：编码器为两层线性（256、128）加 LeakyReLU，输入先做 dropout(0.5)、缺失项置零；解码器为 LayerNorm + 256 隐层 + 线性输出；损失为仅在已观测评分上计算的掩码 RMSE。编码器输出 e 与侧特征 f 拼接（e 被 detach）后经两个线性投影、归一化、softmax 得到相似度矩阵 S，再以学习标量 ω 混合为 Ẽ=ω(SE)+(1−ω)E，最后层归一化后送入解码器。用户与电影各训练一个 CAAE（电影输入为 R 转置），取验证集掩码 RMSE 最优的检查点，用 R_tr+R_va 提取最终嵌入。第二阶段预测器：四个分支各用分支专属仿射投影 P_k、Q_k，按元素乘积组合，b1/b2 再经带 GELU 的线性层映射到交互维度 D。AFIN 用三层前馈网络对拼接输入 (e_u⊕e_m⊕f_u⊕f_m) 计算 softmax 门控 α，z=Σα_k b_k。AFINca 额外加入上下文 token c（同一拼接输入的投影），与四个分支 token 一起经过一个 pre-norm Transformer 编码层（8 头、256 维、单层），丢弃上下文 token 后，用条件于 c 的门控 β 池化注意力后的分支 token。两者最终 z 都经过残差 MLP（隐宽 128、5 个残差块、dropout 0.2）输出评分。冻结设置下嵌入固定、梯度不回传编码器；微调设置下编码器可训练，学习率为预测器的 0.1 倍。解释性分析包括分支主导率、平均权重、按用户训练评分数四分位的权重、冷启动偏移（最冷减最暖四分位）以及分支置零消融（置零单分支权重并重新归一化，不重训，测量 RMSE/MAE 上升量）。",
+    "problem_zh": "电影评分预测任务中，评分矩阵高度稀疏且分布不均（ML-100K 稀疏度 93.70%，ML-1M 95.74%），单一协同信号或单一侧信息都不足以支撑稳定预测。混合模型虽然同时使用协同嵌入与用户/电影侧特征，但核心设计问题在于如何表示和组合两类来源的贡献，以及聚合权重（门控或注意力）能否被解读为各分支的重要性。现有推荐工作（如 AFM、MMoE、AutoInt）常直接把注意力/门控权重当作可解释性证据，却很少通过干预实验（如去掉某个分支）来验证权重是否真的对应模型依赖。",
+    "technical_depth": 0.68
+  },
+  "doi": null,
+  "final_score": 0.7655000000000001,
+  "id": "arxiv-2611.39145",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-06T00:32:07.819284Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-11-28T23:03:11Z",
+  "relevance_score": 0.85,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文在 MovieLens 100K/1M 上提出两阶段评分预测方案：先用协同注意力自编码器学习用户与电影嵌入，再用四分支门控或跨注意力聚合特征，并通过分支置零干预说明分支权重不能直接解释为重要性。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Towards Explainability with a Multi-Branch Gated and Cross-Attention Hybrid Rating Predictor Recommender System",
+  "url": "https://arxiv.org/abs/2611.39145v1"
+}

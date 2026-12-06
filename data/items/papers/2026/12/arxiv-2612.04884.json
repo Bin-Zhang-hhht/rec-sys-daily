@@ -1,0 +1,151 @@
+{
+  "abstract": "Several multimodal generative recommenders are trained with cross-conditioned objectives for textual and visual semantic identifier (SID) prediction, yet standard inference generates modality-specific candidates and fuses completed lists without critiquing individual decisions. On SynGR, nearly half of native Top-10 misses lie outside the union of four width-20 direct and reciprocal beams, beyond fixed-set reranking. We introduce RECAP (Reciprocal Evidence Critique with Actionable Prefix Repair), a 6.1M-parameter supervised correction plug-in for frozen backbones with compatible reciprocal interfaces. It localizes the first likely divergence, abstains without a credible legal alternative, and otherwise revokes and repairs the dependent suffix under refreshed evidence. Repaired proposals are rescored by the native model and compete for inclusion in the original fixed-width beam before unchanged fusion. Across MQL4GRec, MACRec, and SynGR on three Amazon categories, reciprocal critique improves localization over self critique in all nine settings. RECAP yields 4.4%-5.7% relative NDCG@10 gains while retaining over 98.9% of native Top-10 hits. On SynGR, measured-cost comparisons favor it over wider native search within its latency budget, process-guided search, and a more expensive train-matched reranker. Several multimodal generative recommenders are trained with cross-conditioned objectives for textual and visual semantic identifier (SID) prediction, yet standard inference generates modality-specific candidates and fuses completed lists without critiquing individual decisions. On SynGR, nearly half of native Top-10 misses lie outside the union of four width-20 direct and reciprocal beams, beyond fixed-set reranking. We introduce RECAP (Reciprocal Evidence Critique with Actionable Prefix Repair), a 6.1M-parameter supervised correction plug-in for frozen backbones with compatible reciprocal interfaces. It localizes the first likely divergence, abstains without a credible legal alternative, and otherwise revokes and repairs the dependent suffix under refreshed evidence. Repaired proposals are rescored by the native model and compete for inclusion in the original fixed-width beam before unchanged fusion. Across MQL4GRec, MACRec, and SynGR on three Amazon categories, reciprocal critique improves localization over self critique in all nine settings. RECAP yields 4.4%-5.7% relative NDCG@10 gains while retaining over 98.9% of native Top-10 hits. On SynGR, measured-cost comparisons favor it over wider native search within its latency budget, process-guided search, and a more expensive train-matched reranker.",
+  "arxiv_id": "2612.04884",
+  "authors": [
+    "Ji Dai",
+    "Zhuang Zhuang",
+    "Rongfeng Guo",
+    "Jie Chen",
+    "Quan Fang",
+    "Fei Pan"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可作为轻量插件接入已有多模态生成式推荐骨干，在不改原生SID空间、打分和融合规则的前提下修正候选成员，适合重训骨干成本高的场景。",
+      "选择性门控是生产关键：仅对约17%–25%用户触发，harm约0.08%–0.16%，但仍需在线监控rescue/harm、原生Top-10保留率以及子群和提供方曝光。",
+      "延迟约为Native的1.27–1.28×；若额外刷新轮次收益不显著，可采用one-shot修复（约1.16–1.17×）以降低服务成本。",
+      "对存在文本/视觉双SID和互惠预测接口的平台，该方法可恢复固定四路beam之外的盲区物品并提升NDCG；上线前应做A/B测试与延迟预算评估。",
+      "需配套离线rollout缓存、阈值冻结、审计日志和公平性监控，避免选择性修复放大模态或流行度偏差。"
+    ],
+    "business_transferability": 0.65,
+    "contributions_zh": [
+      "识别跨模态训练-推理利用差距：SynGR诊断显示固定beam候选盲区，互惠批评在三个多模态生成式骨干上均改善首错定位。",
+      "提出RECAP：约6.1M参数的轻量监督式纠正插件，组合互惠批评、可操作的后缀撤销与刷新合法修复，同时保持原生候选打分、beam宽度与融合规则不变。",
+      "在三个冻结骨干和三个Amazon类目上取得一致的排序提升，NDCG@10相对提升4.4%–5.7%，并保留超过98.9%的原生Top-10命中；实测成本比较与机制分析支持选择性纠正。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "2.3 Corrective Decoding and Selective Repair for Semantic IDs"
+      },
+      {
+        "page": 3,
+        "section": "3 Problem Setup"
+      },
+      {
+        "page": 4,
+        "section": "4 Method"
+      },
+      {
+        "page": 5,
+        "section": "5.1 Experimental Setup"
+      },
+      {
+        "page": 6,
+        "section": "5.2 Reciprocal Critique Diagnostics"
+      },
+      {
+        "page": 6,
+        "section": "5.3 Overall Performance"
+      },
+      {
+        "page": 7,
+        "section": "5.4 Measured-Cost Comparisons"
+      },
+      {
+        "page": 8,
+        "section": "5.5 Mechanism and Selectivity"
+      },
+      {
+        "page": 9,
+        "section": "6 Conclusion"
+      },
+      {
+        "page": 9,
+        "section": "Ethical Considerations"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Native B20",
+        "Native B30/B40/B50/B60",
+        "Four-way ensemble",
+        "Train-matched reranker (6.3M)",
+        "PoE repair",
+        "PROMISE-style PRM-guided prefix search",
+        "One-shot repair",
+        "Self-only evidence",
+        "Shuffled reciprocal evidence",
+        "Always-revise",
+        "Oracle first-error / correct-child / wider-repair-budget diagnostics",
+        "Published BERT4Rec, SASRec, FDSA, S3-Rec, MISSRec, P5-CID, VIP5, TIGER as contextual references only"
+      ],
+      "datasets": [
+        "Amazon 2018 Instruments",
+        "Amazon 2018 Arts",
+        "Amazon 2018 Games"
+      ],
+      "findings_zh": [
+        "在九个骨干-数据集设置上，RECAP对H@5/H@10/N@5/N@10均有提升；NDCG@10相对Native提升4.4%–5.7%（均值5.0%），H@10绝对提升0.0053–0.0080；seed级ΔN@10标准差≤0.0019，44/45个seed增量为正，95%分层bootstrap区间均排除0。",
+        "SynGR诊断：Native融合Top-10 miss中46.1%–49.2%落在四路宽度20并集之外；首错检测的互惠AUPRC为0.421–0.498，高于self-only的0.286–0.331；真实首错中互惠Top-3包含oracle合法子节点57.4%–68.1%；60.4%–68.9%的成功救援来自四路并集之外。盲cohort中21.9%–27.1%被重新暴露，6.3%–8.4%通过原生重打分与截断，1.0%–1.6%进入融合Top-10。",
+        "选择性干预：九个设置trigger 17.4%–24.7%，rescue 0.61%–0.96%，harm 0.08%–0.16%，keep 98.95%–99.26%；Always-revise把harm从0.15%提高到0.67%。",
+        "SynGR/Arts实测成本：Full RECAP N@10=0.1068，高于one-shot 0.1061、PRM-guided 0.1057、train-matched reranker 0.1054、PoE 0.1047、four-way 0.1040、Native B40 0.1032；但Full减one-shot的95%配对区间在三个数据集均含0。",
+        "机制：PoE修复恢复完整0.0058 NDCG@10增益中的0.0037；self-only保留31%，shuffled reciprocal接近Native；natural-only训练损失0.0013 NDCG；最低置信度定位或仅替换一个token均变差；K_rep从20增至40的NDCG@10变化≤0.0001。",
+        "成本：RECAP端到端延迟为Native的1.27–1.28×，one-shot为1.16–1.17×；latency-selected B*为B40（Instruments/Arts）和B50（Games）。"
+      ],
+      "metrics": [
+        "H@5",
+        "H@10",
+        "NDCG@5",
+        "NDCG@10",
+        "first-error AUPRC",
+        "end-to-end latency normalized to Native B=20",
+        "Trigger/Rescue/Harm/Keep rates"
+      ]
+    },
+    "limitations_zh": [
+      "要求每个审计SID空间存在可调用的互惠分布，且其合法next-token集合与直接路线一致；缺少该接口的模型需要额外预测器或适配流程，未在本文评估。",
+      "定位器与修复器需要监督式后训练，依赖缓存的训练集rollout和target-side标签；离线适配成本与在线延迟分开计算，骨干保持冻结。",
+      "额外刷新修复轮次的增量收益统计上未确定：Full减one-shot的95%配对区间在三个数据集均包含0，因此one-shot是更低延迟的替代方案。",
+      "盲cohort被重新暴露不等于最终检索成功；原生打分、beam截断和融合仍是瓶颈，漏斗分析无法单独区分分数错位与候选质量限制。",
+      "实验仅覆盖Amazon 2018三个类目和三个冻结骨干；SynGR的包装器在teacher forcing下查询其已发布view-conditioned segment目标，而非端到端重训。",
+      "选择性修复可能继承模态、流行度和曝光偏差，部署需要子群与提供方审计及曝光监控；abstention本身不保证公平性或鲁棒性。"
+    ],
+    "method_zh": "在冻结骨干完成原生beam生成后，RECAP只审计每个模态最高分直接轨迹。对同一输出SID空间中的合法子集，将直接与互惠头归一化为d和c，构造已提交token支持度、top-2 margin、归一化熵、Jensen-Shannon分歧、共享备选一致性等特征；两层定位器gφ输出各层级首错概率及No-ERROR。若门控接受层级r（定位置信度、可操作备选margin、互惠熵阈值均满足），保留前缀y<r并撤销其依赖后缀，在合法trie约束下由学习式修复器（或PoE）重新生成后缀；刷新证据后最多进行R=2轮，若新定位r'≥r则继续修复。提案仅用骨干原生直接打分S_m^base重排，与未触碰的B个直接候选按item ID去重并保留Top-B，再进入原融合F。定位器与修复器共享于同一骨干的不同审计方向，训练使用3:1的自然/单侧层级损坏轨迹，损失为定位损失加修复交叉熵；门控阈值与λ在验证集选择后冻结。",
+    "problem_zh": "多模态生成式推荐在训练时使用文本/视觉SID的交叉条件目标，但标准推理仍按模态分别beam生成候选并做晚期融合，未利用互惠预测信号批评已实现的直接SID轨迹。固定宽度beam存在候选盲区：SynGR上近半Native Top-10 miss落在四路宽度20直接/互惠beam并集之外，任何固定集重排都无法恢复；因此需要保守判断是否修订、在何处修订以及如何修订层级SID轨迹。",
+    "technical_depth": 0.9
+  },
+  "doi": "10.1145/3862322.3863677",
+  "final_score": 0.9095000000000001,
+  "id": "arxiv-2612.04884",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-06T00:32:07.819284Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-03T03:06:18Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出 RECAP 互评式纠错插件，通过定位首个可能偏离、撤销并修复依赖后缀，再用原生模型重打分参与固定宽度束内竞争与融合，在三个数据集上取得 4.4%-5.7% 的 NDCG@10 相对提升。",
+  "targets": [],
+  "tasks": [
+    "reranking"
+  ],
+  "title": "Beyond Late Fusion: Reciprocal Critique and Revocable Decoding for Multimodal Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.04884v1"
+}
