@@ -1,0 +1,165 @@
+{
+  "abstract": "Mature recommendation systems rely on serving-critical rankers that are costly or risky to retrain. We study the reverse of the usual adaptation problem: the downstream ranker stays frozen, while an independently developed upstream is adapted to complement it through a lightweight additive interface. Fine-tuning the upstream on the recommendation objective is the natural solution, but we find that it over-specializes the upstream into a ranker-specific correction, erasing decodable semantics, distorting representation geometry, and yielding unstable gains. Directed Upstream Learning (DUL) instead uses recommendation supervision as the direction of adaptation, while a semantic anchor keeps the upstream's own task solvable and a geometric anchor limits drift from the pretrained geometry. Across four frozen downstream architectures and thirteen datasets spanning 2K to 2M users, DUL improves the downstream-only baseline in all 52 settings and outperforms direct fine-tuning in 45, while better preserving decodability and pretrained structure. It generalizes across image encoders and a behavior-graph upstream, and transfers to unseen content targets, other frozen downstreams, and additive composition. Mature recommendation systems rely on serving-critical rankers that are costly or risky to retrain. We study the reverse of the usual adaptation problem: the downstream ranker stays frozen, while an independently developed upstream is adapted to complement it through a lightweight additive interface. Fine-tuning the upstream on the recommendation objective is the natural solution, but we find that it over-specializes the upstream into a ranker-specific correction, erasing decodable semantics, distorting representation geometry, and yielding unstable gains. Directed Upstream Learning (DUL) instead uses recommendation supervision as the direction of adaptation, while a semantic anchor keeps the upstream's own task solvable and a geometric anchor limits drift from the pretrained geometry. Across four frozen downstream architectures and thirteen datasets spanning 2K to 2M users, DUL improves the downstream-only baseline in all 52 settings and outperforms direct fine-tuning in 45, while better preserving decodability and pretrained structure. It generalizes across image encoders and a behavior-graph upstream, and transfers to unseen content targets, other frozen downstreams, and additive composition.",
+  "arxiv_id": "2612.04678",
+  "authors": [
+    "Weiqing He",
+    "Yassine Abbahaddou",
+    "Siyuan Gao",
+    "Kun Han",
+    "Jiaxiang Li",
+    "Xiangjun Fan",
+    "Fuchun Peng",
+    "Bojian Hou",
+    "Yi Yang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对已部署且风险高的排序器，可避免重训服务关键模型：保持下游冻结，仅训练上游与轻量融合头，降低对校准服务管线和紧耦合组件（如检索、竞价）的扰动。",
+      "线上服务开销可控：物品表示 z_v 只依赖物品内容，可预计算并缓存；服务时上游仅增加历史池化和每个候选一次余弦计算。",
+      "可复用现有独立上游（图像/内容、行为图等）提供互补信号，并通过共享加性接口组合多个独立训练的上游，无需联合训练编码器。",
+      "DUL训练后的上游具有跨冻结下游复用潜力：换用新的冻结下游时，只需为新下游训练新的融合头，而不更新上游编码器。",
+      "部署前仍需按数据集/域做离线验证与超参选择（如λ_geo），因为收益在域和下游架构间有差异，且论文未报告线上A/B或成本收益。",
+      "应配合隐私保护、偏差/子群评估和下游结果监控；下游定向训练可能继承并强化冻结消费者中的既有偏差。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "形式化“冻结排序器下的上游适配”问题：在不重训下游的前提下，让独立训练的上游表示为冻结推荐器提供互补信号。",
+      "诊断直接微调失败模式：仅用推荐损失会语义退化、几何漂移，并导致跨数据集和跨架构的不稳定收益。",
+      "提出 Directed Upstream Learning（DUL）：以推荐监督为适配方向，同时用语义锚保持上游自身任务可解，用几何锚限制相对预训练表示的漂移。",
+      "在4种冻结下游架构、13个数据集、2种图像编码器和1种行为图上验证；并展示跨未见内容目标、跨冻结下游复用和加性组合能力。",
+      "提供理论分析：有界方向漂移可约束成对余弦结构失真；在额外假设下给出分数稳定性、泛化和跨消费者复用的界。"
+    ],
+    "evidence_quality": 0.9,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3 Method"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Directed Upstream Learning"
+      },
+      {
+        "page": 5,
+        "section": "4.1 Experimental setup"
+      },
+      {
+        "page": 6,
+        "section": "4.2 Reliable Improvement Across Frozen Rankers"
+      },
+      {
+        "page": 7,
+        "section": "4.3 Why Does Constrained Upstream Training Improve Frozen-Ranker Performance?"
+      },
+      {
+        "page": 8,
+        "section": "4.4 Generality Across Upstreams"
+      },
+      {
+        "page": 9,
+        "section": "4.5 Reusability Beyond the Directing Downstream"
+      },
+      {
+        "page": 10,
+        "section": "5 Limitations"
+      },
+      {
+        "page": 16,
+        "section": "Appendix E Theoretical Analysis of Anchored Upstream Adaptation"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "NoUp（仅冻结下游）",
+        "FT（直接推荐微调上游）",
+        "Frozen（冻结上游，仅训练融合头）",
+        "L2-SP",
+        "LwF",
+        "LoRA",
+        "A_cos（冻结上游+MLP适配器+有界余弦头）",
+        "A_mlp（冻结上游+MLP适配器+MLP交互头）",
+        "Generic（未做下游定向训练的上游）",
+        "Reuse-FT",
+        "Reuse-DUL",
+        "Retrain（对目标下游重新训练DUL）",
+        "E2E（解冻下游联合训练）",
+        "Concat（重训下游并消费冻结DUL特征）"
+      ],
+      "datasets": [
+        "KU",
+        "DY",
+        "TN",
+        "QB",
+        "Bilibili Movie",
+        "Bilibili Dance",
+        "Bilibili Food",
+        "Bilibili Cartoon",
+        "Bilibili Music",
+        "Amazon Movies_and_TV (Ama_MT)",
+        "Amazon Video_Games (Ama_VG)",
+        "Bili_500K",
+        "Bili_2M"
+      ],
+      "findings_zh": [
+        "在4种冻结下游架构（SASRec、BERT4Rec、NextItNet、GRU4Rec）和13个数据集共52个设置中，DUL相对NoUp全部提升；相对FT在45/52设置胜出，另有1个平局；NDCG@10相对FT在46/52胜出。",
+        "DUL保持较高probe R@1（0.57–1.00），而FT在45/52设置中probe R@1≤0.05，说明直接微调大面积破坏标题语义可解码性。",
+        "与L2-SP、LwF、LoRA等通用适配约束相比，DUL在13个数据集中12个取得最佳HR@10；LwF仅在Food上高0.1个百分点。",
+        "消融显示两个锚互补：相对FT，几何锚在13/13提升HR@10；语义锚显著恢复probe R@1；在L_sem上加入L_geo或在L_geo上加入L_sem，均有12/13提升、1个平局。",
+        "更换为ViT-B/16图像上游时，DUL在10/13数据集优于FT；行为图LightGCN上游下，DUL在12/13优于FT，probe R@1为0.57–0.77，而FT为0.04–0.13。",
+        "跨下游复用：以SASRec为定向下游训练后，Reuse-DUL平均HR@10增益+3.0，Reuse-FT仅+0.3，Generic为+1.7，Retrain为+5.4；Reuse-DUL在38/39个数据集-下游设置优于Reuse-FT。",
+        "图像与行为图两个DUL上游加性组合后，在13/13数据集优于更强的单上游，相对提升0.5%–6.9%。",
+        "在冻结HSTU生成式推荐器上，DUL在13/13数据集的HR@10和NDCG@10上均优于NoUp和FT；在9个小数据集的4种下游中，DUL在35/36个（下游,数据集）设置达到最佳或并列最佳。",
+        "下游重训 oracle 并未恢复可复用性：E2E将probe R@1压到≤0.04，而冻结下游DUL为0.77–1.00；E2E仅在小而密集的KU、TN、DY、QB上超过DUL，其他设置落后，Concat在全部10个域上不高于DUL。"
+      ],
+      "metrics": [
+        "HR@10",
+        "NDCG@10",
+        "probe R@1（标题检索）",
+        "MPNet R@1",
+        "Attr. F1",
+        "NN Purity@10"
+      ]
+    },
+    "limitations_zh": [
+      "多数受控实验使用图像上游和序列推荐基准，扩展到语言或多模态上游仍是未来工作。",
+      "为隔离上游适配，采用简单的余弦加性接口；更 expressive 的接口可能改变适配与保持之间的交互。",
+      "DUL假设存在有意义且与推荐相关的预训练自身任务；若该先验弱或与推荐不对齐，强锚定可能过度限制适配。",
+      "未量化上游适配相对于重训下游的训练成本。",
+      "理论分析依赖一致方向稳定、用户表示非退化、i.i.d. 采样等更强假设；结果应视为稳定性刻画，而非保证DUL一定优于无约束微调。",
+      "伦理与隐私声明指出，下游定向训练可能强化冻结消费者中已有偏差；语义和几何锚只能部分限制，不能消除风险。"
+    ],
+    "method_zh": "DUL 保持下游排序器 D 冻结，用其 logit d(u,v) 与上游分数 r(u,v) 经加性融合头组合：s(u,v)=d(u,v)+τ·cos(h_u,z_v)，其中 z_v 是上游物品表示，h_u 是用户历史中归一化物品表示的平均。推荐目标采用批内 sampled-softmax 交叉熵 L_rec。语义锚保留上游自身任务：图像场景下用内容头 C_ψ 将 z_n 映射到标题嵌入空间，并对图像-标题做单向 InfoNCE L_sem；C_ψ 仅训练时使用，推理丢弃。几何锚缓存上游预训练后的物品表示 z_v^0，并惩罚方向漂移：L_geo=(1/B)Σ[1−cos(z_n,z_n^0)]。总目标为 L_DUL=L_rec+λ_sem L_sem+λ_geo L_geo。训练分三阶段：先做上游自身任务预训练并缓存 z^0；再冻结上游与内容头，仅训练融合头做 fusion catch-up；最后联合训练上游、内容头和融合头，下游始终冻结。论文还证明：若单个物品方向漂移有界，则成对余弦相似度的变化有界；语义 InfoNCE 损失足够小可保证正样本相对批内负样本有间隔；在一致方向稳定、用户表示非退化等假设下，可得到分数稳定性、泛化和跨冻结消费者复用的界。",
+    "problem_zh": "成熟推荐系统的下游排序器一旦部署，重训成本高、风险大；系统内还存在独立训练的上游模型（如图像内容、行为图），但其表示并未针对某个冻结的下游排序器优化。本文研究反向适配问题：下游排序器保持冻结，通过轻量加性接口适配上游模型，使其信号更好地补充下游。直接按推荐目标微调上游会把上游过拟合为排序器特定修正，抹除可解码语义、扭曲表示几何，并带来不稳定收益。",
+    "technical_depth": 0.92
+  },
+  "doi": "10.1145/3862322.3863631",
+  "final_score": 0.873,
+  "id": "arxiv-2612.04678",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-07T00:25:20.970411Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-02T21:59:56Z",
+  "relevance_score": 0.88,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "DUL 在冻结推荐排序器的前提下通过语义与几何锚点定向适配上游模型，在大量数据集与架构上稳定提升推荐效果并保留可解码语义。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Directed Upstream Learning: Steering Auxiliary Models for Frozen Recommenders",
+  "url": "https://arxiv.org/abs/2612.04678v1"
+}
