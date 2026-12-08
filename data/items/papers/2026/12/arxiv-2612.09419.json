@@ -1,0 +1,78 @@
+{
+  "abstract": "Modern drug recommendation systems provide essential clinical support, but their reliance on sensitive Electronic Health Records (EHRs) introduces privacy risks that necessitate attribute unlearning. Unlike traditional domains, medical applications require attribute unlearning to maintain exceptionally high recommendation performance, as any degradation in accuracy potentially leads to fatal clinical accidents. This performance requirement is further complicated by the nature of EHR data, which contains multiple sensitive attributes that must be efficiently unlearned to ensure privacy. Therefore, two fundamental challenges arise: i) CH1: how to maintain the high recommendation performance, thereby preventing medical accidents and ensuring patient safety, and ii) CH2: how to achieve efficient multi-attribute unlearning, thereby scalably eliminating the privacy risks in EHR data.To address these challenges, we propose MUSS, a Multi-attribute Unlearning framework for Safe and Scalable drug recommendation, consisting of two stages. Stage I (Representation Decomposition) applies a score-aligned decomposition to patient embeddings, restricting updates to an orthogonal residual component while bounding score perturbations to provide theoretical control over recommendation utility. Stage II (Joint Defense) constructs a multi-attribute-aware HSIC metric that captures the joint dependence between multiple attributes and patient embeddings, allowing us to reduce their collective inferability from patient embeddings in a single step, thereby achieving efficient multi-attribute unlearning. Extensive experiments on two real-world datasets under this shared adapter protocol demonstrate the effectiveness of our framework. Modern drug recommendation systems provide essential clinical support, but their reliance on sensitive Electronic Health Records (EHRs) introduces privacy risks that necessitate attribute unlearning. Unlike traditional domains, medical applications require attribute unlearning to maintain exceptionally high recommendation performance, as any degradation in accuracy potentially leads to fatal clinical accidents. This performance requirement is further complicated by the nature of EHR data, which contains multiple sensitive attributes that must be efficiently unlearned to ensure privacy. Therefore, two fundamental challenges arise: i) CH1: how to maintain the high recommendation performance, thereby preventing medical accidents and ensuring patient safety, and ii) CH2: how to achieve efficient multi-attribute unlearning, thereby scalably eliminating the privacy risks in EHR data.To address these challenges, we propose MUSS, a Multi-attribute Unlearning framework for Safe and Scalable drug recommendation, consisting of two stages. Stage I (Representation Decomposition) applies a score-aligned decomposition to patient embeddings, restricting updates to an orthogonal residual component while bounding score perturbations to provide theoretical control over recommendation utility. Stage II (Joint Defense) constructs a multi-attribute-aware HSIC metric that captures the joint dependence between multiple attributes and patient embeddings, allowing us to reduce their collective inferability from patient embeddings in a single step, thereby achieving efficient multi-attribute unlearning. Extensive experiments on two real-world datasets under this shared adapter protocol demonstrate the effectiveness of our framework.",
+  "arxiv_id": "2612.09419",
+  "authors": [
+    "Qingxiong Yi",
+    "Yuyuan Li",
+    "Xiaohua Feng",
+    "Bowen Li",
+    "Junlin Liu",
+    "Xuyang Teng",
+    "Yanchao Tan",
+    "Qiang Zhao"
+  ],
+  "deep_reading": {
+    "analysis_basis": "abstract_fallback",
+    "business_implications_zh": [
+      "面向医疗药物推荐场景，可在利用 EHR 提供临床支持的同时降低敏感属性推断风险，有助于隐私合规。",
+      "强调遗忘过程中保持高推荐性能，对患者安全和临床决策支持可用性具有直接业务价值。",
+      "单步联合多属性遗忘有助于降低多敏感属性隐私治理的工程与计算成本，提升可扩展性。",
+      "若要在实际医疗机构落地，仍需补充数据集、基线、指标、隐私攻击评估和临床验证信息。"
+    ],
+    "business_transferability": 0.55,
+    "contributions_zh": [
+      "提出 MUSS：面向安全且可扩展药物推荐的多属性遗忘框架，包含两个阶段。",
+      "第一阶段（表示分解）对患者嵌入进行分数对齐分解，将更新限制在正交残差分量上，并约束分数扰动，以在理论上控制推荐效用。",
+      "第二阶段（联合防御）构建多属性感知的 HSIC 度量，刻画多个属性与患者嵌入之间的联合依赖，从而单步降低这些属性从患者嵌入中被推断的可能性，实现高效多属性遗忘。",
+      "在两个真实世界数据集上按共享适配器协议开展实验，表明该框架有效。"
+    ],
+    "evidence_quality": 0.35,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      }
+    ],
+    "experiments": {
+      "baselines": [],
+      "datasets": [
+        "两个真实世界数据集（摘要未具名）"
+      ],
+      "findings_zh": [
+        "在两个真实世界数据集上的实验表明该框架有效。",
+        "实验在共享适配器协议下进行。"
+      ],
+      "metrics": []
+    },
+    "limitations_zh": [
+      "仅提供摘要，缺少数据集名称、基线、评价指标和定量结果等细节。",
+      "实验仅涉及两个真实世界数据集，且摘要未说明外部有效性或跨机构泛化能力。",
+      "摘要声称对推荐效用提供理论控制，但未给出定理、证明或扰动界细节。",
+      "未说明多属性遗忘对隐私攻击的具体防护强度及临床部署风险。"
+    ],
+    "method_zh": "MUSS 采用两阶段多属性遗忘：Stage I 通过分数对齐分解患者嵌入，仅在正交残差分量上更新并限制分数扰动，以控制推荐效用；Stage II 使用多属性感知 HSIC 度量建模多属性与患者嵌入的联合依赖，单步降低多属性可推断性，实现高效联合遗忘。",
+    "problem_zh": "现代药物推荐系统依赖敏感的电子健康记录（EHR），带来隐私风险，因此需要属性遗忘；但医疗场景要求遗忘后仍保持极高推荐性能，否则可能引发致命临床事故。同时，EHR 含多个敏感属性，需要高效地多属性遗忘。核心挑战是：在保持高推荐性能的同时，实现高效的多属性遗忘。",
+    "technical_depth": 0.6
+  },
+  "doi": null,
+  "final_score": 0.6525000000000001,
+  "id": "arxiv-2612.09419",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-08T07:11:22.007339Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-06T05:46:05Z",
+  "relevance_score": 0.8,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "MUSS面向电子健康记录中的药品推荐，研究多敏感属性遗忘以兼顾隐私与推荐性能。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "MUSS: Multi-Attribute Unlearning for Safe and Scalable Drug Recommendation",
+  "url": "https://arxiv.org/abs/2612.09419v1"
+}

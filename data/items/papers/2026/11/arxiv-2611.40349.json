@@ -1,0 +1,132 @@
+{
+  "abstract": "Semantic IDs have emerged as an effective representation for generative recommendation, where each item is represented by multiple discrete codes. These codes are typically serialized along the user interaction sequence into a flattened token sequence for generative modeling. However, such a formulation couples two structurally different sources of positional variation: the sequential order of user interactions and the hierarchical order induced by residual quantization. We argue that these two structures should be modeled on their respective positional axes. Based on this insight, we propose SimPos, a simple structure-aware positional modeling method that replaces the Transformer backbone's positional encoding with separate interaction-level and residual-level attention biases, requiring no additional learnable parameters. Experiments on four real-world recommendation datasets with different backbones and residual tokenizers show that SimPos consistently outperforms existing positional encoding methods, with relative gains of up to +24.88% in Recall@5. These results indicate that positional encoding matters in semantic ID-based generative recommendation, and that directly inheriting it from the Transformer backbone is suboptimal. Our code and data are available at https://github.com/KevinC2015/SimPos. Semantic IDs have emerged as an effective representation for generative recommendation, where each item is represented by multiple discrete codes. These codes are typically serialized along the user interaction sequence into a flattened token sequence for generative modeling. However, such a formulation couples two structurally different sources of positional variation: the sequential order of user interactions and the hierarchical order induced by residual quantization. We argue that these two structures should be modeled on their respective positional axes. Based on this insight, we propose SimPos, a simple structure-aware positional modeling method that replaces the Transformer backbone's positional encoding with separate interaction-level and residual-level attention biases, requiring no additional learnable parameters. Experiments on four real-world recommendation datasets with different backbones and residual tokenizers show that SimPos consistently outperforms existing positional encoding methods, with relative gains of up to +24.88% in Recall@5. These results indicate that positional encoding matters in semantic ID-based generative recommendation, and that directly inheriting it from the Transformer backbone is suboptimal. Our code and data are available at https://github.com/KevinC2015/SimPos.",
+  "arxiv_id": "2611.40349",
+  "authors": [
+    "Yuqing Liu",
+    "Huiyuan Chen",
+    "Jingru Cheng",
+    "Geo Zhang",
+    "Philip S. Yu"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对使用语义 ID 的生成式推荐系统，SIMPOS 提供一种低成本改造：移除原位置编码，改为两个无参数注意力偏置，便于接入现有 T5/GPT-2 类骨干。",
+      "交互级偏置显式强化近期交互，符合序列推荐中的近因偏好；残差级偏置鼓励同层级语义码互相注意，有助于建模粗到细语义粒度。",
+      "落地时可按验证集调优 λ_int 和 λ_res，通常交互级系数可较大、残差级系数较小，并需避免偏置过强压制远处信息。",
+      "由于方法仅改变注意力 logit，不增加可学习参数，计算开销和模型容量变化较小，适合作为现有语义 ID 推荐模型的低成本替换实验。",
+      "上线前应验证语义 ID 构造方式是否具有残差层级结构，并在业务数据上做离线 A/B 与线上实验，因为论文尚未覆盖工业规模评估。"
+    ],
+    "business_transferability": 0.68,
+    "contributions_zh": [
+      "指出展平位置编码与残差语义 ID 之间存在结构错配：交互顺序和残差层级顺序被混在单一 token 位置轴上。",
+      "提出 SIMPOS，用交互级和残差级两个独立加性注意力偏置替代骨干网络的位置编码，且不引入额外可学习参数。",
+      "在四个真实数据集、两种 Transformer 骨干和两种残差分词器上验证 SIMPOS 一致优于现有位置编码方法，Recall@5 相对提升最高达 +24.88%。",
+      "通过消融、敏感性、嵌入模型替换和额外位置编码基线实验，说明两轴相对偏置本身带来的收益并非仅来自访问两个坐标或调参。"
+    ],
+    "evidence_quality": 0.84,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1. Introduction"
+      },
+      {
+        "page": 2,
+        "section": "3.2 Rethinking Positional Structure in Semantic IDs"
+      },
+      {
+        "page": 3,
+        "section": "3.3 SimPos: Structure-Aware Positional Encoding"
+      },
+      {
+        "page": 4,
+        "section": "4.2 Overall Performance (RQ1)"
+      },
+      {
+        "page": 5,
+        "section": "4.3.1 Effect of Positional Components (RQ2)"
+      },
+      {
+        "page": 5,
+        "section": "4.3.3 Effect of Embedding Models (RQ4)"
+      },
+      {
+        "page": 6,
+        "section": "4.3.4 Role of the Two-Axis Relative Bias (RQ5)"
+      },
+      {
+        "page": 7,
+        "section": "5. Conclusion / Limitations and Future Work"
+      },
+      {
+        "page": 10,
+        "section": "Appendix B Additional Experiments on Amazon Books"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "LPE",
+        "RelPE",
+        "RoPE",
+        "ALiBi",
+        "Factorized absolute PE",
+        "Tuned ALiBi",
+        "Flattened linear relative bias (FlatBias)"
+      ],
+      "datasets": [
+        "Amazon Reviews 2023 Beauty",
+        "Amazon Reviews 2023 Toys",
+        "Amazon Reviews 2023 Sports",
+        "Amazon Reviews 2023 CDs",
+        "Amazon Reviews 2023 Books"
+      ],
+      "findings_zh": [
+        "在 32 个数据集、指标、骨干和分词器组合中，SIMPOS 均优于所有对比位置编码；相对最强基线，R@5 提升 5.00% 到 24.88%，N@5 提升 5.91% 到 24.64%，平均提升 12.66% 和 13.06%。",
+        "SIMPOS 在 T5 和 GPT-2 两种骨干上均有效，平均相对提升分别为 14.37% 和 11.35%；在 RQ-VAE 和 RQ-KMeans 上也表现相近，说明收益不依赖特定架构或残差分词器。",
+        "消融显示交互级偏置和残差级偏置各自都优于 NoPE，两者同时启用时效果最好，说明两类位置结构互补。",
+        "偏置强度需要适中：λ_int 常用范围为 [0.4,0.8]，λ_res 为 [0.1,0.3]；系数过大时性能可能下降，但所有正系数配置均优于 NoPE。",
+        "替换为 sentence-T5-XL 嵌入模型后，SIMPOS 仍是最佳位置编码，说明其收益与物品嵌入模型选择相对独立。",
+        "SIMPOS 优于 factorized absolute PE、tuned ALiBi 和 FlatBias，表明收益来自两轴相对偏置结构，而不仅是获得 (t,k) 坐标或更强的局部性偏置。",
+        "在更大的 Amazon Books 数据集上，SIMPOS 仍在所有设置下最佳，R@5 相对提升 8.41% 到 16.32%，N@5 提升 6.47% 到 17.36%。"
+      ],
+      "metrics": [
+        "Recall@5 (R@5)",
+        "NDCG@5 (N@5)"
+      ]
+    },
+    "limitations_zh": [
+      "SIMPOS 面向残差语义 ID，其码具有粗到细顺序；扩展到非层级语义 ID（如乘积量化 ID）仍是未来工作。",
+      "两个偏置系数是跨注意力头和层共享的固定超参数，学习这些系数或使其按头自适应可能进一步提升灵活性。",
+      "尚未进行工业规模评估。",
+      "实验主要在公开 Amazon 数据集和较小骨干上完成，线上推荐系统中的真实收益仍需验证。"
+    ],
+    "method_zh": "SIMPOS 不向输入加入位置嵌入，而是在 query-key 点积之后加入两个固定偏置：交互级偏置 B_int=-λ_int·|t-s|，用于惩罚物品交互位置距离；残差级偏置 B_res=-λ_res·|k-j|，用于惩罚语义 ID 内残差层级距离。注意力 logit 为 q^T k / sqrt(d_h) + B_int + B_res。两个系数固定并跨所有注意力头和层共享，因此无额外可学习参数，可直接用于 T5 编码器-解码器和 GPT-2 解码器。",
+    "problem_zh": "语义 ID 生成式推荐通常把每个物品的多个离散码按用户交互顺序展平成一个 token 序列，再用 Transformer 建模。这样会把两类结构不同的位置信息——物品在交互序列中的顺序，以及残差量化带来的层级顺序——压缩到同一个展平位置上，导致传统位置编码难以区分结构不同的相对关系。",
+    "technical_depth": 0.79
+  },
+  "doi": null,
+  "final_score": 0.8714999999999999,
+  "id": "arxiv-2611.40349",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-08T07:11:22.007339Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-11-30T03:36:57Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文针对语义ID生成式推荐提出SimPos，用交互级与残差级注意力偏置替代传统位置编码并在多个推荐数据集上验证Recall@5提升。",
+  "targets": [],
+  "tasks": [],
+  "title": "Does Positional Encoding Matter for Semantic ID-based Generative Recommendation?",
+  "url": "https://arxiv.org/abs/2611.40349v1"
+}

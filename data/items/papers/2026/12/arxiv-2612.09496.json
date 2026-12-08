@@ -1,0 +1,215 @@
+{
+  "abstract": "Graph-based recommendation has become a fundamental paradigm of modern recommender systems with broad real-world applications. To improve recommendation capability, previous works have mainly focused on enriching user and item representations with LLM-derived semantic knowledge or retrieving compact personalized subgraphs. However, these existing works neglect two key factors, i.e., user heterogeneity and complementary information, which limit their effectiveness across users of varying activity levels and interaction densities. To address these limitations, we propose an Adaptive Dual-Path Evolution framework with Per-User Tuning for Graph-Based Recommendation, termed ADEPT. ADEPT consists of three novel and effective strategies. Specifically, we first design an Adaptive Granularity Subgraph Construction to learn user-specific subgraph granularities from coverage-based pseudo-labels. Then, a Dual-Path Graph Evolution with Contrastive Learning strategy is proposed to simultaneously preserve low-frequency collaborative commonality and high-frequency user-specific distinctions during subgraph propagation. Finally, we develop a Per-User Calibrated Multi-Signal Inference strategy to fuse structural, collaborative, and semantic scores with per-user calibration, making each signal's contribution adapt to the user's score distribution. Comprehensive experiments and comparisons are conducted across 3 benchmark datasets and 10 competitive baselines. The results demonstrate that ADEPT consistently outperforms these baselines on multiple metrics and achieves promising recommendation performance. Graph-based recommendation has become a fundamental paradigm of modern recommender systems with broad real-world applications. To improve recommendation capability, previous works have mainly focused on enriching user and item representations with LLM-derived semantic knowledge or retrieving compact personalized subgraphs. However, these existing works neglect two key factors, i.e., user heterogeneity and complementary information, which limit their effectiveness across users of varying activity levels and interaction densities. To address these limitations, we propose an Adaptive Dual-Path Evolution framework with Per-User Tuning for Graph-Based Recommendation, termed ADEPT. ADEPT consists of three novel and effective strategies. Specifically, we first design an Adaptive Granularity Subgraph Construction to learn user-specific subgraph granularities from coverage-based pseudo-labels. Then, a Dual-Path Graph Evolution with Contrastive Learning strategy is proposed to simultaneously preserve low-frequency collaborative commonality and high-frequency user-specific distinctions during subgraph propagation. Finally, we develop a Per-User Calibrated Multi-Signal Inference strategy to fuse structural, collaborative, and semantic scores with per-user calibration, making each signal's contribution adapt to the user's score distribution. Comprehensive experiments and comparisons are conducted across 3 benchmark datasets and 10 competitive baselines. The results demonstrate that ADEPT consistently outperforms these baselines on multiple metrics and achieves promising recommendation performance.",
+  "arxiv_id": "2612.09496",
+  "authors": [
+    "Xiaolong Luo",
+    "Bo Liu",
+    "Zihao Huang",
+    "Shichao Zhang",
+    "Jingqi Ye",
+    "Fujun Han"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对用户活跃度差异大的平台，可为每个用户动态决定召回邻居规模，而非全站统一K，从而在活跃用户上减少噪声、在长尾/冷启用户上提高召回覆盖。",
+      "多信号（图结构、协同投票、语义相似）经逐用户归一化后再融合，可用于冷启动与长尾场景的兜底排序，避免某一量纲较大的信号主导结果。",
+      "基于频率分解的双路径传播配合对比自监督，可缓解深层图网络的过平滑，适合需要在稀疏子图上做深度传播的在线推荐服务。",
+      "图构造与推理可在阶段层面权衡：ADEPT图构造更快但推理更慢，适合可批量预构图、在线推理预算相对宽松的场景。",
+      "融合权重少（两个全局权重按数据集调参）使工程上线与调参成本低，比学习用户级权重更易维护。",
+      "伪标签只使用训练期交互数据与检索排序，不泄漏测试信息，便于在业务侧以历史数据离线生成监督信号并周期性重训控制器。",
+      "提升幅度因数据集而异（Netflix远大于Steam），上线前需按自身数据密度与用户活跃度分布做A/B验证。"
+    ],
+    "business_transferability": 0.68,
+    "contributions_zh": [
+      "提出ADEPT框架，在子图构造、图传播和最终推断三个阶段都按用户局部情境自适应，改进了传统粗到细图推荐架构。",
+      "设计自适应粒度子图构造（AG）：用基于覆盖率的伪标签学习每个用户的子图规模k_u，并由轻量MLP从用户LLM嵌入与两个归一化统计特征预测粒度。",
+      "提出带对比学习的双路径图演化（DualEvo/CL）：将消息传递分解为低频扩散路径与高频反应路径，并用InfoNCE在两个确定性频率视图间做自监督对齐。",
+      "提出逐用户校准的多信号推断（MSF）：对GNN结构分、CF投票数与LLM语义相似度做逐用户min-max校准后加权融合。",
+      "在3个基准数据集上与10个基线对比，ADEPT在全部Recall@10/20/50与NDCG@10/20/50指标上取得最优，并给出消融、过平滑、稀疏度分组等分析。"
+    ],
+    "evidence_quality": 0.8,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "Introduction"
+      },
+      {
+        "page": 1,
+        "section": "Adaptive Granularity Subgraph Construction"
+      },
+      {
+        "page": 1,
+        "section": "Dual-Path Graph Evolution with Contrastive Learning"
+      },
+      {
+        "page": 1,
+        "section": "Per-User Calibrated Multi-Signal Inference"
+      },
+      {
+        "page": 1,
+        "section": "Training Objective"
+      },
+      {
+        "page": 1,
+        "section": "Experimental Setup"
+      },
+      {
+        "page": 1,
+        "section": "Main Results (Table 1)"
+      },
+      {
+        "page": 1,
+        "section": "Ablation Experiments (Table 2)"
+      },
+      {
+        "page": 1,
+        "section": "Discussion 1: Adaptive Reaction Strength Analysis"
+      },
+      {
+        "page": 1,
+        "section": "Discussion 2: Distribution of Adaptive Granularity"
+      },
+      {
+        "page": 1,
+        "section": "Discussion 3: Over-Smoothing Analysis"
+      },
+      {
+        "page": 1,
+        "section": "Discussion 4: Performance Across User Sparsity Levels"
+      },
+      {
+        "page": 1,
+        "section": "Appendix B. Detailed Implementation Settings (Table 3)"
+      },
+      {
+        "page": 1,
+        "section": "Appendix D. Signal Reliability Analysis"
+      },
+      {
+        "page": 1,
+        "section": "Appendix E. Full Ablation Results"
+      },
+      {
+        "page": 1,
+        "section": "Appendix F. Distribution of Learned Adaptive Reaction Strength"
+      },
+      {
+        "page": 1,
+        "section": "Appendix G. Sensitivity to Contrastive Loss Weight"
+      },
+      {
+        "page": 1,
+        "section": "Appendix H. Sensitivity to Coverage Threshold"
+      },
+      {
+        "page": 1,
+        "section": "Appendix I. Complexity Analysis"
+      },
+      {
+        "page": 1,
+        "section": "Appendix J. Additional Fusion Comparisons (Tables 9-10)"
+      },
+      {
+        "page": 1,
+        "section": "Appendix K. Additional Granularity and Budget Comparisons (Tables 11-13)"
+      },
+      {
+        "page": 1,
+        "section": "Appendix L. Results Across Random Seeds (Table 14)"
+      },
+      {
+        "page": 1,
+        "section": "Appendix M. Computational Measurements (Table 15)"
+      },
+      {
+        "page": 1,
+        "section": "Appendix N. Cross-View Diagnostics (Table 16)"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "LightGCN",
+        "LightGCL",
+        "SimGCL",
+        "RDGCL",
+        "RaDAR",
+        "RLMRec",
+        "LATTICE",
+        "MMSSL",
+        "LLMRec",
+        "CORONA"
+      ],
+      "datasets": [
+        "Netflix",
+        "Steam",
+        "Amazon-book"
+      ],
+      "findings_zh": [
+        "ADEPT在三个数据集的Recall@10/20/50与NDCG@10/20/50上全部最优；相对最强基线平均提升12.8%（Recall@20）与12.9%（NDCG@20）。",
+        "Netflix上相对最佳基线提升最大（R@10 +27.6%、N@10 +46.2%）；Steam上提升幅度最小（N@10 +1.9%、N@20 +3.4%）。",
+        "消融显示去掉任一模块都会降性能；多数设置下去掉DualEvo降幅最大（如Netflix R@10 0.0786→0.0551），去掉AG次之，去掉CL与MSF也一致下降。",
+        "自适应反应强度优于固定α：固定α=0.7为最佳固定值，第40轮时自适应α_i的R@10=0.1088高于最佳固定的0.1055。",
+        "覆盖率阈值θ=0.7在Amazon-book上最佳（R@10=0.1056），θ=0时为0.0886，θ>0.7后增益趋于平台。",
+        "粒度分布呈明显用户异质性：Netflix上Hot用户平均k_u*为894、Cold用户为3446，说明稀疏用户需要更长前缀才能达到覆盖目标。",
+        "过平滑分析中ADEPT在更深层仍保持最高Dirichlet能量，优于LightGCN、LightGCL、LATTICE、RaDAR。",
+        "按Cold/Warm/Hot分组，ADEPT在Amazon-book各组均优于基线，增益不集中于单一活跃度区间。",
+        "融合控制实验：未校准融合显著最差（Netflix R@10 0.0580），ADEPT优于全局加权融合与用户门控。",
+        "对比损失权重λ_CL在1.0处最优（Amazon-book R@10=0.1146），过大则对比项压过排序目标。",
+        "三随机种子结果标准差很小（如Steam R@10 0.1029±0.0001），重复性较好。",
+        "效率上ADEPT图构造更快但推理更慢：Netflix图构造0.949ms vs CORONA 1.240ms，推理2.539ms vs 1.889ms；附录报告整体推理0.85s vs 全图RDGCL 0.54s，约57%开销。"
+      ],
+      "metrics": [
+        "Recall@10",
+        "Recall@20",
+        "Recall@50",
+        "NDCG@10",
+        "NDCG@20",
+        "NDCG@50",
+        "Dirichlet energy",
+        "Spearman rank correlation",
+        "Candidate recall",
+        "Graph construction/inference time and CPU memory"
+      ]
+    },
+    "limitations_zh": [
+      "文中未设独立的局限性章节；以下为文中数据可直接支持的观察。",
+      "推理阶段开销高于CORONA（Netflix 2.539ms vs 1.889ms，Amazon-book 3.210ms vs 2.533ms），作者自述相对全图RDGCL存在约57%的额外开销。",
+      "性能增益不均衡：Steam上NDCG@10仅提升1.9%，显著弱于Netflix；作者也指出相对全局加权融合的提升在Steam上更小。",
+      "融合权重β、γ为全局共享且需按数据集在验证集上调参，未学习用户级权重；作者以“用户级权重调参昂贵且易在稀疏历史上过拟合”为由选择共享权重。",
+      "粒度控制器依赖GPT-4o-mini与text-embedding-ada-002生成的高维LLM嵌入及伪标签，伪标签仅对训练用户可得，且k被限制在k_min至k_max的离散网格内。",
+      "候选覆盖率与排序质量存在权衡：Amazon-book上K=3000的候选召回0.9952高于AG的0.9129，但R@10与N@10反而更低。",
+      "评测仅限三个公开离线数据集与离线指标（Recall/NDCG），未包含在线A/B或真实业务指标验证。",
+      "信号可靠性分析中语义信号与真实标签的Spearman相关始终很低（约0.014），语义证据的实际贡献有限。",
+      "部分结果以单次点估计汇报，仅表14给出三个种子的均值±标准差，缺少显著性检验。"
+    ],
+    "method_zh": "ADEPT按用户分三阶段处理。首先用GPT-4o-mini生成用户画像、用text-embedding-ada-002编码用户与多属性物品得到1536维LLM嵌入；神经检索器产出全量用户排序。AG模块先用训练集协同交互用户覆盖率定义伪标签k_u*（覆盖至少θ比例的最小k，网格K上搜索，无测试信息泄漏），再训练MLP（输入用户LLM嵌入与归一化的交互数、共现邻居数）回归k_u，用sigmoid映射到[k_min,k_max]，推理时取整得k_u，并据Top-k_u构造个性化子图。DualEvo将嵌入经SVD投影初始化，每步计算扩散项B=ĀE与反应项R=(I-Ā)B，反应强度按节点度自适应α_i=σ(a+b/√deg)，以欧拉离散E^{(t+1)}=E^{(t)}+Δt[(B-E)+α⊙R]演化T步；并以扩散视图与反应视图的InfoNCE作为双视图对比自监督。MSF在候选集上分别计算GNN内积分、Top-k_u邻域CF投票数与用户-物品LLM嵌入余弦相似度，逐用户min-max校准到[0,1]后按全局权重β、γ与(1−β−γ)融合。训练目标为采样softmax排序损失加λ_CL倍对比损失。",
+    "problem_zh": "现有基于图的推荐（尤其是以大语言模型驱动的“粗到细”检索范式，如 CORONA）存在三个被忽视的问题：一是子图构造对所有用户使用统一固定的邻域规模K，忽略用户活跃度差异，导致活跃用户召回大量噪声邻居、稀疏用户漏掉关键候选；二是标准低通GNN传播会逐步平滑掉刻画个体偏好的高频信号，造成过平滑并削弱个性化排序；三是最终排序仅依赖GNN结构分数，浪费了LLM语义相似度与邻域协同投票等互补证据。",
+    "technical_depth": 0.82
+  },
+  "doi": null,
+  "final_score": 0.894,
+  "id": "arxiv-2612.09496",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-08T07:11:22.007339Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-06T08:08:05Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "ADEPT提出面向图推荐的自适应双路径演化与逐用户校准框架，以提升图基推荐效果。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "ADEPT: Adaptive Dual-Path Evolution with Per-User Tuning for Graph-Based Recommendation",
+  "url": "https://arxiv.org/abs/2612.09496v1"
+}

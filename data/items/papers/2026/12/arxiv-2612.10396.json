@@ -1,0 +1,100 @@
+{
+  "abstract": "Item-to-item (I2I) recommendation retrieves and recommends items related to those a user has previously engaged with. Its effectiveness depends on item embeddings. Beyond capturing the semantic content of an item, a high-quality embedding should also encode the collaborative signals reflected in user behavior. Specifically, it should place two items close when they are likely to attract similar engagement, even if their content is not similar. To this end, we propose an I2I embedding model built on a multimodal large language model (MLLM) and trained under a multi-task learning framework with two complementary objectives. The primary task is an in-batch contrastive learning module that learns item representations from carefully curated positive item pairs. The auxiliary task asks the model to reason over a pair of items, jointly considering their semantic relationship and other signals, and to predict whether the pair is likely to exhibit strong co-engagement. This reasoning task encourages the base MLLM to internalize both item semantics and user engagement structure, yielding more generalizable item embeddings. We further study two implementations of the auxiliary task. The first distills behavioral reasoning from a larger teacher MLLM, while the second uses reinforcement learning to align the base MLLM with real co-engagement patterns. Extensive offline and online experiments on our short video platform show that our model substantially outperforms strong multimodal baselines, especially on cold-start content. The live A/B test increases watch time by 31.5% on the I2I retrieval traffic and 3.6% overall. Item-to-item (I2I) recommendation retrieves and recommends items related to those a user has previously engaged with. Its effectiveness depends on item embeddings. Beyond capturing the semantic content of an item, a high-quality embedding should also encode the collaborative signals reflected in user behavior. Specifically, it should place two items close when they are likely to attract similar engagement, even if their content is not similar. To this end, we propose an I2I embedding model built on a multimodal large language model (MLLM) and trained under a multi-task learning framework with two complementary objectives. The primary task is an in-batch contrastive learning module that learns item representations from carefully curated positive item pairs. The auxiliary task asks the model to reason over a pair of items, jointly considering their semantic relationship and other signals, and to predict whether the pair is likely to exhibit strong co-engagement. This reasoning task encourages the base MLLM to internalize both item semantics and user engagement structure, yielding more generalizable item embeddings. We further study two implementations of the auxiliary task. The first distills behavioral reasoning from a larger teacher MLLM, while the second uses reinforcement learning to align the base MLLM with real co-engagement patterns. Extensive offline and online experiments on our short video platform show that our model substantially outperforms strong multimodal baselines, especially on cold-start content. The live A/B test increases watch time by 31.5% on the I2I retrieval traffic and 3.6% overall.",
+  "arxiv_id": "2612.10396",
+  "authors": [
+    "Jingbing Wang",
+    "Zihan Liu",
+    "Yan Yan",
+    "Hongwei Wang",
+    "Guangtao Wang",
+    "Xia Zhang",
+    "Rui Luo",
+    "Yang Gao",
+    "Jiayi He",
+    "Jianyu Wang",
+    "Qi Guo",
+    "Xiangjun Fan",
+    "Yuanfeng Li",
+    "Luning Pan",
+    "Zhenheng Yang",
+    "Xuan Zou",
+    "Mingze Gao",
+    "Hongyu Xiong",
+    "Zhengyu Su"
+  ],
+  "deep_reading": {
+    "analysis_basis": "abstract_fallback",
+    "business_implications_zh": [
+      "对推荐系统团队而言，将MLLM嵌入与共同互动推理结合，可能同时提升语义相关性与行为协同性，尤其适合冷启动内容分发。",
+      "31.5%的I2I检索流量观看时长提升和3.6%的整体提升显示，该方向具备转化为线上业务收益的潜力。",
+      "落地时需要 proprietary 用户互动数据、教师模型蒸馏或强化学习训练管线，并评估推理成本与工程复杂度。",
+      "由于验证局限于短视频平台，迁移到电商、新闻或长视频等场景前需重新验证基线、指标与内容冷启动特性。"
+    ],
+    "business_transferability": 0.65,
+    "contributions_zh": [
+      "提出基于多模态大语言模型（MLLM）的I2I嵌入模型，并在多任务学习框架下联合训练。",
+      "主任务使用批内对比学习，从精心构造的正样本物品对中学习物品表示。",
+      "引入辅助推理任务：让模型联合考虑物品对的语义关系及其他信号，预测该物品对是否可能产生强共同互动，从而促使基座MLLM内化物品语义与用户互动结构。",
+      "研究辅助任务的两种实现：从更大的教师MLLM蒸馏行为推理，或用强化学习将基座MLLM与真实共同互动模式对齐。",
+      "在短视频平台进行离线与在线实验，报告模型优于强多模态基线，尤其在冷启动内容上；线上A/B测试使I2I检索流量观看时长提升31.5%，整体观看时长提升3.6%。"
+    ],
+    "evidence_quality": 0.4,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "强多模态基线（摘要未列出具体模型名称）"
+      ],
+      "datasets": [
+        "某短视频平台的自有数据（摘要未披露具体数据集名称与规模）"
+      ],
+      "findings_zh": [
+        "离线与在线实验表明，所提模型在该短视频平台上优于强多模态基线。",
+        "模型在冷启动内容上表现尤其突出。",
+        "线上A/B测试中，I2I检索流量观看时长提升31.5%，整体观看时长提升3.6%。"
+      ],
+      "metrics": [
+        "I2I检索流量上的观看时长提升",
+        "整体观看时长提升",
+        "离线实验指标（摘要未具体说明）"
+      ]
+    },
+    "limitations_zh": [
+      "摘要未披露离线数据集、基线清单及具体离线指标，难以复核性能来源与统计显著性。",
+      "线上收益来自单一短视频平台，跨领域、跨业务迁移性尚未验证。",
+      "辅助任务依赖教师MLLM蒸馏或强化学习对齐，摘要未披露训练成本、稳定性与推理开销。",
+      "摘要未讨论冷启动之外的分发偏差、热门偏置或负样本构造等潜在风险。"
+    ],
+    "method_zh": "构建基于多模态大语言模型的I2I物品嵌入模型，采用多任务学习：主任务为批内对比学习，利用正样本物品对学习表示；辅助任务要求模型对物品对进行推理并预测强共同互动可能性。辅助任务有两种实现：教师MLLM行为推理蒸馏，以及基于强化学习与真实共同互动模式对齐。",
+    "problem_zh": "物品到物品（I2I）推荐依赖高质量物品嵌入；嵌入不仅要表达物品语义内容，还应编码用户行为中的协同信号，使可能带来相似互动行为的物品在向量空间中接近，即使内容并不相似。",
+    "technical_depth": 0.6
+  },
+  "doi": null,
+  "final_score": 0.7765,
+  "id": "arxiv-2612.10396",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-08T07:11:22.007339Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "multi_task_learning",
+    "reinforcement_learning"
+  ],
+  "published_at": "2026-12-07T05:58:26Z",
+  "relevance_score": 0.98,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该工作提出基于多模态大模型和多任务学习（含对比学习与强化学习辅助任务）的 item-to-item 推荐嵌入模型，并在短视频平台验证其召回效果。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Learning Semantic and Co-engagement Aware Embedding for Item-to-Item Recommendation",
+  "url": "https://arxiv.org/abs/2612.10396v1"
+}

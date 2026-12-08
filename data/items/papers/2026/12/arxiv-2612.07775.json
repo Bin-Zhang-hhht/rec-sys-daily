@@ -1,0 +1,149 @@
+{
+  "abstract": "Generative recommendation (GR) represents each item as a sequence of discrete tokens and autoregressively generates the target item token by token. However, because standard autoregressive decoding is strictly forward-only, once an incorrect token is selected, the generation is irreversibly trapped in an erroneous branch, rendering the target item permanently unreachable. Notably, our empirical analysis reveals that over 80\\% of samples already go astray at the first token. While equipping decoding with a backtracking mechanism to step back from erroneous tokens is an intuitive remedy, realizing it in GR faces two primary challenges: backtracking probabilities are non-trivial to estimate, and explicit trial-and-error simulation incurs prohibitive latency while being incompatible with existing decoding strategies. To overcome these challenges, we propose \\textbf{BAD} (\\underline{\\textbf{B}}acktracking \\underline{\\textbf{A}}utoregressive \\underline{\\textbf{D}}ecoding), a plug-and-play and inference-efficient decoding framework. First, BAD freezes the pretrained backbone and attaches a lightweight backtracking head with $p$-aware reweighting to accurately estimate backtracking probabilities for high-forward-probability erroneous tokens. Second, BAD introduces implicit backtracking by modeling the step-wise backtracking process as a Markov chain and deriving a backtracking-aware forward probability from its closed-form stationary distribution, thereby avoiding sequential simulation while remaining fully compatible with standard decoding strategies such as beam search. Extensive offline evaluations across four datasets and three GR backbones demonstrate that BAD outperforms state-of-the-art baselines by an average of 4.44\\% with marginal overhead, and online A/B tests on a large-scale industrial platform confirm significant gains in key business metrics. Generative recommendation (GR) represents each item as a sequence of discrete tokens and autoregressively generates the target item token by token. However, because standard autoregressive decoding is strictly forward-only, once an incorrect token is selected, the generation is irreversibly trapped in an erroneous branch, rendering the target item permanently unreachable. Notably, our empirical analysis reveals that over 80\\% of samples already go astray at the first token. While equipping decoding with a backtracking mechanism to step back from erroneous tokens is an intuitive remedy, realizing it in GR faces two primary challenges: backtracking probabilities are non-trivial to estimate, and explicit trial-and-error simulation incurs prohibitive latency while being incompatible with existing decoding strategies. To overcome these challenges, we propose \\textbf{BAD} (\\underline{\\textbf{B}}acktracking \\underline{\\textbf{A}}utoregressive \\underline{\\textbf{D}}ecoding), a plug-and-play and inference-efficient decoding framework. First, BAD freezes the pretrained backbone and attaches a lightweight backtracking head with $p$-aware reweighting to accurately estimate backtracking probabilities for high-forward-probability erroneous tokens. Second, BAD introduces implicit backtracking by modeling the step-wise backtracking process as a Markov chain and deriving a backtracking-aware forward probability from its closed-form stationary distribution, thereby avoiding sequential simulation while remaining fully compatible with standard decoding strategies such as beam search. Extensive offline evaluations across four datasets and three GR backbones demonstrate that BAD outperforms state-of-the-art baselines by an average of 4.44\\% with marginal overhead, and online A/B tests on a large-scale industrial platform confirm significant gains in key business metrics.",
+  "arxiv_id": "2612.07775",
+  "authors": [
+    "Zhe Li",
+    "Weiqin Yang",
+    "Bohao Wang",
+    "Haibo Xing",
+    "Tongya Zheng",
+    "Zulong Chen",
+    "Can Wang",
+    "Jiawei Chen"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对广告推荐等延迟敏感场景，BAD 的额外开销仅为轻量回溯头计算，适合在线部署；论文在大型工业广告平台的五天 A/B 测试中显著提升 REV、CTR 和 GMV。",
+      "BAD 即插即用：冻结已有 GR 主干，仅替换/修正推理时的 token 打分，兼容约束 beam search，可降低已有生成式推荐系统增量升级的改造成本。",
+      "BAD 与 BEAR、APAO 等训练式解码增强方法正交，可在不改变主干训练流程的情况下叠加使用，为业务方提供组合优化空间。",
+      "通过纠正高前向概率的早期错误 token，BAD 提高前缀匹配率和召回，对生成式推荐的检索质量有直接业务价值，尤其适合已采用 SID/自回归生成的推荐系统。",
+      "线上指标提升幅度为百分之一点几，但在大规模平台和广告收入口径下具有实际价值；落地时仍需结合 A/B 显著性、推理成本和主干冻结策略综合评估。"
+    ],
+    "business_transferability": 0.84,
+    "contributions_zh": [
+      "识别并实证分析生成式推荐中标准自回归解码的不可逆早期错误问题：前缀条件严格前向，错误 token 无法回溯，超过 80% 样本在首个 token 已出错。",
+      "提出 BAD 框架：冻结预训练生成式推荐主干，附加轻量回溯头，共享解码器最后一层隐状态，并用 p-aware reweighting 的 token 级二元交叉熵学习回溯概率，重点识别高前向概率的错误 token。",
+      "提出隐式回溯：将每步 trial-and-error 过程建模为马尔可夫链，利用闭式平稳分布得到 backtracking-aware forward probability，避免显式序贯模拟，并与 beam search 等标准解码策略兼容。",
+      "在四个公开数据集和三个 GR 主干上，BAD 相对最佳基线平均提升 4.44%，额外开销很小；在大型工业广告平台线上 A/B 测试中提升 REV、CTR 和 GMV。"
+    ],
+    "evidence_quality": 0.88,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3.1 Backtracking Mechanism"
+      },
+      {
+        "page": 4,
+        "section": "3.2 Learning Backtracking Probabilities"
+      },
+      {
+        "page": 5,
+        "section": "3.3 Implicit Backtracking for Inference"
+      },
+      {
+        "page": 6,
+        "section": "4.1 Experimental Setup"
+      },
+      {
+        "page": 7,
+        "section": "4.2 Experimental Results"
+      },
+      {
+        "page": 8,
+        "section": "4.2 Experimental Results (Industrial Experiments)"
+      },
+      {
+        "page": 10,
+        "section": "6 Conclusion"
+      },
+      {
+        "page": 11,
+        "section": "Appendix A Derivation of the Stationary Distribution"
+      },
+      {
+        "page": 11,
+        "section": "Appendix B Design Rationality of Backtracking Head"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "Bert4Rec",
+        "HSTU",
+        "TIGER",
+        "LETTER",
+        "CRAB",
+        "D3",
+        "D2LR",
+        "IGD",
+        "PROMISE",
+        "BEAR",
+        "APAO"
+      ],
+      "datasets": [
+        "MovieLens-1M",
+        "Amazon-Food",
+        "Amazon-Toys",
+        "Amazon-Beauty",
+        "Industrial"
+      ],
+      "findings_zh": [
+        "在 MovieLens-1M、Amazon-Food、Amazon-Toys、Amazon-Beauty 上，将 BAD 集成到 TIGER、LETTER、CRAB 后，在全部数据集和指标上优于基础主干及六个解码增强基线，相对最佳基线平均提升 4.44%。",
+        "BAD 显著改善早期前缀准确率：前两个生成 token 与真实 SID 前缀匹配率在 ML-1M 从 16.44% 升至 18.06%，Food 从 11.24% 升至 11.80%，Toys 从 11.18% 升至 11.75%，Beauty 从 9.54% 升至 10.00%。",
+        "BAD 与训练式解码增强方法互补：在 TIGER 上叠加 BEAR 或 APAO 后，四个数据集上的 Hit@10 和 NDCG@10 均进一步提升。",
+        "消融表明回溯概率需要学习：用 q=1-p 的启发式替代在多数指标低于 TIGER；去掉 p-aware（lambda=0）仍多数优于 TIGER，但低于完整 BAD；联合训练生成模型与回溯头在多数指标低于 TIGER，说明在训练良好且冻结的主干上训练回溯头很重要。",
+        "效率上，BAD 只需在每步计算轻量回溯头，额外推理延迟很小；显式回溯在 ML-1M 和 Beauty 上分别约为 TIGER 的 12.1 倍和 10.4 倍延迟，而 BAD 避免序贯模拟且无需额外预计算。",
+        "工业离线实验中，TIGER+BAD 将 Recall@100 从 41.32% 提升到 41.88%，Recall@200 从 44.76% 提升到 45.29%。",
+        "工业在线 A/B 测试中，BAD 使广告收入 REV 提升 1.26%、CTR 提升 1.03%、GMV 提升 0.42%，三项均在双侧检验下 p<0.05 显著。"
+      ],
+      "metrics": [
+        "Hit@5",
+        "Hit@10",
+        "NDCG@5",
+        "NDCG@10",
+        "Recall@100",
+        "Recall@200"
+      ]
+    },
+    "limitations_zh": [
+      "当前方法主要实现每步的单步回溯，作者在结论中将多步回溯、重新考虑更早 token 决策列为未来工作。",
+      "方法依赖一个训练良好且冻结的生成式推荐主干；联合训练回溯头在多数指标上低于 TIGER，说明前向概率不稳定会削弱 p-aware 权重和回溯头学习。",
+      "p-aware reweighting 的 beta 和 lambda 需要在验证集上调优；论文的敏感性分析显示性能对二者存在峰值，并非任意取值都最优。",
+      "公开实验覆盖四个数据集和三个 GR 主干，但工业离线结果仅报告了 TIGER+BAD 的 Recall，跨更多工业场景和主干的泛化仍需进一步验证。",
+      "回溯头将当前前缀下有效但非目标的 token 作为负例进行二分类学习，其效果与前缀树/SID 结构相关；论文未系统评估 SID 质量或前缀树结构变化对 BAD 的影响。"
+    ],
+    "method_zh": "BAD 包含两个核心设计。第一，学习回溯概率：冻结已训练的生成式推荐主干，在解码器最后一层隐状态上接一个两层 MLP 回溯头，输出词表上每个 token 的回溯概率 q；训练时目标 token 作为正例、当前前缀下有效但非目标的 token 作为负例，并用 p-aware reweighting 按前向概率的 beta 次幂分配负例权重，再与均匀分布按 lambda 混合，优化加权 token 级二元交叉熵。第二，隐式回溯：将父状态 f 与子状态 v 之间的选择/回退过程建模为马尔可夫链，转移为 P(f→v)=p_v、P(v→f)=q_v、P(v→v)=1-q_v；其平稳分布有闭式解 π_f=1/Z、π_v=(p_v/q_v)/Z，其中 Z=1+Σ p_w/q_w。推理时直接用 π 作为 backtracking-aware forward probability 替代原前向概率进行 token 打分，从而无需显式重复采样-拒绝模拟，保持与约束 beam search 等标准解码策略兼容，是即插即用模块。",
+    "problem_zh": "生成式推荐将物品表示为离散 token 序列并自回归逐 token 生成；标准解码严格前向，一旦早期选错 token，生成会进入不可逆错误分支，目标物品无法再被检索。论文实证显示，在 Amazon 数据上 TIGER 等模型超过 80% 的样本在第一个 token 就已偏离目标，早期不可逆错误是推荐失败的主要原因。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.9420000000000001,
+  "id": "arxiv-2612.07775",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-08T07:11:22.007339Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-04T16:40:27Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "BAD为生成式推荐提出可插拔的回溯自回归解码框架，以纠正错误词元并提升推荐效果。",
+  "targets": [],
+  "tasks": [],
+  "title": "BAD: Backtracking Autoregressive Decoding in Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.07775v1"
+}

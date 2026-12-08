@@ -1,0 +1,114 @@
+{
+  "abstract": "Knowledge graphs (KGs) enrich recommender systems with explicit item semantics, but their effectiveness depends on the coverage and distribution of item-side relational evidence. In real-world KGs, some items have rich semantic neighborhoods, whereas others receive few or no informative relations. Existing knowledge-aware recommenders improve the encoding of observed graph structures, but remain constrained by the relations available in the original KG. Content-based Semantic IDs (SIDs) provide catalog-wide discrete representations, yet content-only quantization is not guaranteed to preserve KG-induced item relations. BASIS is a KG-guided hierarchical SID framework that treats the observed KG as a relational teacher and transfers the learned semantics to graph-based recommendation through a frozen--adaptive dual interface. BASIS first learns residual semantic codes from item content, while shared-entity consistency and graph-level alignment organize the discrete space according to KG evidence. It then converts selected hard codes into typed item-to-code edges and initializes the corresponding code entities with pretrained codebook vectors, which remain frozen as stable semantic anchors. In parallel, a differentiable SoftSID pathway adapts a separate codebook copy to recommendation supervision and injects the resulting semantic representation as a residual item feature. Experiments on MIND-F, Alibaba-iFashion-small, and KGRec-Sound with multiple knowledge-aware recommendation backbones show that BASIS consistently improves all three native backbones. The gains are most pronounced on MIND-F, where item-side KG coverage is sparse, and remain significant on Alibaba and KGRec-Sound under denser KG regimes. Knowledge graphs (KGs) enrich recommender systems with explicit item semantics, but their effectiveness depends on the coverage and distribution of item-side relational evidence. In real-world KGs, some items have rich semantic neighborhoods, whereas others receive few or no informative relations. Existing knowledge-aware recommenders improve the encoding of observed graph structures, but remain constrained by the relations available in the original KG. Content-based Semantic IDs (SIDs) provide catalog-wide discrete representations, yet content-only quantization is not guaranteed to preserve KG-induced item relations. BASIS is a KG-guided hierarchical SID framework that treats the observed KG as a relational teacher and transfers the learned semantics to graph-based recommendation through a frozen--adaptive dual interface. BASIS first learns residual semantic codes from item content, while shared-entity consistency and graph-level alignment organize the discrete space according to KG evidence. It then converts selected hard codes into typed item-to-code edges and initializes the corresponding code entities with pretrained codebook vectors, which remain frozen as stable semantic anchors. In parallel, a differentiable SoftSID pathway adapts a separate codebook copy to recommendation supervision and injects the resulting semantic representation as a residual item feature. Experiments on MIND-F, Alibaba-iFashion-small, and KGRec-Sound with multiple knowledge-aware recommendation backbones show that BASIS consistently improves all three native backbones. The gains are most pronounced on MIND-F, where item-side KG coverage is sparse, and remain significant on Alibaba and KGRec-Sound under denser KG regimes.",
+  "arxiv_id": "2612.01761",
+  "authors": [
+    "Yang Cao",
+    "Wei Zhang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对物品侧KG覆盖稀疏或长尾严重的推荐平台，可用内容SID为每个物品提供统一语义连接，缓解缺少原生KG边的物品难以传播消息的问题。",
+      "冻结语义锚点加独立SoftSID适配的双接口适合插件式接入现有KG感知推荐骨干：硬SID图提供稳定结构证据，SoftSID仅做受限排序适配，降低语义漂移风险。",
+      "成本相对可控：每个物品增加|S|条码边；SoftSID全目录刷新成本为O(NdΣK)距离计算，冻结锚点不增加可训练参数，适合已有内容向量的业务场景。",
+      "增益随KG覆盖度变化：稀疏场景收益最大，KG较密时增益较小；且并非所有数据集全面最优，落地前应按KG覆盖度、内容质量、基线强度和γ/ηc超参做A/B验证。",
+      "语义锚定的价值高于单纯增加SID连接，业务上应优先保证码本初始化的语义质量，再考虑扩大SID图连接或开放更多适配范围。"
+    ],
+    "business_transferability": 0.74,
+    "contributions_zh": [
+      "将KG引导的SID学习表述为关系蒸馏：用共享实体路径一致性和图级对齐目标组织内容残差码空间，使KG相关物品获得几何兼容的离散码。",
+      "提出冻结-自适应双SID接口：硬SID码转为类型化物品到码实体边，码实体用预训练码本向量初始化并冻结为语义锚点；SoftSID在独立自适应码本副本上做可微软分配并注入残差特征。",
+      "在MIND-F、Alibaba-iFashion-small、KGRec-Sound三个数据集和KGCL、KGIN、KGRec三个KG感知骨干上系统评估，覆盖稀疏与较密KG场景。",
+      "通过路径/层级/长尾/超参分析说明：语义锚定比单纯增加SID连接更关键，受限SoftSID适配可在冻结语义参考之上提供互补增益。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "4 Method"
+      },
+      {
+        "page": 5,
+        "section": "5 Experiments"
+      },
+      {
+        "page": 7,
+        "section": "6 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "NGCF",
+        "LightGCN",
+        "GDCF",
+        "RippleNet",
+        "KGAT",
+        "LKGR",
+        "KMDCL",
+        "MKGCL",
+        "SPARK",
+        "SGL",
+        "SimGCL",
+        "AdaMCL",
+        "KGCL",
+        "KGIN",
+        "KGRec"
+      ],
+      "datasets": [
+        "MIND-F",
+        "Alibaba-iFashion-small",
+        "KGRec-Sound"
+      ],
+      "findings_zh": [
+        "BASIS在三个原生KG骨干上均带来提升；MIND-F因物品侧KG覆盖稀疏，提升最大：KGCL的R@20从.0282升至.0729（+158.5%），KGIN从.0279升至.0713（+155.6%），KGRec从.0304升至.0741（+143.8%）。",
+        "KG覆盖较密时增益更温和但仍一致：Alibaba上BASIS-KGCL的R@20从.0897升至.0930（+3.7%）；KGRec-Sound上KGCL从.0716升至.0831（+16.1%），KGIN从.0826升至.0902（+9.2%）。",
+        "消融显示：去掉整个SID接口回到原生KG；去掉语义锚点与SoftSID会显著退化；去掉硬SID图的降幅大于只去掉SoftSID；仅有SID图边而无预训练语义锚点几乎不优于原生KG，说明语义锚定而非单纯结构连接是关键。",
+        "SID层级选择上，仅保留Level 2优于Level 0、Level 1及多层级组合；混合更粗粒度会稀释信号。",
+        "长尾分析中，MIND-F上渐进式语义增强带来尾部和中频提升，L2 Anchor对尾部提升最大，头部较稳定；Alibaba因原生覆盖较密，模式较不明显但仍维持或改善各桶表现。",
+        "超参分析显示残差权重γ和码本学习率比例ηc均呈单峰响应：过小注入不足或适配过慢，过大则压过协同表示或覆盖预训练语义参考。"
+      ],
+      "metrics": [
+        "Recall@20",
+        "NDCG@20"
+      ]
+    },
+    "limitations_zh": [
+      "评估仅覆盖三个数据集和三个KG感知骨干；组件消融主要以KGCL为代表，正文虽提到双侧配对t检验但未给出具体p值。",
+      "KGRec-Sound仅有一种KG关系类型，限制KG引导SID学习可利用的关系多样性；该数据集上AdaMCL仍是整体最佳，BASIS并非全面最优。",
+      "长尾分析仅报告MIND-F和Alibaba，且部分桶指标为0；动态KG和预训练SID码本的跨域迁移被作者列为未来工作而非已验证结果。",
+      "方法依赖每个物品的内容向量和观测KG；论文未评估内容缺失、KG噪声或分布偏移下的鲁棒性。"
+    ],
+    "method_zh": "BASIS分三阶段。阶段1训练KG引导的RQ-VAE：编码物品内容，逐层残差量化得到SID，联合内容重建损失、量化损失、路径一致性损失和图级多正例对比损失，使共享KG实体或KG邻域的物品获得兼容码。阶段2硬SID路径：将所选第2层硬码转成带类型和层级偏移的物品到码实体边，形成每个物品固定出度的SID图；码实体以预训练码本向量初始化并冻结，作为稳定语义锚点参与关系感知传播。阶段3 SoftSID路径：在独立自适应码本副本上做温度控制的软残差量化，按层级权重聚合后投影为语义残差，与KG传播后的物品表示相加，作为协同传播初始化；主配置仅微调自适应码本，编码器、解码器和冻结锚点保持不变。推荐训练沿用骨干的BPR、对比学习与KG翻译损失，交替更新推荐/SoftSID码侧参数和KG参数。",
+    "problem_zh": "知识图谱推荐依赖物品与实体的显式连接，但真实KG中物品侧度分布高度不均，部分物品关系丰富、部分物品几乎没有关系证据；仅基于内容的Semantic IDs虽能覆盖全目录，却只做内容量化，未必保留KG诱导的关系语义。论文要解决的是：能否用观测KG监督一个全目录层次SID空间，使其保留关系语义、通过图结构迁移，并仍能适配推荐排序目标。",
+    "technical_depth": 0.86
+  },
+  "doi": null,
+  "final_score": 0.8835,
+  "id": "arxiv-2612.01761",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-08T07:11:22.007339Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-01T13:09:56Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出BASIS，利用知识图谱引导分层语义ID并迁移到图推荐，以缓解物品侧KG覆盖稀疏问题。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "BASIS: Bridging Hard and Soft Semantic IDs for Graph-based Recommendation",
+  "url": "https://arxiv.org/abs/2612.01761v1"
+}

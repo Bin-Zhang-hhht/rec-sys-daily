@@ -1,0 +1,119 @@
+{
+  "abstract": "Generative recommendation increasingly represents items with hierarchical Semantic IDs (SIDs) and formulates next-item prediction as autoregressive token generation. While pretrained large language models (LLMs) have shown strong potential for SID-based recommendation, how they exploit the internal structure of SIDs remains insufficiently understood. In this work, we conduct a fine-grained analysis of hierarchical SIDs in LLM-based generative recommendation. We find that the advantage of pretrained LLMs is highly concentrated at early SID levels, which are both sufficient and necessary for recovering item semantics and are more critical for preserving behavior-relevant information. This observation motivates us to explicitly optimize early SID decisions through preference learning. However, we show that standard Direct Preference Optimization (DPO) is mismatched with autoregressive SID generation: suffix tokens introduce both margin-scale and gradient-direction interference, such that improvement of the critical decision cannot be guaranteed. To address this issue, we propose Critical-Branch Direct Preference Optimization (CB-DPO), which applies preference supervision directly at the first-divergence position of each preference pair, providing a cleaner optimization signal and guaranteeing an increase in the critical margin. Experiments on KuaiRec and KuaiRand-1K demonstrate the effectiveness of CB-DPO across both LLM-based and LLM-free generative recommendation models. Generative recommendation increasingly represents items with hierarchical Semantic IDs (SIDs) and formulates next-item prediction as autoregressive token generation. While pretrained large language models (LLMs) have shown strong potential for SID-based recommendation, how they exploit the internal structure of SIDs remains insufficiently understood. In this work, we conduct a fine-grained analysis of hierarchical SIDs in LLM-based generative recommendation. We find that the advantage of pretrained LLMs is highly concentrated at early SID levels, which are both sufficient and necessary for recovering item semantics and are more critical for preserving behavior-relevant information. This observation motivates us to explicitly optimize early SID decisions through preference learning. However, we show that standard Direct Preference Optimization (DPO) is mismatched with autoregressive SID generation: suffix tokens introduce both margin-scale and gradient-direction interference, such that improvement of the critical decision cannot be guaranteed. To address this issue, we propose Critical-Branch Direct Preference Optimization (CB-DPO), which applies preference supervision directly at the first-divergence position of each preference pair, providing a cleaner optimization signal and guaranteeing an increase in the critical margin. Experiments on KuaiRec and KuaiRand-1K demonstrate the effectiveness of CB-DPO across both LLM-based and LLM-free generative recommendation models.",
+  "arxiv_id": "2612.01649",
+  "authors": [
+    "Ruifeng Ren",
+    "Shaojie Zhu",
+    "Yudong Li",
+    "Jingsen Zhang",
+    "Yong Liu",
+    "Chengxiang Zhuo",
+    "Zang Li"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对采用分层 SID 的生成式推荐，后训练对齐应优先优化早期 SID 的首个分歧决策，而不是平均优化所有 token 位置；这能把有限偏好数据集中在影响最大的分支上。",
+      "偏好数据构造可优先保留首层或第二层就分歧的正负样本，并按分歧层级分层采样，以稳定训练并避免某一层级主导。",
+      "CB-DPO 对 LLM-free TIGER 也有效，说明该策略可迁移到已有自回归 SID 推荐模型，作为 DPO 的替代或增强后训练步骤。",
+      "NTP 正则可缓解偏好优化中的负向压缩和熵坍缩，适合作为训练稳定性组件。",
+      "在显式反馈更丰富的数据上（如 KuaiRand-1K），CB-DPO 的相对收益更大；业务侧可优先在反馈信号较干净的场景落地。"
+    ],
+    "business_transferability": 0.65,
+    "contributions_zh": [
+      "对 LLM 生成式推荐中的分层 SID 进行细粒度分析，发现预训练 LLM 的优势集中在早期 SID 层级，这些层级对恢复物品语义和保留行为相关信息更关键。",
+      "识别标准 DPO 与自回归 SID 生成之间的错配，并从理论上说明后缀 token 会引入 margin 尺度和梯度方向两类干扰，使首个分歧位置的关键 margin 无法保证提升。",
+      "提出 Critical-Branch DPO（CB-DPO），直接在偏好对的首个分歧位置施加偏好监督，保证关键 margin 提升；在 KuaiRec 和 KuaiRand-1K 上对 LLM-based 与 LLM-free 生成式推荐模型均验证有效。"
+    ],
+    "evidence_quality": 0.72,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2.1 LLM Advantages Concentrate at Early SID Levels"
+      },
+      {
+        "page": 3,
+        "section": "2.2 Early SIDs Carry More Semantic and Behavioral Information"
+      },
+      {
+        "page": 4,
+        "section": "3.1 Mismatch between Standard DPO and Autoregressive SID Generation"
+      },
+      {
+        "page": 5,
+        "section": "3.2 Critical-Branch Direct Preference Optimization"
+      },
+      {
+        "page": 6,
+        "section": "4 Experiments"
+      },
+      {
+        "page": 9,
+        "section": "Appendix B Proof of Theorem"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "TIGER (LLM-free)",
+        "Qwen3-1.7B-Base (LLM-based)",
+        "Base (Seq2Item)",
+        "DPO",
+        "w/o Semantic Warmup"
+      ],
+      "datasets": [
+        "KuaiRec",
+        "KuaiRand-1K"
+      ],
+      "findings_zh": [
+        "在 KuaiRec 与 KuaiRand-1K 上，CB-DPO 在多数指标上优于对应 Base；KuaiRand-1K 提升更明显：Qwen3 Hit@5 +14.27%、Hit@10 +16.02%，TIGER Hit@5 +12.59%、Hit@10 +22.87%。",
+        "KuaiRec 上 Qwen3 的 Hit@5、NDCG@5、NDCG@10 分别提升 0.76%、1.38%、0.67%，TIGER 四项指标均有一致提升。",
+        "DPO 提升不稳定甚至退化：KuaiRand-1K 上 Qwen3 Hit@5 从 0.0988 降至 0.0847，而 CB-DPO 提升至 0.1129。",
+        "Teacher-forcing 层级分析显示 CB-DPO 主要提升早期 SID 层级：KuaiRand-1K 上 Qwen3 Level 0/1 的 Hit@5 相对提升 1.15%/4.59%，后续层级收益迅速减小；TIGER 也呈类似趋势。",
+        "NTP 正则使 chosen-token score 稳定、偏好 margin 平稳增长，并显著缓解前两层 SID 的 token 熵坍缩。"
+      ],
+      "metrics": [
+        "Hit@5",
+        "Hit@10",
+        "NDCG@5",
+        "NDCG@10",
+        "teacher-forced level-wise Hit@5/10/20"
+      ]
+    },
+    "limitations_zh": [
+      "原文未设置独立的局限性章节；实验仅在 KuaiRec 与 KuaiRand-1K 两个公开数据集上进行，未报告在线 A/B 或工业部署结果。",
+      "方法将偏好监督集中在首个分歧位置，且实践中主要使用 t=0 或 1 的偏好对；后续 SID 层级的收益依赖前缀正确预测，论文未系统评估更晚分歧位置或不同码本规模下的鲁棒性。"
+    ],
+    "method_zh": "CB-DPO 将偏好监督施加在每对 chosen/rejected SID 序列的首个分歧位置 t，损失为 -log σ(β m_t) 加 NTP 正则 -λ log πθ(s+|x)；训练时优先构造 t=0 或 1 的偏好对，并按首个分歧层级分层采样；NTP 正则用于缓解 negative squeezing 和熵坍缩。",
+    "problem_zh": "LLM 基于分层 Semantic ID 的生成式推荐中，预训练 LLM 对 SID 各层级的利用并不清楚；标准 DPO 与自回归 SID 生成不匹配，后缀 token 会造成 margin 尺度和梯度方向干扰，无法保证优化关键的首个分歧决策。",
+    "technical_depth": 0.78
+  },
+  "doi": null,
+  "final_score": 0.8420000000000001,
+  "id": "arxiv-2612.01649",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-08T07:11:22.007339Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-01T12:07:52Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文分析LLM生成式推荐中的分层语义ID，并提出CB-DPO在关键分支位置进行偏好优化。",
+  "targets": [],
+  "tasks": [],
+  "title": "Aligning Where It Matters: Critical-Branch Preference Optimization for LLM-based Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.01649v1"
+}

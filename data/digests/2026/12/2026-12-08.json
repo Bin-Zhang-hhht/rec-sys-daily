@@ -1,0 +1,56 @@
+{
+  "blogs": [],
+  "date": "2026-12-08",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.07775",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：BAD为生成式推荐提出可插拔的回溯自回归解码框架，以纠正错误词元并提升推荐效果。"
+    },
+    {
+      "item_id": "arxiv-2612.08653",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：BPBC在LLM增强的序列推荐中仅校准不确定候选的排序边界，以保持基础推荐器性能。"
+    },
+    {
+      "item_id": "arxiv-2612.09496",
+      "rank": 3,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：ADEPT提出面向图推荐的自适应双路径演化与逐用户校准框架，以提升图基推荐效果。"
+    },
+    {
+      "item_id": "arxiv-2612.01761",
+      "rank": 4,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出BASIS，利用知识图谱引导分层语义ID并迁移到图推荐，以缓解物品侧KG覆盖稀疏问题。"
+    },
+    {
+      "item_id": "arxiv-2611.40349",
+      "rank": 5,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文针对语义ID生成式推荐提出SimPos，用交互级与残差级注意力偏置替代传统位置编码并在多个推荐数据集上验证Recall@5提升。"
+    },
+    {
+      "item_id": "arxiv-2612.01649",
+      "rank": 6,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文分析LLM生成式推荐中的分层语义ID，并提出CB-DPO在关键分支位置进行偏好优化。"
+    },
+    {
+      "item_id": "arxiv-2612.09812",
+      "rank": 7,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该工作通过诊断控制实验检验 LLM 增强的序列推荐中跨域偏好迁移增益是否真实存在。"
+    },
+    {
+      "item_id": "arxiv-2612.10421",
+      "rank": 8,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该工作构建基准套件，用于评估推荐系统在线学习模型跟踪非平稳用户偏好并保持推荐稳定的能力。"
+    },
+    {
+      "item_id": "arxiv-2612.10396",
+      "rank": 9,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该工作提出基于多模态大模型和多任务学习（含对比学习与强化学习辅助任务）的 item-to-item 推荐嵌入模型，并在短视频平台验证其召回效果。"
+    },
+    {
+      "item_id": "arxiv-2612.03849",
+      "rank": 10,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：RESELL 利用教师 LLM 推理、学生 LLM 强化学习训练和轻量序列推荐器对齐来提升序列推荐的意外性与准确性。"
+    }
+  ]
+}

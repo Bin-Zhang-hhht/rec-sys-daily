@@ -1,0 +1,163 @@
+{
+  "abstract": "Large language model (LLM) embeddings provide semantic information for items with sparse interaction histories, but improvements from LLM-enhanced cross-domain recommenders do not by themselves establish that transferable preferences have been learned. We examine the additional value of source-domain behavior when the LLM item embeddings are fixed. Our diagnostic framework covers item adapters, shared user embeddings, and mixed behavior sequences, using identity permutation, semantic permutation, inference-time source removal, auxiliary-only source training, and regularization replacement controls. For three Amazon domain pairs, LLM-enhanced models yield 7.85-10.40 percentage points over SASRec, delivering long-tail gains, whereas the additional gains of cross-domain models vary across tasks and comparison baselines. With multiple-comparison correction, no detectable effects emerge from user matching or source-domain semantic correspondence. Most of the point-estimate gain of cross-domain models over the LLM-enhanced baseline is reproduced by single-domain counterparts, but the CIs neither establish equivalence nor exclude meaningful transfer gains. Comparing cross-domain models with architecture-matched controls on Recall@10, the largest upper endpoint of the 95% CIs (2.86 percentage points) lies below the smallest lower endpoint of LLM-SA's gain over SASRec. Implementation choices produce changes comparable to the cross-domain increments. These findings motivate stronger baselines and diagnostic controls before attributing gains to cross-domain preference transfer. Large language model (LLM) embeddings provide semantic information for items with sparse interaction histories, but improvements from LLM-enhanced cross-domain recommenders do not by themselves establish that transferable preferences have been learned. We examine the additional value of source-domain behavior when the LLM item embeddings are fixed. Our diagnostic framework covers item adapters, shared user embeddings, and mixed behavior sequences, using identity permutation, semantic permutation, inference-time source removal, auxiliary-only source training, and regularization replacement controls. For three Amazon domain pairs, LLM-enhanced models yield 7.85-10.40 percentage points over SASRec, delivering long-tail gains, whereas the additional gains of cross-domain models vary across tasks and comparison baselines. With multiple-comparison correction, no detectable effects emerge from user matching or source-domain semantic correspondence. Most of the point-estimate gain of cross-domain models over the LLM-enhanced baseline is reproduced by single-domain counterparts, but the CIs neither establish equivalence nor exclude meaningful transfer gains. Comparing cross-domain models with architecture-matched controls on Recall@10, the largest upper endpoint of the 95% CIs (2.86 percentage points) lies below the smallest lower endpoint of LLM-SA's gain over SASRec. Implementation choices produce changes comparable to the cross-domain increments. These findings motivate stronger baselines and diagnostic controls before attributing gains to cross-domain preference transfer.",
+  "arxiv_id": "2612.09812",
+  "authors": [
+    "Ruiying Liu",
+    "Dandan Chen",
+    "Jingyuan Liu"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "在生产环境中评估LLM/跨域推荐上线收益时，应以架构匹配的单域LLM增强基线（如target-only变体、λ_src=0变体）为对照，而不是只与SASRec类传统基线比较，否则容易把架构容量或正则化带来的提升误判为跨域数据价值。",
+      "引入另一域数据的ROI评估需要成本视角：本文证据表明源域带来的增益上界约2.86个百分点且未能达到material水平，是否值得引入跨域数据仍取决于工程与合规成本。",
+      "模型选型与复现实验必须固定训练预算（步数vs epoch）、注意力掩码、batch size、嵌入是否冻结等实现细节，这些选择可造成最高约4.19个百分点的指标波动，足以改变模型排序结论。",
+      "评估流程应默认使用配对用户聚类bootstrap置信区间、多重比较校正和预先声明的重要性阈值（如0.05/0.10），并配以随机负样本与流行度匹配负样本两套候选集，以避免候选集构造带来的评估偏差。",
+      "对于依赖用户跨域身份打通的产品，建议先做身份置换/A-B对照验证，因为本文未检测到正确用户匹配带来的稳定收益，盲目投入跨域ID对齐可能无法回收成本。",
+      "长尾场景中LLM语义嵌入是更可靠的投入方向：LLM增强基线在所有设置下相对SASRec的增益均达到material水平，且在长尾Group 1同样成立。"
+    ],
+    "business_transferability": 0.55,
+    "contributions_zh": [
+      "提出一套面向长尾跨域序列推荐的评估协议：每个样本的输入历史只包含严格早于目标交互的记录；冻结LLM物品语义嵌入；在物品适配器、共享用户嵌入、跨域混合序列三条表征通道上构造匹配基线（尤其是target-only变体）与五类诊断控制（身份置换、语义置换、推理时移除源域输入、仅辅助训练源域、正则化替代）。",
+      "用匹配基线与定向控制检验跨域增益来源：三个数据集上，LLM增强基线相对SASRec在Recall@10上提升7.85–10.40个百分点，是提升的主要驱动；而跨域模型相对LLM-SA的大部分点估计增益可由同架构的单域变体（仅目标域训练、λ_src=0、Target-WD等）复现；经多重比较校正后，未检测到正确用户匹配或源域语义对应带来的效应。跨域模型与架构匹配对照的95%置信区间上界最大为2.86个百分点，低于LLM-SA相对SASRec增益的最小下界。",
+      "发现基线实现细节造成的性能变化与跨域通道带来的增量在量级上相当，甚至超过部分跨域方法与LLM增强基线的差距（例如把训练预算从步数改为100个epoch会使同一模型LLM4CDSR-TargetOnly的Recall@10下降4.19个百分点）；据此呼吁在把增益归因于跨域偏好迁移之前，先使用更强的基线与诊断控制。"
+    ],
+    "evidence_quality": 0.78,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 4,
+        "section": "3.1 Diagnostic Questions and Controls (Table 1)"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Implementation of the Item-Side Cross-Domain Channel"
+      },
+      {
+        "page": 6,
+        "section": "3.5 Joint Implementation of the Item-Side and User-Side Channels"
+      },
+      {
+        "page": 6,
+        "section": "3.6 Data and Evaluation Protocol"
+      },
+      {
+        "page": 8,
+        "section": "3.7 Baselines"
+      },
+      {
+        "page": 9,
+        "section": "4.1 How Large Are the Random-Split Increments? (Tables 3–6)"
+      },
+      {
+        "page": 11,
+        "section": "4.2 Which Cross-Domain Dependencies Are Detectable? (Tables 7–18)"
+      },
+      {
+        "page": 15,
+        "section": "4.3 Robustness Checks (Tables 19–20, 25–28)"
+      },
+      {
+        "page": 16,
+        "section": "4.4 Implementation Sensitivity (Table 21)"
+      },
+      {
+        "page": 17,
+        "section": "4.5 Hyperparameter Sensitivity"
+      },
+      {
+        "page": 17,
+        "section": "4.6 Available Histories and User Subgroups (Tables 22–24)"
+      },
+      {
+        "page": 18,
+        "section": "5 Discussion"
+      },
+      {
+        "page": 18,
+        "section": "6 Conclusion"
+      },
+      {
+        "page": 21,
+        "section": "Appendix B Paired Bootstrap Procedure"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "LLM-SA（基于LLMEmb的LLM增强单域基线）",
+        "LLM-ESR",
+        "LLM4CDSR",
+        "LLM-S4C（联合物品-用户模型）及其变体：ShufUser、TargetOnly、Target-WD",
+        "LLM-SA-Adapter（λ_src=0）、LLM-SA-ShufItem、LLM-SA-UserOnly、LLM-SA-TargetOnly、LLM-SA-RandUser",
+        "LLM4CDSR-TargetOnly、LLM4CDSR-ShufUser、LLM4CDSR-ShufItem、LLM4CDSR-NoSrc-at-Test、LLM4CDSR-AuxOnly、LLM4CDSR-w/o Profile",
+        "训练无关基线：Random、Pop、InvPop"
+      ],
+      "datasets": [
+        "Amazon Review Data (2018) 构造的三个域对（记为Dataset 1–3）：Movies and TV → CDs and Vinyl",
+        "Video Games → CDs and Vinyl",
+        "Video Games → Electronics"
+      ],
+      "findings_zh": [
+        "在三个域对上，LLM-SA相对SASRec的Recall@10提升7.85–10.40个百分点，并在长尾Group 1中同样成立；这是唯一在所有设置下都达到material水平的对比。",
+        "跨域模型的额外增益依赖任务与基线选择：Dataset 1随机划分下LLM4CDSR相对LLM-SA提升4.19个百分点，但相对其target-only变体仅1.11个百分点（95%CI [-0.0046, 0.0264]）；Dataset 2上该差值为-2.43个百分点（CI [-0.0434, -0.0050]），Recall@10经Holm校正后不显著（p=0.1728），NDCG@10显著（p=0.0096）；Dataset 3为[-0.0110, 0.0041]。",
+        "跨域模型相对LLM-SA的大部分点估计增益可由单域变体复现：如LLM-SA-Adapter（λ_src=0）在流行度匹配负样本下相对LLM-SA的CI为[-0.0434, -0.0066]，说明架构与正则化的变化本身即可带来提升。",
+        "用户通道：LLM-SA-UserOnly 0.3820 vs LLM-SA-TargetOnly 0.3814 vs LLM-SA-RandUser 0.3793，CI分别为[-0.0176, 0.0192]与[-0.0184, 0.0232]，未检测到正确跨域用户匹配的收益；LLM-S4C与ShufUser、TargetOnly、Target-WD的区间均跨零。",
+        "语义通道：正确与打乱的源域物品语义在Dataset 1上的Recall@10差为0.57个百分点（CI [-0.0119, 0.0229]）；在混合序列通道中语义置换使Recall@10下降1.84个百分点（边际CI [0.0031, 0.0339]），但Holm校正后p=0.3383不显著。",
+        "混合序列通道：推理时移除源域输入未降低性能（Dataset 1 CI [-0.0100, 0.0049]；Dataset 2甚至略升，CI [-0.0116, -0.0004]，Holm校正p=0.4730；Dataset 3 CI [-0.0001, 0.0047]）；AuxOnly与完整模型无差异（Dataset 1 CI [-0.0164, 0.0166]）。",
+        "Dataset 3上LLM-S4C与其target-only变体均低于LLM-SA，而加上目标域用户权重衰减的LLM-S4C-Target-WD达到与LLM-SA接近的Recall@10（0.3126 vs 0.3124），提示对新增用户参数及其正则化的敏感性，但不应直接称为负迁移。",
+        "时间序（chronological）切分下结论一致：Dataset 1上LLM4CDSR减LLM4CDSR-TargetOnly的Recall@10差为-0.18个百分点，CI [-0.0171, 0.0132]（随机负样本）、[-0.0136, 0.0139]（流行度匹配负样本）；LLM-S4C相对LLM-SA-TargetOnly及用户匹配比较的区间同样跨零。",
+        "实现敏感性：把训练预算从步数改为100个epoch使LLM4CDSR-TargetOnly的Recall@10下降4.19个百分点；加因果注意力掩码降2.55、冻结域特定物品嵌入降2.70、batch size改为128降3.23个百分点，量级与跨域增量相当。",
+        "子群分析（目标域历史长度≤3/4–10/>10、可用源域物品数≤3/4–10/>10、最早一次评估交互）未发现更强的迁移增益；子群置信区间较宽，不能排除中等效应。"
+      ],
+      "metrics": [
+        "Recall@10",
+        "NDCG@10",
+        "配对用户聚类bootstrap 95%置信区间",
+        "Holm校正后的p值",
+        "重要性阈值 δ5=0.05 与 δ10=0.10（noticeable / material）",
+        "长尾分组（Group 1: 5–9次交互；Group 2: 10–19次交互）及With source / Without source子集指标"
+      ]
+    },
+    "limitations_zh": [
+      "外部有效性有限：仅三个Amazon域对、单一基座LLM（Qwen2.5-7B-Instruct）与特定实现；三个任务来自同一数据源，不构成跨平台的独立验证。",
+      "时间序证据只覆盖Dataset 1，主实验的随机划分中包含未来的训练交互（Dataset 1中85.9%的测试样本存在同一用户在预测时间戳之后的训练交互），绝对指标只能视为该划分下的离线结果。",
+      "不显著不等于等价：作者明确说明非显著差异不能证明等价性、非劣性或不存在迁移效应，等价检验需要预先设定且有实际依据的边界；本文未做等价/非劣性分析。",
+      "控制不能穷尽迁移机制：身份置换未去除群体级源域信息与参数共享；语义置换保留辅助样本并可能引入损坏输入；推理时移除无法撤销训练中已学到的源域信息；权重衰减得到相近结果也不能识别共同机制。",
+      "诊断灵敏度未在存在已知可迁移信号的场景中做正样本/阳性对照验证，因此无法确定这些控制能否检出目标机制。",
+      "物品目录与冷启动划分基于目录流行度（底部80%为长尾），时间划分中52.5%的评估样本来自t1前无正反馈的用户，任务混合了既有用户与冷启动情形；元数据的时间可用性与全目录排序未被全面审计。",
+      "子群与部分敏感性分析（如LLM-ESR分支分析、对抗对齐探索）为单种子或缺乏不确定性估计，仅为探索性观察。"
+    ],
+    "method_zh": "以LLM-ESR/LLMEmb式的LLM-SA（可训练适配器+协同对齐损失）作为单域LLM增强基线，以SASRec为经典基线，以LLM4CDSR为混合序列通道代表模型，联合物品-用户模型记为LLM-S4C。物品通道：用Qwen2.5-7B-Instruct对标题+描述取末层隐状态均值池化并L2归一化，冻结后经共享PCA降维，送入共享适配器与域私有适配器的双分支门控网络。用户通道：对重叠用户在各域SRS表示上叠加共享用户ID嵌入，非重叠用户置零。联合模型按目标域BCE + λ_src·源域BCE + α·目标域批内对比对齐损失训练。诊断控制包括：身份置换（打乱跨域用户配对）、语义置换（打乱源域LLM物品嵌入行）、推理时移除源域输入（权重固定）、AuxOnly（移除重叠用户混合序列中的源域片段但保留源域辅助训练）、正则化替代（仅目标域更新共享用户模块并加权重衰减）。评估使用固定候选集（正样本+99负样本，随机负样本为主、流行度匹配负样本作稳健性检验），以配对用户聚类bootstrap（10,000次重采样，按种子与用户重采样）给出95%置信区间与双侧p值，并按Holm校正多重比较，同时设定δ5=0.05、δ10=0.10的重要性阈值区分noticeable与material。",
+    "problem_zh": "LLM增强的跨域序列推荐模型相对单域基线常有提升，但性能提升本身不能证明模型学到了可迁移的跨域偏好——提升也可能来自额外容量、辅助训练、正则化或实现差异。本文在LLM物品语义嵌入固定的前提下，诊断跨域增益的来源：源域行为到底带来多少额外价值；这些提升是否依赖正确的跨域用户匹配、源域物品语义与交互的正确对应，以及预测时是否真的使用源域输入；同时考察结果对时间切分、候选集构造和实现选择的敏感性。",
+    "technical_depth": 0.62
+  },
+  "doi": null,
+  "final_score": 0.7955000000000001,
+  "id": "arxiv-2612.09812",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-08T07:11:22.007339Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-06T15:23:31Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该工作通过诊断控制实验检验 LLM 增强的序列推荐中跨域偏好迁移增益是否真实存在。",
+  "targets": [],
+  "tasks": [],
+  "title": "Diagnosing Cross-Domain Gains in LLM-Enhanced Sequential Recommendation",
+  "url": "https://arxiv.org/abs/2612.09812v1"
+}

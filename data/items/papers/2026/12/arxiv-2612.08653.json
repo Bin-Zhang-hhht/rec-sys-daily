@@ -1,0 +1,126 @@
+{
+  "abstract": "LLM-derived item embeddings have become an important tool for sequential recommendation by injecting semantic knowledge that interaction logs alone cannot provide. A remaining bottleneck is not only whether language models produce useful item representations, but also how such semantic evidence should be allowed to affect the final top-$K$ decision. We show that direct auxiliary ranking losses and unrestricted semantic residuals often improve one frequency region while damaging another, because they alter a base ranker that is already well calibrated for many users. This paper proposes Base-Preserving Boundary Calibration (BPBC), a backbone-agnostic layer that calibrates only uncertain candidate orders while preserving the original LLM-enhanced recommender. BPBC learns a detached candidate utility under a bounded score budget, activates it through validation-selected frequency and margin gates, and leaves large-margin base orders unchanged by construction. The framework turns semantic adaptation into a controlled decision-boundary problem rather than another representation-learning objective. Across recurrent, bidirectional, and self-attentive sequential backbones, BPBC improves strong LLM-enhanced recommenders under a unified evaluation protocol. Diagnostics show that the gains come from boundary-local calibration and automatic risk control, not from increasing the weight of auxiliary semantic losses. Appendix can be found in code repository. LLM-derived item embeddings have become an important tool for sequential recommendation by injecting semantic knowledge that interaction logs alone cannot provide. A remaining bottleneck is not only whether language models produce useful item representations, but also how such semantic evidence should be allowed to affect the final top-$K$ decision. We show that direct auxiliary ranking losses and unrestricted semantic residuals often improve one frequency region while damaging another, because they alter a base ranker that is already well calibrated for many users. This paper proposes Base-Preserving Boundary Calibration (BPBC), a backbone-agnostic layer that calibrates only uncertain candidate orders while preserving the original LLM-enhanced recommender. BPBC learns a detached candidate utility under a bounded score budget, activates it through validation-selected frequency and margin gates, and leaves large-margin base orders unchanged by construction. The framework turns semantic adaptation into a controlled decision-boundary problem rather than another representation-learning objective. Across recurrent, bidirectional, and self-attentive sequential backbones, BPBC improves strong LLM-enhanced recommenders under a unified evaluation protocol. Diagnostics show that the gains come from boundary-local calibration and automatic risk control, not from increasing the weight of auxiliary semantic losses. Appendix can be found in code repository.",
+  "arxiv_id": "2612.08653",
+  "authors": [
+    "Jinfeng Xu",
+    "Zheyu Chen",
+    "Ziyue Peng",
+    "Zheng Lin",
+    "Jing Yang",
+    "Zhengru Fang",
+    "Shuo Yang",
+    "Jinze Li",
+    "Wenhao Yuan",
+    "Jian Chen",
+    "Victor Leung"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可作为已有LLM增强推荐排序器之上的轻量后校准层，不需要替换基排序器或重新学习物品语义表示。",
+      "适合在top-K边界附近做受控调整，以较低推理开销改善排序，而不是对全目录重新排序。",
+      "上线策略应使用验证集选择频率门、边界窗口和修正预算，并对各频率桶的NDCG/HR变化设置风险惩罚。",
+      "业务方应监控头部与长尾的曝光和准确率权衡；若关注曝光公平，需要在验证效用中加入约束或重加权。",
+      "该方法适合需要保留强基模型稳定性的场景，但在新领域上线前应重新做验证选择，不能直接套用固定流行度阈值。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "识别并诊断LLM增强序列推荐中的语义边界误校准问题：直接辅助排序损失和无约束语义残差可能在一个频率区域提升、在另一个区域损害。",
+      "提出Base-Preserving Boundary Calibration（BPBC），一个与骨干无关的校准层，仅对不确定候选顺序进行有界校准，并通过验证集选择频率门和边界门。",
+      "给出成对顺序保持、top-K边界局部性和可编辑交叉集合等保证，明确哪些候选顺序可以改变。",
+      "在三个数据集和三类序列骨干上评估BPBC，并通过诊断实验说明收益来自边界局部校准和风险控制，而非简单增大辅助语义损失权重。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "Introduction"
+      },
+      {
+        "page": 1,
+        "section": "Methodology"
+      },
+      {
+        "page": 1,
+        "section": "Experiments"
+      },
+      {
+        "page": 1,
+        "section": "Table 2"
+      },
+      {
+        "page": 1,
+        "section": "Table 5"
+      },
+      {
+        "page": 1,
+        "section": "Supplementary Material: Exposure and Fairness Discussion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Backbone-only base model",
+        "CITIES",
+        "MELT",
+        "RLMRec",
+        "LLMInit",
+        "LLM-ESR",
+        "LLMEmb",
+        "AlphaFuse",
+        "GenAIR"
+      ],
+      "datasets": [
+        "Yelp",
+        "Beauty",
+        "Fashion"
+      ],
+      "findings_zh": [
+        "在报告的协议下，BPBC在每个数据集-骨干组合中取得最强结果，并保持底层序列编码器不变；骨干包括GRU4Rec、BERT4Rec和SASRec。",
+        "以SASRec/Yelp为例，GenAIR达到NDCG@10 0.4137±0.0027、HR@10 0.6634±0.0035，BPBC达到0.4275±0.0020和0.6808±0.0018。",
+        "消融显示，直接使用共享编码器的硬负样本候选损失可提高HR@10但降低NDCG@10；无门控的detached MLP或仅裁剪变体不够稳定；BPBC在三个数据集上同时取得正向NDCG@10和HR@10变化。",
+        "诊断显示BPBC最大收益出现在rank 6–10边界区域；直接硬负样本训练改善低频但损害热门物品，高预算校准则可能帮助热门而压制低频目标。",
+        "Auto-BPBC的验证选择门在SASRec上优于固定迁移门，说明有效区域会随目录频率谱和骨干误差变化。",
+        "效率上BPBC很轻量：SASRec-based模型中BPBC为6.01M可训练参数、0.23 GFLOPs，接近GenAIR的5.95M和0.22 GFLOPs。"
+      ],
+      "metrics": [
+        "HR@10",
+        "NDCG@10"
+      ]
+    },
+    "limitations_zh": [
+      "论文明确说明频率门控不是曝光公平性保证；若验证效用主要由头部物品改善驱动，纯准确率选择器可能偏好保持或强化头部曝光。",
+      "理论保证是保守的：只界定哪些顺序可被编辑，并不表示校准总是有益。",
+      "固定迁移的频率门并非普遍可靠，有害边界区域会随目录频率谱和骨干误差变化，因此需要验证集选择和重训。",
+      "实验覆盖Yelp和两个Amazon评论域，跨更多开放域目录的泛化仍需验证。",
+      "方法依赖LLM物品表示、验证诊断记录和候选池设计，部署时需要相应验证流程与重训开销。"
+    ],
+    "method_zh": "BPBC将LLM增强推荐器的基分数s0视为稳定参考，在stop-gradient下构造候选特征，包括归一化基分数、边界差距、物品频率和用户-物品语义一致性。一个轻量utility head输出候选效用，经中心化和按频率桶设定的预算裁剪后形成有界修正Δ；修正仅由边界门和频率门激活，门控与预算由验证集上的风险调整效用选择，最终模型从零重训。训练时使用包含正样本和硬负样本的候选池，并以正样本基排名进行边界加权；校准损失不回传基编码器或物品适配器。",
+    "problem_zh": "LLM增强的序列推荐利用语言语义提升物品表示，但辅助语义证据或硬负样本损失在进入最终top-K决策时，可能改善某些频率区域却损害另一些区域，并扰动原本已较好校准的基排序器。论文关注的问题是：在基排序器已产生分数后，额外语义证据应如何被允许影响最终top-K排序，而不是继续作为无约束的表示学习或辅助排序损失。",
+    "technical_depth": 0.84
+  },
+  "doi": null,
+  "final_score": 0.923,
+  "id": "arxiv-2612.08653",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-08T07:11:22.007339Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-05T07:30:59Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "BPBC在LLM增强的序列推荐中仅校准不确定候选的排序边界，以保持基础推荐器性能。",
+  "targets": [],
+  "tasks": [],
+  "title": "Base-Preserving Boundary Calibration for LLM-Enhanced Sequential Recommendation",
+  "url": "https://arxiv.org/abs/2612.08653v1"
+}

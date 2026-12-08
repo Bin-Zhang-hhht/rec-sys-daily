@@ -1,0 +1,81 @@
+{
+  "abstract": "Serendipity recommendation aims to introduce unexpected yet interesting items to broaden user interests, mitigating filter bubbles and improving long-term system profits. While recent studies have explored Large Language Models (LLMs) for serendipitous recommendation, existing methods still fail to: (1) achieve low-latency exploration over a large scale of items due to the high cost of LLMs; and (2) effectively integrate serendipitous exploration with the exploitation of collaborative signals. To address the above limitations, we propose RESELL, a novel framework to improve sequential recommendation via reinforced serendipitous guidance from LLMs. Specifically, RESELL first utilizes a teacher LLM to perform serendipitous intent reasoning from historical interactions. Then, a student LLM is trained upon the reasoning trajectories and reinforcement learning (RL) based on the recall of serendipitous items. The student LLM then serves as the model to infer serendipitous user intents. Finally, a lightweight sequential recommender (e.g., SASRec) is fine-tuned through RL to align with the serendipitous intent guidance from the student LLM, successfully integrating serendipitous exploration with sequential collaborative signals. For serving, only the fine-tuned lightweight sequential recommender is utilized to generate recommendation,without any heavy LLM computation. Experiments on four real-world datasets show that RESELL effectively improves the sequential recommender, significantly boosting recommendation serendipity while maintaining superior overall accuracy. Codes are publicly accessible via https://github.com/hongxicui111-eng/RESELL. Serendipity recommendation aims to introduce unexpected yet interesting items to broaden user interests, mitigating filter bubbles and improving long-term system profits. While recent studies have explored Large Language Models (LLMs) for serendipitous recommendation, existing methods still fail to: (1) achieve low-latency exploration over a large scale of items due to the high cost of LLMs; and (2) effectively integrate serendipitous exploration with the exploitation of collaborative signals. To address the above limitations, we propose RESELL, a novel framework to improve sequential recommendation via reinforced serendipitous guidance from LLMs. Specifically, RESELL first utilizes a teacher LLM to perform serendipitous intent reasoning from historical interactions. Then, a student LLM is trained upon the reasoning trajectories and reinforcement learning (RL) based on the recall of serendipitous items. The student LLM then serves as the model to infer serendipitous user intents. Finally, a lightweight sequential recommender (e.g., SASRec) is fine-tuned through RL to align with the serendipitous intent guidance from the student LLM, successfully integrating serendipitous exploration with sequential collaborative signals. For serving, only the fine-tuned lightweight sequential recommender is utilized to generate recommendation,without any heavy LLM computation. Experiments on four real-world datasets show that RESELL effectively improves the sequential recommender, significantly boosting recommendation serendipity while maintaining superior overall accuracy. Codes are publicly accessible via https://github.com/hongxicui111-eng/RESELL.",
+  "arxiv_id": "2612.03849",
+  "authors": [
+    "Hongxi Cui",
+    "Yijia Sun",
+    "Xuri Ge",
+    "Jiyuan Yang",
+    "Shiguang Wu",
+    "Zhumin Chen",
+    "Qiang Luo",
+    "Yiyu Wang",
+    "Ruiming Tang",
+    "Han Li",
+    "Xin Xin"
+  ],
+  "deep_reading": {
+    "analysis_basis": "abstract_fallback",
+    "business_implications_zh": [
+      "服务阶段只依赖轻量序列推荐器，有利于复用现有推荐服务链路并控制线上延迟，LLM 与强化学习成本可转移到离线训练。",
+      "可用于构建探索或惊喜推荐模块，缓解过滤气泡并服务长期用户价值，但需在自有数据上验证准确率与惊喜度的平衡。",
+      "落地需要教师 LLM 推理数据构建、学生 LLM 训练和推荐器强化学习微调流水线，工程投入主要在离线侧。",
+      "业务评估应同时关注长期留存、发现性和用户兴趣扩展，并监控总体准确率与体验风险。"
+    ],
+    "business_transferability": 0.7,
+    "contributions_zh": [
+      "提出 RESELL 框架，通过 LLM 的强化惊喜引导改进序列推荐。",
+      "使用教师 LLM 从用户历史交互中进行惊喜意图推理。",
+      "基于推理轨迹和以惊喜物品召回为依据的强化学习训练学生 LLM，用于推断惊喜用户意图。",
+      "通过强化学习微调轻量序列推荐器（如 SASRec），使其对齐学生 LLM 的惊喜意图引导，从而融合惊喜探索与序列协同信号。",
+      "服务阶段仅使用微调后的轻量序列推荐器生成推荐，避免重型 LLM 计算。",
+      "在四个真实世界数据集上提升推荐惊喜度，同时保持较好的总体准确率。"
+    ],
+    "evidence_quality": 0.35,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      }
+    ],
+    "experiments": {
+      "baselines": [],
+      "datasets": [],
+      "findings_zh": [
+        "摘要称在四个真实世界数据集上进行实验。",
+        "RESELL 能有效改进序列推荐器，显著提升推荐惊喜度，同时保持更优的总体准确率。"
+      ],
+      "metrics": []
+    },
+    "limitations_zh": [
+      "摘要未给出具体数据集名称、对比基线、评价指标和量化结果，无法判断实验强度与可复现性。",
+      "摘要未说明教师 LLM 与学生 LLM 的训练成本、强化学习稳定性及线上部署细节。",
+      "仅基于摘要，未看到对失败案例、超参数敏感性、冷启动场景或惊喜度与准确性权衡的深入分析。"
+    ],
+    "method_zh": "RESELL 先由教师 LLM 根据历史交互推理惊喜意图；再用推理轨迹和基于惊喜物品召回的强化学习训练学生 LLM；随后用强化学习微调轻量序列推荐器，使其对齐学生 LLM 给出的惊喜意图引导；线上服务只运行微调后的轻量序列推荐器，不执行重型 LLM 计算。",
+    "problem_zh": "现有基于大语言模型（LLM）的惊喜推荐方法难以在大量物品上实现低延迟探索，因为 LLM 计算成本高；同时，这类方法也难以有效融合惊喜探索与协同信号利用。",
+    "technical_depth": 0.6
+  },
+  "doi": null,
+  "final_score": 0.7574999999999998,
+  "id": "arxiv-2612.03849",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-08T07:11:22.007339Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling",
+    "reinforcement_learning"
+  ],
+  "published_at": "2026-12-02T13:48:21Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "RESELL 利用教师 LLM 推理、学生 LLM 强化学习训练和轻量序列推荐器对齐来提升序列推荐的意外性与准确性。",
+  "targets": [],
+  "tasks": [],
+  "title": "Improving Sequential Recommendation through Reinforced Serendipitous Guidance from LLMs",
+  "url": "https://arxiv.org/abs/2612.03849v1"
+}
