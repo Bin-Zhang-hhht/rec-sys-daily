@@ -1,0 +1,179 @@
+{
+  "abstract": "Generative recommender models represent items as discrete semantic IDs and generate recommendation lists as token sequences. This design makes item identifiers more than bookkeeping devices: they become the model-facing interface between a dynamic catalog and an autoregressive recommender. In continual environments, refreshing semantic IDs can improve adaptation to newly observed interactions, but it can also migrate the token targets of old and frequent items. Such migration perturbs historical sequences, weakens previously learned token-embedding alignment, and can waste substantial computation without proportional ranking gains. This paper studies \\emph{stability-constrained semantic ID evolution}, a continual recommendation problem that jointly optimizes ranking utility and interface migration cost. We first show that unconstrained semantic-ID evolution can create high support-weighted and head-item code churn, revealing a mismatch between code adaptivity and serving stability. We then propose SCOPE, a deployment-layer method that treats updated codes as candidates and selects only the migrations expected to improve recommendation while satisfying explicit stability constraints. SCOPE supports lightweight drift-based utilities and teacher-rank-aligned utilities, and admits budgeted selection with interpretable migration controls. On continual Amazon recommendation benchmarks, SCOPE improves H@10 and N@10 over full migration across the evaluated dataset-period comparisons, while reducing support-weighted churn by up to 82.7\\%, test-sequence position perturbation by 57.2\\%, and consistently suppressing migrations among high-support head items. These results suggest that continual generative recommendation should evaluate not only how well semantic IDs adapt, but also how reliably their token interface evolves. Generative recommender models represent items as discrete semantic IDs and generate recommendation lists as token sequences. This design makes item identifiers more than bookkeeping devices: they become the model-facing interface between a dynamic catalog and an autoregressive recommender. In continual environments, refreshing semantic IDs can improve adaptation to newly observed interactions, but it can also migrate the token targets of old and frequent items. Such migration perturbs historical sequences, weakens previously learned token-embedding alignment, and can waste substantial computation without proportional ranking gains. This paper studies \\emph{stability-constrained semantic ID evolution}, a continual recommendation problem that jointly optimizes ranking utility and interface migration cost. We first show that unconstrained semantic-ID evolution can create high support-weighted and head-item code churn, revealing a mismatch between code adaptivity and serving stability. We then propose SCOPE, a deployment-layer method that treats updated codes as candidates and selects only the migrations expected to improve recommendation while satisfying explicit stability constraints. SCOPE supports lightweight drift-based utilities and teacher-rank-aligned utilities, and admits budgeted selection with interpretable migration controls. On continual Amazon recommendation benchmarks, SCOPE improves H@10 and N@10 over full migration across the evaluated dataset-period comparisons, while reducing support-weighted churn by up to 82.7\\%, test-sequence position perturbation by 57.2\\%, and consistently suppressing migrations among high-support head items. These results suggest that continual generative recommendation should evaluate not only how well semantic IDs adapt, but also how reliably their token interface evolves.",
+  "arxiv_id": "2612.01572",
+  "authors": [
+    "Jinfeng Xu",
+    "Zheyu Chen",
+    "Ziyue Peng",
+    "Shuo Yang",
+    "Jinze Li",
+    "Jian Chen",
+    "Wenhao Yuan",
+    "Shujie Li",
+    "Victor Leung"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "在工业生成式推荐中，应把语义ID刷新视为“接口部署治理”问题：分词器可提出候选码，但上线前应由效用与稳定性预算共同决定旧物品迁移，而不是默认全量替换。",
+      "除H@10/N@10外，应监控支持加权流失、头部物品流失和序列扰动，因为这些指标直接反映高流量token目标、历史序列和已学习嵌入被改写的程度。",
+      "可用验证集上的教师排名对齐效用优先选择“排名有用”的迁移，并用轻量漂移效用作为低成本回退；这适合在持续更新流程中做离线门控。",
+      "保护头部/高支持物品的迁移可降低服务接口重写风险；新物品仍应始终分配候选码，以支持目录扩展，但旧物品迁移需要显式预算。",
+      "SCOPE的部署决策还能减少旧物品交互位置重写、重分词、索引更新和缓存刷新工作量，有利于控制持续更新的工程成本。",
+      "论文中15%迁移预算在其实验中较优，但企业落地应基于本地验证集校准预算和约束，并持续审计支持分布与服务暴露的偏差。",
+      "可把SCOPE式选择器嵌入现有持续训练流水线，作为候选码生成与推荐器重训/微调之间的可审计门控层，不改变在线打分接口。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "提出“语义ID是模型面向接口”的视角，将持续生成式推荐中的旧物品ID迁移识别为一种独立的部署风险，而不仅是分词器更新问题。",
+      "形式化稳定性约束的语义ID演化问题：在迁移预算、支持加权流失和头部物品流失约束下，选择期望提升推荐的旧物品迁移集合。",
+      "定义支持加权流失、头部物品流失和序列级扰动等迁移成本，并将其与生成式推荐器实际暴露的训练/服务接口联系起来。",
+      "提出SCOPE部署层方法，支持轻量漂移效用和教师排名对齐效用，通过贪心约束选择在稳定性约束下部署候选语义ID迁移。",
+      "给出理论分析，将支持加权流失与接口诱导的序列损失扰动上界联系起来，并分析效用估计误差下的选择鲁棒性。",
+      "在持续Amazon推荐基准上证明SCOPE在提升H@10/N@10的同时显著降低支持加权流失、序列扰动和头部物品迁移。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "Section 1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "Section 3.1 Migration Costs"
+      },
+      {
+        "page": 3,
+        "section": "Section 3.2 Empirical Finding"
+      },
+      {
+        "page": 4,
+        "section": "Section 4.2 Stability-Constrained Evolution Objective"
+      },
+      {
+        "page": 5,
+        "section": "Section 4.3 Migration Utility"
+      },
+      {
+        "page": 5,
+        "section": "Section 4.4 Selection and Deployment"
+      },
+      {
+        "page": 6,
+        "section": "Section 4.5 Theoretical Analysis"
+      },
+      {
+        "page": 6,
+        "section": "Section 5.1 Experimental Setup"
+      },
+      {
+        "page": 7,
+        "section": "Section 5.2 Overall Performance"
+      },
+      {
+        "page": 8,
+        "section": "Section 5.3 Accuracy-Stability Tradeoff"
+      },
+      {
+        "page": 9,
+        "section": "Section 5.4 Component Analysis"
+      },
+      {
+        "page": 9,
+        "section": "Section 5.5 Additional Diagnostics"
+      },
+      {
+        "page": 11,
+        "section": "Appendix A.2.1 Generality Across Candidate Generators and Recommenders"
+      },
+      {
+        "page": 12,
+        "section": "Appendix A.2.5 Measured Offline Update Work"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Frozen Tok.+GRM",
+        "FT Tok. only",
+        "FT GRM only",
+        "FT Tok.+GRM",
+        "FT Tok.+RT GRM",
+        "Reformer",
+        "DACT（full migration）",
+        "Random-budget",
+        "Drift-high",
+        "Support-low / Support-low@15 / Support-low-20%",
+        "Lagrangian-select",
+        "DP upper bound"
+      ],
+      "datasets": [
+        "Amazon Beauty",
+        "Amazon Tools",
+        "Amazon Toys"
+      ],
+      "findings_zh": [
+        "Tools持续迁移中，full migration更新23.6%旧物品、改变17.2%旧物品码token；支持加权流失达28.6%、头部5%流失29.6%、平均测试序列25.3%位置受影响，说明全量语义ID更新会显著改写下游生成接口。",
+        "在Beauty、Tools、Toys的12个数据集-周期比较中，SCOPE-rank在H@10和N@10上均优于full migration，平均相对提升分别为4.33%和5.74%。",
+        "Tools P1上SCOPE-rank达到H@10=0.0428、N@10=0.0212，高于DACT的0.0414/0.0201；同时支持加权流失从0.286降至0.050（降低82.7%），序列扰动从0.253降至0.108（降低57.2%），头部流失从0.296降至0.000。",
+        "Tools P1–P4连续更新中，SCOPE-rank平均N@10为0.0209，高于full migration的0.0196；平均支持加权流失从0.274降至0.052（降低81.1%），序列扰动从0.246降至0.116（降低52.9%）。",
+        "仅减少迁移数量不够：Random-budget降低更新数但损害排名；Support-low保护高频物品但排名弱于SCOPE-rank；Drift-high跟随语义移动但不总是排名有用。",
+        "组件分析显示rank-aligned效用对推荐质量关键，support/head约束对可部署性关键；移除support cost会显著提高支持流失（Tools为0.210 vs 0.050），移除head guard会增加高頻物品非必要迁移。",
+        "候选生成器和推荐器泛化实验显示SCOPE-rank在RQ-VAE/TIGER、Llama-3.1、Qwen2.5、LC-Rec-style候选码上均提高H@10/N@10并降低支持流失；在P1–P4上TIGER、LC-Rec、HSTU的N@10相对full migration分别提升6.63%、6.25%、5.31%。",
+        "离线更新测量中，SCOPE-rank少改写69.8%的旧物品交互位置，并将重分词/索引更新时间分别降低29.9%/26.1%；在1000×压力测试中p50时间降低64.8%/30.0%。",
+        "预算敏感性显示提高预算会增加支持流失和序列扰动，而排名收益不呈比例增长；本研究中的15%预算给出较优操作点。"
+      ],
+      "metrics": [
+        "H@5",
+        "H@10",
+        "N@5",
+        "N@10",
+        "Item churn",
+        "Token churn",
+        "Support-weighted churn C_sup",
+        "Head-5% churn C_head",
+        "Sequence perturbation C_seq",
+        "Relative selection time",
+        "Strict item-level evaluation",
+        "Collision rate/group size",
+        "Spearman correlation",
+        "Offline update work/latency"
+      ]
+    },
+    "limitations_zh": [
+      "SCOPE是候选语义ID生成之后的部署层方法，只决定旧物品迁移是否部署，不改进候选码的语义发现质量，也不改变生成式推荐器架构。",
+      "教师排名对齐效用基于验证短名单而非全目录计算，效用估计是短名单近似；论文显示短名单大小为200时相关性接近饱和，但仍存在估计偏差。",
+      "实验仅覆盖Amazon Beauty、Tools、Toys三个数据集和P0–P4持续更新协议，主要使用TIGER风格生成检索设置；跨更多领域、超大规模目录和不同持续学习协议的泛化尚未验证。",
+      "约束和超参数（如预算B、τ_s、α、λ_s、头部比例）需要在每个持续迁移的验证数据上选择，依赖可用验证集和调参流程。",
+      "主实验使用确定性贪心选择；在Tools P1上相对DP上界仅有0.6%效用差距，但贪心本身不保证精确最优，DP上界的计算时间显著更高。",
+      "头部集合和支持频率由截至当前周期的累计训练交互计算，验证/测试交互被排除；实际系统中若训练与服务分布不一致，支持加权流失与序列暴露之间可能存在偏差。"
+    ],
+    "method_zh": "SCOPE在持续语义分词器生成候选码之后运行，不改变分词器或推荐器架构。对每个旧物品i，令x_i∈{0,1}决定保留已部署码c_i^t还是采用候选码c̃_i^{t+1}；新物品因无历史接口而始终分配候选码。优化目标为最大化选中迁移的估计效用之和，同时满足物品级迁移预算B、支持加权流失C_sup≤τ_s和头部物品流失C_head≤τ_h。效用有两种：轻量漂移效用为归一化Hamming距离减去支持惩罚；主效用为教师排名对齐效用，在当前推荐器检查点上用验证上下文比较旧码和新码下的物品排名，以φ(r)=1/log2(1+r)聚合排名改善，再加入漂移项和支持惩罚。选择阶段将变更候选按效用/支持比排序，跳过非正效用，并在加入后仍满足预算、支持和头部约束时贪心接纳。理论部分给出接口扰动上界：序列平均损失变化受HρΔ_seq约束，并可由Hρ(C_sup+||q-p||_1)控制；还给出效用估计误差下的近似保证。",
+    "problem_zh": "生成式推荐把物品表示为离散语义ID，并由自回归模型生成推荐序列；在持续更新环境中，刷新语义ID可以适应新交互和协同语义漂移，但也会迁移旧物品（尤其是高频物品）的token目标，扰动历史序列、破坏已学习的token嵌入对齐，并可能消耗大量计算却没有相称的排名收益。论文的核心问题不是“应该改多少语义ID”，而是在显式接口稳定性预算下选择哪些旧物品语义ID迁移应被部署。",
+    "technical_depth": 0.86
+  },
+  "doi": null,
+  "final_score": 0.851,
+  "id": "arxiv-2612.01572",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-09T04:16:20.794883Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-01T11:25:47Z",
+  "relevance_score": 0.88,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文将语义 ID 视为生成式推荐的模型接口，提出 SCOPE 在稳定性约束下选择性地迁移物品编码，在 Amazon 持续推荐基准上提升排序指标并显著降低编码漂移。",
+  "targets": [],
+  "tasks": [],
+  "title": "Semantic IDs Are Interfaces: Stability-Constrained Evolution for Continual Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.01572v1"
+}

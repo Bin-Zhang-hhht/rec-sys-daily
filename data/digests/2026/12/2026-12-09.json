@@ -1,0 +1,26 @@
+{
+  "blogs": [],
+  "date": "2026-12-09",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.08742",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出 PAT 流行度感知分词方法，在生成式推荐中缓解词元层面的流行度偏差并提升推荐质量。"
+    },
+    {
+      "item_id": "arxiv-2612.01572",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文将语义 ID 视为生成式推荐的模型接口，提出 SCOPE 在稳定性约束下选择性地迁移物品编码，在 Amazon 持续推荐基准上提升排序指标并显著降低编码漂移。"
+    },
+    {
+      "item_id": "arxiv-2612.08772",
+      "rank": 3,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出 TG-CLEA，用三元组图注意力网络与对比学习进行下一篮子推荐，在真实数据集上超越现有方法。"
+    },
+    {
+      "item_id": "arxiv-2612.09419",
+      "rank": 4,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出 MUSS 多属性遗忘框架，用于在保护隐私的同时保持药物推荐系统的高推荐性能。"
+    }
+  ]
+}

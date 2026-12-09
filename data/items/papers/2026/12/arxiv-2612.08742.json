@@ -1,0 +1,121 @@
+{
+  "abstract": "Despite the effectiveness of generative recommendation via token-wise autoregressive generation, we find that it suffers from severe popularity bias, concentrating disproportionate exposure on popular items. Through systematic empirical analysis, we identify upstream token-level popularity bias as a key root cause: standard frequency-agnostic quantization maps popular items onto a narrow subset of semantic tokens, and the dominance of these tokens is further amplified during downstream generation. To address this issue at its source, we propose Popularity-Aware Tokenization (PAT), a backbone-agnostic framework that promotes higher popularity-weighted token entropy during tokenizer training. Because global token entropy over discrete assignments is non-differentiable in mini-batch training, PAT introduces a differentiable surrogate regularizer that tracks historical token popularity via an exponential moving average and guides local soft assignments away from over-concentrated tokens. Jointly optimizing this regularizer with the semantic reconstruction loss encourages a more balanced popularity allocation across semantically similar tokens while preserving representation fidelity. Operating strictly during upstream tokenization, PAT integrates seamlessly into existing generative recommendation backbones without altering model architectures or adding inference overhead. Extensive experiments across three public datasets and two representative backbones demonstrate the effectiveness of PAT in mitigating popularity bias while improving recommendation quality. Despite the effectiveness of generative recommendation via token-wise autoregressive generation, we find that it suffers from severe popularity bias, concentrating disproportionate exposure on popular items. Through systematic empirical analysis, we identify upstream token-level popularity bias as a key root cause: standard frequency-agnostic quantization maps popular items onto a narrow subset of semantic tokens, and the dominance of these tokens is further amplified during downstream generation. To address this issue at its source, we propose Popularity-Aware Tokenization (PAT), a backbone-agnostic framework that promotes higher popularity-weighted token entropy during tokenizer training. Because global token entropy over discrete assignments is non-differentiable in mini-batch training, PAT introduces a differentiable surrogate regularizer that tracks historical token popularity via an exponential moving average and guides local soft assignments away from over-concentrated tokens. Jointly optimizing this regularizer with the semantic reconstruction loss encourages a more balanced popularity allocation across semantically similar tokens while preserving representation fidelity. Operating strictly during upstream tokenization, PAT integrates seamlessly into existing generative recommendation backbones without altering model architectures or adding inference overhead. Extensive experiments across three public datasets and two representative backbones demonstrate the effectiveness of PAT in mitigating popularity bias while improving recommendation quality.",
+  "arxiv_id": "2612.08742",
+  "authors": [
+    "Yue Pan",
+    "Weiqin Yang",
+    "Bohao Wang",
+    "Xinyu Wang",
+    "Jing Cao",
+    "Jiawei Chen"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对采用生成式推荐的电商或内容平台，PAT 可作为上游 tokenizer 的即插即用改造，无需修改下游推荐模型结构或 beam search 推理管线。",
+      "由于不增加在线推理延迟且上游训练开销很小，PAT 适合在既有 GR 系统中做低成本去偏升级，改善长尾商品曝光与准确率的权衡。",
+      "业务侧应监控语义 token 流行度分布和长尾曝光指标（如 Fair-0.8@K），将 token 级拥堵作为流行度偏差的早期预警信号。",
+      "部署时需结合业务目标调节 λ 和 τ，在语义保真度与去偏强度之间取得平衡，并通过离线 Pareto 前沿和在线实验共同验证。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "揭示 GR 中流行度偏差的放大链条：上游 token 级偏差经自回归解码放大，并因流行物品聚集在高频 token 上而转化为下游 item 级偏差。",
+      "提出 PAT（Popularity-Aware Tokenization），一种与骨干模型无关的上游 tokenization 框架，通过流行度加权 token 熵正则在 tokenizer 训练阶段平衡各码本层级的 token 流行度。",
+      "设计可微替代正则：用 EMA 跟踪历史全局 token 流行度，并在每个物品的 Top-Kc 近邻候选 token 上使用 softmax 软分配，使端到端优化可行。",
+      "在三个公共数据集和两个 GR 骨干上验证 PAT 能同时提升推荐准确率与长尾公平性，且不改变下游模型结构、不增加推理开销。"
+    ],
+    "evidence_quality": 0.88,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 5,
+        "section": "3 Rethinking Popularity Bias in GR"
+      },
+      {
+        "page": 7,
+        "section": "4.1 Popularity-Aware Tokenization (PAT)"
+      },
+      {
+        "page": 9,
+        "section": "5.2 Experimental Results"
+      },
+      {
+        "page": 11,
+        "section": "7 Conclusion and Future Directions"
+      },
+      {
+        "page": 12,
+        "section": "B Supplementary Experimental Details"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "HSTU",
+        "TIGER",
+        "LETTER",
+        "CRAB",
+        "CARE",
+        "GHOST",
+        "TWMTL",
+        "ReSN",
+        "SPRINT",
+        "LogDet"
+      ],
+      "datasets": [
+        "Sports and Outdoors (Sports)",
+        "Toys and Games (Toys)",
+        "Electronic"
+      ],
+      "findings_zh": [
+        "在 TIGER 与 LETTER 两个骨干、三个数据集和 K∈{5,10} 的设置下，PAT 相比最强基线平均提升 3.91% 的准确率（NDCG/HR）和 13.03% 的长尾公平性（Fair-0.8@K）。",
+        "在 Sports 上，PAT 将 Top-20% 语义 token 的推理曝光占比从 TIGER 的 97.71% 降至 58.12%，并将 Top-20% 流行物品曝光占比从 94.61% 降至 87.74%。",
+        "Accuracy–Fairness Pareto 前沿分析显示，PAT 在 NDCG@5 与 Fair-0.8@5 上建立了优于 item 级和 token 级基线的严格更优前沿。",
+        "案例研究表明，PAT 可将长尾目标从拥挤的根 token 迁移到更专门的 token 分支，使目标路径在 beam search 中存活并命中。",
+        "超参数 λ 和 τ 均存在性能峰值；λ 过小无法充分去偏，过大损害语义重构；τ 过小导致梯度不稳定，过大则稀释去偏信号。",
+        "PAT 仅给上游 tokenizer 训练带来约 3% 的额外时间开销，下游训练和推理无额外开销。"
+      ],
+      "metrics": [
+        "NDCG@5",
+        "NDCG@10",
+        "HR@5",
+        "HR@10",
+        "Fair-0.8@5",
+        "Fair-0.8@10"
+      ]
+    },
+    "limitations_zh": [
+      "实验仅覆盖三个 Amazon 公共数据集和 TIGER、LETTER 两个 GR 骨干，未报告在线 A/B 测试或工业部署验证。",
+      "PAT 仍需调节正则权重 λ 与温度 τ，且性能对二者敏感，需要一定超参数搜索。",
+      "方法目前严格作用于上游离线 tokenization，未与下游去偏策略联合优化；作者将端到端 GR 和与下游去偏结合列为未来方向。",
+      "论文主要评估流行度偏差与长尾曝光，未系统评估其他公平性维度或更广泛的业务约束。"
+    ],
+    "method_zh": "PAT 在 RQ-VAE tokenizer 训练中引入流行度加权 token 熵正则。理想目标是最小化各码本层级 token 流行度分布与均匀分布的 KL 散度，等价于最大化流行度加权 token 熵。由于全局 token 流行度难以在 mini-batch 中精确计算，且硬最近邻分配不可微，PAT 采用 EMA 维护全局 token 流行度估计，并对每个物品的 Top-Kc 最近候选 token 构造 softmax 软分配；再以 stop-gradient 的 EMA 流行度构造对数惩罚项，联合语义重构损失进行优化：L_tokenizer = L_base + λ L̂_pop。该方法仅在上游离线 tokenization 阶段生效，输出标准定长语义 token 序列，可直接接入不同 GR 骨干。",
+    "problem_zh": "生成式推荐（GR）通过 RQ-VAE 将物品量化为离散语义 token 并进行自回归生成，但存在严重的流行度偏差。论文指出其根源在上游 tokenization：频率无关的量化会把流行物品集中映射到少量高频 token，而自回归 beam search 又进一步放大了这些 token 的支配地位，最终导致流行物品被过度曝光、长尾物品被压制。",
+    "technical_depth": 0.84
+  },
+  "doi": null,
+  "final_score": 0.872,
+  "id": "arxiv-2612.08742",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-09T04:16:20.794883Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-05T10:04:06Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出 PAT 流行度感知分词方法，在生成式推荐中缓解词元层面的流行度偏差并提升推荐质量。",
+  "targets": [],
+  "tasks": [],
+  "title": "PAT: Popularity-Aware Tokenization for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.08742v1"
+}
