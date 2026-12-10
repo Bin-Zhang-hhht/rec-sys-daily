@@ -1,0 +1,125 @@
+{
+  "abstract": "Many digital platforms, such as crowdfunding, job, and housing marketplaces, are demand-depleted, in that the most attractive items draw the most demand and close first. Recommender systems learn by contrasting each chosen item with items sampled from the catalog (i.e., negative sampling), which treats the closed items as if they were rejected by later users. We argue that, when demand decides which items close, this practice penalizes the best items and misguides model training and selection. We term this phenomenon availability bias. We prove that, even with unlimited data, the naive estimator does not recover the true utility of each item. Its limit is offset by an item-specific shift determined by how often the item was open and by its competition. This shift varies across items and can distort the learned ranking. To remove this bias, we propose the active-set estimator, which contrasts each chosen item only with other items open at the interaction time, and we prove that it recovers the true utilities. To provide empirical evidence, we train and evaluate recommenders with and without the active set on the full log of an education-crowdfunding platform. Evaluation over the whole catalog would lead the platform to drop features such as funding progress from its most accurate model, so that the deployed model is 14% less accurate and captures 9% fewer donation dollars. On two further platforms, the direction and size of the bias largely follow how demand affects availability, consistent with our theory. A platform should first check whether demand decides when its items close and, if so, train, evaluate, and select its recommenders over the active set. State features raise accuracy substantially, and models with them depend most on the active set. Which items a recommender contrasts is therefore a design decision that can change the deployed model. Many digital platforms, such as crowdfunding, job, and housing marketplaces, are demand-depleted, in that the most attractive items draw the most demand and close first. Recommender systems learn by contrasting each chosen item with items sampled from the catalog (i.e., negative sampling), which treats the closed items as if they were rejected by later users. We argue that, when demand decides which items close, this practice penalizes the best items and misguides model training and selection. We term this phenomenon availability bias. We prove that, even with unlimited data, the naive estimator does not recover the true utility of each item. Its limit is offset by an item-specific shift determined by how often the item was open and by its competition. This shift varies across items and can distort the learned ranking. To remove this bias, we propose the active-set estimator, which contrasts each chosen item only with other items open at the interaction time, and we prove that it recovers the true utilities. To provide empirical evidence, we train and evaluate recommenders with and without the active set on the full log of an education-crowdfunding platform. Evaluation over the whole catalog would lead the platform to drop features such as funding progress from its most accurate model, so that the deployed model is 14% less accurate and captures 9% fewer donation dollars. On two further platforms, the direction and size of the bias largely follow how demand affects availability, consistent with our theory. A platform should first check whether demand decides when its items close and, if so, train, evaluate, and select its recommenders over the active set. State features raise accuracy substantially, and models with them depend most on the active set. Which items a recommender contrasts is therefore a design decision that can change the deployed model.",
+  "arxiv_id": "2612.13427",
+  "authors": [
+    "Wenjun Zhou",
+    "Pan Li",
+    "D. J. Wu"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "平台运营者应先检查需求是否决定商品关闭：查看声明的 closure rules（capacity/schedule/lapse）以及全目录中已关闭商品占比；这可在训练模型前完成。",
+      "若需求决定关闭，应在训练、离线评估和模型选择中统一使用 active set；否则全目录评估会误报每个学习模型的准确率，并可能改变部署模型。",
+      "即使用户关闭是外生的，采用 active set 也安全，因为它退化为按可得性过滤；对 retrieval/offline evaluation 从 impression 之外取候选的场景尤其需要。",
+      "在加入 state features（如筹资进度、剩余时间、历史出价数）之前先采用 active set；否则这些特征会放大偏差，使模型选择误删它们并造成部署损失。",
+      "记录每个 item 的生命周期：发布时间、关闭时间、关闭规则；尽量记录 impression；无法离线重建 active set 时，可在每次请求随机记录可用但未展示的 item。",
+      "比较 vendor/model 时应询问报告指标是否只在每次交互时仍可用的 item 上计算；在需求导致关闭的平台上，不能回答 yes 的供应商报告可能有偏。"
+    ],
+    "business_transferability": 0.82,
+    "contributions_zh": [
+      "识别并命名推荐系统训练与评估中的 availability bias，将其形式化为 rejection-unavailability confound；证明全目录朴素估计器收敛到真实效用加可得性偏移 b_j=log(f_j/m_j)，并给出成对排序反转条件。",
+      "提出 active-set estimator：从商品生命周期记录重建每次交互的 active set，训练负例、评估候选和模型选择都只使用交互时仍开放的商品；证明在需求内生关闭下仍一致，且适用于任何使用采样负例训练的模型。",
+      "将负采样推荐与生存分析 partial likelihood 理论连接，给出 closed-form 偏差刻画、一致性保证和全目录评估失真公式；扩展至采样负例和协变量/学习效用函数。",
+      "在三类需求-可得性关系不同的平台上量化训练、评估和模型选择成本；发现需求消耗型平台应先采用 active set 再使用 state features，否则评估会误删高价值特征并导致部署损失。"
+    ],
+    "evidence_quality": 0.88,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "3.2 Theoretical Characterization of the Availability Bias"
+      },
+      {
+        "page": 1,
+        "section": "4.2 The Active-Set Estimator"
+      },
+      {
+        "page": 1,
+        "section": "4.6 Theoretical Properties of Our Solution"
+      },
+      {
+        "page": 1,
+        "section": "5.1 Datasets and Model-Free Evidence"
+      },
+      {
+        "page": 1,
+        "section": "6.2 Effect of Whole-Catalog Evaluation"
+      },
+      {
+        "page": 1,
+        "section": "6.6 Model Selection and Deployment Loss"
+      },
+      {
+        "page": 1,
+        "section": "7.3 Limitations and Future Work"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Random",
+        "Popularity",
+        "LightGBM",
+        "FinalMLP",
+        "PinSage",
+        "LiveRec"
+      ],
+      "datasets": [
+        "DonorsChoose 2018（2013-01 至 2018-04；3,956,284 次首次捐赠；1,997,392 名捐赠者；1,109,976 个项目）",
+        "Mercari MerRec 子样本（2023-07 至 2023-08；347,626 次购买；227,590 名买家；6,788,861 个 listing）",
+        "Swoopo 2009（2009-10-01 至 2009-12-12；247,005 次首次出价；59,995 名出价者；7,353 场拍卖）",
+        "模拟数据：30 个 item、每 episode 150 个序贯选择者、500 episodes、5 seeds；三种关闭机制（success-selected/utility-blind/failure-selected）"
+      ],
+      "findings_zh": [
+        "模拟中，success-selected closure 下 naive 估计斜率 .52，五 seed 中位 84/435 个 item pair 被反转；active-set 在三种关闭机制下恢复真实效用；utility-blind 下 naive 接近对角线（斜率 .99，至多 1 个反转），failure-selected 下斜率 1.93 且排序基本保持。",
+        "DonorsChoose 上平均 94.6% 全目录在选择时不可用；全目录评估低估准确率最多 89%（排除尚未发布项目后最多 29%）；无 state features 时 Popularity 下降 59%，学习模型下降 1%-6%；有 state features 时降幅 38%-89%。",
+        "DonorsChoose 全目录训练：无 state features 时学习模型最多损失约 5%（PinSage 10%），有 state features 时最多损失 59%；端到端 Both 可把报告值抬高到高于真实值约 17%-24%。",
+        "DonorsChoose 模型选择：正确协议选 LightGBM+state features（.799）；全目录评估会丢掉 state features，改选 LiveRec（报告 .685，实际 .691），部署损失 14%，top-10 捕获 donation dollars 从 91% 降至 84%（少 9%）。",
+        "Mercari：85% 全目录仍开放，学习模型全目录评估误差约 1%；但 sold-only negatives 使学习模型下降 22%-29%；各 cell 均选 LiveRec。",
+        "Swoopo：99.4% 全目录关闭且为 demand-sustained；无 state features 时全目录评估把 LightGBM/FinalMLP/LiveRec 报告值抬高 11%-17%，有 state features 时改为降低 36%-49%；模型选择损失：Eval. 32%、Train. 11%、Both 35%。",
+        "机制检验：按关闭原因分组的方向与 Proposition 3 一致；用验证集 prevalence×strength 预测的排名变化在 15 个 method-platform 比较中 12 个与观测大小相差约四分之一以内，所有符号一致。",
+        "State features 在正确协议下显著提高准确率（DonorsChoose LightGBM .689→.799；Swoopo .539→.828），但会放大全目录评估/训练偏差；依赖累计需求的模型最依赖 active set。"
+      ],
+      "metrics": [
+        "NDCG@10（Swoopo 用 NDCG@5）",
+        "HR@10（Swoopo 用 HR@5）",
+        "DonorsChoose donation dollars captured（按捐赠者总捐赠加权的 HR@10）",
+        "相对变化（%）；跨 seed 均值、重采样区间",
+        "模拟中拟合斜率、排序反转对数、RMSE"
+      ]
+    },
+    "limitations_zh": [
+      "需求消耗型且 closed share 很大的设定主要在 DonorsChoose 上测量；Mercari 只有 15% 关闭且多为 lapse，失真很小，向招聘/租房等其他 demand-depleted 领域的推广依赖机制而非直接实证。",
+      "研究基于历史交互日志的观察性数据；要估计推荐系统的因果提升需要部署日志策略或与合作平台做 field experiment，超出本文范围。",
+      "一致性保证假设选择服从 active set 上的 conditional logit；若存在跨用户的瞬时共同冲击或未观测的异质偏好，假设可能失效；作者将扩展留作未来工作。",
+      "active set 重建依赖平台记录 posting/closing/lifecycle；若没有可靠生命周期记录或 impression log，需要额外日志（如随机记录可用但未展示项）。"
+    ],
+    "method_zh": "主动集估计器（Algorithm 1）：(1) 用商品 posting time、closing time 和 closure rule（schedule/capacity/lapse）重建每次观测 n 的 active set A_n；(2) 训练时从 A_n\\{c_n} 均匀采样负例 D_n，优化 sampled conditional logit loss；(3) 评估时对每个 held-out 观测从 A_n\\{c_n} 采样 M 个负例，与 chosen item 组成 evaluation group 并按模型分数排序；(4) 用 active-set validation 指标做超参、early stopping 和模型选择。理论上，该估计器等价于仅对风险集内主体打分的 Cox partial likelihood，在 co-availability graph 连通等条件下一致；无需 impression log、到达模型、倾向权重或对删失需求插补。",
+    "problem_zh": "在需求消耗型平台（众筹、招聘、租房、二手交易等）上，最受欢迎的商品会先被需求关闭；推荐系统负采样和离线评估通常从全目录抽取负例，把已关闭商品当作被用户拒绝的负例。作者将这种由需求内生决定可得性导致的偏差称为 availability bias，并形式化为 rejection-unavailability confound：即使数据无限，朴素估计器也不能恢复真实效用，其极限被 item-specific availability shift 偏移；这会扭曲训练、评估和模型选择。",
+    "technical_depth": 0.93
+  },
+  "doi": null,
+  "final_score": 0.9145,
+  "id": "arxiv-2612.13427",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-10T07:50:30.413570Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-08T16:05:13Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文揭示需求耗尽平台中推荐系统负采样导致的可用性偏差，并提出活跃集估计器。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "When the Best Items Disappear First: Availability Bias in Recommender Systems",
+  "url": "https://arxiv.org/abs/2612.13427v1"
+}

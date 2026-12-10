@@ -1,0 +1,21 @@
+{
+  "blogs": [],
+  "date": "2026-12-10",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.13427",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文揭示需求耗尽平台中推荐系统负采样导致的可用性偏差，并提出活跃集估计器。"
+    },
+    {
+      "item_id": "arxiv-2612.14596",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文研究序列推荐中误差传播对隐状态几何的影响，属于推荐系统研究。"
+    },
+    {
+      "item_id": "arxiv-2612.13269",
+      "rank": 3,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出EvoUSR利用LLM教师和规则演化进行推荐系统低资源用户模拟。"
+    }
+  ]
+}

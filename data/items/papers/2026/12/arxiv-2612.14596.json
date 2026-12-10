@@ -1,0 +1,158 @@
+{
+  "abstract": "When sequential recommenders feed their predictions back into the input history, an initial ranking error can affect subsequent recommendations. We study how this error propagation changes the geometry of the model's hidden states. By replacing items in observed user sequences with counterfactual alternatives, we compare continuations that return to the observed sequence with those generated autoregressively. Across three Amazon Reviews categories, autoregressive continuations remain separated from the clean trajectories and show lower retrieval accuracy. Their hidden-state paths exhibit lower bending energy and greater straightness, while moving farther from clean reference states. Together with increased manifold detour ratios, these findings are consistent with trajectories that cut across the model's natural activation manifold. To measure how nearby contexts evolve, we extend Ollivier-Ricci curvature from static item neighbourhoods to distributions of counterfactual rollout endpoints, using optimal transport to compare these distributions. The resulting trajectory-level curvature is negative on average in all three categories, indicating that nearby contexts tend to produce more widely separated future distributions. Higher static curvature of recent-history items is associated with less expansive dynamics in two categories, with substantial variation across domains. These results characterize the geometry of compounding error and provide a framework for studying the stability of sequential recommendation. When sequential recommenders feed their predictions back into the input history, an initial ranking error can affect subsequent recommendations. We study how this error propagation changes the geometry of the model's hidden states. By replacing items in observed user sequences with counterfactual alternatives, we compare continuations that return to the observed sequence with those generated autoregressively. Across three Amazon Reviews categories, autoregressive continuations remain separated from the clean trajectories and show lower retrieval accuracy. Their hidden-state paths exhibit lower bending energy and greater straightness, while moving farther from clean reference states. Together with increased manifold detour ratios, these findings are consistent with trajectories that cut across the model's natural activation manifold. To measure how nearby contexts evolve, we extend Ollivier-Ricci curvature from static item neighbourhoods to distributions of counterfactual rollout endpoints, using optimal transport to compare these distributions. The resulting trajectory-level curvature is negative on average in all three categories, indicating that nearby contexts tend to produce more widely separated future distributions. Higher static curvature of recent-history items is associated with less expansive dynamics in two categories, with substantial variation across domains. These results characterize the geometry of compounding error and provide a framework for studying the stability of sequential recommendation.",
+  "arxiv_id": "2612.14596",
+  "authors": [
+    "Pervez Shaik"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可把 D(τ) 平台、低弯曲能量/高直线度、高绕行比作为“自回归漂移”的在线监控信号，用于识别多轮自回归推荐（如推荐流连续续写、对话式推荐）中已偏离干净轨迹的会话。",
+      "由于教师强制续写接近 CLEAN 且命中率显著更高，在可控场景中引入周期性“真实反馈对齐”或保守回退，可抑制误差累积；附录的命中率差距（0.119 vs 0.058）给出了量级参考。",
+      "κ_traj 为负可作为上下文敏感度的离线体检指标：若邻近上下文未来分布普遍扩张，说明模型在该区域的推荐结果对输入微小变化高度敏感，适合在 A/B 或仿真环境中优先排查。",
+      "近期历史物品的静态曲率比终身平均更具预测力（两域 p=0.002），提示可按时间衰减加权曲率类特征用于冷启动/风险打分，但需按域验证（Automotive 不成立）。",
+      "双曲嵌入下曲率—失败关系反转且 κ_traj 失稳，说明若线上使用双曲/混合曲率表示，不能直接照搬欧氏几何的健康度阈值，需另行校准。",
+      "论文明确未证明因果、也未证明曲率干预能提升效果，因此上述信号宜作为诊断与预警而非直接的排序目标或重排规则。",
+      "落地成本主要在基础设施：需要保存 rollout 隐状态、构建参考池与 kNN 图并求解大量最优传输问题，适合作为离线评测/回归测试套件而非每请求实时计算。"
+    ],
+    "business_transferability": 0.35,
+    "contributions_zh": [
+      "提出受控反事实替换协议：将观测序列中某一位置的真实物品替换为反事实物品（模型 top 排序候选或随机物品），并分别以教师强制（A，后续输入为真实物品）和自回归（B，后续输入为模型自身预测）两种方式延续，逐步比较扰动隐状态与干净序列隐状态的欧氏距离 D(τ)，从而把“错误传播”转成可追踪的隐状态轨迹问题。",
+      "发现自回归延续的轨迹呈现系统性几何特征：弯曲能量更低、路径直线度更高、离干净参考状态更远（naturalness 更大）、绕行比（detour ratio）更高，这一组合与“轨迹横切模型自然激活流形”的解释一致，而教师强制延续基本回到干净轨迹。",
+      "把 Ollivier–Ricci 曲率从静态物品邻域推广到 rollout 动力学：用最优传输（Wasserstein-1，熵正则 Sinkhorn）比较两个邻近上下文经多次反事实续写后的终点分布，定义轨迹级曲率 κ_traj，负值表示未来分布相对初始上下文差异被放大。",
+      "在三个 Amazon Reviews 类目上给出 κ_traj 均值全为负的结果，并考察近期历史物品的静态曲率与动态曲率的关系（Video Games 与 Movies & TV 存在关联，Automotive 不成立），同时附录给出静态曲率与检索失败的偏相关、双曲嵌入下符号反转、以及双曲 κ_traj 因小分母效应不可靠的诊断。",
+      "明确划定结论边界：这些几何诊断刻画了错误传播伴随的几何形态，但未建立其与检索性能下降之间的因果关系。"
+    ],
+    "evidence_quality": 0.7,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1. Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2. Related Work"
+      },
+      {
+        "page": 2,
+        "section": "3. Setup"
+      },
+      {
+        "page": 3,
+        "section": "4. How Compounding Error Changes Hidden-State Trajectories"
+      },
+      {
+        "page": 4,
+        "section": "Table 1 / Figure 1 / Figure 2"
+      },
+      {
+        "page": 5,
+        "section": "5. Trajectory-Level Ricci Curvature"
+      },
+      {
+        "page": 6,
+        "section": "Figure 3 / Table 4 (Appendix E reference)"
+      },
+      {
+        "page": 6,
+        "section": "6. Discussion and Limitations"
+      },
+      {
+        "page": 7,
+        "section": "Appendix A. Retrieval Behaviour Under Counterfactual Perturbation"
+      },
+      {
+        "page": 8,
+        "section": "Appendix B. Static Curvature Predicts Retrieval Failure"
+      },
+      {
+        "page": 9,
+        "section": "Appendix C. Hyperbolic Embeddings"
+      },
+      {
+        "page": 10,
+        "section": "Appendix D. Related work"
+      },
+      {
+        "page": 12,
+        "section": "Appendix E. Static Curvature Grades Dynamical Instability"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "CLEAN（未扰动干净序列）作为参照",
+        "教师强制延续 A（后续输入为观测真实物品）",
+        "自回归延续 B（后续输入为模型自身预测）",
+        "反事实替换类型对照：plausible（模型 top 排序候选）vs 随机替换",
+        "附录稳健性对照：LightGCN 嵌入、BPR-MF 嵌入、k=16、分段回归（hockey-stick）检验"
+      ],
+      "datasets": [
+        "Amazon Reviews 2023 — Video Games（64,039 用户 / 33,611 物品）",
+        "Amazon Reviews 2023 — Movies & TV（726,286 用户 / 117,180 物品）",
+        "Amazon Reviews 2023 — Automotive（489,076 用户 / 160,114 物品）",
+        "Amazon Reviews — Gift Cards（附录静态曲率分析，113 物品）"
+      ],
+      "findings_zh": [
+        "教师强制（A）下 D(τ) 逐步下降趋近于零，自回归（B）下 D(τ) 保持高位并大致进入平台，说明用模型自身预测延续会维持扰动影响。",
+        "Video Games、plausible 替换（n=1660）下位置 2–5 平均命中率为 CLEAN 0.119、A 0.107、B 0.058，CLEAN 对 B 的 Wilcoxon 检验 p=2.1×10^-42；随机替换（n=1684）下 B 进一步降至 0.037（p=1.2×10^-73）；CLEAN > A > B 的方向在 Movies & TV 与 Automotive 一致。",
+        "自回归轨迹弯曲能量更低（Video Games 9.730/9.743/8.197，Movies & TV 9.669/9.705/7.465，Automotive 9.549/9.611/8.880，顺序为 CLEAN/A/B），直线度更高（0.271/0.272/0.409；0.275/0.275/0.541；0.248/0.245/0.296），即路径更“直接”，且跨域差异幅度不同（Automotive 最小，附录图 4 显示其分布重叠更大）。",
+        "B 的 naturalness 在三域均更高（37.74/38.25/40.38；41.99/42.52/45.58；45.12/45.50/50.40），绕行比也更高（B 为 1.79/1.67/1.83，CLEAN 为 1.19/0.97/0.98，A 为 1.38/1.08/1.06），即自回归轨迹离干净参考分布更远、直接转移相当于在参考结构上“抄近路”。",
+        "轨迹级曲率在三域平均为负：Video Games 均值 -0.213（std 0.225，正值比例 16.8%）、Movies & TV -0.136（0.239，26.6%）、Automotive -0.229（0.181，8.8%），说明邻近上下文倾向于产生更分散的未来分布。",
+        "按近期历史静态曲率 κ̄ 中位数分组，Video Games 与 Movies & TV 出现正 gap（+0.019、+0.076，高静态曲率对应较弱扩张/更稳定动力学），Automotive 为 -0.009，关系不跨域稳定。",
+        "附录中静态曲率与留一法检索失败呈负相关（控制流行度后偏 Spearman ρ 为正表示连接良好的物品更少失败）：Video Games +0.088（p=8.5×10^-4）、Gift Cards +0.269（p=4.0×10^-3）、Automotive +0.133（p=1.8×10^-7）、Movies & TV +0.078（p=1.7×10^-3）；该方向在 LightGCN 嵌入与 k=16 下复现，并通过分段回归检验。",
+        "用户最近期曲率暴露比终身平均更能预测近期检索结果，对每用户历史做 500 次随机时间重排后，两域均显著（p=0.002）。",
+        "双曲（Poincaré 球）嵌入下静态曲率与检索失败的关系符号反转（Video Games -0.31、Automotive -0.19、Movies & TV -0.20，p 均极小），反转集中在球心附近的 hub 区域，多种混淆因素已被排除但机制未明。",
+        "双曲空间的 κ_traj 分布远比欧氏分散（标准差比 14.2×、15.3×、14.8×，极端值低于 -25），机制是小分母效应：上下文距离 d_context 因隐状态幅度（可达数百）远离切空间近似假设的有界区间而严重失尺度。"
+      ],
+      "metrics": [
+        "hit rate（位置 2–5 的平均命中率）",
+        "隐状态距离 D(τ)=||h_τ − h_τ^clean||_2",
+        "弯曲能量 E",
+        "路径直线度 τ_path",
+        "naturalness N（到干净参考池 kNN 平均距离）",
+        "绕行比 D(τ)（参考图最短路 / 直接转移距离）",
+        "轨迹级 Ollivier–Ricci 曲率 κ_traj（均值、标准差、正比例）",
+        "Wasserstein-1 距离（熵正则 Sinkhorn）",
+        "偏 Spearman 相关 ρ（控制物品流行度）",
+        "Wilcoxon 符号秩检验 p 值"
+      ]
+    },
+    "limitations_zh": [
+      "结果不构成因果解释：naturalness 与绕行比刻画的是与错误 rollout 相关的属性，实验未分离这些属性是否导致检索失败。",
+      "静态物品曲率与轨迹曲率的关联只在三个域中的两个成立（Automotive 不成立），不能一致泛化。",
+      "当前度量作为预测器与干预靶点都有限：扰动点处的曲率不能预测单条轨迹的错误传播严重程度；逐步鼓励 rollout 走向更高曲率并未可靠提升检索效果。",
+      "双曲设置中使用的切空间近似会产生失尺度的上下文距离，使 κ_traj 分母极小、出现极端负值，这些值不能被可靠解读为更强的动力学不稳定性，需要测地线原生（geodesic-native）的公式。",
+      "绕行比在参考锚点之间测量图距离，属于近似诊断而非流形归属的精确检验。",
+      "研究仅覆盖 SASRec 与三个 Amazon 类目、且不建模用户真实反馈，结论的外部效度有待在更多模型、失败模式与真实交互设定中验证。",
+      "轨迹级曲率的收缩本身并不意味着推荐结果正确，只表示两个上下文导向更相似的未来分布。"
+    ],
+    "method_zh": "在三个 Amazon Reviews 2023 类目上训练 SASRec（自注意力序列推荐），采用 5-core 过滤、截断最近交互、留一法全物品排序评测。对位置 t 的观测物品 i_t 做反事实替换为 ĩ_t（plausible：来自模型 top 排序候选；或随机），随后按两种方式延续序列：A 为教师强制（后续输入使用原始观测物品），B 为自回归（后续输入为模型自身预测），并与未扰动的 CLEAN 序列比较。度量包括：逐步隐状态距离 D(τ)=||h_τ − h_τ^clean||_2；弯曲能量 E=Σ||h_{τ+1} − 2h_τ + h_{τ−1}||_2^2 与直线度 τ_path=||h_T − h_0||_2 / Σ||h_{τ+1} − h_τ||_2；naturalness N(h;R) 为到干净参考池 R 的 k 近邻平均距离；绕行比 D(τ)=d_R(a_τ, a_{τ+1}) / ||h_{τ+1} − h_τ||_2，其中 d_R 为参考状态 kNN 图上的最短路、a_τ 为最近参考锚点。静态曲率在物品 kNN 图上按 Ollivier–Ricci 定义 κ(x,y)=1 − W_1(m_x,m_y)/d(x,y)，邻域测度为等权点质量，传输用熵正则 Sinkhorn（大规模）或匈牙利算法（小规模）。轨迹级曲率对每个上下文采样 m 个反事实首物品并自回归续写 L 步，得到终点经验分布 m̂_x，定义 κ_traj(c_x,c_y)=1 − W_1(m̂_x, m̂_y)/||c_x − c_y||_2。",
+    "problem_zh": "序列推荐模型在推理时会把自身预测重新喂回输入历史，一次排序错误会沿时间步传播（compounding error / exposure bias）。已有工作多以命中率等行为指标刻画错误累积的后果，但错误在模型隐表示空间内部如何展开、隐状态轨迹形状如何变化、邻近上下文是否导致更分散的未来分布，仍缺乏几何层面的刻画。",
+    "technical_depth": 0.82
+  },
+  "doi": null,
+  "final_score": 0.7695,
+  "id": "arxiv-2612.14596",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-10T07:50:30.413570Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-09T08:54:51Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文研究序列推荐中误差传播对隐状态几何的影响，属于推荐系统研究。",
+  "targets": [],
+  "tasks": [],
+  "title": "Geometric Signatures of Compounding Error in Sequential Recommendation",
+  "url": "https://arxiv.org/abs/2612.14596v1"
+}

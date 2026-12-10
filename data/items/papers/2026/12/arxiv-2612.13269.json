@@ -1,0 +1,169 @@
+{
+  "abstract": "Simulated users let Web platforms test recommendation changes before real users see them, but only if their choices match real choices. Because labeled choices are scarce, a small simulator trained on them alone gets little supervision. A generic LLM can label more scenarios but passes on its behavioral bias, and filtering its labels against real choices needs one real label per checked example. We introduce EvoUSR, which instead spends limited behavior feedback on reusable decision rules for a frozen teacher LLM, whose labels on unlabeled scenarios then train a lightweight student. EvoUSR rewrites whole rule sets from the full prediction context and screens each rewrite by executing it and counting the errors it repairs and introduces. On UserMirrorer-eval, a public benchmark of 6,400 scenarios in 11 domains, the resulting expert teacher reaches 49.41% macro accuracy with 100 fit and 100 validation labels per domain, compared with 47.54% for the matched teacher without rules. A Qwen3.5-2B student trained on the expert teacher's labels for 10,000 unlabeled inputs, whose target choices the teacher never reads, reaches $42.13 \\pm 0.49$% macro accuracy, against $41.36 \\pm 0.09$% with labels from the matched teacher and $39.24 \\pm 1.30$% for SFT on the same real labels. Simulated users let Web platforms test recommendation changes before real users see them, but only if their choices match real choices. Because labeled choices are scarce, a small simulator trained on them alone gets little supervision. A generic LLM can label more scenarios but passes on its behavioral bias, and filtering its labels against real choices needs one real label per checked example. We introduce EvoUSR, which instead spends limited behavior feedback on reusable decision rules for a frozen teacher LLM, whose labels on unlabeled scenarios then train a lightweight student. EvoUSR rewrites whole rule sets from the full prediction context and screens each rewrite by executing it and counting the errors it repairs and introduces. On UserMirrorer-eval, a public benchmark of 6,400 scenarios in 11 domains, the resulting expert teacher reaches 49.41% macro accuracy with 100 fit and 100 validation labels per domain, compared with 47.54% for the matched teacher without rules. A Qwen3.5-2B student trained on the expert teacher's labels for 10,000 unlabeled inputs, whose target choices the teacher never reads, reaches $42.13 \\pm 0.49$% macro accuracy, against $41.36 \\pm 0.09$% with labels from the matched teacher and $39.24 \\pm 1.30$% for SFT on the same real labels.",
+  "arxiv_id": "2612.13269",
+  "authors": [
+    "Chenghao Yang",
+    "Junyi Bian",
+    "Haipang Wu",
+    "Qiang Wang",
+    "Jitao Sang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "把稀缺的真实行为标签花在“可复用的领域决策规则”上，而不是逐条标注或逐条过滤伪标签：一次规则改进会让之后所有无标签场景受益，适合冷启动域或标注预算固定的推荐团队。",
+      "部署形态友好：进化只发生在离线搜索阶段，线上只需一次 2B 学生调用，教师规则、检索示例与统计量都不进入学生输入，推理成本与延迟可控。",
+      "规则是自然语言、按域共享且可人工审阅（论文给出 35 条规则示例），便于业务方审计“模型在依赖什么信号”，也便于在域之间迁移与复用（如 Beauty 的“重复购买品类优先”、Steam 的“排除 DLC/原声带”）。",
+      "成本需要核算：一次 11 域搜索消耗约 93M tokens（约 2 万次 API 尝试），高于 GEPA 的 39.68M；收益是 1.88 个 macro 点，是否值得取决于该指标对应的线上决策价值。",
+      "按域增益高度不均（Beauty +6.25，MovieLens-1M -2.50），落地时应按域做验证选择并保留空规则回退，避免在已有强基线的域强行套规则造成退化。",
+      "监督池的域分布会限制蒸馏收益，业务上应保证无标签池与目标域的流量分布匹配，否则学生在该域的迁移受限。",
+      "该方法度量的是与历史日志选择的一致性，可作为上线前的初步筛选工具，但不能替代真实用户实验；论文本身也强调部署需要真实用户评估、隐私保护与用户群体间性能差异评估。",
+      "对数据量敏感度可预期：每域约 100 条 fit 标签即可获得 2.32 点增益，25 条时仍有 1.23 点，适合标签预算在千级以内的场景；但若有万级真实标签，直接 SFT（50.03%）仍明显更强，此时蒸馏路线不划算。"
+    ],
+    "business_transferability": 0.62,
+    "contributions_zh": [
+      "把低资源用户模拟拆成两个可分别评估的阶段：先用有限行为标签自适应冻结教师的领域共享规则，再把教师的监督扩展到无标签场景；真实标签因此被复用到后续所有场景，而不是只影响被标注的那几条。",
+      "设计基于执行的规则自进化机制：提议器读取完整预测上下文（用户历史、检索示例、总体统计、父规则、基线预测与观测答案），整组重写规则集；每个候选在 fit 集上执行，以“修复的错误数减去新引入的错误数”做筛选，最多保留三个合格父代做束搜索。",
+      "在 UserMirrorer-eval 的 11 个推荐域上，进化教师比无规则的匹配教师（4-shot+PS）提升 1.88 个 macro 点，并超过 GEPA 1.16 点；其 2B 学生比匹配教师的学生高 0.77 点，比同等真实标签预算下的直接 SFT 高 2.89 点。",
+      "给出从空规则起步的样本量研究：25/50/100 条 fit 标签每域时增益分别为 1.23、1.45、2.32 点，且置信区间均不含零，说明收益随标签量增长而非依赖种子规则。",
+      "公开了教师规则示例与完整的 API 计算成本核算（搜索选择 93.07M tokens，对比 GEPA 的 39.68M）。"
+    ],
+    "evidence_quality": 0.68,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3 Problem Setup"
+      },
+      {
+        "page": 4,
+        "section": "4.2 Rule-Augmented Teacher"
+      },
+      {
+        "page": 4,
+        "section": "4.3 Feedback-Driven Self-Evolution"
+      },
+      {
+        "page": 5,
+        "section": "4.4 Supervision Expansion and Student Distillation"
+      },
+      {
+        "page": 6,
+        "section": "5 Experimental Setup"
+      },
+      {
+        "page": 7,
+        "section": "6.1 Teacher Effectiveness (RQ1)"
+      },
+      {
+        "page": 7,
+        "section": "6.2 Student Capability Transfer (RQ2)"
+      },
+      {
+        "page": 8,
+        "section": "6.3 Evolution Mechanisms and Label Budget (RQ3)"
+      },
+      {
+        "page": 8,
+        "section": "6.4 Interpreting an Evolved Rule (RQ4)"
+      },
+      {
+        "page": 8,
+        "section": "6.5 Computational Cost"
+      },
+      {
+        "page": 9,
+        "section": "7 Conclusion (Limitations)"
+      },
+      {
+        "page": 9,
+        "section": "Appendix A Data and Student Training Budgets"
+      },
+      {
+        "page": 10,
+        "section": "Appendix B Search and Evaluation Details"
+      },
+      {
+        "page": 11,
+        "section": "Appendix C Evolution Cost Accounting / Table 6"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Direct LLM（仅原始场景）",
+        "4-shot（加入四个同域其他 fit 用户示例）",
+        "4-shot + PS（再加总体统计，即空规则匹配教师 T_∅）",
+        "4-shot + PS + GEPA（官方 GEPA 0.1.4，相同 16 次反思预算与 60/40 验证选择）",
+        "Base 2B（未微调 Qwen3.5-2B）",
+        "SFT (1.1k labels) 直接在 fit 标签上训练",
+        "SFT (10k labels)（更高预算参考，含 fit 集与验证标签共 11,100 条）",
+        "UserMirrorer SFT 与 UserMirrorer SFT+DPO（用 fit 标签过滤生成的理由与偏好对）",
+        "Direct LLM → SFT 与 4-shot + PS → SFT（同一 10,000 输入、同一训练配方，仅换教师）"
+      ],
+      "datasets": [
+        "UserMirrorer-eval：6,400 个场景、3,127 个用户、11 个域（Amazon Beauty/Fashion/Grocery/Office、KuaiRec2、LastFM、MIND、Goodreads、MovieLens-1M、MobileRec、Steam）；MIND 与 MovieLens-1M 共 1,920 条因许可从 Hugging Face 版本缺失，作者从原始档案重建",
+        "fit 集 1,100 条带标签场景（每域 100），validation 集 1,100 条（每域 100），无标签监督池 10,000 条输入（9,332 用户，与 fit/valid/test 用户不重叠；池中仅 84 条 Beauty、21 条 Fashion）",
+        "源数据：Amazon Reviews 2018、KuaiRec、HetRec 2011 LastFM、MIND、Goodreads、MovieLens-1M、MobileRec、SASRec 发布的 Steam 评论"
+      ],
+      "findings_zh": [
+        "教师层面（RQ1）：EvoUSR 教师达到 49.41% macro / 47.66% micro，为表中最高；相对 4-shot+PS 的 47.54% 提升 1.88 点（[1.01, 2.77]，多 103 个正确预测、双方均无非法输出），相对 GEPA 的 48.25% 提升 1.16 点（[0.41, 1.94]）。",
+        "增益按域不均匀：7 个域提升、2 个持平、2 个下降；最大增益为 Beauty +6.25、Steam +5.47、MobileRec +4.53；LastFM -1.25、MovieLens-1M -2.50（后者在 Direct LLM 下已达 57.50%，加入示例与规则可能在小 fit/valid 划分上过拟合）。最终教师共 35 条规则，7 个域使用新进化规则、2 个保留种子规则、2 个使用空规则。",
+        "学生层面（RQ2）：固定 10,000 条无标签输入、学生模型与 SFT 配方，EvoUSR 监督得到 42.13±0.49% macro / 41.73±0.51% micro，对比 4-shot+PS 的 41.36±0.09% / 41.02±0.20%，macro 增益 0.77 点，在 11 个域中的 9 个和全部三个种子下均改善；Direct LLM 路线为 40.26±0.18%，Base 2B 为 23.79%。",
+        "在同样的 2,200 条真实标签预算下，EvoUSR 蒸馏比 SFT (1.1k labels) 的 39.24±1.30% 高 2.89 点，比更强的 UserMirrorer SFT+DPO 的 37.33% 高 4.80 点；作者分析 UserMirrorer 用 1,100 条 fit 标签过滤理由会丢弃不匹配样本、且监督的是更长的理由而非直接答案，因此在低资源预算下落后于答案级 SFT。SFT (10k labels) 仍以 50.03±0.31% 更强。",
+        "机制消融（RQ3，单次搜索、初始规则/数据/提议预算固定）：去掉完整上下文反馈降 0.68 点（48.73），去掉执行筛选降 0.31 点（49.10），单父代搜索降 0.07 点（49.34）；三者配对的 95% 区间均含零，作者明确表示未建立等价性。",
+        "样本量研究（从空规则起步、验证固定 100 条/域）：25/50/100 条 fit 标签时 macro 为 47.97±0.46、48.41±0.29、49.57±0.15，相对同规模空规则基线增益 1.23±0.28、1.45±0.22、2.32±0.15 点，三个区间均排除零（含 Bonferroni 校正），增益随 fit 集增大而增长。",
+        "规则解读（RQ4）：在 MobileRec 场景 #8581 上，空规则教师与第一轮父代都选策略游戏 C（Last Empire），细化后的规则把输出改为真实选择 B（Tile Master 3D）——规则把四/五星评分仅在评论文本为正时视为品类偏好，否则偏好无负面历史品类中的免费候选；作者注明该解释为其自身推断，规则本身并不唯一确定 B。",
+        "成本：EvoUSR 搜索与选择消耗 93.07M 新 tokens（GEPA 为 39.68M），完整主实验 20,817 次 API 尝试、114.98M tokens；九个样本量单元共 152,212 次尝试、806.34M tokens。两轮重写账本记录 3,840 条新预测与 2,560 条复用测试预测。"
+      ],
+      "metrics": [
+        "Macro accuracy（11 个域等权平均，主指标）",
+        "Micro accuracy（6,400 个场景合并计算）",
+        "用户簇配对的 95% bootstrap 百分位置信区间（4,000 次重采样，共享 Amazon 账号保持同簇）",
+        "学生结果报告三个训练种子（0/1/2）的均值与样本标准差",
+        "非法输出计为错误",
+        "API 成本：请求次数与输入/输出 tokens（百万）"
+      ]
+    },
+    "limitations_zh": [
+      "设计选择（如整组规则重写）是在 UserMirrorer-eval 上比较的，若有一个在方法设计阶段就留出的基准，增益估计会更干净。",
+      "只测试了一个教师模型（DeepSeek-V4.1-Flash 1017）和一个学生模型（Qwen3.5-2B）。",
+      "EvoUSR、GEPA 及每个机制对照都只基于单次搜索运行；机制消融的三个配对区间均含零，不能排除这些组件无效果。",
+      "离线与日志选择的一致性只衡量对过去行为的保真度，对平台决策的在线效用仍需真实用户实验验证。",
+      "蒸馏只用一个固定的无标签池，未测量扩大池子的效果；且池的域分布受限（仅 84 条 Beauty、21 条 Fashion 输入），域迁移受此约束。",
+      "教师只返回选项字母，图 3 中对预测改变的解读是作者自己的推断，单条规则不能唯一确定答案。",
+      "标签记账排除了产生种子规则的搜索与上游基于标签的过滤，这些步骤为所有路线共享。",
+      "验证标签虽不进入提议提示，但被用于自适应选择，构成开发数据（存在自适应过拟合风险）。"
+    ],
+    "method_zh": "教师 T_R 由冻结语言模型 M 与领域共享规则列表 R_d 组成，预测为 y_hat = M(x, E_4(x), PS_d(x), R_d)，其中 E_4 是从同域其他 fit 用户按 TF-IDF 余弦相似度检索的四个完整示例，PS_d(i;u)=(k_i+1)/(n_i+5) 是排除当前用户的平滑总体选择统计。自进化循环（T=2 轮，每域每轮 K=8 个提议，束宽 b=3）由冻结模型同时充当预测器与提议器：反馈采样优先选取空规则能答对而父代答错的 fit 错误（至多 6 个错误 + 2 个正确案例），提议器基于完整预测上下文整组重写规则集并可返回空列表；每个格式与长度合法的候选在全部 fit 场景上执行，用 Δ_A 衡量相对空规则与父代的修复-回退净增益，并在排除被反馈暴露用户（含其示例与父代血统）的“未展示子集” A_R' 上检查泛化。合格条件包括未展示子集至少 20 个场景、对空规则的非负增益、对父代回退不超过 2.5 点、全 fit 回退不超过 1 点、无新增非法输出，并拒绝对暴露用户提升 ≥10 点而未展示用户下降 ≥2.5 点的候选。两轮后每域导出至多三个新候选、一个历史候选与空规则，用固定的 60/40 验证划分先过滤再与 fit-best 组合、空规则比较，选出 R*（空规则作为回退）。第二阶段冻结教师对 10,000 条无标签输入预测（不读取其真实答案），得到伪标签集，用答案级 SFT 损失训练 Qwen3.5-2B 学生，学生输入不含规则、示例与统计量，部署时只需一次学生调用。",
+    "problem_zh": "在推荐系统上线前，平台希望用模拟用户替代真实用户做离线评估，但模拟器只有在预测与真实选择一致时才有用。困难在于：带标签的真实选择（每个域约 100 条）非常稀缺，直接在少量标签上训练小模型监督不足；用通用 LLM 生成伪标签会引入其行为偏差，而用真实标签过滤伪标签又需要为每个被检查样本再消耗一个真实标签。论文将低资源用户模拟形式化为两阶段问题：(1) 用有限行为反馈改进一个权重冻结的教师 LLM 的领域决策规则；(2) 用进化后教师在无标签场景上的预测来蒸馏一个轻量学生。学生只能看到原始历史与候选集，必须在不接触规则、示例与统计量的情况下吸收教师的改进决策。",
+    "technical_depth": 0.66
+  },
+  "doi": null,
+  "final_score": 0.7625,
+  "id": "arxiv-2612.13269",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-10T07:50:30.413570Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-08T14:27:33Z",
+  "relevance_score": 0.85,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出EvoUSR利用LLM教师和规则演化进行推荐系统低资源用户模拟。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "EvoUSR: Self-Evolving Expert Teachers for Low-Resource User Simulation in Recommender Systems",
+  "url": "https://arxiv.org/abs/2612.13269v1"
+}
