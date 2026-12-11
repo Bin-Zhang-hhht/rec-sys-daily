@@ -1,0 +1,36 @@
+{
+  "blogs": [],
+  "date": "2026-12-11",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.11277",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：AgentCR 提出经验驱动的多智能体推荐框架，通过反思式经验保留与参数化经验内化将行为经验转化为决策能力，从而提升推荐排序并减少有害干预。"
+    },
+    {
+      "item_id": "arxiv-2612.11029",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：DRAFT 针对序列推荐递归自改进中的热门物品集中问题，提出分布感知分数调整与 Rademacher 采样保真测试，以更低生成成本提升 NDCG@20。"
+    },
+    {
+      "item_id": "arxiv-2612.12107",
+      "rank": 3,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出RecScale以递归参数共享和深度特定低秩适配解耦计算深度与独立编码器块数量，用于序列推荐。"
+    },
+    {
+      "item_id": "arxiv-2612.16576",
+      "rank": 4,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：RECTHRY 是一个面向推荐系统开放模型研发的自主 LLM 智能体，以三层假设驱动并批量评估候选模型，在多个基准和生产推荐模型中提升效果。"
+    },
+    {
+      "item_id": "arxiv-2612.16045",
+      "rank": 5,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出面向推荐系统的时间与类别感知公平约束，并集成到强化学习推荐器中以控制长期曝光偏差。"
+    },
+    {
+      "item_id": "arxiv-2612.15929",
+      "rank": 6,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：HSRL 在 Meta 推荐系统的召回与排序阶段引入分层语义残差学习，以提升大规模推荐的可扩展性、稳定性和可预测性。"
+    }
+  ]
+}

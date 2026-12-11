@@ -1,0 +1,132 @@
+{
+  "abstract": "Industrial-scale recommendation systems commonly employ multi-stage ranking architectures, progressing from coarse retrieval to fine-grained scoring. However, as the candidate corpus expands, driven by automated creation and generative content, these systems face three compounding challenges: (1) Scalability, where candidate growth outpaces compute and latency budgets, forcing aggressive early-stage truncation that reduces ranking coverage and limits the marginal value of increased candidate diversity; (2) Sparsity, where growing cardinality fragments per-entity supervision, amplifying variance and weakening cold-start and long-tail generalization; and (3) Predictability, where the lack of explicit control over how heterogeneous signals are consumed can cause minor input or configuration perturbations to trigger disproportionate shifts in prediction and delivery outcomes, undermining system stability and user experience. In this paper, we propose Hierarchical Semantic Residual Learning (HSRL), a hierarchical semantic paradigm that systematically allocates model capacity across coarse-to-fine semantic tiers. Coarse tiers operate on stable semantic units with shared computation and aggregated supervision, producing robust and stable baseline predictions, while finer tiers apply lightweight residual refinements under explicit regularization to capture granularity and distinctions while bounding their influence on overall predictions. We tested HSRL in Meta's recommender system at retrieval and ranking stages, demonstrating significant gain across offline and online A/B experiments, together with enhanced scalability, stability and predictability under incremental updates. Although evaluated in the ads stack, HSRL is a general framework and can be applied broadly to large-scale recommendation and retrieval systems facing similar scaling, sparsity, and stability challenges. Industrial-scale recommendation systems commonly employ multi-stage ranking architectures, progressing from coarse retrieval to fine-grained scoring. However, as the candidate corpus expands, driven by automated creation and generative content, these systems face three compounding challenges: (1) Scalability, where candidate growth outpaces compute and latency budgets, forcing aggressive early-stage truncation that reduces ranking coverage and limits the marginal value of increased candidate diversity; (2) Sparsity, where growing cardinality fragments per-entity supervision, amplifying variance and weakening cold-start and long-tail generalization; and (3) Predictability, where the lack of explicit control over how heterogeneous signals are consumed can cause minor input or configuration perturbations to trigger disproportionate shifts in prediction and delivery outcomes, undermining system stability and user experience. In this paper, we propose Hierarchical Semantic Residual Learning (HSRL), a hierarchical semantic paradigm that systematically allocates model capacity across coarse-to-fine semantic tiers. Coarse tiers operate on stable semantic units with shared computation and aggregated supervision, producing robust and stable baseline predictions, while finer tiers apply lightweight residual refinements under explicit regularization to capture granularity and distinctions while bounding their influence on overall predictions. We tested HSRL in Meta's recommender system at retrieval and ranking stages, demonstrating significant gain across offline and online A/B experiments, together with enhanced scalability, stability and predictability under incremental updates. Although evaluated in the ads stack, HSRL is a general framework and can be applied broadly to large-scale recommendation and retrieval systems facing similar scaling, sparsity, and stability challenges.",
+  "arxiv_id": "2612.15929",
+  "authors": [
+    "Yue Zhang",
+    "Jingyi Guan",
+    "Fei Jia",
+    "Hangjun Xu",
+    "Yucheng Liu",
+    "Vinodh Kumar Sunkara",
+    "Parsa Saadatpanah",
+    "Vijay Pappu"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对候选规模持续增长、延迟预算紧张的推荐/广告系统，粗层高容量加轻量残差的分层容量分配可在不显著增加时延的情况下扩展建模能力。",
+      "语义聚类与混合聚类可减少簇数与 GPU 消耗，为大规模检索提供可落地的降本增效路径，但需在簇基数与预测质量间调参。",
+      "将稳定语义作为粗层锚点并把易变 ID 信号限制在受控残差中，有望降低投放结果对输入扰动和配置变化的敏感性，改善广告主感知的稳定性。",
+      "通过语义层级共享统计强度，可改善冷启动与长尾泛化；论文报告新广告 time-to-stabilize 降低和无偏流量 NE 改善，但需结合自身业务验证。",
+      "HSRL 不仅适用于检索，也可用于排序阶段的创意选择；论文在 Creative Ranker 上报告 topline 提升且时延中性，但会增加少量 CPU。",
+      "该框架在 Meta Ads 内部场景验证，外部复用需重新构建语义层级、聚类预算与信号分层策略，并以在线 A/B 验证收益。"
+    ],
+    "business_transferability": 0.7,
+    "contributions_zh": [
+      "提出分层语义残差学习 HSRL 框架，将物品组织为粗到细的语义层级，并用粗层稳定语义锚点加轻量残差层进行增量修正。",
+      "设计分层残差架构：粗层输出作为后续层输入或条件信号，最终通过加权和集成各层预测，以在保留个性化的同时控制残差影响。",
+      "提出层级感知信号正则化，限制易变 ID 特征进入粗层，并对相关参数加强正则，同时在多语义层级聚合特征以提升鲁棒性。",
+      "提出混合语义聚类：先按语义聚类，再在容量预算约束下对语义簇表示做学习型 K-means 合并，以共享计算并支持粗层高容量建模。",
+      "在 Meta Ads 检索与排序场景验证 HSRL，报告离线 NE/Recall、A/A 方差、在线 topline、CPU/GPU 与时延等结果，显示质量、稳定性、可预期性和效率收益。"
+    ],
+    "evidence_quality": 0.74,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3.2 Residual Learning"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Tier-Aware Signal Regularization"
+      },
+      {
+        "page": 4,
+        "section": "3.4 Semantic Clustering"
+      },
+      {
+        "page": 5,
+        "section": "4.1 Evaluation Metrics"
+      },
+      {
+        "page": 6,
+        "section": "4.3 Offline and Online Experiments"
+      },
+      {
+        "page": 8,
+        "section": "4.4 HSRL Beyond Retrieval"
+      },
+      {
+        "page": 8,
+        "section": "5 Concluding Remarks"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "生产相关基线：DSNN 与 SlimDSNN 的集成模型",
+        "学习型聚类基线，固定簇计算预算 K=5000",
+        "简单集成、粗层输出直接输入残差层等 HSRL 消融变体"
+      ],
+      "datasets": [
+        "Meta Ads 检索栈内部离线与在线实验数据",
+        "Meta Ads 排序栈 Creative Ranker 内部在线实验数据"
+      ],
+      "findings_zh": [
+        "离线 Table 2 中，简单集成带来 NE +0.01%、Recall +0.34%；粗层输出直接输入残差层为 NE -0.01%、Recall +0.10%；残差层内辅助分层结构最佳，NE -0.11%、Recall +0.19%。",
+        "Table 3 显示，更复杂的交互结构未提升最终集成 NE，且可能损害可预期性；移除 f(T1) 对 f'(T1) 的监督会使任务 e 和最终集成显著退化。",
+        "Table 4 显示，在 w1=0.9/w2=0.1、0.5/0.5、0.1/0.9 下，粗层加残差集成分别降低 A/A 方差 15.59%、6.30%、2.84%，更多权重给粗层时降幅更大。",
+        "在 w1=w2=0.5 设置下，在线实验观察到无偏流量上统计显著的 0.48% NE 改善，以及新广告 time-to-stabilize 统计显著降低 3.15%。",
+        "HSRL 在 Ads 检索在线实验中取得 pretest 统计显著 0.33% topline 提升、backtest 统计显著 0.4% 提升。",
+        "混合聚类在匹配 K=5000 预算下性能与纯学习型聚类相当，簇数减少 24%，GPU 降低 14%，服务时延保持中性。",
+        "Creative Ranker 采用 HSRL 残差设计后，在线测试获得统计显著 0.16% 全局 topline 提升，CPU 使用增加 0.443%，整体服务时延保持中性。"
+      ],
+      "metrics": [
+        "NE",
+        "Recall@K",
+        "A/A variance",
+        "在线 topline metric",
+        "CPU/GPU usage",
+        "time-to-stabilize",
+        "unbiased traffic NE"
+      ]
+    },
+    "limitations_zh": [
+      "由于保密限制，只报告聚合的相对改进，省略流量规模与广告主可识别拆分等产品细节。",
+      "未对所有设计选择与超参数组合做完整敏感性分析，重点是验证整体框架并在固定基础设施约束下隔离主要设计选择。",
+      "语义层级刻意保持简单且与业务对齐，未做穷尽优化；基于语义 ID 的层级构建仍属进行中的工作。",
+      "未提供与生成式检索等跨范式在统一服务与评测设置下的定量对比。",
+      "粗层语义簇基数增加可节省容量但可能损害预测质量，该质量与效率权衡随语料增长的全貌尚未完整刻画。"
+    ],
+    "method_zh": "HSRL 先构建粗到细的语义层级，将物品映射到有界语义表示空间；每个层级学习预测并向下层传递 logit 或中间嵌入，形成 z1=f(T1)、z2=g(z1,T2) 等增量残差结构，最终 P 为各层加权和。粗层使用高容量模型与聚合监督提供稳定锚点，细层用轻量残差模型捕捉细粒度差异；通过限制易变 ID 信号只影响后层、对易变特征加强正则、按语义层级聚合特征来控制信号影响。语义聚类采用混合策略：先语义聚类，若簇数超过预算 K，则以语义簇嵌入做学习型 K-means 合并到 K 个簇，从而共享计算。",
+    "problem_zh": "工业级推荐系统从粗召回走向精细排序时，候选语料扩张带来三重问题：算力与延迟预算限制导致早期截断、覆盖下降；物品基数增长使单实体监督稀疏，冷启动与长尾泛化变差；异构信号缺乏显式控制，使输入或配置的小扰动可能引发预测与投放结果的非比例变化，影响稳定性与可预期性。",
+    "technical_depth": 0.75
+  },
+  "doi": null,
+  "final_score": 0.8505,
+  "id": "arxiv-2612.15929",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-11T09:36:36.675798Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-10T00:22:57Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "HSRL 在 Meta 推荐系统的召回与排序阶段引入分层语义残差学习，以提升大规模推荐的可扩展性、稳定性和可预测性。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "From Stable Semantics to Fine-grained Signals: Hierarchical Semantic Residual Learning for Scalable, Robust and Predictable Recommendation",
+  "url": "https://arxiv.org/abs/2612.15929v1"
+}

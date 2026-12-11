@@ -1,0 +1,118 @@
+{
+  "abstract": "Scaling sequential recommenders through deeper stacks increases computational depth and parameter count together, raising the question of how much independent parameterization is needed to preserve recommendation performance. We introduce RecScale, a framework that combines recursive parameter sharing with depth-specific low-rank specialization, decoupling computational depth from the number of independent encoder blocks. We instantiate RecScale on attention-based HSTU and state-space Mamba-2 encoders, jointly training shared weights and adapters from scratch. Experiments on four Amazon datasets show that, at a matched effective depth of 16, sharing two blocks across eight loop iterations reduces encoder parameters by approximately 87.5%, with average relative performance losses of approximately 3-4%. Adding depth-specific specialization narrows HSTU's average NDCG@10 loss to 0.94% and yields a 1.50% gain for Mamba-2, while retaining encoder parameter reductions of at least 57.7% and 59.0%, respectively. Further analyses characterize how shared block count, adapter rank, computational depth, and loop strategy shape this trade-off. These findings show that stacking less and looping more offers a parameter-efficient alternative to independent depth expansion. Our code is available at https://github.com/KevinC2015/RecScale Scaling sequential recommenders through deeper stacks increases computational depth and parameter count together, raising the question of how much independent parameterization is needed to preserve recommendation performance. We introduce RecScale, a framework that combines recursive parameter sharing with depth-specific low-rank specialization, decoupling computational depth from the number of independent encoder blocks. We instantiate RecScale on attention-based HSTU and state-space Mamba-2 encoders, jointly training shared weights and adapters from scratch. Experiments on four Amazon datasets show that, at a matched effective depth of 16, sharing two blocks across eight loop iterations reduces encoder parameters by approximately 87.5%, with average relative performance losses of approximately 3-4%. Adding depth-specific specialization narrows HSTU's average NDCG@10 loss to 0.94% and yields a 1.50% gain for Mamba-2, while retaining encoder parameter reductions of at least 57.7% and 59.0%, respectively. Further analyses characterize how shared block count, adapter rank, computational depth, and loop strategy shape this trade-off. These findings show that stacking less and looping more offers a parameter-efficient alternative to independent depth expansion. Our code is available at https://github.com/KevinC2015/RecScale",
+  "arxiv_id": "2612.12107",
+  "authors": [
+    "Yuqing Liu",
+    "Huiyuan Chen",
+    "Jingru Cheng",
+    "Geo Zhang",
+    "Philip S. Yu"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "在推荐系统中，递归共享可在保持有效计算深度的同时显著降低编码器参数 footprint，有利于在存储和内存受限环境下探索更深计算。",
+      "深度特定 LoRA 提供可调的容量预算，业务可按骨干、数据规模和效果目标选择共享块数、循环次数、适配器秩和循环策略。",
+      "离线结果显示共享加适配可以接近或略超同深度堆叠基线，但上线前仍需在业务数据上验证效果，并评估训练稳定性、延迟和吞吐。",
+      "对交互稀疏的推荐场景，减少独立参数可能降低参数冗余，但论文主要提供离线参数-性能证据，实际业务收益需通过在线实验确认。",
+      "循环策略和适配器秩存在数据集与骨干差异，实际部署不宜采用单一固定配置，应结合验证集调优。"
+    ],
+    "business_transferability": 0.62,
+    "contributions_zh": [
+      "提出 RECSCALE 框架，将递归参数共享与深度特定的低秩适配结合，把计算深度与独立编码器块数量解耦。",
+      "在匹配有效深度下系统比较共享编码器与独立堆叠编码器，并分析独立块数量、循环次数、循环策略和适配器秩对参数-性能权衡的影响。",
+      "在注意力骨干 HSTU 和状态空间骨干 Mamba-2 上从零联合训练共享权重与适配器，验证低秩深度特定适配可以缓解严格共享带来的性能损失。"
+    ],
+    "evidence_quality": 0.9,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "4.1 Recursive Parameter Sharing"
+      },
+      {
+        "page": 3,
+        "section": "4.2 Depth-Specific Low-Rank Specialization"
+      },
+      {
+        "page": 5,
+        "section": "5.2 Parameter-Performance Trade-offs (RQ1)"
+      },
+      {
+        "page": 8,
+        "section": "5.4 Recursive Computation: Depth and Order"
+      },
+      {
+        "page": 9,
+        "section": "6 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "相同有效深度的独立堆叠编码器（16 层；跨深度实验含 8、16、24 层）",
+        "RECSCALE w/o LoRA（严格参数共享）",
+        "RECSCALE w/ LoRA（深度特定低秩适配）"
+      ],
+      "datasets": [
+        "Amazon Books",
+        "Amazon Electronics",
+        "Amazon Movies & TV",
+        "Amazon CDs & Vinyl"
+      ],
+      "findings_zh": [
+        "在 D_eff=16 时，(K,R)=(2,8) 且不使用 LoRA 可将编码器参数减少约 87.5%，两个骨干的平均 N@10 和 H@10 相对损失约为 3–4%。",
+        "加入 LoRA 后，HSTU 的平均 N@10 损失从 3.92% 收窄到 0.94%，Mamba-2 从 3.48% 的损失转为 1.50% 的平均增益，同时仍保留至少 57.7% 和 59.0% 的编码器参数减少。",
+        "将 K 从 2 降到 1 时，HSTU 的平均 N@10 损失从 3.92% 增至 8.28%，而 Mamba-2 的损失仍接近 3.4%，说明 Mamba-2 更能承受激进共享。",
+        "适配器秩的影响随数据集和骨干变化：HSTU 在 Books 和 CDs 上使用秩 16 时相对无 LoRA 分别提升 N@10 6.27% 和 6.56%；Mamba-2 使用秩 2 在四个数据集上获得 1.23–6.84% 的 N@10 增益。",
+        "固定 K=2 时，将 R 从 4 增至 12（有效深度 8 到 24）可使 HSTU 在 Books 上的 N@10 从 0.0302 提升到 0.0329，相对提升 8.94%，且不增加编码器参数；但最佳循环深度因数据集而异。",
+        "在 (K,R)=(2,8) 且无 LoRA 时，layer-loop 相对 model-loop 将 HSTU 在 Books 上的 N@10 提升 6.27%，将 Mamba-2 在 Movies 上的 N@10 提升 3.76%、H@10 提升 2.13%。",
+        "在深度 24 时，带 LoRA 的 HSTU 平均减少 74.9% 编码器参数并仅有 0.93% 的平均 N@10 损失；带 LoRA 的 Mamba-2 平均减少 77.0% 参数并获得 1.45% 的平均 N@10 增益。"
+      ],
+      "metrics": [
+        "NDCG@10（N@10）",
+        "HR@10（H@10）",
+        "编码器参数量（千）",
+        "相对堆叠基线的平均相对变化（%）",
+        "编码器参数减少比例（%）"
+      ]
+    },
+    "limitations_zh": [
+      "实验仅覆盖四个 Amazon 数据集和离线全物品排序评估，未报告线上 A/B、生产延迟或吞吐结果。",
+      "仅验证 HSTU 和 Mamba-2 两种骨干，结论对其他序列推荐架构的泛化性尚未验证。",
+      "参数效率统计只计算唯一编码器参数，排除物品嵌入和位置嵌入，因此减少比例针对编码器块参数。",
+      "LoRA 的收益、最佳秩和最佳循环策略依赖数据集与骨干，秩由验证集 N@10 选择，尚不是统一的默认配置。",
+      "模型从零训练，实验规模限于论文设定的嵌入维度、深度和单卡 A100 环境，未展示更大规模或工业级模型上的表现。"
+    ],
+    "method_zh": "RECSCALE 使用 K 个独立参数化的共享块，每个块按调度重复应用 R 次，得到有效深度 D_eff=K R；支持 model-loop（每轮依次应用所有共享块）和 layer-loop（每个块连续应用 R 次再进入下一块）。每个共享块在每次循环迭代上配备独立的低秩适配器，仅作用于输入投影和输出投影，基础权重跨迭代共享，适配器按块、迭代和投影独立；共享权重与适配器从零开始用采样 softmax 下一项预测目标联合训练。",
+    "problem_zh": "顺序推荐常通过堆叠更多独立参数层来扩展模型深度，但这会同时增加计算深度和独立参数量；在交互稀疏、用户历史有限的推荐场景下，额外独立参数是否高效、是否必要仍不清楚。论文要回答：在相同有效深度下，递归参数共享能在多大程度上替代独立参数层，同时保持推荐性能。",
+    "technical_depth": 0.84
+  },
+  "doi": null,
+  "final_score": 0.896,
+  "id": "arxiv-2612.12107",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-11T09:36:36.675798Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-07T21:26:55Z",
+  "relevance_score": 0.98,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出RecScale以递归参数共享和深度特定低秩适配解耦计算深度与独立编码器块数量，用于序列推荐。",
+  "targets": [],
+  "tasks": [],
+  "title": "RecScale: Stack Less, Loop More for Parameter-Efficient Scaling in Sequential Recommendation",
+  "url": "https://arxiv.org/abs/2612.12107v1"
+}

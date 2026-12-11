@@ -1,0 +1,143 @@
+{
+  "abstract": "Agentic recommendation introduces explicit preference cognition, semantic reasoning, and multi-agent collaboration into recommender systems. However, richer user understanding does not necessarily translate into effective recommendations, exposing a fundamental gap between preference cognition and decision competence. We argue that self-improving agentic recommendation requires transforming behavioral experience into evolving decision capabilities. To this end, we propose AgentCR, an experience-driven multi-agent learning framework that closes the loop between collaborative decision-making and competence acquisition. AgentCR generates recommendation experiences and improves through two complementary learning pathways: reflective experience retention, which distills behavioral experience into reusable preference knowledge and progressively evolves personalized cognition, and parametric experience internalization, which transforms behavioral outcomes into prior-preserving decision supervision to evolve the ranking policy. By reintegrating the acquired competence into collaborative decision-making, AgentCR connects the evolution of what agents know with the improvement of how they decide, advancing agentic recommendation from experience accumulation toward experience-driven self-improvement. Comprehensive experiments across public and industrial datasets demonstrate the effectiveness and generality of AgentCR. Behavioral analyses further reveal that competence acquisition transforms aggressive ranking revision into selective intervention, substantially reducing harmful decisions while retaining the ability to correct existing recommendation errors. Agentic recommendation introduces explicit preference cognition, semantic reasoning, and multi-agent collaboration into recommender systems. However, richer user understanding does not necessarily translate into effective recommendations, exposing a fundamental gap between preference cognition and decision competence. We argue that self-improving agentic recommendation requires transforming behavioral experience into evolving decision capabilities. To this end, we propose AgentCR, an experience-driven multi-agent learning framework that closes the loop between collaborative decision-making and competence acquisition. AgentCR generates recommendation experiences and improves through two complementary learning pathways: reflective experience retention, which distills behavioral experience into reusable preference knowledge and progressively evolves personalized cognition, and parametric experience internalization, which transforms behavioral outcomes into prior-preserving decision supervision to evolve the ranking policy. By reintegrating the acquired competence into collaborative decision-making, AgentCR connects the evolution of what agents know with the improvement of how they decide, advancing agentic recommendation from experience accumulation toward experience-driven self-improvement. Comprehensive experiments across public and industrial datasets demonstrate the effectiveness and generality of AgentCR. Behavioral analyses further reveal that competence acquisition transforms aggressive ranking revision into selective intervention, substantially reducing harmful decisions while retaining the ability to correct existing recommendation errors.",
+  "arxiv_id": "2612.11277",
+  "authors": [
+    "Wei Yang",
+    "Zihan Lin",
+    "Yiqun Chen",
+    "Xiao Zhang",
+    "Rui Zhong",
+    "Jiaxin Mao",
+    "Cheng Chen",
+    "Huan Ren"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对推荐平台而言，仅给排序代理增加用户画像、语义推理或更大 LLM 不一定提升线上效果；应把日志反馈用于训练排序决策策略，而不是只做 prompt 推理。",
+      "源推荐器排序应作为强先验保留：线上重排应优先保留高置信 top-1，只在证据充分时做局部干预，以降低“改坏”的风险。",
+      "prior-preserving 监督可直接从现有曝光/点击日志构造训练目标，配合 LoRA 只微调 Rank Agent，改造成本相对可控，适合作为现有召回/粗排后的重排层增强。",
+      "业务评估不能只看 Recall/NDCG，还应监控 false-damage rate、rescue rate、net rescue 和干预比例，以衡量智能体是否从“激进改排”变为“选择性纠错”。",
+      "该框架把“用户记忆”和“跨用户决策能力”分开建设：Memory 提供个性化知识，参数化 Rank Agent 提供可复用决策能力；适合需要长期用户状态与统一重排策略并存的推荐系统。",
+      "由于收益依赖协作先验质量且主要集中在 near-miss 错误，落地时应优先在源排序较可靠、候选集较小的场景试点，并通过在线实验验证增量收益。"
+    ],
+    "business_transferability": 0.82,
+    "contributions_zh": [
+      "提出 experience-driven 视角，区分偏好认知（知道用户什么）与决策能力（如何把知识转化为有效推荐决策），强调行为经验应被转化为可复用决策能力。",
+      "提出 AgentCR 闭环多智能体学习框架，统一协作式经验生成、反思式经验保留与行为落地式参数化经验内化，使系统同时演化用户认知与排序决策策略。",
+      "在公开与工业数据集上验证有效性，并通过行为分析表明经验内化使智能体从激进改排转向选择性干预，显著减少有害决策，同时保留纠正源排序错误的能力。"
+    ],
+    "evidence_quality": 0.9,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "4.1 Collaborative Experience Generation"
+      },
+      {
+        "page": 4,
+        "section": "4.2 Reflective Experience Retention"
+      },
+      {
+        "page": 4,
+        "section": "4.3 Parametric Experience Internalization"
+      },
+      {
+        "page": 6,
+        "section": "5 Experiments"
+      },
+      {
+        "page": 7,
+        "section": "5.2 RQ2: Experience-Driven Competence Acquisition"
+      },
+      {
+        "page": 7,
+        "section": "5.3 RQ3: Behavioral Evolution of Decision Competence"
+      },
+      {
+        "page": 13,
+        "section": "C.3 Analysis of Experience-Driven Competence Acquisition"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "BPR",
+        "LightGCN",
+        "GRU4Rec",
+        "BERT4Rec",
+        "NeuMF",
+        "SASRec",
+        "VQ-Rec",
+        "TASTE",
+        "P5",
+        "LLM4Rec",
+        "RLMRec",
+        "LLMRec",
+        "MACRec",
+        "AgentCF"
+      ],
+      "datasets": [
+        "Amazon CDs & Vinyl",
+        "Amazon Kindle Store",
+        "Amazon Grocery and Gourmet Food",
+        "工业推荐数据集（匿名）"
+      ],
+      "findings_zh": [
+        "在 real retrieved-list 设置下，AgentCR_SFT 在四个数据集上均取得最高 R@1，分别比最强外部基线高 3.50、2.84、4.04、2.91 个百分点（Industrial、CDs、Kindle、Grocery）；仅 prompt 的 AgentCR 在 Industrial 与 CDs 上 R@1 反而低于 SASRec，说明“能获取证据”不等于“会做决策”。",
+        "在 CF-hard 设置下，AgentCR_SFT 在所有数据集和指标上领先，R@1 比最强外部基线绝对提升 13.42、27.56、24.97、35.91 个百分点；但论文明确该设置是受控的困难负样本评估，不是部署级收益估计。",
+        "经验内化显著提升决策可靠性：CDs 上 false-damage rate 从 45.63% 降至 3.80%，net rescue 从 -32 变为 +29；Industrial 上从 48.89% 降至 16.16%，net rescue 从 -135 变为 +118。",
+        "行为分析显示学习后的策略在 CDs 上保留 90.2% 的源 top-1 决策，仅对 100/1024 个用户干预，净增 29 个正确推荐；收益主要来自减少有害干预而非增加纠正次数，且对源排序第 2–3 位的 near-miss 错误纠正率更高。",
+        "消融表明源排序信息有价值：去掉显式源排序后 R@1 从 0.2256 降至 0.1816（CDs）、从 0.2538 降至 0.1906（Industrial）；prior-preserving listwise 监督在 R@3 上比 randomized-tail 分别高 6.05 与 12.08 个百分点，N@5 分别高 3.02 与 7.00 个百分点。",
+        "方法在 Qwen3-8B、Qwen3-14B、Llama-3.1-8B-Instruct 上均有效；将源排序器从 SASRec 换成 GRU4Rec 后，经验内化仍将 R@1 从 0.1878 提升到 0.2445。"
+      ],
+      "metrics": [
+        "Recall@1/3/5",
+        "NDCG@1/3/5",
+        "MRR（适用时）",
+        "False-damage rate",
+        "Preservation rate",
+        "Rescue rate",
+        "Net rescue"
+      ]
+    },
+    "limitations_zh": [
+      "论文采用离线行为回放构建经验，并明确假设日志结果并非由智能体推荐因果诱导；这限制了在线因果收益的外推。",
+      "稀疏隐式反馈只给出一个观测正样本，不能确定未观测候选之间的完整偏好排序，也不能验证智能体底层推理；因此监督目标依赖源排序作为结构先验。",
+      "CF-hard 设置刻意构造困难负样本，论文承认其用于受控评估偏好区分能力，而非直接估计部署级提升；收益也部分依赖协作先验质量与 near-miss 错误可恢复性。",
+      "参数化经验内化只优化 Rank Agent，Memory Agent 与 Reflection Agent 保持冻结；反思知识通过非参数记忆更新进入系统，未与排序策略联合优化。",
+      "工业数据为匿名数据，物品文本可能含非英文内容；实验在固定候选列表与离线指标下评估，仍需在线 A/B 验证真实业务收益。",
+      "论文未设置独立局限性章节；上述边界来自文中对离线回放、非因果日志、稀疏监督、受控 CF-hard 评估和固定候选协议的明确说明。"
+    ],
+    "method_zh": "AgentCR 由三个互联机制组成。第一，协作式经验生成：Memory Agent 将历史交互、用户画像与已保留记忆压缩为结构化偏好状态，包括长期偏好、短期意图和反思指导；Rank Agent 在候选列表、物品元数据和源排序秩信息条件下进行 listwise 重排，源排序作为协作先验而非数值分数融合。第二，反思式经验保留：Reflection Agent 对比智能体排序、源排序与真实交互结果，诊断成功保留、错误纠正、有害干预和未解决错误，抽象为可复用偏好指导与记忆更新操作，由确定性 Memory Updater 合并进用户记忆，Memory/Reflection 参数保持冻结。第三，参数化经验内化：只对 Rank Agent 做 LoRA 监督微调；对正样本在候选列表中的经验，构造“将观测正样本置顶、其余候选保持源相对顺序”的排序目标，该目标等价于在满足行为约束下最小化与源排序的 Kendall 距离；训练后 Rank Agent 重新接回原多智能体架构，形成闭环。",
+    "problem_zh": "论文指出现有 agentic recommender 虽增强了偏好认知、语义推理与多智能体协作，但“更了解用户”不一定转化为“更会推荐”；即使使用更大的 LLM 主干进行协作推理，也可能破坏已有推荐排序。核心问题是：能否把用户交互产生的行为经验转化为可复用的决策能力，并在稀疏隐式反馈无法给出完整偏好排序、也无法验证推理过程的情况下构建可靠监督。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.9410000000000001,
+  "id": "arxiv-2612.11277",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-11T09:36:36.675798Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-07T15:14:56Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "AgentCR 提出经验驱动的多智能体推荐框架，通过反思式经验保留与参数化经验内化将行为经验转化为决策能力，从而提升推荐排序并减少有害干预。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "AgentCR: Self-Improving Agentic Recommendation by Evolving Decision Competence",
+  "url": "https://arxiv.org/abs/2612.11277v1"
+}

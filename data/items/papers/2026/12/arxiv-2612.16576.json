@@ -1,0 +1,177 @@
+{
+  "abstract": "We present RECTHRY (Recommendation Three-tier Hypothesis-driven Research system), an autonomous agent for open-ended model development in recommender systems. Most LLM research agents are driven by scalar search signals that dictate whether search is progressing and what to explore next. Yet recommender-model trials are costly, and a score conflates the underlying idea with its implementation, training configuration, and evaluation noise: a low score can obscure a promising idea, while a high score need not indicate a genuine gain. RECTHRY is instead driven by explicit hypotheses, where trial scores serve as evidence to strengthen or weaken the hypotheses they test. It organizes search into three tiers: hypotheses about performance bottlenecks, ideas describing concrete interventions, and executable candidates pairing implementations with training configurations. To overcome the training-time bottleneck, RECTHRY runs in a batch-wise loop: each round applies explicit modeling operators to propose a coordinated batch of ideas and candidates, evaluates them in parallel, and synthesizes outcomes to update hypotheses. A shared lineage graph records these operator transitions and links trial outcomes across all three tiers, providing structured memory for cross-round reasoning while making the search interpretable and steerable for human researchers to add or revise hypotheses and ideas. Across three public benchmarks (250 trials each), RECTHRY outperforms all LLM-based agents on two sequential retrieval tasks and remains competitive on watch-time prediction. We also applied RECTHRY to a production recommendation model, where it discovered modeling changes that improved performance. We present RECTHRY (Recommendation Three-tier Hypothesis-driven Research system), an autonomous agent for open-ended model development in recommender systems. Most LLM research agents are driven by scalar search signals that dictate whether search is progressing and what to explore next. Yet recommender-model trials are costly, and a score conflates the underlying idea with its implementation, training configuration, and evaluation noise: a low score can obscure a promising idea, while a high score need not indicate a genuine gain. RECTHRY is instead driven by explicit hypotheses, where trial scores serve as evidence to strengthen or weaken the hypotheses they test. It organizes search into three tiers: hypotheses about performance bottlenecks, ideas describing concrete interventions, and executable candidates pairing implementations with training configurations. To overcome the training-time bottleneck, RECTHRY runs in a batch-wise loop: each round applies explicit modeling operators to propose a coordinated batch of ideas and candidates, evaluates them in parallel, and synthesizes outcomes to update hypotheses. A shared lineage graph records these operator transitions and links trial outcomes across all three tiers, providing structured memory for cross-round reasoning while making the search interpretable and steerable for human researchers to add or revise hypotheses and ideas. Across three public benchmarks (250 trials each), RECTHRY outperforms all LLM-based agents on two sequential retrieval tasks and remains competitive on watch-time prediction. We also applied RECTHRY to a production recommendation model, where it discovered modeling changes that improved performance.",
+  "arxiv_id": "2612.16576",
+  "authors": [
+    "Ziqi Chen",
+    "Mohamed Hammad"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对推荐系统团队，可将模型迭代组织为“假设—想法—可执行候选”的批量实验闭环，减少盲目试错和因实现/调参噪声过早放弃有潜力方向。",
+      "Lineage DAG提供可审计的研究轨迹，便于工程师核查每次代码改动对应的假设、基座与结果，支持纠错、剪枝和注入领域假设。",
+      "将实现失败隔离在候选层、避免直接惩罚假设，有助于把有限训练预算分配给真正未被验证的建模方向。",
+      "架构发现与常规HPO收益互补：KuaiRand-27K上C250+C150后验组合达2.050，说明生产团队可把agent搜索与超参/容量调优并行使用。",
+      "离线冠军需用交叉验证或独立split复核；KuaiRec上RAND-HPO交叉验证崩溃说明单split冠军可能严重过拟合。",
+      "生产落地可采用“proxy上探索、full-scale上验证并推广winner”的流程；论文已在生产多表面序列模型上采纳部分发现。",
+      "由于存在提案—代码归因差距，部署前应做diff-grounded检查或targeted ablation，不能只信agent的自然语言解释。",
+      "人工可在批次间审查、修正账本、调整假设组合，适合需要serving-latency或基础设施约束的生产研究流程。",
+      "将假设表达为建模瓶颈信念而非任务特定代码patch，有利于跨数据集/backbone迁移，但需后续验证其sample efficiency收益。"
+    ],
+    "business_transferability": 0.76,
+    "contributions_zh": [
+      "提出三层假设驱动框架（hypotheses→ideas→candidates），把分数从搜索控制信号转为检验假设的证据。",
+      "设计批量式闭环：每轮并行评估一批协调后的候选，同步屏障后再更新假设，以适应推荐模型训练时间瓶颈。",
+      "引入Hypothesis Manager维护有界假设池与生命周期规则，防止单个实现失败误伤底层假设。",
+      "引入Intervention Researcher，用EXPLORE、REFINE、COMPOSE、TUNE四类结构化算子生成想法与候选，并支持多父COMPOSE。",
+      "构建外部化lineage DAG，记录算子类型、父子关系、执行基座与试验结果，支持长程无状态推理、可解释审计与人工干预。",
+      "在KuaiRand-1K、KuaiRand-27K、KuaiRec上验证：两个序列检索任务上为最佳LLM代理，KuaiRec上有竞争力；并在生产推荐模型中发现被采纳的改进。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2 Related Work"
+      },
+      {
+        "page": 3,
+        "section": "3 Methodology"
+      },
+      {
+        "page": 3,
+        "section": "3.1 Problem Formulation and Design Philosophy"
+      },
+      {
+        "page": 4,
+        "section": "3.2 The Three-Level Research Hierarchy and Agent Roles"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Structured Modeling Operators and Architectural Synthesis"
+      },
+      {
+        "page": 5,
+        "section": "3.4 Model Lineage Graph as Structured Search Memory"
+      },
+      {
+        "page": 5,
+        "section": "3.5 Other Search and Operational Designs"
+      },
+      {
+        "page": 6,
+        "section": "4 Experimental Setup"
+      },
+      {
+        "page": 7,
+        "section": "5.1 KuaiRand-1K"
+      },
+      {
+        "page": 8,
+        "section": "5.2 KuaiRand-27K"
+      },
+      {
+        "page": 9,
+        "section": "5.3 KuaiRec"
+      },
+      {
+        "page": 9,
+        "section": "5.4 Cross-Validated Re-evaluation"
+      },
+      {
+        "page": 10,
+        "section": "5.5 Production Deployment"
+      },
+      {
+        "page": 10,
+        "section": "6 Limitations"
+      },
+      {
+        "page": 11,
+        "section": "7 Discussion"
+      },
+      {
+        "page": 12,
+        "section": "A.1 Hypothesis Lifecycle and State Transitions"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Initial model（各任务初始backbone）",
+        "RAND-HPO",
+        "BEST-OF-N",
+        "GREEDY-AGENT",
+        "EVO-AGENT"
+      ],
+      "datasets": [
+        "KuaiRand-1K（sequential retrieval，HSTU backbone）",
+        "KuaiRand-27K（long-sequence retrieval，FuXi-Linear backbone）",
+        "KuaiRec（watch-time prediction，EGMN backbone）",
+        "生产多表面用户序列模型（downscaled proxy）"
+      ],
+      "findings_zh": [
+        "KuaiRand-1K：C229在250次试验中的第229次被发现，Combined 2.949，较HSTU初始模型2.268提升30.0%，较最强基线EVO-AGENT 2.633提升12.0%；并在R@K、N@K、MRR各单项上排名第一，R@10从0.187升至0.241，N@10从0.095升至0.131，MRR从0.081升至0.111。",
+        "KuaiRand-1K预算曲线：RECTHRY在100次试验时以2.708领先，并持续提升至250次的2.949；基线更早平台化。",
+        "KuaiRand-27K：C250达到1.918，较FuXi-Linear初始模型1.613提升18.9%；领先EVO-AGENT 1.831（+4.7%）、GREEDY-AGENT 1.733（+10.6%）、BEST-OF-N 1.700（+12.8%）；Combined略低于RAND-HPO 1.924，但在R@10、N@5、N@10等top-rank指标领先，且保持默认模型规模。",
+        "KuaiRand-27K后验组合：将RAND-HPO的C150 flags原样应用到RECTHRY的C250代码上，训练101轮后Combined为2.050，较C250提升+0.132，说明架构发现与容量/优化调参收益互补。",
+        "KuaiRec：C222达到2.226，较EGMN初始模型0.832提升+1.394；XAUC 0.645，MAE 4.221秒；整体排名第二，落后EVO-AGENT 2.534约12.2%。EVO-AGENT凭借早期per-field输入归一化在前50次试验建立领先；RECTHRY在250次中未尝试per-field归一化（0/250）。",
+        "5折交叉验证：KuaiRand-1K上RECTHRY为2.812±0.238，排名第一；KuaiRand-27K为1.828±0.066，排名第一且交叉折方差更低；KuaiRec为2.151±0.029，排名第二。RAND-HPO在KuaiRec交叉验证中跌至0.701±0.408，低于初始baseline 0.832，显示单split调参可能过拟合。",
+        "生产部署：RECTHRY在生产多表面用户序列模型上探索downscaled proxy，发现time-aware rotary positional encoding、surface-conditioned hybrid experts、grouped gated feature crossing等改进，部分已验证并采纳进生产模型。"
+      ],
+      "metrics": [
+        "Combined retrieval score: 2(2N@10+N@50)+(2R@10+R@50)+10MRR",
+        "R@5、R@10、R@20、R@50",
+        "N@5、N@10、N@20、N@50",
+        "MRR",
+        "KuaiRec Combined = 10XAUC - MAE",
+        "XAUC",
+        "MAE（秒）",
+        "5-fold cross-validation combined score"
+      ]
+    },
+    "limitations_zh": [
+      "在演进基座上难以得到可靠的假设级结论：同一refinement分支内逐步delta具有路径依赖，正收益可能只是修复早先回退；早期下降也可能只是实现不完整，而非想法错误。",
+      "跨分支试验常基于不同强度的基座，相对提升不可直接比较，难以聚合成单一、通用的假设裁决。",
+      "提案—代码归因差距：自然语言解释可能在实现偏离意图时错误归因真实收益。例如KuaiRand-27K冠军C250被归因于α(K_neg)，但固定K_neg=128时该因子恒为1.0，实际收益来自C224与C218的组合；KuaiRec冠军C222在Pseudo-Huber loss中漏掉δ²，使Gaussian NLL被降权约60倍。",
+      "假设驱动搜索可能欠探索正交建模维度：KuaiRec上固定lens rotation的EVO-AGENT更早发现输入归一化并取得更强最终模型；论文建议定期用建模维度清单审计假设池。",
+      "基准实验每个方法每个任务只做一次搜索运行，250次试验、每候选一次训练，且禁用人工steering；虽然做了5折交叉验证复核冠军，但可靠性与泛化结论仍有限。",
+      "系统没有rejected状态，ARCHIVE只是暂停预算而非宣布假设为假；SATURATED等确定性规则也可能影响假设组合的覆盖。",
+      "推荐模型训练昂贵且离线指标有噪声，单次试验结果同时混杂想法质量、实现、训练配置与评估噪声。",
+      "论文未在benchmark campaign中启用人工干预，生产环境中的engineer-in-the-loop收益尚未量化。",
+      "提案—代码归因问题意味着第5节的组件级解释应视为待diff-grounded检查或消融确认的假设。",
+      "KuaiRec上RECTHRY虽后期进步更强，但前50次试验落后EVO-AGENT较多，最终未能反超。",
+      "论文将跨任务迁移已验证假设列为未来工作，尚未系统测量sample efficiency收益。"
+    ],
+    "method_zh": "RECTHRY将研究状态分为三层：H为自然语言建模瓶颈假设；I为由算子o∈{EXPLORE,REFINE,COMPOSE,TUNE}生成的想法蓝图，绑定执行基座c_base和定性机制Φ；R为想法加具体超参或实现θ的可执行候选。Hypothesis Manager在每批边界审计证据并更新假设状态（OPEN/ACTIVE/WEAKENED/SATURATED/ARCHIVED），执行CREATE_H、KEEP、REFINE_H、ARCHIVE、REACTIVATE等动作，并用保护规则避免单次失败归档假设。Intervention Researcher按活跃假设分配一批B个槽位，跨算子生成协调批次；并行编码子代理将候选转为代码diff并训练；同步屏障等全部B个试验结束后再更新。Lineage DAG记录每个想法节点及EXPLORE根、REFINE/TUNE单父、COMPOSE多父边；EXPLORE可选用初始基线或与当前假设不重叠的已确认模型作为执行基座，但图中仍为根节点。所有规划代理无状态，从外部账本读取记忆。",
+    "problem_zh": "现有LLM研究代理多依赖标量分数驱动搜索，但推荐模型训练昂贵、离线指标有噪声；低分可能掩盖有潜力的想法，高分也未必代表真实提升。系统需要显式提出假设、设计诊断性后续实验、跨并行或废弃分支综合证据，并在有限训练预算下合理分配探索与调优。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.894,
+  "id": "arxiv-2612.16576",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-11T09:36:36.675798Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-10T11:36:21Z",
+  "relevance_score": 0.96,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "RECTHRY 是一个面向推荐系统开放模型研发的自主 LLM 智能体，以三层假设驱动并批量评估候选模型，在多个基准和生产推荐模型中提升效果。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Open-Ended Autonomous Model Research for Recommendation Systems",
+  "url": "https://arxiv.org/abs/2612.16576v1"
+}

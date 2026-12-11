@@ -1,0 +1,125 @@
+{
+  "abstract": "Recommendation systems shape our online experience by filtering vast item spaces based on our preferences. However, these systems can inadvertently manifest societal biases, especially as user item interactions evolve over time, e.g., as users repeatedly engage with biased recommendations or as exposure patterns shift due to feedback loops. While most research on fair recommendation systems relies on static fairness solutions such as regularization or re-ranking, fairness in recommendations is inherently dynamic. Indeed, as interactions unfold, bias can accumulate and diverge within the training data, which the model may internalize, ultimately leading to recommendations that compound unfairness. Existing temporal fairness methods tend to address either consumer-side or provider-side fairness in the recommendations. Additionally, they can overlook bias in certain item categories, making their fairness schemes too shallow. In this work, we introduce a temporal, category-aware fairness constraint designed to mitigate bias as it emerges and evolves throughout the recommendation trajectory. Our method integrates fairness objectives into reinforcement-learning-based recommenders, enabling explicit long-term control over exposure patterns across both sensitive user groups and item categories. We evaluate our approach across multiple datasets, including ML100K, ML1M, and a curated genre-enhanced LastFM1K dataset, and across several recommendation models. Our results show that the proposed method effectively reduces stereotypical biases while maintaining high recommendation quality. Recommendation systems shape our online experience by filtering vast item spaces based on our preferences. However, these systems can inadvertently manifest societal biases, especially as user item interactions evolve over time, e.g., as users repeatedly engage with biased recommendations or as exposure patterns shift due to feedback loops. While most research on fair recommendation systems relies on static fairness solutions such as regularization or re-ranking, fairness in recommendations is inherently dynamic. Indeed, as interactions unfold, bias can accumulate and diverge within the training data, which the model may internalize, ultimately leading to recommendations that compound unfairness. Existing temporal fairness methods tend to address either consumer-side or provider-side fairness in the recommendations. Additionally, they can overlook bias in certain item categories, making their fairness schemes too shallow. In this work, we introduce a temporal, category-aware fairness constraint designed to mitigate bias as it emerges and evolves throughout the recommendation trajectory. Our method integrates fairness objectives into reinforcement-learning-based recommenders, enabling explicit long-term control over exposure patterns across both sensitive user groups and item categories. We evaluate our approach across multiple datasets, including ML100K, ML1M, and a curated genre-enhanced LastFM1K dataset, and across several recommendation models. Our results show that the proposed method effectively reduces stereotypical biases while maintaining high recommendation quality.",
+  "arxiv_id": "2612.16045",
+  "authors": [
+    "Tahsin Alamgir Kheya",
+    "Thommen George Karimpanal",
+    "Mohamed Reda Bouadjenek",
+    "Sunil Aryal"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可将类别级公平惩罚/约束加入序列推荐 RL 策略，在长期优化中显式控制不同用户群体和物品类别的曝光。",
+      "上线时需要调参以平衡相关性与公平：PPO/REINFORCE 用 w（约 0.2–0.4 常见最佳权衡），CPO 用 α'；低偏见优先选 CPO，体验优先选公平 PPO/REINFORCE。",
+      "应持续监控按敏感属性和物品类别分组的曝光/SPB/SPBL 随时间变化，而非只做一次性静态审计。",
+      "公平模型可能先短暂提高偏见再下降，因此业务评估窗口应覆盖足够长的序列。",
+      "slate 长度影响 HR/NDCG 和偏见：更长 slate 提高 HR、降低偏见，但可能降低 NDCG；需按业务目标选择。",
+      "部署前需评估敏感属性可得性、公平定义/阈值治理、效用损失接受度，并进行在线/模拟验证。"
+    ],
+    "business_transferability": 0.62,
+    "contributions_zh": [
+      "将推荐公平性形式化为时间问题，考虑偏见通过用户—物品交互累积与放大。",
+      "提出时间化、类别感知的公平约束，同时考虑消费者侧与提供者侧公平、多值敏感属性和物品类别。",
+      "将该约束集成到基于强化学习的推荐器中，联合优化长期相关性与公平性。",
+      "在 ML100K、ML1M 和 genre-enhanced LastFM1K 上评估，显示长期偏见降低且推荐质量影响有限；发布 genre-enhanced LastFM1K 子集供后续类别感知公平研究。"
+    ],
+    "evidence_quality": 0.78,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 1,
+        "section": "2 Bias Amplification Through Sequential Recommendation"
+      },
+      {
+        "page": 1,
+        "section": "4.2 Fairness Objective"
+      },
+      {
+        "page": 1,
+        "section": "4.3 Long-Term Fairness"
+      },
+      {
+        "page": 1,
+        "section": "5.3 Performance and Bias Evaluations"
+      },
+      {
+        "page": 1,
+        "section": "5.4 Long-term fairness"
+      },
+      {
+        "page": 1,
+        "section": "5.5 Effect of Recommendation Slate Size on Bias and Performance"
+      },
+      {
+        "page": 1,
+        "section": "6 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Biased Matrix Factorization（MF）基座模型",
+        "MF_bb：counterfactual-fairness re-ranking 方法",
+        "MF_bp：U_val 正则化约束",
+        "带公平项与不带公平项的 PPO/REINFORCE 变体"
+      ],
+      "datasets": [
+        "ML100K",
+        "ML1M",
+        "genre-enhanced LastFM1K（通过 LastFM API 获取曲目流派）"
+      ],
+      "findings_zh": [
+        "PPO 和 CPO 在三个数据集上的平均表现优于 REINFORCE；当 α 约束足够宽松时，CPO 行为类似 TRPO，性能接近 PPO。",
+        "PPO 与 REINFORCE 的偏见值大体可比，说明策略梯度方法选择对学习到的差异影响有限；Age 的偏见通常高于 Gender，LastFM 的 Gender 偏见也较高。",
+        "公平变体在早期可能略高于原始模型，但随着推荐步数增加，偏见更快下降并低于原始模型；长期仿真中偏见随步数下降，说明短期/静态测量可能低估公平序列模型的收益。",
+        "CPO 在多数情况下达到更低偏见，但 α' 过紧会牺牲 HR/NDCG；实践上可在低偏见优先时选 CPO，在性能优先时选带公平项的 PPO/REINFORCE。",
+        "在 ML100K 上，增大 slate length 会提高 HR，但 NDCG 在 slate length=1 最高，且 Gender/Age 的偏见随 slate length 增加而下降。",
+        "RL 模型在公平性上通常优于静态基线，公平项对推荐质量影响较小；LastFM 上 MF 可能因交互量大而表现更好，MF_bb 的公平变体有时因减少过拟合而优于原始版本。"
+      ],
+      "metrics": [
+        "NDCG",
+        "HitRatio（HR）",
+        "Stereotypical Popularity Bias Lift（SPBL）",
+        "Stereotypical Popularity Bias（SPB）"
+      ]
+    },
+    "limitations_zh": [
+      "长期测试仍使用静态测试集，用户响应不随推荐自适应，因此只能说明策略输出的刻板曝光随时间下降，不能证明实际反馈循环被打破；需用户响应模拟或在线研究。",
+      "假设推荐会影响后续消费、类别曝光可作为刻板印象代理、平台能获得可靠敏感属性、平台愿意接受一定效用损失；这些假设并非总成立。",
+      "通过数据驱动集合和阈值定义“刻板”偏好是规范性平台选择，可能减少与群体模式一致用户的偏好推荐；二元性别和固定年龄分箱排除了这些类别之外的身份。",
+      "离线评估改进不一定能直接迁移到部署。",
+      "CPO 在 α' 过紧时可能采取平凡或过度受限动作，导致 HR 急剧下降。"
+    ],
+    "method_zh": "将 RL 推荐建模为 MDP：状态由用户嵌入和 GRU 历史嵌入组成，动作为推荐列表，奖励为相关性，成本为推荐到该用户敏感群体刻板类别物品的计数。用训练集交互比例定义每个敏感群体 f 的 Popular Categories PC_f，并据此定义 θ(v,f)、SGAP、SPL、SPB、SPBL。PPO/REINFORCE 通过线性标量化 (1-w)r_t - w z_t 联合优化相关性与公平；CPO 将偏见物品曝光比例约束为不超过 α（等价成本上限 α'k）。三模型均使用 actor-critic/策略梯度框架，并在多数据集上调节 w、α、slate length。",
+    "problem_zh": "推荐系统不仅反映用户偏好，还会通过重复曝光和反馈循环放大社会偏见；偏见会随用户—物品交互演化、累积并在训练数据与模型输出间扩散。现有公平推荐多采用重采样、正则化或重排序等静态干预，难以建模长期动态；已有时间公平方法常只关注消费者侧或提供者侧，忽略物品类别与多值敏感属性，且公平约束较浅。",
+    "technical_depth": 0.82
+  },
+  "doi": null,
+  "final_score": 0.8534999999999999,
+  "id": "arxiv-2612.16045",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-11T09:36:36.675798Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-10T03:33:28Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出面向推荐系统的时间与类别感知公平约束，并集成到强化学习推荐器中以控制长期曝光偏差。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "How to Train Your Recommender: Ensuring Long-term Fairness",
+  "url": "https://arxiv.org/abs/2612.16045v1"
+}

@@ -1,0 +1,140 @@
+{
+  "abstract": "Sequential recommenders can improve recursively by generating synthetic sequences and retraining on them. To prevent errors from accumulating, Recursive Self-Improving Recommendation (RSIR) checks whether each generated sequence still predicts the user's real interactions. Even when individual sequences pass this test, popular items can account for a growing share of the synthetic data over successive iterations, eventually reducing recommendation accuracy. We introduce DRAFT (Distribution-Aware Score Adjustment and Rademacher-Sampled Fidelity Testing), which curbs this concentration by penalizing items generated more frequently than their share in the current training data. To reduce generation cost, DRAFT tests sequences in batches and estimates item ranks from a uniform sample of items, using a Rademacher error bound to determine the sample size. We also evaluate DRAFT-exact, which computes ranks over the full item catalog. Neither variant requires an additional model. Across three datasets and three backbone models, DRAFT-exact outperforms RSIR in all 18 comparisons, improving NDCG@20 by up to 4.3%. DRAFT also improves NDCG@20 over RSIR while achieving up to a 7.8x speedup in generation. Sequential recommenders can improve recursively by generating synthetic sequences and retraining on them. To prevent errors from accumulating, Recursive Self-Improving Recommendation (RSIR) checks whether each generated sequence still predicts the user's real interactions. Even when individual sequences pass this test, popular items can account for a growing share of the synthetic data over successive iterations, eventually reducing recommendation accuracy. We introduce DRAFT (Distribution-Aware Score Adjustment and Rademacher-Sampled Fidelity Testing), which curbs this concentration by penalizing items generated more frequently than their share in the current training data. To reduce generation cost, DRAFT tests sequences in batches and estimates item ranks from a uniform sample of items, using a Rademacher error bound to determine the sample size. We also evaluate DRAFT-exact, which computes ranks over the full item catalog. Neither variant requires an additional model. Across three datasets and three backbone models, DRAFT-exact outperforms RSIR in all 18 comparisons, improving NDCG@20 by up to 4.3%. DRAFT also improves NDCG@20 over RSIR while achieving up to a 7.8x speedup in generation.",
+  "arxiv_id": "2612.11029",
+  "authors": [
+    "Yunje Kang",
+    "Zae Myung Kim",
+    "Hyunji Jeong",
+    "Kwanghee Lee"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对电商、媒体流和新闻 feed 等序列推荐场景，DRAFT 提供了一种不引入额外生成模型的数据增强路径，可降低模型维护与推理基础设施成本。",
+      "分布感知惩罚有助于抑制递归自训练中的流行度偏置和长尾物品被挤压问题，业务上可配合多样性、新鲜度和长尾曝光指标监控。",
+      "采样与批处理保真测试可降低生成延迟，适合对训练/数据生产吞吐敏感的系统；对精度优先场景可选用 DRAFT-exact，对成本优先场景可选用 DRAFT。",
+      "落地时需调优 λ、τ、样本误差 ε、置信参数 δ 和批大小，并持续监控各轮迭代的物品流行度分布与 NDCG/Recall，避免分布漂移。",
+      "该方法适合作为离线数据增强或周期性模型自改进组件，上线前仍需在业务数据上做离线回测与在线 A/B 验证。"
+    ],
+    "business_transferability": 0.74,
+    "contributions_zh": [
+      "分析了 RSIR 的保真测试为何无法阻止流行度集中，并指出这种集中在递归迭代中会使推荐精度下降到骨干模型以下。",
+      "提出分布感知的分数调整：当某物品在合成数据中的频率超过其在当前训练数据中的份额时，按对数比率对该物品分数进行惩罚，从而抑制过度生成。",
+      "提出基于 Rademacher 采样的保真测试：用均匀物品样本估计归一化排名，使用 ABRA 风格的 Rademacher 误差界决定样本量，并将样本量上限设为物品目录大小；同时支持批处理测试。",
+      "给出 DRAFT-exact 全目录排序变体，并在三个数据集、三个骨干模型上报告 DRAFT-exact 在全部 18 个比较中优于 RSIR，NDCG@20 最高提升 4.3%；DRAFT 在保持优于 RSIR 的同时报告最高 7.8 倍生成加速。"
+    ],
+    "evidence_quality": 0.78,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3.2 Issues with RSIR"
+      },
+      {
+        "page": 3,
+        "section": "4.1 Distribution-Aware Score Adjustment"
+      },
+      {
+        "page": 4,
+        "section": "4.2 Rademacher-Sampled Fidelity Testing"
+      },
+      {
+        "page": 5,
+        "section": "4.3 Batched Fidelity Test"
+      },
+      {
+        "page": 5,
+        "section": "5.1 Experimental Settings"
+      },
+      {
+        "page": 6,
+        "section": "5.2 Recommendation Performance Analysis"
+      },
+      {
+        "page": 7,
+        "section": "5.3 Runtime and Synthetic Data Size Comparisons"
+      },
+      {
+        "page": 7,
+        "section": "5.4 Sampling Accuracy: Rademacher vs. Hoeffding"
+      },
+      {
+        "page": 7,
+        "section": "5.5 Ablation Study"
+      },
+      {
+        "page": 7,
+        "section": "6 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Reordering",
+        "DiffuASR",
+        "RSIR",
+        "Cluster",
+        "PopRank",
+        "Hoeffding",
+        "Rademacher",
+        "MMR",
+        "PopPen"
+      ],
+      "datasets": [
+        "Amazon Reviews 2023 Office",
+        "Amazon Reviews 2023 Cellphone",
+        "Amazon Reviews 2023 Sports"
+      ],
+      "findings_zh": [
+        "表 2 显示 DRAFT-exact 一致优于 RSIR，且 DRAFT 与 DRAFT-exact 在几乎所有设置中优于骨干模型；DRAFT-exact 在全部 18 个比较中优于 RSIR，NDCG@20 最高提升 4.3%。",
+        "成本降低方法 Cluster、Hoeffding、Rademacher 通常不如 RSIR，体现出效率与质量的权衡；MMR 与 PopPen 也不如 DRAFT-exact，PopPen 仅惩罚流行物品，相对 RSIR 几乎没有增益。",
+        "在 SASRec 上，RSIR 在前五轮迭代中先有提升，随后 NDCG@20 下降并在三个数据集上最终低于 SASRec；DRAFT-exact 持续高于 RSIR，并显著降低训练数据中 top 200 物品的流行度集中。",
+        "生成时间方面，DRAFT-exact 因批处理保真测试在所有设置和每轮迭代中都快于 RSIR；DRAFT 的采样进一步降低成本。论文摘要/引言报告 DRAFT 最高 7.8 倍生成加速，5.3 节在 Office/SASRec 第 5 轮报告 DRAFT 约 66 倍、DRAFT-exact 约 9 倍快于 RSIR。",
+        "DRAFT-exact 生成的合成序列最多，因此每轮训练时间增长最快；DRAFT 从第 2 轮起生成的序列最少、每轮训练时间最短。Cellphone/SASRec 第 5 轮中，DRAFT 生成 127k 条序列，RSIR 为 674k，DRAFT-exact 为 2.61M。",
+        "采样准确性上，Rademacher 比 Hoeffding 更贴近理想保真测试曲线，平均与最大估计误差更低，采样测试与精确测试的一致率更高；但 Hoeffding 采样物品更少、速度更快。",
+        "消融实验显示批处理大幅降低生成时间，增量采样调度进一步降低时间；Hoeffding 是更快的实用选项，但会降低准确性。"
+      ],
+      "metrics": [
+        "Recall@20",
+        "NDCG@20"
+      ]
+    },
+    "limitations_zh": [
+      "实验仅覆盖三个 Amazon Reviews 2023 数据集和 SASRec、CL4SRec、HSTU 三个骨干模型，未报告线上部署或在线 A/B 结果。",
+      "DRAFT-exact 虽然精度最高，但生成的合成序列最多，导致每轮训练时间增长最快。",
+      "DRAFT 复用采样排序用于下一轮候选生成，生成物品只从 L 个采样物品中选择，可能较少找到合适下一物品，使实际数据集更小，且性能低于 DRAFT-exact。",
+      "Rademacher 增量采样在所需样本超过 |V| 时会回退到全物品排序；Hoeffding 更快但保真测试准确性下降。",
+      "论文将动态物品分数调整、使其逐步演化到目标物品分布并以推荐性能作为反馈信号列为未来工作。"
+    ],
+    "method_zh": "DRAFT 保留 RSIR 拒绝偏离原始数据空间的合成序列这一规则，并增加两个机制。第一，分布感知分数调整：令 π_k 为当前训练集的物品流行度分布，π_k^syn 为本次生成合成序列的物品流行度分布，对模型分数 y_v 使用 ~y_v = y_v − λ·max(0, ln(π_k^syn(v)/π_k(v))) 进行惩罚，只降低被过度生成物品的分数，再从调整后的分数中选择生成物品。第二，Rademacher 采样保真测试：不排序全部 |V| 个物品，而是从物品集均匀采样 L 个物品，估计目标物品的归一化排名 ^p_u，并以 τ/|V| 为阈值判断是否通过；使用 ABRA 的 Rademacher 平均误差界 Δ(ω*, L, δ) 控制所有序列的均匀估计误差，按轮次增量扩大样本，若所需样本超过 |V| 则停止采样并回退到全物品排序。DRAFT 还对一批序列并行执行保真测试，用布尔掩码处理不同终止步长的序列，从而减少逐序列开销；DRAFT-exact 则使用全目录精确排序。",
+    "problem_zh": "RSIR 通过让序列推荐模型生成合成序列并递归重训练来缓解数据稀疏，但存在两个问题：其一，流行物品在合成序列中的占比会随迭代不断上升，单一序列的保真测试无法阻止这种分布漂移，最终使 NDCG@20 下降甚至低于未增强的骨干模型；其二，保真测试需要对每个候选序列在全物品集上排序，且候选数据量随迭代近似指数增长，导致生成与测试成本越来越高。",
+    "technical_depth": 0.86
+  },
+  "doi": null,
+  "final_score": 0.903,
+  "id": "arxiv-2612.11029",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-11T09:36:36.675798Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-07T13:16:02Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "DRAFT 针对序列推荐递归自改进中的热门物品集中问题，提出分布感知分数调整与 Rademacher 采样保真测试，以更低生成成本提升 NDCG@20。",
+  "targets": [],
+  "tasks": [],
+  "title": "DRAFT: Recursive Self-Improvement in Sequential Recommendation via Distribution-Aware Score Adjustment and Rademacher-Sampled Fidelity Testing",
+  "url": "https://arxiv.org/abs/2612.11029v1"
+}
