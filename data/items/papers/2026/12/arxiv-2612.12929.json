@@ -1,0 +1,140 @@
+{
+  "abstract": "Recommender systems learn user representations from historical interactions, but these representations may encode sensitive attributes and expose users to attribute inference attacks. Attribute unlearning offers a potential mitigation strategy, but existing methods mainly target discrete attributes and formulate leakage as categorical inference. Our empirical studies show that this discrete view is limited, as adversaries can infer continuous attributes from user representations. This motivates continuous attribute unlearning, where sensitive information manifests as continuous variation rather than class category. However, directly extending discrete unlearning methods faces two challenges: i) eliminating class separability is insufficient, since continuous attributes can be recovered through implicit functional mappings; and ii) disrupting these mappings severely distorts embedding structures and impairs recommendation performance. To address these challenges, we propose FUSE, a unified attribute unlearning framework for both discrete and continuous attributes. Specifically, we suppress attribute-induced local geometry, weakening exploitable functional mappings through a unified geometric formulation, thereby addressing CH1. By preserving the geometry underlying original recommendation ranking, we limit representation distortion to maintain recommendation performance, thereby addressing CH2. Experiments on four real-world datasets show that FUSE achieves effective continuous attribute unlearning, remains compatible with discrete attribute unlearning, and strikes a favorable trade-off between unlearning effectiveness and recommendation utility. Recommender systems learn user representations from historical interactions, but these representations may encode sensitive attributes and expose users to attribute inference attacks. Attribute unlearning offers a potential mitigation strategy, but existing methods mainly target discrete attributes and formulate leakage as categorical inference. Our empirical studies show that this discrete view is limited, as adversaries can infer continuous attributes from user representations. This motivates continuous attribute unlearning, where sensitive information manifests as continuous variation rather than class category. However, directly extending discrete unlearning methods faces two challenges: i) eliminating class separability is insufficient, since continuous attributes can be recovered through implicit functional mappings; and ii) disrupting these mappings severely distorts embedding structures and impairs recommendation performance. To address these challenges, we propose FUSE, a unified attribute unlearning framework for both discrete and continuous attributes. Specifically, we suppress attribute-induced local geometry, weakening exploitable functional mappings through a unified geometric formulation, thereby addressing CH1. By preserving the geometry underlying original recommendation ranking, we limit representation distortion to maintain recommendation performance, thereby addressing CH2. Experiments on four real-world datasets show that FUSE achieves effective continuous attribute unlearning, remains compatible with discrete attribute unlearning, and strikes a favorable trade-off between unlearning effectiveness and recommendation utility.",
+  "arxiv_id": "2612.12929",
+  "authors": [
+    "Yuyuan Li",
+    "Kaixiang Li",
+    "Xiaohua Feng",
+    "Junjie Fang",
+    "Jiaming Zhang",
+    "Bowen Li",
+    "Tianyu Du",
+    "Qiang Zhao"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可用于满足 GDPR 等删除与隐私请求：在不重训整个推荐模型的情况下，对用户表示做后训练属性擦除，适合需要快速响应敏感属性删除的场景。",
+      "适合作为插件式隐私层：冻结原推荐器，只训练轻量擦除模块；工程上可与现有 DMF/NCF/LightGCN 类模型解耦，但需要访问用户嵌入、目标属性标注和 top-K 排序锚点。",
+      "对连续属性（年龄、手机价格）提供比离散分类更细的隐私保护，能覆盖更广的敏感信息类型；业务方可用攻击审计（XGBoost/MLP）评估残余泄漏。",
+      "推荐效用保持依赖 λ、K、ε、σ 等超参数；上线前应联合监控 NMAE/BAcc 与 HR/NDCG、业务转化，避免过度遗忘导致排序质量下降。",
+      "低秩优化和缓存锚点降低计算成本，适合离线批量处理；但 LightGCN 上仍需约 16.24 千秒，生产规模需评估算力与延迟。",
+      "方法提供经验性遗忘而非形式化隐私保证，建议与访问控制、差分隐私或更强攻击评估组合使用。"
+    ],
+    "business_transferability": 0.66,
+    "contributions_zh": [
+      "揭示用户表示可泄漏连续敏感属性，并将连续属性推断攻击（CAIA）形式化为从用户表示推断实值属性；指出现有离散属性遗忘在连续场景下不足。",
+      "提出 FUSE 统一属性遗忘框架：连续属性用高斯属性核刻画软邻域，分类属性用指示核作为特例，通过核化率失真目标压制属性诱导的局部几何，削弱攻击者可利用的隐式函数映射。",
+      "提出推荐感知结构保持目标：缓存原始 top-K 排序锚点及其隐表示，并按 NDCG 相关权重约束擦除后隐表示漂移，以降低对推荐排序结构的破坏。",
+      "给出可扩展优化：对属性核做低秩谱截断，并用行级 Kronecker 特征将 m×m 行列式问题转化为 dr×dr；r=4 时保留至少 97% 的完整目标。",
+      "在四个真实数据集和三个推荐模型上验证：FUSE 能有效降低连续属性可推断性，与离散属性遗忘兼容，并在多数设置下保持推荐效用与较低运行时间。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "3.1 Attribute Inference Setting"
+      },
+      {
+        "page": 3,
+        "section": "4.2 Attribute-induced Geometry Unlearning"
+      },
+      {
+        "page": 4,
+        "section": "4.3 Recommendation-aware Structure Preservation"
+      },
+      {
+        "page": 5,
+        "section": "5.1 Experimental Setup"
+      },
+      {
+        "page": 6,
+        "section": "5.2 Experimental Results"
+      },
+      {
+        "page": 8,
+        "section": "Appendix B Theoretical Details"
+      },
+      {
+        "page": 10,
+        "section": "Appendix C.5 Ablation of Recommendation Preservation"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Original（无遗忘的原始推荐模型）",
+        "D2D（后训练属性分布对齐）",
+        "PAU（后训练可插拔率失真擦除模块）",
+        "AdvX（训练中属性对抗目标）"
+      ],
+      "datasets": [
+        "ML-100K",
+        "LFM-2B",
+        "Last.fm-360K",
+        "KuaiRec"
+      ],
+      "findings_zh": [
+        "Original 在主实验所有设置下 NMAE 均低于 0.25，说明连续敏感属性可从原始用户表示中被 XGBoost/MLP 攻击者推断。",
+        "D2D、PAU、AdvX 能降低部分泄漏，但 NMAE 常仍低于 0.25；例如 Last.fm-360K/NCF 上 Original NMAE 为 0.121，FUSE 提升到 0.405，BAcc 从 0.530 降到 0.332，说明仅削弱类别可分性不足。",
+        "主实验中 FUSE 在全部设置下 NMAE 为 0.249–0.405，约达到或超过无信息基线；分箱后的 BAcc/F1 多接近三类随机猜测水平 1/3。",
+        "推荐效用方面，12 个设置相对 Original 的平均绝对变化为 HR@10 0.0046、NDCG@10 0.0017；ML-100K/NCF 的 HR@10 从 0.161 到 0.158、NDCG@10 从 0.083 到 0.080，KuaiRec/NCF 的 NDCG@10 保持 0.128。",
+        "离散性别属性上，FUSE 将 BAcc 向随机水平降低并保持 NDCG@5：ML-100K/LightGCN 的 NDCG@5 为 0.060（Original 0.061）、BAcc 为 0.519（Original 0.641）；LFM-2B/DMF 的 NDCG@5 为 0.008（Original 0.008）、BAcc 为 0.513（Original 0.672）。",
+        "低秩近似 r=4 时四个数据集均保留至少 97% 的完整目标；运行时间在 DMF/NCF/LightGCN 上分别为 1.23、2.77、16.24 千秒，低于 D2D 和 AdvX。",
+        "消融显示 Erasure Only 进一步降低属性可推断性但推荐性能显著下降（如 ML-100K/NCF HR@10 0.073 vs Full FUSE 0.158）；Global Geometry 保持推荐较好但遗忘不足（NMAE 0.139 vs Full FUSE 0.267）；Full FUSE 取得更好平衡。",
+        "超参数分析表明增大 λ、K 或 ε 会限制遗忘更新并使指标靠近 Original；σ 过小或过大都会削弱属性邻域或局部性，所选值位于平衡区域。"
+      ],
+      "metrics": [
+        "NMAE（校准后无信息中位数预测=0.25）",
+        "BAcc",
+        "F1（连续属性映射为三类平衡分箱）",
+        "HR@10",
+        "NDCG@10",
+        "HR@5/15/20 与 NDCG@5/15/20",
+        "NDCG@5（离散属性实验）",
+        "运行时间"
+      ]
+    },
+    "limitations_zh": [
+      "论文未给出形式化隐私保证，评估主要依赖 XGBoost 和 MLP 攻击下的 NMAE/BAcc/F1，不能排除更强或未知攻击。",
+      "攻击设置限定为灰盒：攻击者可见部分用户嵌入及属性标注；未验证黑盒或更弱信息条件下的表现。",
+      "连续属性实验主要覆盖年龄和手机价格，离散属性实验仅用性别；属性类型、数据集和业务场景范围有限。",
+      "方法依赖训练好的推荐模型、用户嵌入、目标属性以及原 top-K 排序锚点缓存，实际部署需具备这些数据和系统访问条件。",
+      "部分设置中 NMAE 超过 0.25（如 0.405），同时部分推荐指标下降；效用与遗忘的权衡仍受数据集、模型和超参数影响，需要逐场景调参。",
+      "实验未覆盖在线生产环境、动态连续遗忘请求、多属性同时遗忘、冷启动用户和大规模工业系统的长期稳定性。"
+    ],
+    "method_zh": "FUSE 冻结原推荐模型的用户嵌入 U、物品嵌入 V 和参数 Θ，仅在用户嵌入后接入可训练擦除模块 f_φ（三层 MLP），输出经 P(X)=√m X/||X||_F 归一化得到 U^e，使 ||U^e||_F^2=m。构造属性核 K^a：连续属性用 K_ij^a=exp(-||a_i-a_j||_2^2/(2σ^2))，分类属性用指示核 I(a_i=a_j)。将 U^e(U^e)^T 与 K^a 做 Hadamard 积，定义核化率失真 R_a=1/2 logdet(I_m+ρ(U^e(U^e)^T⊙K^a))，最大化它可增大属性相近用户间的表示差异，从而压制属性诱导局部几何；训练损失为 L_unl=-R_r。为可扩展，对 K^a 取前 r 个谱分量 K_r^a=B_rB_r^T，构造行级 Kronecker 特征 z_i=u_i^e⊗b_i 和 Z_r，利用矩阵行列式引理得到 R_r=1/2 logdet(I_dr+ρZ_r^TZ_r)，它是 R_a 的可计算下界。推荐保持方面，训练前缓存每个用户原 top-K 物品、对应原隐表示 h^0 和 NDCG 感知权重，约束擦除后同一冻结推荐器产生的 h_φ 接近 h^0，得到 L_rec。最终优化 min_φ L_unl+λL_rec，仅更新 φ；推理时把学到的擦除模块接入原推荐器使用擦除后的用户表示。",
+    "problem_zh": "推荐系统从历史交互学习用户表示，这些表示可能编码年龄、手机价格等敏感属性，面临属性推断攻击；仅做输入遗忘不足以消除表示中的属性泄漏。已有属性遗忘方法多面向离散类别，将泄漏视为分类问题，但连续属性可由用户表示通过回归或邻域关系恢复，消除类别可分性仍不足；直接破坏连续映射又可能造成表示结构坍塌并损害推荐性能。论文因此形式化连续属性推断攻击（CAIA），研究同时适用于连续与离散属性的遗忘框架。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.856,
+  "id": "arxiv-2612.12929",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-12T10:05:31.479407Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-08T11:00:49Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文研究推荐系统中用户表示对敏感属性的泄露问题，提出统一的FUSE框架同时支持离散与连续属性遗忘，并通过抑制属性诱导的局部几何、保留推荐排序几何来平衡遗忘效果与推荐性能。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [
+    "ranking"
+  ],
+  "title": "FUSE: From Discrete to Continuous Attribute Unlearning in Recommender Systems",
+  "url": "https://arxiv.org/abs/2612.12929v1"
+}

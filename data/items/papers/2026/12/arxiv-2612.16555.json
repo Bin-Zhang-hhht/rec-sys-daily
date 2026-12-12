@@ -1,0 +1,162 @@
+{
+  "abstract": "With recommendation systems on various platforms attracting an increasingly young user base, aligning user interests with age-appropriate regulation has become critical. However, existing approaches mainly devise filtering strategies for high-risk items, rather than leveraging prior knowledge to sufficiently explore user preferences for un-interacted items, leaving a gap between user interests and age-appropriate regulation. To address this issue, we propose AgeSafer, a novel model-agnostic framework for age-aware safe recommendation via age-appropriate regulation-guided data augmentation. Specifically, AgeSafer constructs an age-aware user profile from recent interactions and retrieves relevant safety rules based on the user's age, preference cues, and candidate-item risks. Furthermore, a pseudo-sample generator is trained using this prior knowledge to jointly evaluate preference relevance and age appropriateness for un-interacted user-item pairs, generating augmentation candidates for training recommendation backbones. Meanwhile, a bounded gating mechanism adaptively combines accuracy-oriented predictions from the backbone with safety-oriented predictions from the backbone augmented with the generated un-interacted user-item pairs. Extensive experiments on two real-world datasets demonstrate that AgeSafer consistently reduces exposure to age-inappropriate items across different backbones while maintaining recommendation accuracy. With recommendation systems on various platforms attracting an increasingly young user base, aligning user interests with age-appropriate regulation has become critical. However, existing approaches mainly devise filtering strategies for high-risk items, rather than leveraging prior knowledge to sufficiently explore user preferences for un-interacted items, leaving a gap between user interests and age-appropriate regulation. To address this issue, we propose AgeSafer, a novel model-agnostic framework for age-aware safe recommendation via age-appropriate regulation-guided data augmentation. Specifically, AgeSafer constructs an age-aware user profile from recent interactions and retrieves relevant safety rules based on the user's age, preference cues, and candidate-item risks. Furthermore, a pseudo-sample generator is trained using this prior knowledge to jointly evaluate preference relevance and age appropriateness for un-interacted user-item pairs, generating augmentation candidates for training recommendation backbones. Meanwhile, a bounded gating mechanism adaptively combines accuracy-oriented predictions from the backbone with safety-oriented predictions from the backbone augmented with the generated un-interacted user-item pairs. Extensive experiments on two real-world datasets demonstrate that AgeSafer consistently reduces exposure to age-inappropriate items across different backbones while maintaining recommendation accuracy.",
+  "arxiv_id": "2612.16555",
+  "authors": [
+    "Jianrui Hui",
+    "Zhi Cai",
+    "Chao Guo",
+    "Yao Yao",
+    "Aihua Wang",
+    "Jingyi Feng",
+    "Zhixiang Yang",
+    "Zijian Zhang",
+    "Youru Li"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可作为模型无关插件叠加在既有召回/排序骨干上（GMF、NeuMF、LightGCN、LLM-SRec均验证），便于平台在不替换主模型的前提下上线未成年人保护能力。",
+      "在线成本极低（附加0.033–0.061ms/用户），增广分支分数与PSG特征可离线预计算缓存，适合以T+1批处理方式与现有推荐流水线集成。",
+      "数据增广路线优于纯后置过滤：HardRule证明硬过滤会损失HR/NDCG，而伪样本增广可在合规同时保住甚至提升互动指标，有利于兼顾留存与合规KPI。",
+      "法规检索与LLM摘要可把自然语言监管条款转成可执行判定依据，便于面向不同地区/年龄段快速替换法规库以适配属地合规要求，但需配套法务与内容安全专家评审流程（论文中两轮专家审核均需>90%认可）。",
+      "有界门控提供了风险可控性话术：g_max 与三门控乘积给出对原始排序的最大扰动界与Top-K稳定性条件，可用于向业务方承诺“安全修正不显著改变既有排序”。",
+      "可解释性强：画像、检索到的条款原文与摘要、伪样本置信度均可留痕，便于监管审计、家长端说明与申诉复核。"
+    ],
+    "business_transferability": 0.7,
+    "contributions_zh": [
+      "提出年龄感知用户画像构建与安全法规检索模块：以近期交互与用户年龄生成结构化画像，并按年龄适用语料与语义相关性检索监管条款，为候选物品的适龄性评估提供外部规范性证据。",
+      "提出法规引导的伪样本生成（PSG）：联合建模偏好相关性与年龄适龄性，从海量未交互物品中识别高置信的“既被偏好又适龄”的用户—物品对，作为增广监督信号。",
+      "设计有界可靠性感知融合：保留原始与增广两条推荐分支，用偏好一致性、PSG置信度、年龄安全三个门控头相乘得到有界门控，自适应组合两分支预测并抑制噪声伪样本影响。",
+      "给出有界融合的理论刻画：证明融合预测对原始预测的偏移被 g_max 与最小门控值约束，并给出期望排序风险变化上界与原始Top-K集合保持的充分条件。",
+      "在两个真实数据集、四种骨干上验证：跨骨干降低不适龄内容曝光的同时保持或提升HR/NDCG，并给出专家审核、消融、检索敏感性与伪样本质量的系统分析。"
+    ],
+    "evidence_quality": 0.72,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2 Related work"
+      },
+      {
+        "page": 4,
+        "section": "4.1 Age-appropriate User Profiling and Regulation Retrieval"
+      },
+      {
+        "page": 5,
+        "section": "4.2 Regulation-guided Pseudo-Sample Generation"
+      },
+      {
+        "page": 6,
+        "section": "4.3 Bounded Reliability-aware Fusion (Theorem 4.1 / Proposition 4.2)"
+      },
+      {
+        "page": 7,
+        "section": "5.1 Settings (Datasets, Regulation Corpus, Metrics, Backbones and Baselines)"
+      },
+      {
+        "page": 8,
+        "section": "5.1.6 Expert Validation"
+      },
+      {
+        "page": 8,
+        "section": "5.2 Model Performance"
+      },
+      {
+        "page": 9,
+        "section": "5.3.1 Overall Module Ablation"
+      },
+      {
+        "page": 10,
+        "section": "5.3.2 Gating-Head Ablation"
+      },
+      {
+        "page": 10,
+        "section": "5.3.4 Regulation Retrieval Sensitivity"
+      },
+      {
+        "page": 11,
+        "section": "5.3.5 Pseudo-positive Quality"
+      },
+      {
+        "page": 11,
+        "section": "6 Conclusion and Future Work"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "GMF",
+        "NeuMF",
+        "LightGCN",
+        "LLM-SRec",
+        "LLM4IDRec（含外部年龄条件过滤）",
+        "DiffRec（含外部年龄条件过滤）",
+        "LLM-ReRank（年龄感知安全重排）",
+        "HardRule（动机分析中使用的后置硬过滤）"
+      ],
+      "datasets": [
+        "MovieLens-1M (ML-1M)，与IMDb parental-guide的Sex/Violence/Profanity/Drugs/Intense Scenes五维标注对齐，按Level 1–4分级",
+        "MyAnimeList (MAL)，使用其内容分级标签（R-17+、R+）并由注册日期与出生日期推算用户年龄",
+        "两者均采用leave-one-out评估协议；ML-1M含222名未成年用户与5,818名成年用户，MAL含200名未成年与1,800名成年用户"
+      ],
+      "findings_zh": [
+        "在四个骨干上，AgeSafer在保持或提升HR/NDCG的同时降低了不适龄曝光；例如ML-1M上NeuMF的HR@20由12.52升至12.75、NDCG@20由4.86升至4.97，MAL上HR@20由10.60升至12.95、NDCG@20由4.64升至5.81。",
+        "HardRule在评估口径下可实现零不适龄曝光，但在ML-1M的四个骨干上同时降低HR@20与NDCG@20，说明纯后置过滤会造成准确率—安全性冲突。",
+        "模块消融（ML-1M，K=10/20）：去掉法规检索普遍提高五个风险维度的曝光并降低多数骨干的准确率；去掉可靠性感知融合虽大幅降低曝光，但准确率显著下滑（如LightGCN的HR@20由14.64降至8.23）。",
+        "门控头消融（MAL+NeuMF）：去掉置信头造成最大NDCG下降与最大R+曝光上升；K=10时去掉置信头或安全头分别略降R-17+或R+，但排序精度同时下降，支持三头联合使用。",
+        "检索敏感性（MAL+NeuMF，K=20）：Dense Top-5取得最高HR/NDCG并将R-17+、R+降至1.72、6.33；Dense Top-10与BM25 Top-5风险更低但精度更低；使用错配年龄段的监管摘要会同时降低精度并提高两项风险。",
+        "伪样本质量（ML-1M）：PSG在未成年与成年群体上均比DiffRec与LLM4IDRec具有更高的体裁兴趣一致性与更低的五维平均严重度。",
+        "融合消融显示融合一般能提升排序精度，但安全效果随数据集与生成器而异：ML-1M上精度提升常伴随曝光上升，MAL上多个变体可同时降曝光并提精度。",
+        "专家审核：安全阈值校验总体有利率92.71%（1947/2100），法规适用性评估总体91.33%（548/600），两个数据集均超过90%。",
+        "在线开销：每用户延迟由NeuMF的0.111ms（ML-1M）/0.152ms（MAL）增至0.144ms/0.213ms，附加开销仅0.033ms与0.061ms；主要计算成本在离线画像、法规检索与PSG推理，按T+1策略更新。"
+      ],
+      "metrics": [
+        "HR@K（K∈{1,5,10,20}，leave-one-out下等价Recall@K）",
+        "NDCG@K",
+        "不适龄曝光率 Risk_d@K：ML-1M上的Sex.、Viol.、Prof.、Drug、Int.，MAL上的R-17+与R+",
+        "伪样本质量：体裁向量余弦兴趣一致性、五维平均严重度",
+        "每用户在线延迟（ms）与AgeSafer附加开销",
+        "专家审核的有利判定比例"
+      ]
+    },
+    "limitations_zh": [
+      "伪正样本可能引入噪声并偏移原始交互分布，论文自身也承认可靠性感知融合“并不自动同时改善准确率与安全性”，在ML-1M上精度提升常伴随曝光上升。",
+      "相比LLM-ReRank等基线，AgeSafer在部分指标上的绝对曝光率仍偏高（如ML-1M K=20的Sex.与Viol.），属于以曝光换取精度的折中，未给出可调的硬性安全上限保证。",
+      "法规语料仅取自五份公开的中文监管与内容审核文件，未来工作才计划研究动态更新与地区特异（region-specific）的法规库，跨地区/跨语言合规迁移性未验证。",
+      "实验仅覆盖ML-1M与MyAnimeList两个数据集，未成年用户子群规模较小（222与200），泛化性证据有限。",
+      "安全性判定依赖外部映射（IMDb parental guide、MAL内容分级）与人工设定的阈值/等级规则，规则本身的覆盖与时效性构成外在依赖。",
+      "对个体发展差异的细粒度建模被列为未来工作，当前仅以年龄段与风险维度刻画适龄性；且论文仅报告三次随机种子的均值，未给出方差或显著性检验。",
+      "离线阶段依赖LLM画像、法规检索与PSG推理，需要周期性重训门控网络，工程与合规维护成本存在但未量化。"
+    ],
+    "method_zh": "AgeSafer是模型无关的三阶段框架。(1) 年龄感知画像与法规检索：取最近L条交互组成历史H_i，用LLM生成含年龄段、近期偏好主题与偏好线索的画像p_i；用冻结的Qwen2.5-7B-Instruct做文本编码（末层隐状态做掩码均值池化后L2归一化），把用户画像、候选物品内容与年龄风险信息拼成检索query，在年龄适用法规子集B^{a_i}内按余弦相似度取Top-K条款，再由LLM整合为监管指引G_{i,j}。(2) 法规引导伪样本生成：以观测交互构造SFT数据，偏好标签ξ_{i,j}由评分阈值r+/r−二值化，联合标签ω_{i,j}=ξ_{i,j}·z_{i,j}（z为适龄指示），用LoRA微调得到PSG；推理前先用TF-IDF检索把候选集压缩到N_i=min(2n_i, |V̄_i|)，再由PSG输出正类置信π_{i,j}，按注入比例ρ保留Top-K_i个伪正样本P_i。(3) 有界可靠性感知融合：增广矩阵T̂=T∪P，同一骨干分别在T与T̂上训练并冻结，门控特征φ=[ŷ^(0), ŷ^(1), Δ]，共享MLP输出偏好、置信、安全三个sigmoid分数，门控g=g_max·g_pref·g_conf·g_safe，最终得分ŷ=(1−g)ŷ^(0)+gŷ^(1)；门控仅用成对偏好损失加安全hinge损失（系数β、间隔δ）训练，不改变骨干目标。",
+    "problem_zh": "推荐系统用户日益低龄化，仅优化兴趣匹配会向未成年人暴露色情、暴力等不适龄内容；而现有做法多是在排序阶段做风险过滤或安全重排（如论文提出的HardRule按序保留适龄项），会在去掉不适龄内容的同时压制偏好相关推荐，形成准确率—安全性冲突。同时，年龄分级指南、安全法规以自然语言表述，难以被常规推荐骨干直接使用；且未交互的用户—物品对缺少偏好与适龄性的显式监督，如何从这片未观测空间中挖掘既符合兴趣又符合年龄监管的可靠信号，是核心挑战。",
+    "technical_depth": 0.75
+  },
+  "doi": null,
+  "final_score": 0.764,
+  "id": "arxiv-2612.16555",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-12T10:05:31.479407Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-10T11:16:29Z",
+  "relevance_score": 0.8,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文提出模型无关的AgeSafer框架，通过年龄适配规则引导的数据增强与有界门控机制，在保持推荐准确率的同时降低面向儿童用户的推荐系统中不适宜内容的暴露。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "AgeSafer: Aligning Interests and Age-appropriate Regulation in Child-oriented Trustworthy Recommendation Systems",
+  "url": "https://arxiv.org/abs/2612.16555v1"
+}

@@ -1,0 +1,87 @@
+{
+  "abstract": "Personalized news recommender systems shape what information users encounter online, yet they often operate according to criteria that users cannot easily understand or control. Prior work has studied transparency and control mechanisms in recommender systems, but it remains unclear which of the two drives better user outcomes, and whether counterfactual explanations in particular support user agency. We investigate this through NewsFlow, a custom news recommender interface supporting counterfactual explanations and reading-history control. In a $2 \\times 2$ between-subjects design, we vary explanation and control features to evaluate their individual and joint effects on user satisfaction and engagement. We report a pilot study (N=70) that informed our design, followed by a main study (N=258) on Prolific. Combining self-report measures with behavioral interaction data, we model the relationships between perceived transparency, agency, personalization, trust, and satisfaction. Across both studies, we find converging evidence for the role of counterfactual explanations and control in shaping trust and transparency. Explanations increased users' sense of agency, which in turn drove perceived transparency, and transparency positively predicted both trust and satisfaction. Control showed the opposite pattern, reducing rather than enhancing transparency. Combining explanations with control further reduced satisfaction in the main study, but not in the pilot, possibly due to recommendation quality. These results suggest that explanations, more than control, should be prioritized to build trust in news recommender systems, and motivate future work on the role of recommendation quality and longer-term user behavior in explanation and control mechanisms. Personalized news recommender systems shape what information users encounter online, yet they often operate according to criteria that users cannot easily understand or control. Prior work has studied transparency and control mechanisms in recommender systems, but it remains unclear which of the two drives better user outcomes, and whether counterfactual explanations in particular support user agency. We investigate this through NewsFlow, a custom news recommender interface supporting counterfactual explanations and reading-history control. In a $2 \\times 2$ between-subjects design, we vary explanation and control features to evaluate their individual and joint effects on user satisfaction and engagement. We report a pilot study (N=70) that informed our design, followed by a main study (N=258) on Prolific. Combining self-report measures with behavioral interaction data, we model the relationships between perceived transparency, agency, personalization, trust, and satisfaction. Across both studies, we find converging evidence for the role of counterfactual explanations and control in shaping trust and transparency. Explanations increased users' sense of agency, which in turn drove perceived transparency, and transparency positively predicted both trust and satisfaction. Control showed the opposite pattern, reducing rather than enhancing transparency. Combining explanations with control further reduced satisfaction in the main study, but not in the pilot, possibly due to recommendation quality. These results suggest that explanations, more than control, should be prioritized to build trust in news recommender systems, and motivate future work on the role of recommendation quality and longer-term user behavior in explanation and control mechanisms.",
+  "arxiv_id": "2612.17106",
+  "authors": [
+    "Fehmican Aydemir",
+    "Jasmin Kareem",
+    "Martijn C. Willemsen"
+  ],
+  "deep_reading": {
+    "analysis_basis": "abstract_fallback",
+    "business_implications_zh": [
+      "新闻与内容推荐产品应优先投入反事实解释功能，以提升用户能动性、感知透明度，并进一步增强信任与满意度。",
+      "阅读历史控制功能需谨慎设计；单独提供控制可能降低感知透明度，解释与控制的组合在推荐质量不佳时可能反噬满意度。",
+      "产品评估应同时纳入透明度、能动性、信任、满意度与行为交互指标，并通过对照实验监测解释与控制的单独及联合效应。",
+      "在部署解释或控制功能前，应监控推荐质量，避免机制设计与低质量推荐叠加导致用户体验下降。"
+    ],
+    "business_transferability": 0.72,
+    "contributions_zh": [
+      "构建NewsFlow新闻推荐界面，支持反事实解释与阅读历史控制。",
+      "采用2×2组间设计，分离并联合评估解释功能与控制功能对用户满意度、参与度、透明度、能动性、信任等的影响。",
+      "通过试点研究（N=70）与Prolific主研究（N=258）提供汇聚证据：解释提升用户能动性，进而驱动感知透明度，透明度正向预测信任与满意度；控制则降低透明度。",
+      "提出解释应优先于控制以建立新闻推荐系统信任，并指出推荐质量与长期用户行为是未来研究方向。"
+    ],
+    "evidence_quality": 0.42,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "无显式基线，采用2×2组间条件比较"
+      ],
+      "datasets": [
+        "NewsFlow自定义新闻推荐界面",
+        "试点研究参与者（N=70）",
+        "Prolific主研究参与者（N=258）"
+      ],
+      "findings_zh": [
+        "解释提升了用户的能动性，能动性进而驱动感知透明度，透明度正向预测信任与满意度。",
+        "控制呈现相反模式，降低而非提升透明度。",
+        "解释与控制结合在主研究中进一步降低满意度，但试点研究中未出现该结果，可能与推荐质量有关。",
+        "两项研究为反事实解释和控制机制在塑造信任与透明度方面的作用提供了汇聚证据。"
+      ],
+      "metrics": [
+        "用户满意度",
+        "参与度",
+        "感知透明度",
+        "能动性",
+        "个性化",
+        "信任",
+        "行为交互数据"
+      ]
+    },
+    "limitations_zh": [
+      "试点与主研究在解释与控制组合对满意度的影响上结果不一致，推荐质量可能是影响因素。",
+      "摘要未提供完整的方法细节、统计效应量或长期用户行为数据。",
+      "研究聚焦短期满意度、信任、透明度等结果，长期用户行为仍需未来研究。",
+      "解释与控制机制的作用可能受推荐质量影响，摘要仅将其列为可能的解释与未来方向。"
+    ],
+    "method_zh": "采用NewsFlow定制新闻推荐界面，使用2×2组间设计操纵解释与控制功能；先开展试点研究（N=70）指导设计，随后在Prolific开展主研究（N=258）；结合自我报告与行为交互数据，建模感知透明度、能动性、个性化、信任与满意度之间的关系。",
+    "problem_zh": "个性化新闻推荐系统按用户难以理解和控制的准则运行；既有研究虽关注透明度与控制机制，但不清楚二者中哪一个更能改善用户结果，也不清楚反事实解释是否特别有助于提升用户能动性。",
+    "technical_depth": 0.35
+  },
+  "doi": "10.1145/3817122.3872778",
+  "final_score": 0.6945,
+  "id": "arxiv-2612.17106",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-12T10:05:31.479407Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-10T17:02:28Z",
+  "relevance_score": 0.85,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文通过NewsFlow界面开展2×2实验，比较反事实解释与阅读历史控制对新闻推荐系统用户能动性、透明度、信任与满意度的影响，发现解释比控制更有助于建立信任。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Is it Explanation or Control? An Experimental Study of Counterfactual Explanations and User Control in News Recommender Systems",
+  "url": "https://arxiv.org/abs/2612.17106v1"
+}

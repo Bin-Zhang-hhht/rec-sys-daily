@@ -1,0 +1,84 @@
+{
+  "abstract": "Utilizing LLMs to profile users has emerged as a promising paradigm for accurate recommendations. However, most existing methods rely on free-form profiling, which incurs massive computational cost and latency in both the training and inference phases. Specifically, exploring user profiles with reinforcement learning (RL) increases computational overhead across repeated rollouts, while the token-level autoregression of LLMs over millions of users further compounds these costs. Notably, we observe that user profiles summarized by LLMs are essentially \\emph{form-free} rather than semantic-free, they can be covered by a finite set of templates with cloze blanks. Motivated by this, we propose ClozeRec, a cloze-based personalized user profiling framework that enhances both effectiveness and efficiency across training and inference for recommendation. Specifically, our framework operates in two stages. First, we design an iterative process to distill a domain-aware template base from effective free-form profiles, comprehensively covering available profile attributes. Second, we use reinforcement learning to train a lightweight policy that selects a personalized subset of templates for downstream recommendation tasks. By exploiting the shared structure of template filling, we introduce a tree-attention rollout mechanism to accelerate training, as cloze-based templates share common prefixes across parallel profile generation while requiring shorter inputs. At inference, profiles are efficiently instantiated by populating the selected templates, avoiding costly autoregressive generation and its excessive high-bandwidth memory communication overhead. Extensive experiments on standard benchmarks demonstrate that ClozeRec not only drastically reduces computational cost but also outperforms state-of-the-art recommendation methods. Utilizing LLMs to profile users has emerged as a promising paradigm for accurate recommendations. However, most existing methods rely on free-form profiling, which incurs massive computational cost and latency in both the training and inference phases. Specifically, exploring user profiles with reinforcement learning (RL) increases computational overhead across repeated rollouts, while the token-level autoregression of LLMs over millions of users further compounds these costs. Notably, we observe that user profiles summarized by LLMs are essentially \\emph{form-free} rather than semantic-free, they can be covered by a finite set of templates with cloze blanks. Motivated by this, we propose ClozeRec, a cloze-based personalized user profiling framework that enhances both effectiveness and efficiency across training and inference for recommendation. Specifically, our framework operates in two stages. First, we design an iterative process to distill a domain-aware template base from effective free-form profiles, comprehensively covering available profile attributes. Second, we use reinforcement learning to train a lightweight policy that selects a personalized subset of templates for downstream recommendation tasks. By exploiting the shared structure of template filling, we introduce a tree-attention rollout mechanism to accelerate training, as cloze-based templates share common prefixes across parallel profile generation while requiring shorter inputs. At inference, profiles are efficiently instantiated by populating the selected templates, avoiding costly autoregressive generation and its excessive high-bandwidth memory communication overhead. Extensive experiments on standard benchmarks demonstrate that ClozeRec not only drastically reduces computational cost but also outperforms state-of-the-art recommendation methods.",
+  "arxiv_id": "2612.16498",
+  "authors": [
+    "Hongren Wang",
+    "Tianjun Wei",
+    "Yingpeng Du",
+    "Jie Zhang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "abstract_fallback",
+    "business_implications_zh": [
+      "在推荐系统中，可用模板填充替代昂贵的逐 token 画像生成，降低在线推理延迟与算力开销。",
+      "轻量策略选择个性化模板子集，有助于在保持个性化的同时控制训练和 serving 成本。",
+      "树注意力 rollout 可降低强化学习训练阶段的重复计算，适合大规模用户画像训练。",
+      "面向百万级用户时，模板库与模板实例化机制可能提升画像生成的可扩展性。",
+      "领域感知模板库可复用于同类业务场景，但需结合具体领域属性进行蒸馏和维护。"
+    ],
+    "business_transferability": 0.7,
+    "contributions_zh": [
+      "观察到 LLM 总结的用户画像本质上是“形式自由”而非“语义自由”，可由有限数量的含填空模板覆盖。",
+      "提出 ClozeRec，一种基于完形填空模板的个性化用户画像框架，旨在同时提升推荐效果与训练/推理效率。",
+      "设计迭代式流程，从有效的自由形式画像中蒸馏领域感知的模板库，以覆盖可用画像属性。",
+      "使用强化学习训练轻量策略，为下游推荐任务选择个性化模板子集。",
+      "提出树注意力 rollout 机制，利用模板共享前缀和更短输入加速训练。",
+      "推理时通过填充所选模板实例化画像，避免昂贵的自回归生成及高带宽内存通信开销。",
+      "在标准基准上的实验表明，ClozeRec 大幅降低计算成本，并优于最先进的推荐方法。"
+    ],
+    "evidence_quality": 0.35,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "最先进的推荐方法（摘要未说明具体基线名称）"
+      ],
+      "datasets": [
+        "标准基准（摘要未说明具体数据集名称）"
+      ],
+      "findings_zh": [
+        "ClozeRec 在标准基准上大幅降低计算成本。",
+        "ClozeRec 在标准基准上优于最先进的推荐方法。",
+        "模板填充共享结构支持树注意力 rollout，可加速训练。",
+        "推理时填充模板可避免昂贵的自回归生成及其高带宽内存通信开销。"
+      ],
+      "metrics": [
+        "摘要未说明具体评价指标"
+      ]
+    },
+    "limitations_zh": [
+      "仅提供摘要，缺少具体数据集、基线、评价指标、消融实验和成本量化结果。",
+      "摘要未报告模板库规模、模板覆盖率及模板蒸馏质量的详细评估。",
+      "摘要未给出训练与推理成本降低的具体数值或延迟对比。",
+      "摘要未讨论冷启动、隐私、分布漂移等实际部署问题。"
+    ],
+    "method_zh": "ClozeRec 分两阶段：首先通过迭代流程从自由形式用户画像中蒸馏领域感知的模板库，覆盖画像属性；然后用强化学习训练轻量策略，为下游推荐选择个性化模板子集。训练阶段利用模板共享前缀设计树注意力 rollout 以加速并行画像生成；推理阶段直接填充选定模板来实例化用户画像，从而避免 token 级自回归生成。",
+    "problem_zh": "现有基于大语言模型的用户画像方法多依赖自由形式画像，导致训练和推理阶段计算成本与延迟很高：强化学习需要重复 rollout，且对海量用户的 token 级自回归生成进一步放大开销。",
+    "technical_depth": 0.55
+  },
+  "doi": null,
+  "final_score": 0.6975,
+  "id": "arxiv-2612.16498",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-12T10:05:31.479407Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "reinforcement_learning"
+  ],
+  "published_at": "2026-12-10T10:23:44Z",
+  "relevance_score": 0.85,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文观察到LLM生成的用户画像本质上是模板可覆盖的填空式结构，提出ClozeRec用领域模板库与强化学习策略选择个性化模板，并设计树注意力并行生成以大幅降低训练与推理开销。",
+  "targets": [],
+  "tasks": [],
+  "title": "Fill in the Blanks: Efficient Cloze-Based User Profiling for Personalized Recommendation",
+  "url": "https://arxiv.org/abs/2612.16498v1"
+}
