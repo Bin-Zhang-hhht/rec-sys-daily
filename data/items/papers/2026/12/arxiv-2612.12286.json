@@ -1,0 +1,159 @@
+{
+  "abstract": "Reaction condition recommendation should construct compact, high-value variable subspaces from expanding candidate sets for more efficient experimental search. However, existing methods trained to recover historical conditions or rank predefined candidates struggle to generalize to unseen reagents under sparse comparative supervision, or to effectively model joint reaction-category-reagent dependencies. To address these limitations, we propose Chemical Variable-space Design (ChemVD), a hierarchical open-candidate retrieval framework for compact screening-space construction. ChemVD jointly conditions reagent retrieval on reactions and categories in a shared embedding space. Multi-positive contrastive learning learns from multiple annotated alternatives, while yield-aware supervision and chemical constraints guide rankings toward productive reaction conditions. On HTE-OOD, under a 20% screening budget, ChemVD achieves a mean achievable maximum yield of 68.78% through domain-specific representation learning with a frozen 8B-parameter backbone, closely competitive with the strongest LLM baseline (trailing by 3.38 percentage points) while outperforming the 1.6T-parameter LLM baseline by 20.44 percentage points. Beyond reaction conditions, ChemVD provides a framework for turning large candidate libraries into compact search subspaces across diverse hierarchical recommendation tasks. Reaction condition recommendation should construct compact, high-value variable subspaces from expanding candidate sets for more efficient experimental search. However, existing methods trained to recover historical conditions or rank predefined candidates struggle to generalize to unseen reagents under sparse comparative supervision, or to effectively model joint reaction-category-reagent dependencies. To address these limitations, we propose Chemical Variable-space Design (ChemVD), a hierarchical open-candidate retrieval framework for compact screening-space construction. ChemVD jointly conditions reagent retrieval on reactions and categories in a shared embedding space. Multi-positive contrastive learning learns from multiple annotated alternatives, while yield-aware supervision and chemical constraints guide rankings toward productive reaction conditions. On HTE-OOD, under a 20% screening budget, ChemVD achieves a mean achievable maximum yield of 68.78% through domain-specific representation learning with a frozen 8B-parameter backbone, closely competitive with the strongest LLM baseline (trailing by 3.38 percentage points) while outperforming the 1.6T-parameter LLM baseline by 20.44 percentage points. Beyond reaction conditions, ChemVD provides a framework for turning large candidate libraries into compact search subspaces across diverse hierarchical recommendation tasks.",
+  "arxiv_id": "2612.12286",
+  "authors": [
+    "Pengxinag Cai",
+    "Longhan Zhang",
+    "Zihao Ye",
+    "T. Y. Tsui",
+    "Shuzhou Sun",
+    "Zhehong Ai"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对推荐系统的直接启示是“开放候选目录 + 共享向量检索”：候选物品可动态替换或扩展，新物品无需重训即可打分，适合快速上新、长尾商品、工具或内容推荐。",
+      "两级检索可降低组合爆炸：先推荐类目/角色，再在类目内做 top-K，按曝光预算构造组合空间；该结构可迁移到实验设计、套餐组合、AutoML pipeline 构建和 agent 工具选择。",
+      "多正例对比加正例覆盖损失适合一次存在多个可接受答案的场景，可避免少数高分正例遮蔽其他有效候选；产率/转化等分级效用可作为正例权重。",
+      "类别平衡重加权与 TopFreq 硬负采样可迁移到类目不均衡、热门偏置严重的推荐场景，用于缓解历史曝光和选择偏差。",
+      "评估上应关注预算约束下的效用曲线（如 MAMY 类指标），而不只看 top-K 命中；但论文的 HTE-OOD 仍是离线模拟，业务上线前需在线实验验证。",
+      "领域编码器是关键依赖：Morgan 试剂表示对性能重要，说明开放候选推荐需要高质量的内容侧 item 编码与候选池治理。"
+    ],
+    "business_transferability": 0.72,
+    "contributions_zh": [
+      "将反应条件推荐重构为预算约束下的分层开放候选检索：先检索反应所需的功能类别，再在每个类别内检索候选试剂子集，用笛卡尔积构造下游筛选空间。",
+      "提出 ChemVD 框架：反应、类别、试剂三分支分别用 DRFP、冻结 Llama-3.1-8B、Morgan 指纹编码，并投影到共享 256 维单位超球空间；推理时先做反应到类别检索，再用反应-类别联合查询做类别内试剂排序。",
+      "设计多正例对比学习、正例覆盖损失、产率感知正例加权和化学约束（低产率弱负例、显式负例、类别平衡重加权、TopFreq 硬负采样），以适配多解监督和开放候选排序。",
+      "通过理论分析说明成对边际无法恢复三阶依赖（XOR 反例），而分层链式分解可精确表示联合条件分布；实验显示分层建模优于 Pairwise，并在 Reagent-Split 与 HTE-OOD 上提升开放候选检索和低预算子空间设计。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3.2 Hierarchical Contrastive Alignment Overview"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Multi-Positive Learning with Yield-Aware Supervision"
+      },
+      {
+        "page": 5,
+        "section": "3.4 Chemically Informed Training Constraints"
+      },
+      {
+        "page": 6,
+        "section": "4.1.1 Performance in an Open Candidate Space"
+      },
+      {
+        "page": 7,
+        "section": "4.1.2 High-Throughput Experimental Subspace Design"
+      },
+      {
+        "page": 7,
+        "section": "4.2 Hierarchical Decomposition Improves Candidate-Ranking Quality"
+      },
+      {
+        "page": 8,
+        "section": "4.3 Ablation Study of Chemical Constraints"
+      },
+      {
+        "page": 9,
+        "section": "5 Conclusion"
+      },
+      {
+        "page": 12,
+        "section": "A.3.4 HTE Closed Catalyst-Space Evaluation Sets"
+      },
+      {
+        "page": 14,
+        "section": "A.5.3 Generalization performance in low structural similarity dataset"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "ReaCon",
+        "Label-mix",
+        "Parrot",
+        "TextReact",
+        "Train-frequency baseline",
+        "BCE",
+        "BCE-int",
+        "Pairwise",
+        "Qwen3-30B-A3B",
+        "Qwen3.5-35B-A3B",
+        "Llama-3.1-70B",
+        "Llama-3.3-70B",
+        "DeepSeek-v4-pro",
+        "DeepSeek-v4-flash"
+      ],
+      "datasets": [
+        "Reagent-Split：由 ChemRANG 构建，含 18,975 个测试样例，其中 Seen 17,875、Unseen 1,100；有产率样例分别为 9,690 和 402；类别-试剂注册表含 8,279 个条目。",
+        "HTE-OOD：基于 Perera 等的 Suzuki 高通量实验，15 个反应子集；每个子集原始 384 个测量条件，加入 24 个合成负催化剂后为 25 催化剂×12 配体×8 碱×4 溶剂=9,600 个条件，15 个子集共 144,000 个条件。",
+        "HTE-raw：去掉合成负例后的实测条件集合，每个子集 384 个条件，15 个子集共 5,760 个条件。",
+        "Category-Level Eval：117 个与训练集最大 RXNFP 余弦相似度低于 0.9 的 Suzuki 反应；另用 128 条 indole synthesis 记录做零样本类别检索。"
+      ],
+      "findings_zh": [
+        "Reagent-Split Seen 上，ChemVD 取得最高 wMRR 65.09，高于 TextReact 的 59.40 和训练频率基线的 55.11；wAPP 99.40%，wAPC@20 为 91.69%。",
+        "Reagent-Split Unseen 上，ChemVD 的 wMRR 为 48.80，显著高于 Pairwise 的 30.19、BCE 的 3.09；wAPC@20 为 73.16%，wAPP 为 96.08%。",
+        "HTE-OOD 20% 预算下，ChemVD 的 MAMY 为 68.78%，比最强 LLM 基线低 3.38 个百分点，但比 1.6T 参数的 DeepSeek-v4-pro 高 20.44 个百分点；30% 为 73.26%，40% 为 77.74%，80% 为 87.93% 且为最高。",
+        "受控 XOR 实验中，Pairwise 的 Joint NLL 停留在 2 bit，Hierarchical 达到理论最优 1 bit；类别检索中 Truth Coverage@5 从 79.1% 提升到 95.1%，All-truth hit@5 从 22.2% 提升到 80.3%；indole 零样本上为 79.88%/28.12%，Pairwise 为 66.41%/6.25%。",
+        "消融显示化学约束对 ID 检索影响较小且混合，但在 HTE-OOD 20% 预算下去掉单项约束会使 MAMY 下降 25.00–42.81 个百分点；去掉 L_MP 下降 33.69/18.70 个百分点，去掉 L_cover 下降 46.77/35.87 个百分点并使 wMPR 从 8.862 升至 10.212。",
+        "低结构相似度子集上，ChemVD 在最大 Tanimoto 相似度 <0.5 时 wMRR 为 12.81，Pairwise 为 5.93；<0.7 时为 16.34 对 6.08。",
+        "编码器消融显示保留 Morgan 试剂表示时模型较稳健；将 Morgan 换成 ChemT5-Base 试剂编码器会明显降低 Reagent-Split 和 HTE-OOD 表现。"
+      ],
+      "metrics": [
+        "wMRR",
+        "wMPR",
+        "wAPP",
+        "wAPC@1/3/5/10/20",
+        "MAMY",
+        "MaxYield",
+        "Truth Coverage@5",
+        "All-Truth Hit@5",
+        "Precision@5",
+        "Count with yield >60%",
+        "Top-3 average yield"
+      ]
+    },
+    "limitations_zh": [
+      "论文明确指出方法受预训练编码器限制，尚未在湿实验中进行前瞻性验证；未来需要领域特定预训练/后训练和任务特定后训练。",
+      "HTE-OOD 通过加入 24 个合成负催化剂扩展候选空间，每个子集包含 9,216 个合成负例；该评估是离线模拟，HTE-raw 仅使用实测条件。",
+      "通用 LLM 基线未在作者的反应-条件数据上微调；虽然补充了带参考条件的少样本比较，但训练设置仍与 ChemVD 不同。",
+      "Reagent-Split 的 Unseen 层仅 1,100 个样例（402 个有产率），且 Seen/Unseen 高度不平衡，结果按层分别报告。",
+      "MAMY 随训练数据量并非单调变化，低数据比例下波动较大；Seen-Unseen 差距随数据增加缩小但未消失。",
+      "方法依赖固定的条件类别表与候选池组织方式；类别定义、候选池质量和硬负采样策略会影响开放候选检索效果。"
+    ],
+    "method_zh": "ChemVD 采用三分支表示：反应用 DRFP，类别用冻结的 Llama-3.1-8B 做语义编码，试剂用 Morgan 指纹；各分支经可训练投影头映射到共享 d=256 维单位超球并 L2 归一化。第一阶段计算反应-类别相似度 s_i,m^c=(z_i^r)^T z_m^c 并选 top-K_c 或阈值 τ_c 的类别。第二阶段为每个选中类别构造类别条件查询 q_i,m=f_fus([z_i^r; z_m^c; z_i^r⊙z_m^c])，再以 s_i,m,n^g=q_i,m^T z_m,n^g 对类别内试剂排序并取 top-K_g。训练使用多正例对比损失（类别级与试剂级）、正例覆盖损失、产率感知权重；低产率样本作为弱负例，显式负例用 margin ranking，类别用 effective-number 重加权，类内负采样混合 TopFreq 硬负例与随机负例。总目标为 L=λ_cat L_cat+λ_reag L_reag+λ_low L_low+λ_neg L_neg。推理时候选池可动态替换或扩展，使未见但有有效结构的分子无需重训即可评分。",
+    "problem_zh": "反应条件推荐不应只复现历史条件或对固定候选集排序，而应在开放候选库和有限实验预算下，为反应构建紧凑、高价值的变量子空间。现有方法难以对未见试剂评分，监督信号稀疏且多为历史选择记录，同时缺少对反应-功能类别-试剂联合依赖的显式建模。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.755,
+  "id": "arxiv-2612.12286",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-13T18:34:07.231645Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-08T01:19:11Z",
+  "relevance_score": 0.7,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文提出ChemVD，通过分层对比对齐构建化学反应条件的开放候选检索与紧凑筛选空间，具有推荐式检索相关性。",
+  "targets": [],
+  "tasks": [
+    "retrieval"
+  ],
+  "title": "ChemVD: Constructing Open-world Reaction Variable Spaces via Hierarchical Contrastive Alignment",
+  "url": "https://arxiv.org/abs/2612.12286v1"
+}
