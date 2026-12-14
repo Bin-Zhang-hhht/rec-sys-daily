@@ -1,0 +1,174 @@
+{
+  "abstract": "A user who buys a camp stove often buys a pot next, yet a typical generative recommender trained on such purchases can still recommend other stoves. The recommender fails because the semantic ID (SID) it generates for each item is fixed from that item's content before training, so items that could substitute for each other share an SID prefix. To change which items share a prefix, interaction sequences must shape the SID of the generated item, and even then a shared prefix is symmetric and cannot record which item comes next. We therefore introduce PAIR, which factorizes the sequence. Which items are used together shapes the SID, and which item comes next shapes the ranking. The tokenizer of PAIR, PairCode, gives items used together the same first token, learned from consecutive pairs counted in either order. PAIR then re-ranks the decoded candidates with the direction of those pairs. Because the first token pools evidence across the items that share it, older history items can be represented by their first token alone, which further improves accuracy. On three datasets, PAIR improves NDCG@10 by 5.0% to 15.1% over the strongest baseline, with the largest gains on rare items. A user who buys a camp stove often buys a pot next, yet a typical generative recommender trained on such purchases can still recommend other stoves. The recommender fails because the semantic ID (SID) it generates for each item is fixed from that item's content before training, so items that could substitute for each other share an SID prefix. To change which items share a prefix, interaction sequences must shape the SID of the generated item, and even then a shared prefix is symmetric and cannot record which item comes next. We therefore introduce PAIR, which factorizes the sequence. Which items are used together shapes the SID, and which item comes next shapes the ranking. The tokenizer of PAIR, PairCode, gives items used together the same first token, learned from consecutive pairs counted in either order. PAIR then re-ranks the decoded candidates with the direction of those pairs. Because the first token pools evidence across the items that share it, older history items can be represented by their first token alone, which further improves accuracy. On three datasets, PAIR improves NDCG@10 by 5.0% to 15.1% over the strongest baseline, with the largest gains on rare items.",
+  "arxiv_id": "2612.17611",
+  "authors": [
+    "Ahmad Bin Rabiah",
+    "Xiangyi Chen",
+    "Julian McAuley"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对生成式推荐的产品线：共享前缀的形成应直接按“一起购买/连续交互”的关系来设计，而不是只按内容相似度聚类；这会显著改善长尾 SKU 的可达性，有利于新品与长尾库存曝光。",
+      "把对称共现与方向性转移解耦，是一个低成本高回报的改造点：重排阶段无需训练参数、无需更换生成器架构，可在已有束搜索候选列表上直接上线 A/B 测试。",
+      "历史截断复用首 token 带来更短输入，可降低序列建模的显存/时延开销，同时提升准确率，适合长会话、高并发的线上场景。",
+      "长尾与非热门物品（训练出现 0–4 次）的召回提升最明显，适合用于新品冷启动与库存深度优化；但热门头部商品的收益有限，需要预期管理。",
+      "工程落地需要离线维护转移计数表（含双向合并与有向计数）、文本近邻图与一次性分词器构建流程，并需要定期重训以跟随商品目录与行为变化。",
+      "由于增益依赖真实序列转移数据，评论/点击稀疏的类目需评估文本近邻权重的适配；跨域上线前应在目标类目上重新选 K_1 与 λ_c。",
+      "评测建议：除了 NDCG/Recall，还应把 beam survival（尾部长尾目标的存活率）作为监控与迭代指标，因为它直接对应生成式检索中“被剪枝即永远无法召回”的业务风险。"
+    ],
+    "business_transferability": 0.66,
+    "contributions_zh": [
+      "提出 PAIR 框架，把交互序列分解为对称部分（哪些物品被一起使用，用于构建共享前缀）与方向部分（哪个物品在后，用于候选排序）。",
+      "提出 PairCode 分词器：以双向合并的相邻物品对计数（w_ij = n_ij + n_ji）加文本近邻构建关系嵌入（拉普拉斯特征映射式目标 + 反塌缩正则），用 k-means 确定首个 token，再在固定 c1 的条件下用约束式残差量化生成中间 token，最后用 index(i) mod K_L 作为末位 token 消除碰撞。",
+      "提出无需训练参数的推理期有向转移重排：用归一化有向转移分数 A_ij 与解码排名分数结合，重排 beam search 保留下来的候选。",
+      "提出历史截断正则与多视图解码：较旧历史物品仅保留首个 token，并用互信息链式法则说明截断只保留 c1 携带的信息；多视图候选通过 reciprocal-log rank 聚合。",
+      "实验显示在三个 Amazon 数据集上 NDCG@10 相对最强基线提升 5.0%–15.1%，且增益主要集中在长尾/冷门目标。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 2,
+        "section": "1. Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2. Related Work"
+      },
+      {
+        "page": 3,
+        "section": "3.1. Problem Formulation"
+      },
+      {
+        "page": 3,
+        "section": "3.2. SID Construction with PairCode"
+      },
+      {
+        "page": 4,
+        "section": "3.2.2. Prefix-Preserving Quantization"
+      },
+      {
+        "page": 4,
+        "section": "3.3.1. Training on Truncated Histories"
+      },
+      {
+        "page": 5,
+        "section": "3.3.3. Directed Transition Re-ranking"
+      },
+      {
+        "page": 5,
+        "section": "4.1. Experimental Setup"
+      },
+      {
+        "page": 6,
+        "section": "4.2. Overall Performance"
+      },
+      {
+        "page": 6,
+        "section": "4.3. Ablation Study"
+      },
+      {
+        "page": 7,
+        "section": "4.4.1. Performance w.r.t. Target Popularity"
+      },
+      {
+        "page": 7,
+        "section": "4.4.2. Beam Survival w.r.t. Decoding Step"
+      },
+      {
+        "page": 8,
+        "section": "4.4.3. Information w.r.t. History Position"
+      },
+      {
+        "page": 8,
+        "section": "5. Conclusion"
+      },
+      {
+        "page": 10,
+        "section": "Appendix B. Implementation and Hyperparameters"
+      },
+      {
+        "page": 11,
+        "section": "Appendix C.2. Baselines and Evaluation Protocol"
+      },
+      {
+        "page": 12,
+        "section": "Appendix C.3. Ablation and Hierarchy Details"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "BERT4Rec",
+        "SASRec",
+        "TIGER",
+        "HSTU",
+        "SPM-SID",
+        "RPG",
+        "MHL",
+        "P5-CID",
+        "ActionPiece",
+        "消融对比：RQ-VAE 分词器、content k-means、随机首 token、有向聚类、无截断变体、无重排/池化计数/反向计数重排变体"
+      ],
+      "datasets": [
+        "Amazon Reviews Beauty（22,363 用户 / 12,101 物品 / 198,502 交互，平均长度 8.88）",
+        "Amazon Reviews Sports and Outdoors（35,598 用户 / 18,357 物品 / 296,337 交互，平均长度 8.32）",
+        "Amazon Reviews CDs and Vinyl（75,258 用户 / 64,443 物品 / 1,097,592 交互，平均长度 14.58）",
+        "划分协议：leave-last-out，最后一项测试、倒数第二项验证，其余为训练序列"
+      ],
+      "findings_zh": [
+        "PAIR 在三个数据集上均超过所有基线，NDCG@10 相对最强基线提升 5.0%–15.1%（Beauty N@10 .0525，Sports .0313，CDs .0519）。",
+        "仅用 PairCode 分词器、单视图且不加重排时，T5 推荐器的 N@10 仍在三个数据集上领先已列基线 2.4%–12.5%（.0450/.0251/.0434）。",
+        "首 token 构造消融显示：PairCode 的两 token 前缀所携带预测信息比次优变体多 21%–58%，且加重排后在所有数据集上 N@10 最高，比 TIGER 的 RQ-VAE 高 8.1%–9.0%。",
+        "重排增益依赖方向性：有向计数最好，池化计数增益更小，反向计数甚至低于不重排（Beauty N@10 .0366 vs 不重排 .0453）。",
+        "历史截断带来一致增益：改用完整 SID 会使 N@10 在无重排时下降 3.6%–9.8%，有重排时下降 0.8%–5.4%。",
+        "长尾目标收益最大：PairCode 的 tail R@10 是 RQ-VAE 的 7–17 倍、是 content k-means 的 1.3–5.2 倍，mid 也提升，head 变化很小。",
+        "beam survival 追踪显示第一步后各分词器接近，到末步 PairCode 的尾部目标存活率是 content k-means 的 1.4–2.2 倍、RQ-VAE 的 2.8–6.2 倍。",
+        "验证集预测信息分析显示，在 lag 1–3 处 PairCode 的首 token 提供比更强内容型首 token 约 2–4 倍的信息，且首 token 计数始终优于完整 SID 计数，支撑截断设计。"
+      ],
+      "metrics": [
+        "Recall@5、Recall@10（R@5/R@10）",
+        "NDCG@5、NDCG@10（N@5/N@10）",
+        "全物品集排序，按验证 N@10 选检查点，PAIR 结果取 5 个随机种子均值与标准差",
+        "辅助指标：前缀 (c1,c2) 与首 token 的验证集预测信息量（bits）、尾部长尾目标的 beam survival 比例 S_d"
+      ]
+    },
+    "limitations_zh": [
+      "仅在 Amazon Reviews 2014 的三个类目上做离线评测，没有线上 A/B 或工业级流量验证，增益的在线可迁移性未验证。",
+      "主表基线数字来自各自原论文和不同实现管线（共享基线表、RPG、MHL），与作者自建受控管线的对比并不完全统一；MHL 在 CDs 上未报告结果。",
+      "增益并不均衡：Sports 上 R@5 仅 +2.2%，且 PairCode 在 Beauty/CDs 的 head 目标 R@10 略低于 RQ-VAE 或 content k-means，方法主要面向长尾而非热门目标。",
+      "有向重排只能重排 beam search 已保留的候选，无法恢复前缀已被剪掉的目标，因此重排不能替代好的首 token。",
+      "分词器在训练前一次性构建，依赖训练交互转移计数与预训练文本嵌入；训练交互稀少的新物品只能通过文本近邻被放置，冷启动场景的实际行为未单独评测。",
+      "关键超参（K_1、λ_c、λ_q、ρ、V、N、m、γ、α）按数据集在验证集上选择或固定，跨领域迁移时的调参成本与敏感性未充分报告。",
+      "推理时需对 V=5 个截断视图分别执行 beam search（宽 50），论文只给出复杂度量级说明，未报告实际延迟或成本数字。",
+      "论文未与近年同样关注前缀存活/beam-aware 的工作（如 PATH、APAO、BEAR、ReSID 等）做数值对比，只做了定性讨论。"
+    ],
+    "method_zh": "PairCode 分词器先统计训练序列中相邻物品对（双向合并）得到对称计数 w_ij，并以 sentence-t5 文本嵌入构建稀疏 k-NN 文本图（余弦权重乘 λ）；通过最小化式(2)的平滑项 + 反塌缩项（β1 协方差、β2 均值）用梯度下降学习 64 维关系嵌入，并分别用 λ_c 与 λ_q 各训练一次得到用于首 token 与中间 token 的两套嵌入。首 token 由对 Z^(c) 的 k-means 给出；中间 token 由拼接 [z_i^(q); t̄_i] 的约束式 RQ-VAE 在固定首 token 下逐级量化得到；末位 token 为 index(i) mod 256 以区隔碰撞，形成 L=4 的静态 SID。推荐端用 T5 编码器-解码器在 token 化序列上做自回归下一个物品预测，训练时按 ρ^δ 概率把较旧历史物品截断为其首 token 作为正则；推理时用束宽 N=50 对 5 个随机截断历史视图做 beam search 并以 reciprocal-log rank 聚合，最后用过去 m=4 个物品的有向转移分数 A_ij（按出度/入度归一并用 σ 缩放）与候选排名分数加权求和做有向重排。分词器在训练前一次性构建且与生成器解耦，重排不引入可训练参数。",
+    "problem_zh": "两阶段生成式推荐（GR）中，每个物品的语义ID（SID）在推荐模型训练前就由内容固定，导致可替代的物品共享前缀，而用户连续购买的互补物品（如露营炉与锅）却落入不同前缀分支，beam search 在早期就会剪掉真正目标；同时共享前缀是对称关系，无法表达“哪个物品在后”的方向性信息。论文因此追问：交互序列的哪一部分信息应当用于塑造共享前缀，哪一部分应留给排序。",
+    "technical_depth": 0.72
+  },
+  "doi": null,
+  "final_score": 0.8574999999999999,
+  "id": "arxiv-2612.17611",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-14T18:35:52.514385Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-10T20:00:08Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出PAIR方法，将生成式推荐中的物品共现前缀学习与序列方向重排解耦，以提升推荐排序效果。",
+  "targets": [],
+  "tasks": [],
+  "title": "Factorizing Sequences for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.17611v1"
+}

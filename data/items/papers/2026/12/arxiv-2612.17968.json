@@ -1,0 +1,124 @@
+{
+  "abstract": "Finding suitable open-source software (OSS) projects is challenging as the number of available repositories continues to grow. Existing OSS project recommendation systems primarily rely on contributors' historical activities and repository characteristics to identify suitable projects. However, considering technical aspects alone may not fully capture the range of factors influencing contributors' project selection decisions. Hence, we propose a human factor-aware OSS project recommendation approach that incorporates contributors' motivations and preferred team dynamics alongside technical factors. Building on the existing GHTRec recommendation approach, we introduce a human factor compatibility module informed by our previous empirical studies of OSS practitioners. We operationalise human factors as measurable repository characteristics extracted from GitHub features such as metadata, documentation, and commit histories. We evaluated the approach through a user study involving 23 software practitioners, comparing technical factor-based and human factor-aware recommendations. Overall, 47.82% of human factor-aware recommendations received high or very high relevance ratings, compared with 33.05% of technical factor-based recommendations. Similarly, 45.22% of human factor-aware recommendations received high or very high contribution likelihood ratings, compared to 25.22% of technical factor-based recommendations. These findings demonstrate how incorporating human factors can extend OSS project recommendations beyond technical matching and improve practitioners' perceived relevance and likelihood of contributing. Finding suitable open-source software (OSS) projects is challenging as the number of available repositories continues to grow. Existing OSS project recommendation systems primarily rely on contributors' historical activities and repository characteristics to identify suitable projects. However, considering technical aspects alone may not fully capture the range of factors influencing contributors' project selection decisions. Hence, we propose a human factor-aware OSS project recommendation approach that incorporates contributors' motivations and preferred team dynamics alongside technical factors. Building on the existing GHTRec recommendation approach, we introduce a human factor compatibility module informed by our previous empirical studies of OSS practitioners. We operationalise human factors as measurable repository characteristics extracted from GitHub features such as metadata, documentation, and commit histories. We evaluated the approach through a user study involving 23 software practitioners, comparing technical factor-based and human factor-aware recommendations. Overall, 47.82% of human factor-aware recommendations received high or very high relevance ratings, compared with 33.05% of technical factor-based recommendations. Similarly, 45.22% of human factor-aware recommendations received high or very high contribution likelihood ratings, compared to 25.22% of technical factor-based recommendations. These findings demonstrate how incorporating human factors can extend OSS project recommendations beyond technical matching and improve practitioners' perceived relevance and likelihood of contributing.",
+  "arxiv_id": "2612.17968",
+  "authors": [
+    "Shashiwadana Nirmani",
+    "Hourieh Khalajzadeh",
+    "Mojtaba Shahin",
+    "Xiao Liu"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "推荐目标可从“技能/主题匹配”扩展到“贡献者匹配”，把动机与团队动态兼容性纳入排序，以提高从业者感知相关性和贡献意愿。",
+      "企业开源平台、内部代码仓库或任务/团队推荐场景可借鉴可观测信号：贡献指南与issue/PR模板、多语言文档、维护者响应清晰度、PR合并频率、活跃贡献者与讨论活跃度。",
+      "可用轻量LLM对维护者回复等非结构化协作信号做语义评估，并结合结构化仓库指标；同时利用LLM生成个性化推荐解释以提升可解释性。",
+      "评估应同时关注“相关性”和“贡献意愿/转化”而非只看precision/recall；论文的within-subject用户研究设计与CLMM分析可作为评估参考。",
+      "落地需权衡数据获取成本与API限制：论文采用30天活动窗口、检索上限和500仓库阈值校准；对小型或新项目可能需要额外归一化。"
+    ],
+    "business_transferability": 0.62,
+    "contributions_zh": [
+      "提出人类因素感知的OSS项目推荐方法：在GHTRec的BERT主题预测与主题相似度技术基线之上，增加人类因素兼容模块，融合贡献者动机与偏好团队动态。",
+      "将前期实证研究识别的动机和团队动态因素操作化为可测量的仓库特征：5个动机相关特征与4个团队动态相关特征，数据来源包括GitHub元数据、文档、源码、commit历史、pull request与issue讨论。",
+      "基于208名软件从业者和198名OSS从业者的前期调查推导动机/团队动态重要性权重，并用500个GitHub仓库校准评论密度、PR合并频率、commit检索上限等阈值；给出特征计算公式与基于llama-3.1-8b-instant的回复清晰度/简单度评估提示。",
+      "开展23名软件从业者的用户研究，每人评估10个个性化推荐（5个技术因素条件、5个人类因素条件，混合顺序且不告知条件），比较感知相关性与贡献可能性，并用CLMM检验差异。"
+    ],
+    "evidence_quality": 0.67,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 6,
+        "section": "3.2 Human Factor Compatibility Module"
+      },
+      {
+        "page": 8,
+        "section": "3.3 Repository Re-ranking Module"
+      },
+      {
+        "page": 10,
+        "section": "4.4 Selection of Feature Thresholds and Retrieval Limits"
+      },
+      {
+        "page": 12,
+        "section": "5.1.2 Evaluation Survey"
+      },
+      {
+        "page": 14,
+        "section": "5.2 Evaluation Results"
+      },
+      {
+        "page": 14,
+        "section": "5.2.3 Statistical Significance"
+      },
+      {
+        "page": 16,
+        "section": "6.1 human factors Matter For Contribution Intention More Than Project Relevance"
+      },
+      {
+        "page": 19,
+        "section": "7 Threats to Validity"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "GHTRec BERT主题预测与主题相似度技术基线，即α=1的仅技术因素推荐条件。"
+      ],
+      "datasets": [
+        "23名软件从业者的用户研究：每人评估10个个性化OSS项目推荐，共230条相关性评分和230条贡献可能性评分；初始25人，排除2名无GitHub贡献经历者。",
+        "GitHub候选仓库检索集：至少2000 stars、500 forks、2025年1月1日后有push，并包含至少一个help wanted或good first issue标签的仓库。",
+        "用于阈值校准的500个GitHub仓库数据：用于评论密度阈值、PR合并频率阈值、commit活动检索上限等。",
+        "前期实证调查数据：208名软件从业者的动机调查与198名OSS从业者的团队动态调查，用于选择特征和推导重要性权重。"
+      ],
+      "findings_zh": [
+        "相关性方面，人类因素条件的47.82%推荐获得高/非常高评分（4-5分），技术因素条件为33.05%；低/非常低评分为21.74%对36.52%；平均分为3.34对3.01。",
+        "贡献可能性方面，人类因素条件的45.22%推荐获得高/非常高评分，技术因素条件为25.22%；低/非常低评分为29.56%对55.65%；平均分为3.13对2.60。",
+        "CLMM分析（23名参与者、每个结果230条评分，参与者随机截距）显示：相关性OR=1.97，95% CI [1.22,3.20]，p=0.006；贡献可能性OR=2.62，95% CI [1.60,4.28]，p<0.001。两者在Bonferroni校正（α=0.025）后仍显著。",
+        "贡献可能性的提升幅度大于感知相关性，提示人类因素可能更影响从业者是否愿意贡献，而不仅是是否认为项目技术相关。",
+        "结果为从业者自报告的感知相关性和贡献可能性，而非实际贡献行为。"
+      ],
+      "metrics": [
+        "5点Likert感知相关性评分",
+        "5点Likert贡献可能性评分",
+        "高/非常高评分占比（4-5分）与低/非常低评分占比（1-2分）",
+        "平均Likert评分",
+        "累计链接混合模型（CLMM）的β、SE、z、p、OR及95%置信区间",
+        "Bonferroni校正后的显著性阈值（α=0.025）"
+      ]
+    },
+    "limitations_zh": [
+      "用户研究样本仅23人，且经验分布偏斜（17人具有4-6年软件工程经验），可能不足以代表多样化OSS贡献者群体；未来需要更大、更多样样本验证泛化性。",
+      "没有可扩展的ground-truth相关性标签，评估依赖主观5点Likert评分和自报告贡献可能性，不能证明推荐会转化为实际贡献；需要纵向行为研究。",
+      "两个推荐条件的解释语句不同：技术条件给出3条技术理由，人类因素条件给出语言匹配、动机相关特征和团队动态特征各1条；虽然混合顺序展示，解释差异仍可能影响评分。",
+      "候选仓库过滤条件（≥2000 stars、≥500 forks、含help wanted/good first issue）会排除较小、较新或活跃度较低的项目；且仅基于GitHub评估。",
+      "方法包含多项设计选择，如α=0.5、30天观察窗口、权重与阈值；论文说明参数设置可能影响排名，但未系统分析替代设置的敏感性。",
+      "部分构念只能间接测量：贡献指南存在不等于指南清晰有用；评论密度只取代表源文件；LLM回复质量评估仅覆盖最多10个最近issue且只使用一个模型；短期活动可能无法反映长期社区行为。"
+    ],
+    "method_zh": "方法由三个模块组成。技术相似度模块采用GHTRec的BERT主题预测：获取用户最近30个公开仓库，提取其前5种主要编程语言，通过GitHub搜索检索候选仓库（至少2000 stars、至少500 forks、2025年1月1日后有push，且至少有一个help wanted或good first issue标签），对description与README做GitHub特定预处理并预测主题，计算技术相似度TS。人类因素兼容模块包括动机兼容MC与团队动态兼容TC：动机侧使用项目年龄、贡献指南/issue模板/PR模板齐全度、多语言文档、源码评论密度、外部项目主页5个特征；团队动态侧使用30天内PR合并频率、非bot活跃贡献者中规律贡献者比例、issue/PR讨论活跃度、维护者回复清晰度与简单度4个特征，其中回复质量用llama-3.1-8b-instant对最多10个最近issue的维护者回复进行5点量表评分。各特征归一化到[0,1]，按前期调查得到的动机特定权重加权聚合；最终HF=(MC+TC)/2，Score=αTS+(1-α)HF。评估中人类因素条件设α=0.5，技术基线条件设α=1。",
+    "problem_zh": "开源软件仓库数量快速增长，现有OSS项目推荐系统主要依赖贡献者的历史活动与仓库技术特征，较少考虑贡献者动机和团队动态偏好。技术匹配并不必然带来贡献意愿，因此需要研究如何把可观测的GitHub仓库特征映射为人类因素，并与技术相似度结合，生成更符合贡献者动机与协作偏好的项目推荐。",
+    "technical_depth": 0.72
+  },
+  "doi": null,
+  "final_score": 0.7665,
+  "id": "arxiv-2612.17968",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-14T18:35:52.514385Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-11T04:31:06Z",
+  "relevance_score": 0.85,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出融入贡献者动机与团队偏好等人类因素的开源软件项目推荐方法，并通过23名从业者的用户研究验证其相关性。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "From Technical Fit to Contributor Fit: A Human Factor-Aware Approach to Open-Source Software Project Recommendation",
+  "url": "https://arxiv.org/abs/2612.17968v1"
+}
