@@ -1,0 +1,148 @@
+{
+  "abstract": "A user's history supports different next items through different combinations of observations. A single scoring vector ties every candidate to the same preference summary. We introduce FacetRec, which carries complementary preference facets from historical evidence to candidate ranking. Queries anchored in the latest contextual state and history mean allocate evidence competitively within the final encoder layer. Log-sum-exp composition lets each candidate draw support from the facets that match it. Next-item cross-entropy trains the entire model jointly. We characterize evidence allocation and show that composition induces a catalog mixture whose gradients distribute target support across facets. Experiments on Amazon Beauty, Toys, Sports, and Yelp achieve state-of-the-art performance, improving Hit@20 by up to 17.93% and NDCG@20 by up to 18.47% over the strongest baselines. The facet readout adds 132 stored parameters and reduces measured matrix and attention FLOPs by 15.18% on Beauty. These results establish complementary preference composition as a compact architecture for accurate sequential recommendation. A user's history supports different next items through different combinations of observations. A single scoring vector ties every candidate to the same preference summary. We introduce FacetRec, which carries complementary preference facets from historical evidence to candidate ranking. Queries anchored in the latest contextual state and history mean allocate evidence competitively within the final encoder layer. Log-sum-exp composition lets each candidate draw support from the facets that match it. Next-item cross-entropy trains the entire model jointly. We characterize evidence allocation and show that composition induces a catalog mixture whose gradients distribute target support across facets. Experiments on Amazon Beauty, Toys, Sports, and Yelp achieve state-of-the-art performance, improving Hit@20 by up to 17.93% and NDCG@20 by up to 18.47% over the strongest baselines. The facet readout adds 132 stored parameters and reduces measured matrix and attention FLOPs by 15.18% on Beauty. These results establish complementary preference composition as a compact architecture for accurate sequential recommendation.",
+  "arxiv_id": "2612.19766",
+  "authors": [
+    "Zesheng Li",
+    "Chengchang Pan",
+    "Zhixuan Qi",
+    "Honggang Qi"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "适合具有明显多兴趣历史、且需要在排序阶段保留候选特定证据的 item-ID 顺序推荐场景，例如美妆、电商和内容消费推荐；最终层读出可复用编码器投影，工程上较易作为增量模块接入。",
+      "参数和 FLOPs 相对扩散/流匹配基线很紧凑，适合对模型体积敏感的 GPU 推理；但相对自身编码器的延迟增加提示上线前必须在目标 serving 栈上实测，不应只以 FLOPs 作为容量规划依据。",
+      "候选级 log-sum-exp 组合使同一用户的不同候选可从不同 facet 获得高分，可用于多意图排序和推荐列表多样性分析；facet responsibility 可作为诊断信号，但其业务解释需要校准，不能直接当作因果意图。",
+      "若物品目录很大，需评估精确全目录打分的分块实现成本；论文中 SCE 近似反而降低指标，说明业务落地不宜直接采用未经验证的近似损失。",
+      "建议在离线阶段按用户历史复杂度、类目和序列长度分群验证，并在上线时采用小流量 A/B 测试；同时按业务域调优 facet 数、查询锚点类型和 recency 机制，因为论文显示这些选择在不同数据集上并不一致。"
+    ],
+    "business_transferability": 0.72,
+    "contributions_zh": [
+      "识别“互补历史读出 + 候选级分数组合”作为顺序推荐的设计原则，使多个偏好 facet 能贯穿历史编码和候选排序。",
+      "提出 FACETRec：用最新状态和历史均值作为两个历史派生查询，在最终编码层对共享历史记忆做竞争性证据分配，再用 log-sum-exp 按候选组合各 facet 分数，并以全目录 next-item 交叉熵联合训练。",
+      "理论刻画证据分配与排序梯度：Proposition 3.1 表明竞争使两个 facet 的相对 log-odds 差异翻倍；Proposition 3.2 将组合分数解释为 catalog mixture，并给出 facet 状态梯度及组合分数的上下界。",
+      "在 Beauty、Toys、Sports、Yelp 四个公开数据集上报告优于所比较基线的全目录 Hit@20 和 NDCG@20；论文称最高提升分别为 17.93% 和 18.47%。相对匹配编码器，Hit@20 提升 6.98%–22.44%，且读出只增加 132 个参数，Beauty 上所测矩阵与注意力 FLOPs 降低 15.18%。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 3,
+        "section": "3.3 Competitive Facet Readout"
+      },
+      {
+        "page": 4,
+        "section": "3.4 Composing Facets for Item Ranking"
+      },
+      {
+        "page": 4,
+        "section": "3.5 Properties of Facet Allocation and Composition"
+      },
+      {
+        "page": 5,
+        "section": "4.2 Recommendation Quality / Table 1"
+      },
+      {
+        "page": 6,
+        "section": "4.3 Ablation Study / Table 3"
+      },
+      {
+        "page": 7,
+        "section": "4.4 Model Size and Prediction Cost / Table 4"
+      },
+      {
+        "page": 7,
+        "section": "4.5 Facet Behavior and Sensitivity / Figures 3-4"
+      },
+      {
+        "page": 8,
+        "section": "5 Conclusion"
+      },
+      {
+        "page": 10,
+        "section": "A.6 Query, Temporal, and Objective Controls"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "BERT4Rec",
+        "MIND",
+        "ComiRec-SA",
+        "SINE",
+        "LRURec",
+        "DiffuRec",
+        "BASRec",
+        "FAME",
+        "TTA4SR",
+        "ADRec",
+        "FMRec",
+        "eSASRec",
+        "FAVE",
+        "ConFM",
+        "PreDiff",
+        "matched two-layer bidirectional Transformer encoder"
+      ],
+      "datasets": [
+        "Amazon Beauty",
+        "Amazon Toys and Games",
+        "Amazon Sports and Outdoors",
+        "Yelp2018"
+      ],
+      "findings_zh": [
+        "在四个数据集上，FACETRec 的 Hit@20 和 NDCG@20 均高于所比较基线；Beauty 为 14.13%/7.16%，高于 FMRec 的 12.32%/6.41% 和 FAVE 的 12.08%/6.26%；Yelp 为 9.64%/4.01%，高于 eSASRec 的 9.38%/3.90%。",
+        "消融显示双查询 Q、竞争分配 C、分数组合 S 逐步有效：Beauty Hit@20 从 12.34%→13.41%→13.49%→14.13%，Sports 从 7.10%→8.09%→8.12%→8.70%。完整架构相对匹配编码器，Hit@20 提升 6.98%–22.44%，NDCG@20 提升 8.95%–20.37%。",
+        "替换控制表明竞争优于独立注意力：Yelp Hit@20 从 9.43% 升至 9.64%；共享查询锚点明显更弱（Beauty 12.31%，Sports 7.12%）；max-score fusion 低于完整模型。",
+        "效率方面，FACETRec 为 0.84M 参数、B=512 时 7.96 MFLOPs；facet 读出相对匹配编码器只增加 132 个参数，Beauty 上所测矩阵与注意力 FLOPs 降低 15.18%。B=512 延迟为 7.43 μs/user，低于 FAVE 的 60.30，但高于匹配编码器的 4.00。",
+        "facet 数量敏感性显示：在 Amazon 数据集上平均 Hit@20 最高出现在 2 个 facet，在 Yelp 上出现在 4 个 facet；二 facet 模型在四个数据集上均优于任一单 facet 构造。",
+        "机制分析中，FACETRec 的平均归一化注意力分离度为 0.59，独立注意力为 0.43，共享锚点低于 0.01；在 Beauty seed-2026 模型中，88.41% 用户的 top-20 列表同时包含由两个 facet 主导的候选。",
+        "控制实验还显示：Yelp 上两个可学习查询达到 9.93% Hit@20，高于历史派生锚点的 9.64%；上下文 age kernel 在 Yelp 略升至 9.68%/4.03%，但在三个 Amazon 数据集上固定 recency bias 更高；SCE 在四个数据集上均低于精确全目录交叉熵。"
+      ],
+      "metrics": [
+        "Hit@20（全目录评估，%）",
+        "NDCG@20（全目录评估，%）",
+        "Hit@10 / NDCG@10（论文说明报告 k∈{10,20}，表格主要给出 @20）",
+        "参数量（M）",
+        "MFLOPs（batch size 512）",
+        "延迟（B=1 ms，B=512 μs/user）",
+        "Jensen–Shannon 注意力分离度",
+        "facet 移除后的目标排名变化 log2 排名比"
+      ]
+    },
+    "limitations_zh": [
+      "实验仅覆盖四个公开离线数据集，没有线上 A/B 测试或真实生产部署证据，工业流量下的收益与稳定性尚未验证。",
+      "效率结论依赖特定测量条件：RTX 4090、FP32、TF32 关闭、50 个历史位置和 12,101 个物品；且 FACETREC 的 B=512 延迟 7.43 μs/user 高于其匹配编码器的 4.00 μs/user，FLOPs 降低不等于端到端延迟必然降低。",
+      "历史派生查询锚点并非所有数据集最优：Yelp 上两个可学习查询的 Hit@20 为 9.93%，高于论文主模型的 9.64%；最优 facet 数也依数据集变化，Yelp 为 4 个而非 2 个。",
+      "上下文 recency 和 age kernel 的收益不稳定：上下文 age kernel 在 Yelp 略好，但固定 recency bias 在三个 Amazon 数据集上得分更高。",
+      "训练依赖精确全目录交叉熵；论文报告 SCE 在四个数据集上均降低指标，因而在更大物品目录下的可扩展性和近似训练策略仍需进一步验证。",
+      "方法使用 item-ID 历史，未评估内容特征、时间戳或冷启动物品等场景；相对年龄由历史位置构造，而不是真实事件时间。"
+    ],
+    "method_zh": "FACETRec 将最近 l 个 item-ID 交互经嵌入和位置编码后输入一层双向 Transformer 得到上下文状态 H。它用最新状态 u1=h_l 和历史均值 u2 作为两个查询，在最终层与共享历史 key/value 做多头注意力；每个 head 的亲和度包含内容匹配和 facet 特定的相对时间偏置 γ log(1+l-j)。随后先在每个历史事件上对两个 facet 做 softmax 得到 responsibility r，再用 r 加权归一化得到 α，实现 facet 间的竞争性证据分配。读出复用最终层的输出投影、残差、LayerNorm 和 FFN 得到 z1、z2。每个候选 i 的 facet 分数为 g_k(i)=e_i^T z_k，组合分数为 s(i|H)=log-sum-exp(g1(i),g2(i))。训练使用全目录 next-item 交叉熵，联合更新共享 item 嵌入、上下文编码器、facet 读出和时间系数；推理时 mask padding 和已观测物品，再取 Top-K。",
+    "problem_zh": "顺序推荐中，同一段用户历史常能通过不同证据组合支持不同候选物品，但常见模型把历史压缩成单一偏好摘要，用同一向量给所有候选打分，导致候选特定的历史证据在排序阶段被混合。论文要解决的是：如何让多个互补偏好 facet 在历史读出和候选打分中保持区分，并用普通 next-item 监督端到端学习。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.896,
+  "id": "arxiv-2612.19766",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-16T18:31:39.471324Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-12T08:49:38Z",
+  "relevance_score": 0.96,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "FacetRec提出将历史证据中的互补偏好切面传递到候选项排序的序列推荐架构，在多个数据集上提升Hit@20和NDCG@20并降低计算量。",
+  "targets": [],
+  "tasks": [],
+  "title": "FacetRec: Composing Preference Facets for Sequential Recommendation",
+  "url": "https://arxiv.org/abs/2612.19766v1"
+}

@@ -1,0 +1,141 @@
+{
+  "abstract": "Generative recommendation (GR) assigns each item a discrete Semantic ID (SID) via vector quantization and autoregressively predicts user preferences. However, existing quantization methods optimize purely pointwise reconstruction objectives, entirely ignoring the pairwise relational topology between items that is fundamental to recommendation quality. We propose TopoSID, a topological pairwise alignment framework for SID construction that explicitly injects inter-item relational structure into the discrete token space. TopoSID constructs an interaction graph and an attribute graph to capture collaborative and attribute-based item relationships, and defines a parameter-free multi-order topological similarity score that captures structural information theoretically equivalent to GCN propagation, yet avoids the optimization conflicts and scalability bottlenecks of jointly training a graph network. This score is then used as pairwise alignment objectives, supervising SID similarities to reflect high-order graph topology. Extensive experiments demonstrate that TopoSID generally improves recommendation quality across multiple tokenizer backbones, and an online A/B test on an advertising platform confirms significant gains in revenue (+1.77%), ROI (+2.90%), and GMV (+4.64%) with zero additional inference latency. Generative recommendation (GR) assigns each item a discrete Semantic ID (SID) via vector quantization and autoregressively predicts user preferences. However, existing quantization methods optimize purely pointwise reconstruction objectives, entirely ignoring the pairwise relational topology between items that is fundamental to recommendation quality. We propose TopoSID, a topological pairwise alignment framework for SID construction that explicitly injects inter-item relational structure into the discrete token space. TopoSID constructs an interaction graph and an attribute graph to capture collaborative and attribute-based item relationships, and defines a parameter-free multi-order topological similarity score that captures structural information theoretically equivalent to GCN propagation, yet avoids the optimization conflicts and scalability bottlenecks of jointly training a graph network. This score is then used as pairwise alignment objectives, supervising SID similarities to reflect high-order graph topology. Extensive experiments demonstrate that TopoSID generally improves recommendation quality across multiple tokenizer backbones, and an online A/B test on an advertising platform confirms significant gains in revenue (+1.77%), ROI (+2.90%), and GMV (+4.64%) with zero additional inference latency.",
+  "arxiv_id": "2612.20909",
+  "authors": [
+    "Sirui Chen",
+    "Yi Xu",
+    "Hao Deng",
+    "Yuan Gao",
+    "Yu Zhang",
+    "Xiaoyi Zeng",
+    "Jinxin Hu",
+    "Can Wang",
+    "Jiawei Chen"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对已有生成式推荐/SID 管线的广告和电商平台，TopoSID 可作为 tokenizer 训练阶段的插件式增强：不改变在线推理链路，却能在论文报告中带来收入、ROI 和 GMV 提升。",
+      "落地前提是能离线构建用户-物品交互图与物品属性图，并保留可用的 SID tokenizer 训练流程；适合交互日志丰富、属性体系较完整的大型平台。",
+      "训练成本会上升（工业数据 tokenizer 约 3.85 倍训练时间），但收益体现在离线 tokenizer 质量而非在线延迟；适合将成本放在离线训练、对在线延迟敏感的业务。",
+      "实践时应联合使用交互拓扑与属性拓扑，并调整两类损失权重；论文的消融表明只保留一阶或单一信号会损失效果，高阶拓扑对复杂关系建模尤其重要。",
+      "不要仅以重建损失或码本利用率作为 tokenizer 选型指标：TopoSID 显示下游推荐指标与拓扑保持更关键，部分设置下重建/熵/利用率并未同步改善。",
+      "迁移到新业务前应进行本地 A/B 验证，并监控类别树强制对齐类方法的风险；论文中 CAT-ID² 在工业数据上明显弱于骨干，说明外部类别结构不一定与用户偏好一致。"
+    ],
+    "business_transferability": 0.82,
+    "contributions_zh": [
+      "指出 SID 构建中缺少物品间成对关系监督，并提出 TopoSID，从交互图和属性图进行多阶拓扑对齐。",
+      "定义基于多跳邻域端点重合的多阶拓扑相似度，并证明其与 GCN 传播特征内积的期望等价；该分数无需可训练图参数，可避免与 RQ-VAE 联合训练的优化冲突并支持按需采样计算。",
+      "设计基于 margin 的成对对齐损失，将 SID 余弦相似度对齐到图拓扑相似度，并可与 RQ-VAE、OPQ、MMQ、PSRQ 等多种 tokenizer 骨干结合。",
+      "通过多个离线数据集和一次工业在线 A/B 测试验证有效性；在线广告收入提升 1.77%、ROI 提升 2.90%、GMV 提升 4.64%，且不增加在线推理延迟。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "Introduction"
+      },
+      {
+        "page": 3,
+        "section": "Methodology"
+      },
+      {
+        "page": 4,
+        "section": "Experiments"
+      },
+      {
+        "page": 5,
+        "section": "Online Experiments"
+      },
+      {
+        "page": 8,
+        "section": "Appendix E"
+      },
+      {
+        "page": 9,
+        "section": "Appendix F"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "RQ-VAE",
+        "CoST",
+        "LETTER",
+        "COSETTE",
+        "CAT-ID²",
+        "OPQ",
+        "MMQ",
+        "PSRQ",
+        "TopoTok",
+        "RQ-KMeans"
+      ],
+      "datasets": [
+        "Amazon-M2",
+        "Industrial Dataset（Alibaba 广告平台，2025-10 至 2026-03）",
+        "Amazon-Beauty"
+      ],
+      "findings_zh": [
+        "在 Amazon-M2 和工业数据集上，TopoSID 在 RQ-VAE、OPQ、MMQ、PSRQ 四个 tokenizer 骨干上均带来提升，并在多数推荐指标上优于 CoST、LETTER、COSETTE、CAT-ID² 等 RQ-VAE 增强基线；综合最佳结果为 PSRQ + TopoSID。",
+        "Amazon-M2 上 PSRQ + TopoSID 相对 PSRQ 将 Recall@5 从 10.83 提升到 17.58、NDCG@5 从 8.17 提升到 14.90、Recall@10 从 15.65 提升到 21.33、NDCG@10 从 9.71 提升到 16.10；但 CAT-ID² 在该数据集上的 Recall@10 为 10.15，高于 RQ-VAE + TopoSID 的 9.64。",
+        "工业数据集上，MMQ + TopoSID 相对 MMQ 将 Recall@5 从 16.68 提升到 17.85、NDCG@5 从 13.69 提升到 14.18、Recall@10 从 20.23 提升到 21.44、NDCG@10 从 14.81 提升到 15.34；RQ-VAE + TopoSID 也较 RQ-VAE 提升多数推荐指标。",
+        "消融实验显示，移除交互图拓扑、属性图拓扑或高阶拓扑均会降低多数推荐指标，其中移除高阶信息在 Amazon-M2 上下降明显，说明协同、属性与多跳结构提供互补监督。",
+        "拓扑阶数 K 在 1 到 4 范围内总体随 K 增大而提升；交互和属性两类信号联合使用通常优于单独使用。",
+        "t-SNE 可视化显示 TopoSID 的 SID 嵌入聚类边界更清晰并与真实类目更一致；采样物品对上的 Spearman 相关性表明 TopoSID 的 SID 相似度与图拓扑相似度相关性更高。",
+        "Amazon-Beauty 上 TopoSID 对 RQ-VAE 和 RQ-KMeans 均有提升，且 RQ-KMeans + TopoSID 取得最高 Recall/NDCG；Top-10 覆盖率从 15.61% 提升到 15.95%，热门与冷门分组覆盖率也略有提升，但论文明确表示这不足以证明冷启动鲁棒性。",
+        "工业数据上 full-SID 冲突率从 1.55% 降至 1.52%；同类别前缀共享概率随前缀长度呈非单调变化，第一位共享增加，2 至 4 位下降，5 至 8 位增加。",
+        "10 天、10% 流量的在线 A/B 测试中，TopoSID 相对生产基线取得广告收入 +1.77%、ROI +2.90%、GMV +4.64%，均为统计显著（p < 0.05）且无额外在线推理延迟；工业数据上 tokenizer 训练时间由 26 分钟增至 100 分钟（约 3.85 倍），下游自回归模型训练约 6 小时。"
+      ],
+      "metrics": [
+        "Recall@5",
+        "Recall@10",
+        "NDCG@5",
+        "NDCG@10",
+        "Reconstruction loss (L_recon)",
+        "Token entropy",
+        "Codebook utilization",
+        "Top-10 catalog coverage",
+        "Prefix-sharing probability",
+        "Full-SID collision rate",
+        "Online advertising revenue",
+        "ROI",
+        "GMV"
+      ]
+    },
+    "limitations_zh": [
+      "图拓扑离线构建且仅使用训练交互；在线阶段不做图计算，但也意味着拓扑信号不随时间动态更新，论文将时间对齐列为未来工作。",
+      "方法依赖用户-物品交互日志和物品属性元数据；在属性缺失、极稀疏或冷启动场景中的有效性未被充分验证，论文也指出覆盖率结果不能证明冷启动鲁棒性或无流行度偏差。",
+      "拓扑阶数 K、各阶权重 α、损失权重 λ、margin ε 等均为固定超参数；论文提出自适应物品级聚合深度作为未来方向。",
+      "离线训练成本增加：工业数据集 tokenizer 训练从 26 分钟增至 100 分钟（约 3.85 倍），每步拓扑计算复杂度为 O(B²T)；虽然推理无额外图计算，但训练开销仍需考虑。",
+      "并非所有指标在所有设置下都提升：部分骨干上的 token entropy 或 codebook utilization 下降，且 CAT-ID² 在 Amazon-M2 的 Recall@10 高于 RQ-VAE + TopoSID；论文也承认成对对齐偶尔可能提高重建损失。",
+      "在线验证仅来自一个广告平台、10 天、10% 流量的 A/B 测试；跨业务、跨平台和长期稳定性仍需外部验证。"
+    ],
+    "method_zh": "TopoSID 在标准 RQ-VAE 量化损失之外增加两个图拓扑成对对齐损失。首先构建用户-物品二部交互图 G_cf 和物品-属性值二部属性图 G_attr；对图中节点定义 k 阶邻域多重集，并以两条独立 k 跳游走终止于同一节点的概率定义 k 阶拓扑相似度 f_k，再以权重 α_k 组合为 S_G。为减少低阶冗余，进一步使用多重集差构建纯 k 阶邻域 M 并得到纯阶相似度。物品 SID 表示为各层选中码本嵌入的拼接向量 s_i，以余弦相似度 S_SID(i,j) 度量 SID 空间相似度，并用 margin 回归损失将 S_SID 对齐到图导出的 S̃_G；总损失为 L_quant + λ_cf L_Gcf + λ_attr L_Gattr。图离线构建，训练时仅对 mini-batch 内物品对按需查询局部 K 跳邻域，并按用户 ID 组织 batch 以提高相关物品对密度。",
+    "problem_zh": "现有生成式推荐中的 Semantic ID 构建通常采用 RQ-VAE 等逐点重构目标，只优化单个物品嵌入的还原，忽略了物品间在交互和属性上的成对关系拓扑；已有关系建模方法多为逐点对齐或二元一阶成对监督，无法刻画连续、多跳的高阶协同与属性关系。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.911,
+  "id": "arxiv-2612.20909",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-16T18:31:39.471324Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-13T15:59:04Z",
+  "relevance_score": 0.96,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "TopoSID通过构建交互图与属性图并进行多阶拓扑相似度对齐来改进生成式推荐的语义ID构建，离线实验和广告平台A/B测试均显示推荐质量与商业指标提升。",
+  "targets": [],
+  "tasks": [],
+  "title": "TopoSID: Topological Pairwise Alignment for Semantic ID in Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.20909v2"
+}

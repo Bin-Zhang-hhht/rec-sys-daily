@@ -1,0 +1,143 @@
+{
+  "abstract": "In 2019, an alarming reproducibility study of then-recent recommendation models identified major shortcomings in common research practices. Beyond limited reproducibility, the authors found that progress in the field was largely hampered by experimental designs in which newly proposed models were compared against weak or insufficiently tuned baselines. Half a decade later, we revisit these concerns to assess whether the community has adopted more rigorous methodological standards and whether claims of outperforming the state-of-the-art can be validated more reliably today. To this end, we attempted to reproduce the results of seven papers published at a premier venue for recommender systems research. We also refine the methodology of previous reproducibility studies through a three-way comparison of published measurements, results obtained from the original source code, and repeated executions of validated ported implementations. Combined with a reproducibility criterion based on relative error across repeated runs and statistical significance testing, this approach enables a more detailed investigation of the potential causes of non-reproducibility and the empirical evidence supporting claimed improvements. Our findings are sobering. Reproducibility remains an unresolved challenge, with many results proving difficult to reproduce. More concerningly, the reported effectiveness gains largely disappear when the proposed methods are compared with properly tuned baseline methods from the literature: of the seven analyzed methods, only one approach reliably outperformed baselines in most, though not all, evaluated settings. These findings suggest that methodological weaknesses continue to persist in the field and highlight the need for greater rigor throughout the scientific process, including experimental design, research reporting, and peer review. In 2019, an alarming reproducibility study of then-recent recommendation models identified major shortcomings in common research practices. Beyond limited reproducibility, the authors found that progress in the field was largely hampered by experimental designs in which newly proposed models were compared against weak or insufficiently tuned baselines. Half a decade later, we revisit these concerns to assess whether the community has adopted more rigorous methodological standards and whether claims of outperforming the state-of-the-art can be validated more reliably today. To this end, we attempted to reproduce the results of seven papers published at a premier venue for recommender systems research. We also refine the methodology of previous reproducibility studies through a three-way comparison of published measurements, results obtained from the original source code, and repeated executions of validated ported implementations. Combined with a reproducibility criterion based on relative error across repeated runs and statistical significance testing, this approach enables a more detailed investigation of the potential causes of non-reproducibility and the empirical evidence supporting claimed improvements. Our findings are sobering. Reproducibility remains an unresolved challenge, with many results proving difficult to reproduce. More concerningly, the reported effectiveness gains largely disappear when the proposed methods are compared with properly tuned baseline methods from the literature: of the seven analyzed methods, only one approach reliably outperformed baselines in most, though not all, evaluated settings. These findings suggest that methodological weaknesses continue to persist in the field and highlight the need for greater rigor throughout the scientific process, including experimental design, research reporting, and peer review.",
+  "arxiv_id": "2612.20728",
+  "authors": [
+    "Michael Benigni",
+    "Andrea Pisani",
+    "Matteo D'Agostino",
+    "Paolo Cremonesi",
+    "Maurizio Ferrari Dacrema",
+    "Dietmar Jannach"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "工业界做模型选型或供应商评估时，不能只看论文/方案中的单次指标或默认超参对比；应要求强基线、统一调参预算、重复运行和统计显著性证据。",
+      "引入新推荐模型前，应先用EASE^R、SLIM、MultVAE、iALS、GF-CF等简单但强力的基线建立内部参照；本文显示复杂新模型未经常规调参基线验证时，所谓提升可能消失。",
+      "将复现与评测治理产品化：强制记录数据切分与去重规则、随机种子、超参数搜索空间与预算、基线代码与日志，并自动检查artifact完整性。",
+      "评测平台应支持多次运行、相对误差/置信区间、用户级显著性检验，并处理并列分数排序与数据泄漏；否则离线实验结论可能误导上线决策。",
+      "组织层面可采用报告清单、artifact badging、复现评审问题和复现Track等机制，降低“幻影进展”带来的研发投入浪费。"
+    ],
+    "business_transferability": 0.7,
+    "contributions_zh": [
+      "对ACM KDD 2024的7篇推荐模型论文开展深度复现与再基准评估，覆盖传统协同过滤、标签感知、多行为、群组与捆绑推荐等设定。",
+      "细化复现研究方法：进行“论文报告值—原始代码执行结果—经确定性验证的移植实现五次运行结果”的三路比较，以MARE≤2%为复现判据，并检验阈值敏感性。",
+      "用13个概念简单但经贝叶斯调参的基线重新评估7个模型，并辅以用户级配对单侧Wilcoxon符号秩检验与Holm校正，区分平均指标提升与统计显著性。",
+      "实证表明：代码共享明显改善，但复现仍困难，多数相对SOTA的优势在强调参基线下消失；仅SGFCF在多数设置中保持可靠优势，说明“幻影进展”问题仍存在。",
+      "提出改进方向：更严格的基线调参与报告、专用报告指南、复现评审问题、Artifact Badging、复现Track及自动化artifact完整性检查工具。"
+    ],
+    "evidence_quality": 0.9,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "2 Methodology"
+      },
+      {
+        "page": 7,
+        "section": "3.1 Summary of Findings"
+      },
+      {
+        "page": 9,
+        "section": "3.2 Detailed Analysis"
+      },
+      {
+        "page": 17,
+        "section": "3.3 Sensitivity to the Reproducibility Threshold"
+      },
+      {
+        "page": 18,
+        "section": "4 Discussion & Ways Forward"
+      },
+      {
+        "page": 25,
+        "section": "Appendix C Full Experimental Results"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Random",
+        "TopPop",
+        "Global Effects",
+        "User KNN",
+        "Item KNN",
+        "P^3α",
+        "RP^3β",
+        "GF-CF",
+        "SLIM",
+        "EASE^R",
+        "PureSVD",
+        "iALS",
+        "MultVAE"
+      ],
+      "datasets": [
+        "SGFCF：CiteULike、Gowalla、Yelp、Pinterest，均含dense与sparse切分",
+        "BoxGNN：E-Shop、LastFM、MovieLens",
+        "SCCF：Amazon-Beauty、Gowalla、Yelp、Pinterest",
+        "RGCL：MovieLens-1M（原论文报告5个数据集，但作者仅能执行1个）",
+        "POGCN：Beibei、Taobao、Tenrec，并按buy、cart、click、favourite、follow、like、share等行为分别评估",
+        "CDR：Mafengwo、Youshu（原论文另有LastFM但未共享）",
+        "DCF：Adressa、MovieLens-100K、Yelp，覆盖GMF、NGCF、NeuMF、LightGCN四个backbone"
+      ],
+      "findings_zh": [
+        "artifact共享有进步：7篇论文均提供方法代码，6/7提供原始切分或可生成切分的代码，但仅3/7提供完整方法超参数；仅BoxGNN和SCCF提供基线代码，7篇均无完整基线超参数优化协议。",
+        "复现仍不理想：按MARE≤2%，SGFCF复现率62.5%、BoxGNN 41.7%、SCCF 33.3%、DCF 14.6%，RGCL、POGCN、CDR均为0%。主要原因包括超参数不完整、数据切分/重复交互问题、随机波动与并列分数排序不确定性。",
+        "在作者复现结果下，只有SGFCF在75.0%的测量项中优于所有调参基线，BoxGNN为58.3%，SCCF为8.3%，其余方法为0%；若使用论文报告值，SGFCF、BoxGNN、SCCF、CDR、POGCN、DCF的Best (paper)分别为62.5%、58.3%、20.8%、33.3%、4.5%、4.2%，RGCL为0%。",
+        "统计显著性结果更严格：SGFCF在81.3%的测量项中显著优于所有基线，BoxGNN为50.0%，SCCF为25.0%，DCF为2.1%，其余为0%；同时，RGCL、CDR、DCF、POGCN、SCCF分别在100.0%、83.3%、81.3%、72.7%、62.5%的测量项中被至少一个基线显著超越。",
+        "具体案例显示优势常消失：SGFCF整体强且稳定；BoxGNN在E-Shop上被SLIM大幅超越（Recall@10高约16%）；SCCF在Gowalla和Yelp上被SLIM或MultVAE超越；RGCL因缺失最优超参数与切分，Recall@20比论文低约87%；POGCN在Taobao/Beibei多行为任务上被RP^3β、SLIM等行为无关基线超越；CDR和DCF常低于MultVAE乃至TopPop等简单基线。",
+        "阈值敏感性分析表明固定2%阈值可能掩盖差异：BoxGNN在约4–5%容差即可达100%复现，SGFCF在严格阈值下已较高但后续提升缓慢，SCCF、RGCL、POGCN、CDR、DCF在10%容差下仍不能全部达到100%，RGCL始终为0%。"
+      ],
+      "metrics": [
+        "Recall@k",
+        "NDCG@k",
+        "k取值依原论文设为5、10、20、30、50等",
+        "MARE（平均绝对相对误差），复现阈值2%",
+        "按测量项统计的复现率",
+        "Best (paper)与Best (ours)胜率",
+        "用户级配对单侧Wilcoxon符号秩检验p值",
+        "经Holm校正的“至少一个基线显著更好”检验p值",
+        "显著优于所有基线/被至少一个基线显著优于的测量项比例"
+      ]
+    },
+    "limitations_zh": [
+      "样本仅7篇KDD 2024论文，作者明确说明这是为深度实验工作量所限；结论不宜直接外推到整个推荐系统领域。",
+      "研究对象是KDD 2024而非更新会议，原因是复现工作开始较早且耗时；因此不能完全代表最新进展。",
+      "筛选排除了LLM嵌入用于非top-K任务、会话/社交推荐、off-policy估计及特定领域方法，结论覆盖范围有限。",
+      "部分原始artifact不可得或不完整：联系4篇作者仅1篇回复；RGCL仅1/5数据集可执行；CDR仅2/3数据集可执行；POGCN仅Taobao有原始切分；DCF部分超参数需依赖GitHub issue与默认值；SGFCF验证切分未发布。",
+      "移植实现仅在每方法一个数据集、消除随机性条件下做确定性等价验证；原始代码只运行一次；复现判据2%阈值虽做敏感性分析，但仍属经验选择。",
+      "对多行为等专用任务的基线是行为无关的通用top-K方法，可能低估专用方法；反过来，BoxGNN的基线未专门利用标签信息；不同测量项可能来自同一数据集而相关，显著性比例应视为描述性汇总。",
+      "基线虽经50次贝叶斯搜索，但未必代表完备的SOTA或穷尽调参；不同论文数据集与评估协议不完全统一，跨论文比较需谨慎。"
+    ],
+    "method_zh": "作者从KDD 2024 Research Track的18篇推荐相关论文中筛选出7篇任务兼容top-K推荐的新模型论文。对每篇论文先检查方法代码、数据切分与预处理、超参数配置和可运行性；在作者提供的代码缺失时联系作者。随后将模型移植到统一评测框架，并在消除随机性后，用一个数据集对原实现与移植实现做确定性输出比对。再执行原始代码一次、移植实现五次，与论文报告值进行三路比较。复现判据为五次运行相对论文值的平均绝对相对误差MARE≤0.02，并分析不同阈值下的复现率。基准比较采用13个基线，使用Scikit-Optimize贝叶斯搜索50组超参数，前30%随机初始化，按验证集选择配置后按原论文协议在测试集评估。统计检验采用用户级配对单侧Wilcoxon符号秩检验：检验“显著优于所有基线”时要求对所有基线p<0.05；检验“至少一个基线显著更好”时使用Holm校正控制族错误率。",
+    "problem_zh": "2019年的复现研究发现，推荐系统领域不少新模型难以复现，且所谓相对SOTA的提升常来自与弱基线或未充分调参基线的比较。本文追问：约五年后，在ACM KDD 2024这样的顶级会议上，方法论严谨性和SOTA声明是否真正改善；作者选取7篇提出新推荐模型的论文，系统复现其结果，并在统一、严格调参的基线下重新检验其性能声明。",
+    "technical_depth": 0.78
+  },
+  "doi": null,
+  "final_score": 0.748,
+  "id": "arxiv-2612.20728",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-16T18:31:39.471324Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-13T13:06:14Z",
+  "relevance_score": 0.7,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文复现七篇顶级推荐系统论文，发现可复现性仍然不足，且多数方法在与充分调优的基线比较后优势消失。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Keep Defeating Defaults? An Update to a Worrying Analysis of Reproducibility and Progress in Recommender Systems",
+  "url": "https://arxiv.org/abs/2612.20728v1"
+}

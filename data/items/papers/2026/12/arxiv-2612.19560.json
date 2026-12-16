@@ -1,0 +1,143 @@
+{
+  "abstract": "Multimodal recommender systems enhance collaborative recommendation by exploiting visual and textual content signals, yet item modalities are frequently incomplete in real-world scenarios due to sensor failures, limited annotations and privacy constraints. Existing incomplete-modality methods mitigate performance degradation mainly via feature completion or invariant representation learning. However, they typically operate on holistic modality embeddings and fail to characterize the uneven reliability of fine-grained spectral components under missing conditions, leaving semantic misalignment and cross-modal noise largely underexplored. To address these limitations, we propose SAFIB, a spectral adaptive fusion framework regularized by a frequency-domain information bottleneck. SAFIB decomposes graph-enhanced multimodal representations into modality-wise spectral bands, where frequency components of different orders capture semantic signals at distinct granularities. To improve robustness, we introduce spectral band masking with consistency regularization to reduce the model's sensitivity to unstable frequency components. We further design an adaptive fusion module coupled with frequency-domain information bottleneck regularization, which adaptively emphasizes informative bands while suppressing excessive amplification of redundant and noisy signals. A cross-modal spectral alignment objective is also employed to enforce frequency-wise semantic consistency across modalities. Extensive experiments on three real-world datasets under both missing-modality and cold-start settings demonstrate that SAFIB consistently outperforms state-of-the-art multimodal and incomplete-modality baselines. Multimodal recommender systems enhance collaborative recommendation by exploiting visual and textual content signals, yet item modalities are frequently incomplete in real-world scenarios due to sensor failures, limited annotations and privacy constraints. Existing incomplete-modality methods mitigate performance degradation mainly via feature completion or invariant representation learning. However, they typically operate on holistic modality embeddings and fail to characterize the uneven reliability of fine-grained spectral components under missing conditions, leaving semantic misalignment and cross-modal noise largely underexplored. To address these limitations, we propose SAFIB, a spectral adaptive fusion framework regularized by a frequency-domain information bottleneck. SAFIB decomposes graph-enhanced multimodal representations into modality-wise spectral bands, where frequency components of different orders capture semantic signals at distinct granularities. To improve robustness, we introduce spectral band masking with consistency regularization to reduce the model's sensitivity to unstable frequency components. We further design an adaptive fusion module coupled with frequency-domain information bottleneck regularization, which adaptively emphasizes informative bands while suppressing excessive amplification of redundant and noisy signals. A cross-modal spectral alignment objective is also employed to enforce frequency-wise semantic consistency across modalities. Extensive experiments on three real-world datasets under both missing-modality and cold-start settings demonstrate that SAFIB consistently outperforms state-of-the-art multimodal and incomplete-modality baselines.",
+  "arxiv_id": "2612.19560",
+  "authors": [
+    "Lei Zhang",
+    "Sangqi Zhu",
+    "Jianxin Zhang",
+    "Yuanyuan Ge",
+    "Haipeng Yang",
+    "Fubo Sun",
+    "Hongke Zhao",
+    "Likang Wu"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "适用于商品图片/文本经常缺失的电商、内容平台推荐场景，可作为提升缺失模态鲁棒性的候选模块。",
+      "频谱自适应融合与容量控制有助于在部分模态不可用时保留可用信号、抑制噪声，可能改善冷启动用户推荐。",
+      "业务上线前需按自身缺失率与模态结构重调gamma、eta等超参数，并监控离线指标到在线收益的迁移。",
+      "需额外评估SVD分解、门控和多正则项带来的训练/推理成本及大规模目录下的可扩展性。"
+    ],
+    "business_transferability": 0.66,
+    "contributions_zh": [
+      "提出SAFIB，将不完整多模态推荐重构为频谱空间中的鲁棒表示学习，对图增强后的ID、视觉、文本表示做模态级SVD频谱分解，得到多尺度频带。",
+      "引入频带掩码与一致性正则，降低模型对不稳定频率分量的依赖，提高缺失模态下的表示稳定性。",
+      "设计带频域信息瓶颈的自适应融合模块，按节点和频带重加权，同时约束过度放大冗余/噪声信号。",
+      "引入跨模态频谱对齐损失，约束同一频带内ID、视觉、文本语义方向一致。",
+      "在三个真实数据集上对比20个基线，覆盖缺失模态与用户冷启动设置，验证有效性与鲁棒性。"
+    ],
+    "evidence_quality": 0.85,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "Introduction"
+      },
+      {
+        "page": 3,
+        "section": "Method: Modality-Wise Spectral Decomposition"
+      },
+      {
+        "page": 4,
+        "section": "Method: Spectral Band Masking with Consistency Training"
+      },
+      {
+        "page": 4,
+        "section": "Method: Spectral Adaptive Fusion with Information Bottleneck"
+      },
+      {
+        "page": 6,
+        "section": "Experiments: Experimental Setup"
+      },
+      {
+        "page": 7,
+        "section": "Experiments: Overall Performance"
+      },
+      {
+        "page": 8,
+        "section": "Experiments: Ablation Study"
+      },
+      {
+        "page": 9,
+        "section": "Experiments: Hyperparameter Study"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "BPR",
+        "LightGCN",
+        "LayerGCN",
+        "VBPR",
+        "MMGCN",
+        "GRCN",
+        "DualGNN",
+        "FREEDOM",
+        "SLMRec",
+        "BM3",
+        "LGMRec",
+        "MGCN",
+        "SMORE",
+        "SSR",
+        "FITMM",
+        "TimeMM",
+        "I3-MRec",
+        "TFGI",
+        "DGMRec",
+        "GRE-MC"
+      ],
+      "datasets": [
+        "Amazon Baby",
+        "Amazon Sports",
+        "Amazon Clothing"
+      ],
+      "findings_zh": [
+        "在缺失模态设置下，SAFIB在Baby、Sports、Clothing三个数据集的Recall@20/50与NDCG@20/50上均取得最佳结果。",
+        "在用户冷启动设置中，SAFIB对训练交互不超过5次的用户表现最佳（论文图2）。",
+        "在不同缺失模态层级及0%到80%缺失比例下，SAFIB在Baby和Sports上持续优于基线（论文图3）。",
+        "消融显示去除自适应融合或信息瓶颈造成最大性能下降；去除频带掩码一致性或跨模态对齐也带来稳定但较小的下降。",
+        "超参数研究显示性能总体稳定：lambda约1e-3、eta约1e-2较好，增大gamma通常有益，频带数M在2到5间变化影响较小。"
+      ],
+      "metrics": [
+        "Recall@20",
+        "Recall@50",
+        "NDCG@20",
+        "NDCG@50"
+      ]
+    },
+    "limitations_zh": [
+      "仅考虑视觉和文本两种模态（m∈{v,t}），未验证音频、视频等其他模态。",
+      "缺失模态设置主要由人工控制缺失数量、比例和随机选择构造，未覆盖真实生产环境中的复杂缺失机制。",
+      "实验均为离线数据集评测，未报告在线A/B、推理延迟、计算成本或SVD在大规模图上的可扩展性。",
+      "论文指出Sports和Clothing对gamma与eta更敏感，超参数仍需按数据集调优。",
+      "未提供代码或部署细节，复现与工程落地成本需额外评估。"
+    ],
+    "method_zh": "先为ID/视觉/文本构建图增强表示并进行层聚合；对每种模态做SVD，将奇异分量按顺序划分为M个连续频带，拼接模态后得到频带表示。训练时对节点频带做Bernoulli掩码，并用融合模块约束掩码视图与完整频谱视图的一致性。融合阶段使用节点级残差门控和全局频带权重聚合各频带；再以信息瓶颈代理损失惩罚门控增量，限制容量扩张与噪声放大。另以余弦对齐损失约束同一频带内ID、视觉、文本块的一致性。最终目标为BCE推荐损失加一致性、信息瓶颈和跨模态对齐正则。",
+    "problem_zh": "现实推荐场景中商品常因传感器故障、标注不足或隐私限制而缺失视觉/文本模态；现有补全或不变表示方法多在整体模态嵌入层面处理缺失，难以刻画不同频谱分量的可靠性差异，易造成细粒度语义错位和跨模态噪声传播。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.841,
+  "id": "arxiv-2612.19560",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-16T18:31:39.471324Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-12T02:09:16Z",
+  "relevance_score": 0.88,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "SAFIB针对不完整多模态推荐，提出基于频域信息瓶颈的频谱自适应融合框架，通过频带掩码、一致性正则和跨模态频谱对齐提升鲁棒性。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "SAFIB: Spectral Adaptive Fusion with Information Bottleneck for Incomplete Multimodal Recommendation",
+  "url": "https://arxiv.org/abs/2612.19560v1"
+}
