@@ -1,0 +1,176 @@
+{
+  "abstract": "With the development of Vision-Language Models (VLMs) for multimodal understanding, recommender systems have increasingly leveraged them to process heterogeneous sources of user-interacted items for recommendation. By fine-tuning VLMs on user interaction data, prior works have adapted these models to capture user preferences, enabling personalized multimodal recommendation. Despite these advances, however, we identify two key limitations: 1) the visual features directly extracted by vision encoders (e.g., CLIP) are insufficient for capturing personalized user preferences, as such encoders are generally trained for generic visual perception rather than capturing user-specific preferences; and 2) existing VLM-based methods often underutilize visual features of user-interacted items in later LLM layers, relying instead on textual descriptions for recommendation -- an unexpected bias that diminishes the contribution of visual features. To address these two limitations, we propose PerVRA, a VLM-based recommendation model consisting of a Personalized Visual Representation Learning (PVRL) module and a Personalized Multimodal Alignment (PMA) module. Specifically, we employ dual contrastive learning, where each module is equipped with its own contrastive objective: The PVRL module learns personalized visual features from user interaction history, while the PMA module enhances the contribution of visual features to the VLMs by explicitly aligning them with text features. Extensive experiments on real-world Amazon and H&M Fashion datasets demonstrate that PerVRA consistently outperforms strong VLM-based methods over diverse personalized tasks. Moreover, our ablation studies show that addressing these two limitations is critical for building effective VLM-based recommender systems. With the development of Vision-Language Models (VLMs) for multimodal understanding, recommender systems have increasingly leveraged them to process heterogeneous sources of user-interacted items for recommendation. By fine-tuning VLMs on user interaction data, prior works have adapted these models to capture user preferences, enabling personalized multimodal recommendation. Despite these advances, however, we identify two key limitations: 1) the visual features directly extracted by vision encoders (e.g., CLIP) are insufficient for capturing personalized user preferences, as such encoders are generally trained for generic visual perception rather than capturing user-specific preferences; and 2) existing VLM-based methods often underutilize visual features of user-interacted items in later LLM layers, relying instead on textual descriptions for recommendation -- an unexpected bias that diminishes the contribution of visual features. To address these two limitations, we propose PerVRA, a VLM-based recommendation model consisting of a Personalized Visual Representation Learning (PVRL) module and a Personalized Multimodal Alignment (PMA) module. Specifically, we employ dual contrastive learning, where each module is equipped with its own contrastive objective: The PVRL module learns personalized visual features from user interaction history, while the PMA module enhances the contribution of visual features to the VLMs by explicitly aligning them with text features. Extensive experiments on real-world Amazon and H&M Fashion datasets demonstrate that PerVRA consistently outperforms strong VLM-based methods over diverse personalized tasks. Moreover, our ablation studies show that addressing these two limitations is critical for building effective VLM-based recommender systems.",
+  "arxiv_id": "2612.21787",
+  "authors": [
+    "Seonwoo Choi",
+    "Kibum Kim",
+    "Chanyoung Park",
+    "Donghyun Kim"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对电商、时尚等强视觉品类，可在现有VLM推荐链路上增加训练期的视觉个性化与跨模态对齐模块，部署时移除辅助模块以保持推理成本不变。",
+      "双重对比学习把用户历史既作为偏好正例又作为难负例，有助于兼顾偏好一致性与新品推荐判别；重复惩罚可降低反复推荐历史物品的倾向。",
+      "多模态搜索与选择任务收益最大，适合商品检索、搭配选择、候选筛选等业务场景；解释生成和偏好预测可作为兼容能力而非主要增益点。",
+      "业务落地需重视商品图像质量与完整性：虽然PMA在训练缺图时表现出一定稳健性，但测试时缺图或错图会显著影响模型表现。",
+      "训练开销仅温和增加，但需要多GPU训练与超参调优；建议先离线复现并在目标品类上验证后再进入线上实验。"
+    ],
+    "business_transferability": 0.72,
+    "contributions_zh": [
+      "识别并分析现有VLM推荐器的两项局限：冻结视觉编码器忽视用户特定偏好，以及视觉线索相对文本被低估。",
+      "提出PerVRA框架，由个性化视觉表征学习（PVRL）与个性化多模态对齐（PMA）组成：PVRL利用用户历史交互精炼视觉特征，PMA在LLM表征空间中将文本特征与个性化视觉特征显式对齐。",
+      "设计双重个性化对比学习：用户导向对比学习（UCL）将历史物品作为正例以形成用户偏好一致性，推荐导向对比学习（RCL）将历史物品作为难负例以增强推荐目标的判别性。",
+      "在UniMP上实现PerVRA，辅助模块仅在训练时使用、推理时无额外开销；在Amazon、H&M、Netflix、Book-Crossing及多类个性化任务上一致优于强基线，并验证了Qwen2.5VL骨干与1B LLM上的泛化性。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1. Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3.2 Dual Contrastive Learning for Personalized Representation"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Personalized Visual Representation Learning"
+      },
+      {
+        "page": 4,
+        "section": "3.4 Personalized Multimodal Alignment"
+      },
+      {
+        "page": 5,
+        "section": "3.5 Final Training Objective"
+      },
+      {
+        "page": 5,
+        "section": "4.1 Setup"
+      },
+      {
+        "page": 6,
+        "section": "4.2 Performance Comparison"
+      },
+      {
+        "page": 7,
+        "section": "4.3 Ablation Studies"
+      },
+      {
+        "page": 7,
+        "section": "4.4 Causal Image Intervention Analysis"
+      },
+      {
+        "page": 8,
+        "section": "4.6 Additional Analyses"
+      },
+      {
+        "page": 12,
+        "section": "Appendix G. Computation Efficiency Analysis"
+      },
+      {
+        "page": 13,
+        "section": "Appendix H. Analysis of History Bias"
+      },
+      {
+        "page": 14,
+        "section": "Appendix K. Robustness to Missing Images during Training"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "GRU4Rec",
+        "SASRec",
+        "S3-Rec",
+        "BERT4Rec",
+        "UniSRec",
+        "VBPR",
+        "CausalRec",
+        "MMGCL",
+        "MMSSL",
+        "P5",
+        "VIP5+",
+        "UniMP",
+        "MQL4GRec",
+        "MMM4Rec",
+        "Qwen2.5VL+UniMP（骨干泛化对比）",
+        "UniMP-1B（1B LLM规模对比）"
+      ],
+      "datasets": [
+        "Amazon Reviews（Baby、Beauty、Clothing、Grocery、Sports、Toys；单域实验使用Beauty）",
+        "H&M Fashion",
+        "Netflix",
+        "Book-Crossing"
+      ],
+      "findings_zh": [
+        "在Amazon Reviews序列推荐上，PerVRA达到HR@5=0.080、NDCG@5=0.051、MRR@5=0.041，优于UniMP的0.069、0.042、0.032，并在所有评估数据集上优于MQL4GRec与MMM4Rec。",
+        "在Netflix、H&M、Book-Crossing与Amazon Beauty上，PerVRA相对UniMP均提升HR@5与NDCG@5；例如Amazon Beauty由0.062/0.037提升至0.130/0.115。",
+        "在个性化多模态搜索与选择任务上提升显著，而在解释生成和偏好预测等偏文本任务上表现与UniMP相当，说明更好利用视觉信号且未明显损害文本任务。",
+        "消融显示移除PVRL、PMA、UCL或RCL，或用标准InfoNCE替代双重对比学习，均会造成性能下降；移除重复惩罚也趋于降低表现。",
+        "受控图像干预显示：使用正确图像时PerVRA最佳，但移除或替换图像时性能下降大于UniMP；同类错误图像下HR@5下降0.034，而UniMP仅下降0.001，表明其依赖细粒度视觉特征。",
+        "直接全量微调或LoRA微调视觉编码器均不如PerVRA；UCL与RCL虽冲突率高（91.9%/90.3%），但联合梯度在100.0%/99.4%更新中仍为双方下降方向。",
+        "5个随机种子下PerVRA均值更高且标准差更低；训练时间约增加9.0%（1小时25分对1小时18分），但推理无额外成本；History Bias@10在不同历史长度下保持约0.19。",
+        "在Qwen2.5VL骨干、1B LLM以及训练时仅提供一半图像的情况下，PerVRA仍相对对应UniMP基线取得提升或保持更稳健表现。"
+      ],
+      "metrics": [
+        "HR@3",
+        "HR@5",
+        "NDCG@3",
+        "NDCG@5",
+        "MRR@3",
+        "MRR@5",
+        "Recall",
+        "Precision",
+        "F1",
+        "MAE",
+        "RMSE",
+        "BLEU",
+        "Rouge1",
+        "Rouge2",
+        "RougeL",
+        "METEOR",
+        "BERTScore",
+        "History Bias@10",
+        "训练时间与显存效率",
+        "梯度冲突率与联合下降比例"
+      ]
+    },
+    "limitations_zh": [
+      "论文未设独立局限性章节，也未报告在线A/B测试或生产部署验证；结论主要来自公开离线数据集。",
+      "训练成本略高：4×A6000、10个epoch下PerVRA约1小时25分，UniMP约1小时18分，增加约9.0%，尽管推理阶段无额外开销。",
+      "对图像内容较敏感：测试时移除或替换图像会造成比UniMP更大的性能下降，说明其收益依赖较细粒度的正确视觉信号。",
+      "在解释生成与偏好预测等主要由文本驱动的任务上，PerVRA相对UniMP仅相当或小幅提升，收益不如多模态搜索与选择显著。",
+      "跨VLM骨干与模型规模泛化仅报告了Qwen2.5VL与1B LLM的补充实验，尚未覆盖更多工业级VLM/LLM配置。",
+      "关键超参较敏感：补充实验显示2层MLP、λ1=1.5、λ2=0.5与τ=0.07最佳，其他设置会明显降低性能。"
+    ],
+    "method_zh": "PerVRA基于UniMP构建：把物品图像与属性字典线性化为含[IMG]和[EOC]的序列，并拼接为用户句子。PVRL用图像编码器加MLP得到目标物品视觉特征v，配合dropout增强v+、批内负样本v-和用户历史视觉特征v^h，计算UCL（历史作正例）与RCL（历史作难负例）的加权双重对比损失。PMA以最终LLM层目标物品文本表征l_t为锚点，与个性化视觉历史v^h进行同类UCL/RCL对齐。总损失为L_PVRL+L_PMA+L_rec+L_rp；L_rec包含目标输出预测与历史重构，L_rp惩罚历史物品在目标推荐分布中的概率以缓解History Bias。实验中λ1=1.5、λ2=0.5、τ=0.07；对比学习与投影模块仅训练时使用，推理时移除。",
+    "problem_zh": "现有VLM推荐器存在两项关键局限：1）冻结视觉编码器（如CLIP）提取的是通用视觉特征，难以刻画用户对风格、颜色、类别等的个性化偏好；2）视觉特征在LLM后层未被充分利用，模型常偏向文本描述，削弱视觉信息对推荐的贡献。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.8925,
+  "id": "arxiv-2612.21787",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-17T18:31:51.413991Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-14T08:55:46Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出PerVRA视觉语言模型推荐方法，通过个性化视觉表示学习与多模态对齐增强视觉特征在推荐中的作用。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Personalized Visual Representation Alignment for Generative Multimodal Recommendation",
+  "url": "https://arxiv.org/abs/2612.21787v1"
+}
