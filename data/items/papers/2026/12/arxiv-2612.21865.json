@@ -1,0 +1,193 @@
+{
+  "abstract": "Autoregressive generative recommendation (AGR) based on semantic IDs (SIDs) promotes knowledge sharing and generalization via shared tokens but may hinder transition pattern memorization due to weaker item distinctions. Meanwhile, most recommendations involve unseen transitions, which models predict far less accurately than seen ones, making generalization crucial to overall performance. To this end, we propose TMGRec, comprising TMGRec-B and a collaborative retrieval-augmented generation module CRAG. In TMGRec-B, we encode user histories with textual soft tokens and condense them into a generalizable global semantic interest driven by query-based aggregation and semantic contrastive learning. Guided by this interest, the decoder models local collaborative transitions using the SIDs of recently interacted items as its conditional prefix to enhance memorization. Furthermore, CRAG organizes each training sample's semantic interest, target item, and model predictions into a retrievable collaborative memory bank. Through local and global retrieval, it expands the candidate space and then adaptively integrates collaborative evidence based on relevance, reliability, and prediction confidence to enhance predictions. By jointly enhancing transition pattern memorization and generalization, TMGRec outperforms 26 baselines across 4 datasets, achieving a 26.4% relative gain in N@10 over the strongest baseline. Moreover, CRAG is a plug-and-play module applicable across diverse recommendation models. Code is available at https://anonymous.4open.science/r/AllRec_TMGRec-8C06/. Autoregressive generative recommendation (AGR) based on semantic IDs (SIDs) promotes knowledge sharing and generalization via shared tokens but may hinder transition pattern memorization due to weaker item distinctions. Meanwhile, most recommendations involve unseen transitions, which models predict far less accurately than seen ones, making generalization crucial to overall performance. To this end, we propose TMGRec, comprising TMGRec-B and a collaborative retrieval-augmented generation module CRAG. In TMGRec-B, we encode user histories with textual soft tokens and condense them into a generalizable global semantic interest driven by query-based aggregation and semantic contrastive learning. Guided by this interest, the decoder models local collaborative transitions using the SIDs of recently interacted items as its conditional prefix to enhance memorization. Furthermore, CRAG organizes each training sample's semantic interest, target item, and model predictions into a retrievable collaborative memory bank. Through local and global retrieval, it expands the candidate space and then adaptively integrates collaborative evidence based on relevance, reliability, and prediction confidence to enhance predictions. By jointly enhancing transition pattern memorization and generalization, TMGRec outperforms 26 baselines across 4 datasets, achieving a 26.4% relative gain in N@10 over the strongest baseline. Moreover, CRAG is a plug-and-play module applicable across diverse recommendation models. Code is available at https://anonymous.4open.science/r/AllRec_TMGRec-8C06/.",
+  "arxiv_id": "2612.21865",
+  "authors": [
+    "Yuhao Ke",
+    "Hongsen Chen",
+    "Jingye Li",
+    "Xinbo Chen",
+    "Binquan Wu",
+    "Boyuan Li",
+    "Bin Deng",
+    "Xidi Cai",
+    "Shaowei Zhang",
+    "Qianli Ma"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "CRAG是即插即用、仅推理期生效的模块（记忆库离线构建、无额外训练），可低成本叠加到已有IID类或SID类推荐模型上，适合先做离线影子部署验证再灰度上线。",
+      "召回阶段可用检索到的记忆候选补足生成式候选池的漏召回（论文显示B_n补回的目标物品多于i_L^(n)），对稀疏/长尾与冷启动物品有直接收益，可用于补充主通道候选而非替换。",
+      "通过K_local与K_global可按业务目标调节：偏交易转化与复购场景可加大局部记忆强化已见高频转移路径，偏发现与拉新场景可加大全局记忆换取未见转移泛化。",
+      "记忆库存储的是过去训练样本的兴趣表示、目标物品与候选集，可作为可审计的协同证据来源，便于解释“为什么推荐该物品”并支撑人工排查。",
+      "论文显示增益在冷门/长尾与低活跃用户上依然存在（16个活跃度分组均最优），适合用于改善新用户与长尾供给的体验指标。",
+      "部署需关注推理延迟与记忆库容量：FAISS IVF近似检索、两级检索与多路打分增加在线开销，且记忆库随训练样本增长，需要设定清理/刷新策略与延迟SLA评估。",
+      "对物品文本语义有依赖（IID嵌入替代会使泛化下降逾40%），落地前应确认商品文本/标题质量与多语言覆盖，必要时补全元数据。"
+    ],
+    "business_transferability": 0.72,
+    "contributions_zh": [
+      "实证揭示SID-based AGR在TP记忆上的显著局限，并展示泛化性能（对多数推荐至关重要）在各模型上均远低于记忆性能。",
+      "提出TMGRec-B：以文本软token编码用户历史，通过query-based聚合与语义对比学习压缩出可泛化的全局语义兴趣；同时以最近交互物品的SID作为解码器条件前缀，用因果注意力建模局部协同转移。",
+      "提出轻量、即插即用的协同检索增强生成模块CRAG：从训练样本构建协同记忆库，用语义兴趣作为查询进行局部与全局检索，扩展候选集，并基于相关性、可靠性与预测置信度自适应融合协同证据。",
+      "在4个数据集、26个基线上的实验显示TMGRec在总体性能、记忆与泛化上均优（N@10相对最强基线最高提升26.4%），并验证关键组件有效性与CRAG跨模型即插即用能力。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "2.1 Tokenization"
+      },
+      {
+        "page": 3,
+        "section": "2.2 TMGRec-B (Global Semantic Interest Modeling, Context Condensation Block, Semantic Contrastive Learning)"
+      },
+      {
+        "page": 4,
+        "section": "2.2.2 Local Collaborative Transition Modeling"
+      },
+      {
+        "page": 5,
+        "section": "2.3 CRAG (Collaborative Memory Construction / Retrieval / Augmentation)"
+      },
+      {
+        "page": 6,
+        "section": "3.1 Experimental Setup (Datasets, Baselines, Evaluation, Implementation)"
+      },
+      {
+        "page": 7,
+        "section": "3.2 Overall Performance, Table 1"
+      },
+      {
+        "page": 8,
+        "section": "3.3 Ablation Study (Tables 2 and 3)"
+      },
+      {
+        "page": 9,
+        "section": "3.4.1-3.4.4 Transition Pattern Memorization and Generalization; Target Discovery; Case Study; Prefix Transition Memorization Analysis"
+      },
+      {
+        "page": 10,
+        "section": "3.4.5-3.4.7 Encoder Input Analysis; Conditional Prefix Length Analysis; Plug-and-Play Capability (Table 4, Figures 7-8)"
+      },
+      {
+        "page": 10,
+        "section": "4 Related Work"
+      },
+      {
+        "page": 11,
+        "section": "5 Conclusion"
+      },
+      {
+        "page": 12,
+        "section": "Appendix A Dataset Statistics (Table 5)"
+      },
+      {
+        "page": 12,
+        "section": "Appendix B-C User Activity and Item Frequency Analyses (Table 6, Figure 9)"
+      },
+      {
+        "page": 13,
+        "section": "Appendix D Hyperparameter Sensitivity Analysis (Figures 10-13)"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "SASRec+",
+        "BERT4Rec",
+        "S³-Rec",
+        "DuoRec",
+        "MASR",
+        "MMSR",
+        "AdaRetrieval",
+        "HSTU",
+        "RaSeRec",
+        "ReaRec",
+        "ManCAR",
+        "ReAd",
+        "REDS",
+        "VQ-Rec",
+        "TIGER",
+        "LETTER",
+        "EAGER",
+        "MQL4GRec",
+        "RPG",
+        "DiffGRM",
+        "LLaDARec",
+        "MACRec",
+        "CARD",
+        "TrieRec",
+        "OMG"
+      ],
+      "datasets": [
+        "Beauty",
+        "Sports",
+        "Toys",
+        "Home"
+      ],
+      "findings_zh": [
+        "TIGER、LETTER、CARD、TrieRec 在四个数据集上均持续弱于IID类 SASRec+；OMG 通过SID+IID混合提升记忆但牺牲泛化；RPG 是基线中最强（更长SID与物品级建模）。",
+        "TMGRec-B 在全部数据集与指标上超过所有基线，平均N@10相对提升7.9%；加入CRAG后对TMGRec-B与最强基线的平均相对N@10提升分别为17.2%与26.4%。",
+        "记忆/泛化分组实验显示TMGRec-B在Seen与Unseen两组均优于SID类基线，加入CRAG后在两组进一步提升，记忆性能接近IID类模型。",
+        "TMGRec-B消融：query-based聚合一致有效；语义对比学习以牺牲部分记忆换取显著泛化增益；编码器全局语义兴趣主要支撑泛化，解码器前缀主要增强记忆；细粒度语义重排利于未见转移但在部分数据集削弱已见转移记忆。",
+        "CRAG消融：去掉目标物品i_L^(n)或候选集B_n均降性能且B_n影响更大；随机检索RR大幅下降（去权重后下降超80%）；三类权重因子单独或联合移除均降性能；去掉q_n比去掉q_u下降更大。",
+        "编码器输入分析：用可学习IID嵌入替换文本软token可提升记忆但泛化下降逾40%，整体更差；用SID token嵌入则两种能力均下降。",
+        "条件前缀长度ℓ_u从0到5变化时，Overall与Seen N@10在ℓ_u=1达到峰值，继续增大反而降低性能。",
+        "前缀n-gram转移分析（3/2/1-token与Fully Unseen分组）显示越接近物品级粒度性能越高，TMGRec相对TIGER的增益越明显；但在Fully Unseen组TMGRec仍弱于TIGER。",
+        "CRAG对五个IID类模型均有稳定提升，验证即插即用；案例研究中CRAG通过记忆候选扩展+联合评估把TMGRec-B前10未命中的目标物品排到第一。",
+        "用户活跃度（0-5、6-10、11-15、16+）16个分组中TMGRec均最优；物品频次分组中在所有非零频次组优于基线，且是Sports冷启动物品上唯一取得非零性能的模型。",
+        "超参敏感性：更小的对比温度τ_cl更好；局部记忆数K_local增加时Overall/Seen先升后趋稳；全局记忆数K_global增加时Unseen总体改善但Seen明显下降，需按场景权衡。"
+      ],
+      "metrics": [
+        "NDCG@5 (N@5)",
+        "NDCG@10 (N@10)",
+        "Hit Rate@5 (H@5)",
+        "Hit Rate@10 (H@10)",
+        "Seen/Unseen 转移分组下的 N@10",
+        "目标物品候选覆盖比例",
+        "候选偏好分布熵（置信度）"
+      ]
+    },
+    "limitations_zh": [
+      "在Fully Unseen（前缀n-gram转移完全未见）分组中TMGRec仍不及TIGER，作者归因于其依赖的语义关联与协同转移信号在该组支持有限。",
+      "语义细粒度重排虽利好未见转移，却在部分数据集削弱已见转移记忆；K_global增大同样以牺牲Seen性能换取Unseen提升，存在记忆-泛化权衡需人工调参。",
+      "CRAG的记忆库由训练样本构建，规模为N（训练样本数）×样本级条目，且需离线建库与推理期检索/加权；论文强调低延迟动机但未报告实际时延或吞吐数据。",
+      "编码器输入需用预训练文本特征；若改用IID嵌入则泛化下降逾40%，说明方法对物品文本语义质量有依赖。",
+      "实验仅覆盖Amazon四个5-core数据集与Leave-One-Out划分，缺少线上A/B或工业级规模验证；模型复杂度与训练代价（双Transformer编码器+解码器、150 epochs）未与基线做成本对比。",
+      "未见转移组性能仍显著低于已见转移组（如Beauty Unseen N@10 0.0207 对比 Seen 0.3447），绝对水平偏低的根本问题未被完全解决。",
+      "基线的显著性与结果依赖以验证集最优N@10选取checkpoint，并以配对比对t检验仅针对最强基线报告（p<0.05）。"
+    ],
+    "method_zh": "TMGRec = 基座TMGRec-B + 推理期模块CRAG。输入用户时序交互序列，目标是预测下一个物品。分词：用RQ-KMeans对物品文本特征做由粗到细的残差量化，得到m-token SID（3个码本、每本256）。TMGRec-B：（1）冻结预训练文本特征（Sentence-T5-base），经共享MLP投影为文本软token；（2）用双向Transformer编码完整历史；（3）上下文压缩块CCB受Q-Former启发，以最后隐状态生成动态query、以全序列为key/value做单query注意力聚合（含相对位置偏置），再经残差与FFN得到紧凑的全局语义兴趣h_last，作为编码器-解码器间的信息瓶颈；（4）语义对比学习：将h_last与目标物品文本语义表示L2归一化后做温度τ_cl的对比损失，引导聚合预测相关的语义线索；（5）局部协同转移建模：把最近ℓ_u个物品的SID加BOS作为解码器条件前缀，在全局兴趣C引导下自回归生成目标SID，训练损失为token级交叉熵均值，总损失L=L_gen+L_cl；（6）推理：beam search（beam=10）生成候选后按语义相似度重排。CRAG（仅推理、不额外训练，记忆库离线构建）：将每个训练样本的兴趣表示q_n、目标物品语义表示z、上一交互物品、目标物品与生成候选集B_n存为协同记忆；用q_u作查询，以记忆兴趣与目标物品语义表示的平均相似度作为相关性，分局部（共享同一上一物品）与全局（FAISS IVF近似检索）两路，按阈值δ过滤并各取TopK；用检索到记忆的目标物品与候选集扩展候选空间；再以相关性r_{u,n}、可靠性c_n（记忆兴趣与目标物品语义一致性）、预测置信度κ_v（候选偏好分布熵的指数逆困惑度）自适应加权融合当前兴趣与记忆兴趣的相似度打分，得到最终排序。",
+    "problem_zh": "基于语义ID（SID）的自回归生成式推荐（AGR）通过共享token促进知识共享与泛化，但共享token会弱化物品级区分度，从而削弱对物品间转移模式（transition pattern, TP）的记忆；同时论文指出测试样本中未见转移占大多数（Beauty 8.61%、Sports 5.13%、Toys 8.06%、Home 3.59%为已见转移比例），而现有模型对未见转移的预测准确率远低于已见转移。IID类模型记忆强但泛化差且嵌入表随物品数线性增长，现有SID类研究多关注泛化而忽视记忆价值。因此需要在SID-based AGR中同时增强TP记忆与泛化。",
+    "technical_depth": 0.82
+  },
+  "doi": null,
+  "final_score": 0.8680000000000001,
+  "id": "arxiv-2612.21865",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-18T18:42:11.731784Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-14T09:56:54Z",
+  "relevance_score": 0.92,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文提出TMGRec及其协作检索增强生成模块CRAG，通过全局语义兴趣与局部转移前缀联合增强基于语义ID的生成式推荐的转移模式记忆与泛化能力。",
+  "targets": [],
+  "tasks": [],
+  "title": "Enhancing Transition Pattern Memorization and Generalization in Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.21865v1"
+}

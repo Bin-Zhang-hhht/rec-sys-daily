@@ -1,0 +1,56 @@
+{
+  "blogs": [],
+  "date": "2026-12-19",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.28748",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文从数据视角讨论生成式推荐中记忆与泛化的权衡，并提出MemOPSD自蒸馏框架。"
+    },
+    {
+      "item_id": "arxiv-2612.21865",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该论文提出TMGRec及其协作检索增强生成模块CRAG，通过全局语义兴趣与局部转移前缀联合增强基于语义ID的生成式推荐的转移模式记忆与泛化能力。"
+    },
+    {
+      "item_id": "arxiv-2612.19841",
+      "rank": 3,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出用监督微调替代强化学习以提升生成式推荐模型训练效果与效率。"
+    },
+    {
+      "item_id": "arxiv-2612.28814",
+      "rank": 4,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出FaithProfile-Bench基准，评估LLM生成的自然语言用户画像在推荐中的忠实性。"
+    },
+    {
+      "item_id": "arxiv-2612.20940",
+      "rank": 5,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出CRAFT结构感知特征选择框架，用于大规模深度推荐系统的特征选择与信用重分配。"
+    },
+    {
+      "item_id": "arxiv-2612.27576",
+      "rank": 6,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文分析校准推荐系统中用户偏好、候选物品与推荐列表的分布结构及分组保持情况。"
+    },
+    {
+      "item_id": "arxiv-2612.25623",
+      "rank": 7,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该论文提出生成式上下文排序（GCR），以自回归方式按请求构建有序推荐列表以建模物品间相互影响，并给出约10倍吞吐优化的服务方案。"
+    },
+    {
+      "item_id": "arxiv-2612.22090",
+      "rank": 8,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出CLiF-DyG框架，用时间反事实学习诊断动态推荐图中的结构性不公平。"
+    },
+    {
+      "item_id": "arxiv-2612.20599",
+      "rank": 9,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文综述社交媒体推荐中的平台算法与基于智能体的仿真研究，并提出四阶段推荐策展抽象。"
+    },
+    {
+      "item_id": "arxiv-2612.19434",
+      "rank": 10,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该论文研究邮件营销中的打开率预测，明确将其定位为内容推荐的基础组件，涉及内容推荐目标但未匹配方法、场景或任务标签。"
+    }
+  ]
+}

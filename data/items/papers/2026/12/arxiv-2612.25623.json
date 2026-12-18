@@ -1,0 +1,143 @@
+{
+  "abstract": "Modern recommender systems typically score user-item pairs independently, even though users consume recommendations as ordered slates. This mismatch prevents rankers from modeling how an item's utility depends on earlier recommendations and can place redundant content close together, reducing diversity and degrading user experience. To solve this problem, we propose Generative Contextual Ranking (GCR), which replaces independent scoring with autoregressive, request-level slate construction. At each step, GCR selects an item conditioned on the user's history and the items already placed, capturing inter-item effects such as topical redundancy, complementarity and position dependence. GCR is a lightweight architectural change that can be inserted at any ranking stage without a full-stack rewrite. Its principal cost is the serving overhead of autoregressive decoding, which we offset with a set of serving optimizations that improve throughput by approximately 10x. Experiments on a large-scale short-form video platform and on a public benchmark demonstrate GCR can improve offline prediction quality and deliver statistically significant online gains. Modern recommender systems typically score user-item pairs independently, even though users consume recommendations as ordered slates. This mismatch prevents rankers from modeling how an item's utility depends on earlier recommendations and can place redundant content close together, reducing diversity and degrading user experience. To solve this problem, we propose Generative Contextual Ranking (GCR), which replaces independent scoring with autoregressive, request-level slate construction. At each step, GCR selects an item conditioned on the user's history and the items already placed, capturing inter-item effects such as topical redundancy, complementarity and position dependence. GCR is a lightweight architectural change that can be inserted at any ranking stage without a full-stack rewrite. Its principal cost is the serving overhead of autoregressive decoding, which we offset with a set of serving optimizations that improve throughput by approximately 10x. Experiments on a large-scale short-form video platform and on a public benchmark demonstrate GCR can improve offline prediction quality and deliver statistically significant online gains.",
+  "arxiv_id": "2612.25623",
+  "authors": [
+    "Lawrence Liu",
+    "Wenjie Hu",
+    "Renjie Jiang",
+    "Bin Kuang",
+    "Xuezhu Tian",
+    "Li Yu",
+    "Bin Ren",
+    "Maggie Wu",
+    "Songbin Liu",
+    "Peng Wu",
+    "Linna Du",
+    "Tianqi Lu",
+    "Ziliang Zhao",
+    "Xuhang He",
+    "Yuting Zhang",
+    "Rui Li",
+    "Qunshu Zhang",
+    "Ji Liu"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对长slate、内容重复敏感的业务（短视频、信息流），请求级上下文排序可直接建模相邻物品的冗余与互补，减少对下游规则重排的依赖。",
+      "无需语义ID和全栈重构，可在现有排序漏斗的ESR、LSR或post-LSR阶段渐进接入，降低迁移风险。",
+      "线上提升在Follow和Reshare等下游行为上更明显，而Watch Time提升较温和；业务应同时监控主目标与生态/长期指标，避免只看单一指标。",
+      "收益依赖GPU原生服务与图编译能力；若无法将策略层和自回归解码留在同一服务图中，延迟和吞吐成本可能抵消收益。",
+      "需要在目标场景验证跨数据集泛化；公开基准上的AUC增益较小且部分任务为负，不能直接外推至所有推荐场景。",
+      "适合先按场景/用户群设置不同slate长度与策略配置，通过动态分页路径做成本与体验的精细化权衡。"
+    ],
+    "business_transferability": 0.66,
+    "contributions_zh": [
+      "提出生成式上下文排序（GCR），用自回归式、请求级slate构造替代独立打分：每一步基于用户历史与已选前缀预测剩余候选的参与度。",
+      "将策略层（价值模型与多样性/产品约束）内嵌到解码循环中，在构造slate时逐步满足规则，而非仅在排序后修正。",
+      "直接对真实候选物品解码，不依赖中间语义ID，因而无需学习或维护SID词表，并可在ESR、LSR或post-LSR重排等不同阶段部署。",
+      "通过KV缓存、批量推理、多前向动态分页和AOT图编译等推理优化，将吞吐相对朴素GCR提升约10倍，使其可在相同硬件上替代生产排序器。"
+    ],
+    "evidence_quality": 0.78,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "3.2 Contextual Prediction"
+      },
+      {
+        "page": 1,
+        "section": "3.3 Policy Layer"
+      },
+      {
+        "page": 1,
+        "section": "4.4 In-Model Policy Execution"
+      },
+      {
+        "page": 1,
+        "section": "4.5 Inference Optimization"
+      },
+      {
+        "page": 1,
+        "section": "5.2.1 Offline Results"
+      },
+      {
+        "page": 1,
+        "section": "5.2.2 Online Results"
+      },
+      {
+        "page": 1,
+        "section": "5.2.3 Inference Throughput Optimization"
+      },
+      {
+        "page": 1,
+        "section": "5.3 Open-Source Dataset"
+      },
+      {
+        "page": 1,
+        "section": "4.3.1 Training-Inference Mismatch"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "pointwise LSR（同数据训练的逐点排序基线）",
+        "生产generator–evaluator重排系统（Wang et al., 2019）",
+        "depth-matched pointwise HSTU基线",
+        "Seq2Slate（LSTM编码器—解码器）"
+      ],
+      "datasets": [
+        "某大型短视频平台内部数据集：离线评估覆盖数十亿样本，线上通过A/B测试验证",
+        "KuaiRand-1K：评估候选标签36,881个",
+        "KuaiRand-27K：评估候选标签1,017,496个"
+      ],
+      "findings_zh": [
+        "内部离线：GCR相对逐点LSR在Task A/B/C的总体NE改善分别为-0.58%、-0.48%、-1.31%；位置>5的改善约为位置1的7–10倍，表明上下文条件提供了额外预测信号。",
+        "内部线上A/B：相对生产generator–evaluator系统，Watch Time +0.60%、View Count +0.23%、Reshare +2.84%、Follow +4.85%，说明多个参与维度均提升。",
+        "推理吞吐：朴素GCR归一化为1；加入KV缓存约2倍、批量推理约3.4倍、多前向分页约5.4倍、AOT编译约10倍；优化后在满足生产延迟要求下达到与生产重排器可比的吞吐。",
+        "KuaiRand：GCR在两个规模上均提升click、like、long-view的AUC；在1K上profile-enter也提升但comment下降，在27K上comment与profile-enter未提升；Seq2Slate在两项数据集的五个任务上均低于HSTU和GCR。"
+      ],
+      "metrics": [
+        "Normalized Entropy（NE，越低越好）",
+        "AUC（分任务）",
+        "吞吐QPS（相对朴素GCR）",
+        "线上Watch Time、View Count、Reshare、Follow的百分比变化"
+      ]
+    },
+    "limitations_zh": [
+      "训练使用日志前缀的teacher forcing，而推理使用模型自选前缀，存在曝光偏差（exposure bias）；论文通过封闭候选集、条件预测目标和较短解码长度缓解，但未完全消除。",
+      "贪心解码每步只最大化当前策略分数，不显式评估选择该候选对后续物品的影响；没有对整条slate的全局最优性提供保证。",
+      "slate长度需要在延迟、吞吐与误差累积之间权衡，并且依赖部署阶段和具体场景调参。",
+      "内部数据集指标为保密做了轻微扰动，线上A/B未报告置信区间、实验周期、样本量或护栏指标细节。",
+      "KuaiRand结果在单epoch设置下报告，且部分任务未提升，说明跨领域增益并非一致。",
+      "未直接与listwise evaluator做离线逐任务NE比较，因为其标签与数据管线不同。",
+      "策略层的具体产品/多样性规则、价值模型细节和约束效果缺少定量消融；服务优化也与GPU原生编译栈和固定形状编译假设紧密相关。"
+    ],
+    "method_zh": "GCR采用编码器—解码器架构。编码器用N_e层HSTU自注意力处理用户交互历史与用户侧特征，得到上下文用户表示；解码器用N_d层HSTU处理候选表示，候选既对编码器输出做交叉注意力，又对已选slate前缀做因果注意力。训练时对日志中曝光的物品序列做teacher forcing，利用因果掩码在一个并行前向中预测所有位置，并通过共享专家与MMoE多任务头预测多类参与度；损失为各任务内平均后跨任务加权求和。推理时按步贪心解码：策略层先将多任务预测经价值模型归约为标量，再结合候选与当前前缀应用多样性/产品约束，得到PL_s(c)，选择argmax；不可行候选以-inf屏蔽。策略层规则以GPU张量操作实现并编译进同一服务图，配合KV缓存、动态批次、多前向分页、静态展开、无分支规则计算和带编译期上界的动态形状。",
+    "problem_zh": "现代推荐排序通常对用户—物品对独立打分，但用户实际按顺序消费一次请求中的多个物品（slate）。独立打分无法建模已选物品对后续物品效用的影响，可能导致主题重复内容相邻、多样性和用户体验下降；下游规则或重排只能对已确定候选集做粗糙修正。现有生成式推荐方法虽可端到端生成slate，但通常依赖语义ID，增加建模复杂度并需要改造检索、排序与服务体系，工业落地成本高。",
+    "technical_depth": 0.84
+  },
+  "doi": null,
+  "final_score": 0.834,
+  "id": "arxiv-2612.25623",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-18T18:42:11.731784Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-15T23:31:12Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文提出生成式上下文排序（GCR），以自回归方式按请求构建有序推荐列表以建模物品间相互影响，并给出约10倍吞吐优化的服务方案。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Generative Contextual Ranking: Request-Level Global Optimization of Recommendation Slates",
+  "url": "https://arxiv.org/abs/2612.25623v1"
+}

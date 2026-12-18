@@ -1,0 +1,144 @@
+{
+  "abstract": "Feature selection is a critical step for optimizing large-scale deep recommendation systems. Most existing methods follow a score-only paradigm that assigns an independent scalar importance score to each feature field. However, such methods are prone to an early-score lock-in phenomenon: features favored during early optimization become entrenched through representation co-adaptation, preventing informative but initially underestimated features from recovering their utility. Furthermore, they fail to eliminate structural redundancy among highly correlated features. Consequently, the model inevitably converges on a suboptimal feature subset. To address these issues, we propose CRAFT, a structure-aware feature selection framework that explicitly models inter-feature dependencies to rectify credit misallocation. Specifically, CRAFT parameterizes feature dependencies in a differentiable manner and propagates feature representations over the learned graph, enabling the dependency structure to be jointly optimized with the recommendation objective. Additionally, we introduce causally-inspired counterfactual interventions over multiple features to estimate their joint effects, such as synergy and interference, which guide hierarchical credit reallocation along the learned dependency paths. Extensive experiments on four public datasets and five backbones demonstrate that CRAFT significantly outperforms existing methods. The learned dependency graph not only improves performance but also provides transparent insights into feature relationships, offering actionable guidance for subsequent feature engineering. Feature selection is a critical step for optimizing large-scale deep recommendation systems. Most existing methods follow a score-only paradigm that assigns an independent scalar importance score to each feature field. However, such methods are prone to an early-score lock-in phenomenon: features favored during early optimization become entrenched through representation co-adaptation, preventing informative but initially underestimated features from recovering their utility. Furthermore, they fail to eliminate structural redundancy among highly correlated features. Consequently, the model inevitably converges on a suboptimal feature subset. To address these issues, we propose CRAFT, a structure-aware feature selection framework that explicitly models inter-feature dependencies to rectify credit misallocation. Specifically, CRAFT parameterizes feature dependencies in a differentiable manner and propagates feature representations over the learned graph, enabling the dependency structure to be jointly optimized with the recommendation objective. Additionally, we introduce causally-inspired counterfactual interventions over multiple features to estimate their joint effects, such as synergy and interference, which guide hierarchical credit reallocation along the learned dependency paths. Extensive experiments on four public datasets and five backbones demonstrate that CRAFT significantly outperforms existing methods. The learned dependency graph not only improves performance but also provides transparent insights into feature relationships, offering actionable guidance for subsequent feature engineering.",
+  "arxiv_id": "2612.20940",
+  "authors": [
+    "Huishi Luo",
+    "Suixin Zhang",
+    "Wei Chen",
+    "Yiqing Wu",
+    "Longrui Chen",
+    "Fuzhen Zhuang",
+    "Hao Geng"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可用于推荐平台的特征治理：通过依赖图识别高度冗余或结构性共线特征，减少不必要的数据采集、存储和训练开销。",
+      "模型无关、可插拔的两阶段设计便于在现有 Wide&Deep/DCN/DeepFM 等骨干上试点特征选择，而不必替换主模型。",
+      "层级信用再分配可帮助发现被早期强特征掩盖的下游中介特征（如品牌历史、店铺历史），为特征组合和数据采集提供可操作线索。",
+      "学习到的依赖图提供可解释的特征关系视图，适合用于特征工程评审和领域先验注入；但上线前仍需离线复现与在线 A/B 验证。"
+    ],
+    "business_transferability": 0.7,
+    "contributions_zh": [
+      "提出 CRAFT 结构感知特征选择框架，显式建模特征间依赖以纠正 credit misallocation，而非仅做标量重要性打分。",
+      "设计可微特征结构学习器 DFSL，以三向边 logit 和 Gumbel-Softmax 学习稀疏有向特征依赖图，仅需 O(N^2) 级参数并可与推荐目标联合优化。",
+      "提出推荐耦合图传播 RCGP，将特征嵌入沿学习到的依赖图传播，使结构获得任务导向监督。",
+      "提出干预引导的层级信用再分配 IHCR：用单特征与动态子集反事实干预估计个体/交互效应，再沿依赖路径按边权与衰减因子重分配信用，并通过对齐损失约束选择门。",
+      "在 4 个公开数据集和 5 个推荐骨干上验证有效性，并展示学习到的依赖图可解释特征关系、支持特征工程。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "3.3 Differentiable Feature Structure Learner"
+      },
+      {
+        "page": 3,
+        "section": "3.4 Recommendation-Coupled Graph Propagation"
+      },
+      {
+        "page": 3,
+        "section": "3.5 Intervention-Guided Hierarchical Credit Reallocation"
+      },
+      {
+        "page": 4,
+        "section": "4.1 Experiment Setup"
+      },
+      {
+        "page": 4,
+        "section": "4.2 Overall Performance"
+      },
+      {
+        "page": 5,
+        "section": "4.3 Ablation Study"
+      },
+      {
+        "page": 6,
+        "section": "4.5 Case Study"
+      },
+      {
+        "page": 12,
+        "section": "Appendix B.1 Hierarchical Multi-Feature Intervention"
+      },
+      {
+        "page": 15,
+        "section": "Appendix F Comprehensive Ablation Analysis"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "no_selection",
+        "LASSO",
+        "GBDT",
+        "RF",
+        "XGBoost",
+        "AutoField",
+        "AdaFS",
+        "LPFS",
+        "OptFS",
+        "SHARK",
+        "SFS",
+        "MMMB",
+        "MNMI-CFS",
+        "MARLFS"
+      ],
+      "datasets": [
+        "AliExpress-US",
+        "AliExpress-FR",
+        "AliCCP",
+        "MovieLens-1M"
+      ],
+      "findings_zh": [
+        "在四个数据集与五个骨干（Wide&Deep、DCN、DeepFM、MACR、CAGED）上，CRAFT 在八个数据集-骨干设置中取得最高 AUC 和最低 LogLoss，且作者报告改进在 p≤0.05 显著。",
+        "高特征维度设置（AliExpress-US/FR，80 字段）下许多基线相对 no_selection 退化或停滞，CRAFT 仍优于 no_selection；AliCCP 与 MovieLens-1M 上亦取得最佳结果。",
+        "消融显示移除 IHCR 造成最大下降，AUC 降低 0.043–0.053；移除图模块、RCGP 或层级分配也均有退化。",
+        "以 DAG-GNN 或 CORE 替换依赖图管线时，完整 CRAFT 在 MovieLens-1M 上平均 AUC 分别高 0.0052 和 0.0032，且训练时间为 CORE 变体的 0.28×。",
+        "超参数分析显示 AliExpress-US + Wide&Deep 下 K=60 最佳，λ_graph=0.003、λ_align=0.01 较优；CRAFT 在 K∈[45,70] 保持 AUC 高于 0.7296，而 AutoField 在 K=63、66 附近明显下降。",
+        "案例研究表明 CRAFT 上调 u_brand_hist、u_shop_hist 的权重并下调 shop_id，体现了沿依赖路径重分配信用和抑制结构冗余的效果。"
+      ],
+      "metrics": [
+        "AUC",
+        "LogLoss",
+        "NDCG@5",
+        "NDCG@10"
+      ]
+    },
+    "limitations_zh": [
+      "论文没有独立的局限性章节；作者在附录中明确该干预是 causal-inspired model perturbation，衡量的是特定扰动下的模型依赖，并非数据生成过程中的已识别因果效应。",
+      "实验集中于 CTR 预测和四个公开数据集，特征字段数最多 80，未展示在线 A/B、生产部署或跨域迁移结果。",
+      "两阶段搜索依赖验证集交替优化，且对图正则/对齐损失系数敏感；论文报告 λ_graph 增大时性能显著下降。"
+    ],
+    "method_zh": "CRAFT 由三个模块组成：DFSL 将每个特征对（含目标节点 Y）的可选关系参数化为 Xi→Xj、Xj→Xi 或无边的三向 logit，经 Gumbel-Softmax 和主方向选择得到加权有向邻接；RCGP 以 LightGCN 方式沿依赖图聚合特征嵌入并输入推荐骨干；IHCR 通过将特征嵌入置为反事实值并屏蔽入边来估计单特征 CATE 和动态子集干预效应，合成统一处理效应后沿有向路径按归一化边权和衰减因子 γ 进行层级信用传播，再用 MSE 对齐归一化选择权重与分配信用。总损失为推荐 BCE 损失、图正则和信用对齐损失之和，搜索阶段按 DARTS 式交替优化，重训练阶段取 top-K 特征重训骨干。",
+    "problem_zh": "大规模深度推荐系统特征选择多采用逐特征标量打分范式，易出现早期分数锁定：早期占优特征通过表示共适应被固化，初始低估但信息量高的特征难以恢复；同时难以消除高度相关特征的结构冗余（如 Movie ID 与 Title 近似双射），最终收敛到次优特征子集。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.862,
+  "id": "arxiv-2612.20940",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-18T18:42:11.731784Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-13T16:32:43Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出CRAFT结构感知特征选择框架，用于大规模深度推荐系统的特征选择与信用重分配。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "CRAFT: Correcting Credit Misattribution through Structure-Guided Reallocation for Feature Selection in Recommender Systems",
+  "url": "https://arxiv.org/abs/2612.20940v1"
+}

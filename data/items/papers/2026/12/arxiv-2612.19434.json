@@ -1,0 +1,151 @@
+{
+  "abstract": "Open rate prediction is a foundational component of content recommendation in email marketing automation platforms. Subject line, pre-header text and sender details, together constitute the inbox-visible content a recipient sees before deciding whether to open an email. Prior work has relied mainly upon hand-crafted features extracted from subject line alone, leaving pre-header text and sender information entirely unexploited. We present a BERT based regression model that jointly encodes subject line, pre-header text, sender email domain, and industry vertical, all within a single sequence, enabling the model to capture semantic, syntactic, and structural signals. To the best of our knowledge, this is the first attempt to incorporate such a comprehensive representation of signals for open rate estimation. Signals that required hand-crafting earlier, such as, presence of emojis, currency tokens, punctuation patterns, and personalization markers, are all encoded implicitly and learned from data. The model is trained on more than 3.4 million campaigns from more than 43,000 companies spanning across 15 industry verticals with sanitized open signal obtained after removing any bot activity. Our model achieves RMSE of 0.091 and R-squared of 0.63 on the held-out test set, outperforming strong baseline models including XGBoost, Bi-LSTM and SVM trained with TF-IDF, bag of words, word2vec embeddings. Ablation experiments were performed to establish the relative contribution of different input signals. Further, attribution analysis was performed using Integrated Gradients to surface the most influential per-field tokens, providing interpretable, field-level content signals for campaign optimization. Open rate prediction is a foundational component of content recommendation in email marketing automation platforms. Subject line, pre-header text and sender details, together constitute the inbox-visible content a recipient sees before deciding whether to open an email. Prior work has relied mainly upon hand-crafted features extracted from subject line alone, leaving pre-header text and sender information entirely unexploited. We present a BERT based regression model that jointly encodes subject line, pre-header text, sender email domain, and industry vertical, all within a single sequence, enabling the model to capture semantic, syntactic, and structural signals. To the best of our knowledge, this is the first attempt to incorporate such a comprehensive representation of signals for open rate estimation. Signals that required hand-crafting earlier, such as, presence of emojis, currency tokens, punctuation patterns, and personalization markers, are all encoded implicitly and learned from data. The model is trained on more than 3.4 million campaigns from more than 43,000 companies spanning across 15 industry verticals with sanitized open signal obtained after removing any bot activity. Our model achieves RMSE of 0.091 and R-squared of 0.63 on the held-out test set, outperforming strong baseline models including XGBoost, Bi-LSTM and SVM trained with TF-IDF, bag of words, word2vec embeddings. Ablation experiments were performed to establish the relative contribution of different input signals. Further, attribution analysis was performed using Integrated Gradients to surface the most influential per-field tokens, providing interpretable, field-level content signals for campaign optimization.",
+  "arxiv_id": "2612.19434",
+  "authors": [
+    "Madhav Sagar Sudam",
+    "Daniel Lorenzo",
+    "Huiyi Tan",
+    "Steven SanPietro",
+    "Ashish Verma"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可将模型作为邮件推荐或内容质量评分组件，在发送前联合评估主题行、preheader、发送方域名和行业，辅助 campaign 内容优化。",
+      "发送方域名是最大先验信号，业务上应重视域名信誉和 sender identity 特征；仅依赖主题行文本不足以捕捉开放率差异。",
+      "preheader 应补充主题行未包含的可信度或品类信号（如 SaaS 场景的“certified”），而非简单重复主题；“free”等促销词可作为待 A/B 验证的负面提示。",
+      "个性化标记和 emoji 在本数据上对开放率贡献很小，不宜仅凭其做重大投入；仍需结合品牌、受众和场景验证。",
+      "多语言 mBERT 对低资源语种（如法语）提升明显，适合跨语言、多市场部署。",
+      "Integrated Gradients 可生成字段级词归因，为广告主提供可解释建议，并可与 A/B 测试和人工审核结合。",
+      "DistilBERT 接近 BERT 精度，可作为成本敏感场景的候选，但需自行测量推理延迟和实际效果。"
+    ],
+    "business_transferability": 0.82,
+    "contributions_zh": [
+      "据作者所知，首次将主题行、preheader、发送方邮箱域名和行业垂直四类 inbox-visible 字段联合编码进单一 BERT 序列，替代手工特征管线。",
+      "在超过 340 万个活动、15 个行业垂直、6 种主要语言的大规模数据上评估开放率预测模型。",
+      "提供活动级、词级的主题行与 preheader 归因分析（Integrated Gradients），作者称这是 preheader 领域的首次此类贡献。",
+      "通过消融实验量化各输入信号的相对贡献，显示发送方域名贡献最大，preheader 提供独立预测信号。"
+    ],
+    "evidence_quality": 0.85,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 1,
+        "section": "2.1 Input Representation"
+      },
+      {
+        "page": 1,
+        "section": "2.2 Model Architecture"
+      },
+      {
+        "page": 1,
+        "section": "2.3 Training Details"
+      },
+      {
+        "page": 1,
+        "section": "2.4 Metrics"
+      },
+      {
+        "page": 1,
+        "section": "3.1 Dataset"
+      },
+      {
+        "page": 1,
+        "section": "3.1.1 Bot Open Denoising"
+      },
+      {
+        "page": 1,
+        "section": "3.2 Baseline Models"
+      },
+      {
+        "page": 1,
+        "section": "3.3 Performance comparison"
+      },
+      {
+        "page": 1,
+        "section": "3.4 Ablation Study"
+      },
+      {
+        "page": 1,
+        "section": "3.5 Multilingual Generalization"
+      },
+      {
+        "page": 1,
+        "section": "4 Explainability and Recommendations"
+      },
+      {
+        "page": 1,
+        "section": "5 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "统计基线：全局均值、行业均值、发送方域名均值（未见域名回退到行业均值）",
+        "TF-IDF + XGBoost（n_est=500，depth=6）",
+        "TF-IDF + SVM（3 次多项式核）",
+        "TF-IDF + Ridge",
+        "Bi-LSTM（2 层双向 LSTM，hidden 256，embed 128，dropout 0.3）",
+        "RoBERTa-base、DistilBERT-base（与 BERT-base 使用相同回归头和微调配方）",
+        "多语言 BERT（mBERT）用于跨语言模型比较"
+      ],
+      "datasets": [
+        "ActiveCampaign 平台约 340 万个营销活动（近 1 年，超过 43,000 家公司，15 个行业垂直，6 种主要语言，超过 480 亿封邮件）",
+        "经 Cloudflare Bot Management 过滤约 55% 的打开事件以去除机器人打开",
+        "多语言分析覆盖英语、葡萄牙语、西班牙语、德语、荷兰语、法语六个语种"
+      ],
+      "findings_zh": [
+        "BERT-base 在测试集取得 RMSE 0.091、R² 0.63、Acc@5% 61.9%、Acc@10% 82.7%，为表中最佳。",
+        "DistilBERT-base 与 BERT-base 接近（RMSE 0.091、R² 0.63、Acc@10% 82.4%），显示潜在推理提速空间；RoBERTa-base 略差（RMSE 0.093、R² 0.61），Bi-LSTM 为 RMSE 0.094、R² 0.60。",
+        "统计基线中发送方域名均值较强（RMSE 0.110、R² 0.46、Acc@10% 75.1%），高于行业均值和全局均值；作者归因于约 34% 的域名只有少量邮件、开放率方差较小。",
+        "消融实验：去掉发送方域名退化最大（ΔRMSE +0.015，Acc@10% 从 82.7% 降至 76.5%）；去掉 preheader 退化 ΔRMSE +0.003（Acc@10% 81.8%）；去掉个性化/emoji 仅 ΔRMSE +0.001（Acc@10% 82.6%）。",
+        "多语言 mBERT 在多数语言上改善性能；法语提升最大（RMSE 0.098→0.091，R² 0.590→0.641），德语 RMSE 0.094→0.089，西班牙语 R² 0.657→0.677。",
+        "Integrated Gradients 案例显示 preheader 中“certified”的正向归因可超过任何单个主题行 token，“free”呈负向；作者明确这些是手选示例、并非结论性证据。"
+      ],
+      "metrics": [
+        "RMSE",
+        "R²",
+        "Acc@5%（绝对误差不超过 0.05 的测试样本比例）",
+        "Acc@10%（绝对误差不超过 0.10 的测试样本比例）"
+      ]
+    },
+    "limitations_zh": [
+      "解释性分析仅展示两个手选案例，作者明确指出其为例示而非结论性证据，且不声称模型是从预训练而非开放率数据中学到促销词效应。",
+      "模型仅预测开放率，未纳入邮件正文和点击率；作者将联合建模开放率与点击率列为未来工作。",
+      "评估数据全部来自 ActiveCampaign 单一营销平台，未报告跨平台或外部数据集验证。",
+      "未报告推理延迟、部署成本或在线 A/B 测试结果；DistilBERT 的提速仅为潜在空间。",
+      "开放率预测 R² 为 0.63，仍有相当方差未解释；且发送方域名均值基线受数据偏斜影响（约 34% 域名邮件很少）。",
+      "机器人打开过滤使用 Cloudflare Bot Management 去除约 55% 打开事件，论文未量化该过滤对模型标签分布的影响。"
+    ],
+    "method_zh": "使用 bert-base-uncased（12 层、110M 参数）将四字段拼成 [CLS] subject [SEP] preheader [SEP] sender_domain [SEP] industry [SEP] 单序列，主题行使用 segment 0、其余字段使用 segment 1，最大长度 128，longest_first 截断；在 [CLS] 表示上接两层 MLP 回归头（Dropout 0.3、256 维 ReLU、输出标量，推理时裁剪到 [0,1]），以 MSE 端到端微调，使用 AdamW、线性 warmup 后线性衰减、weight decay 0.01，并网格搜索学习率和 batch size。另比较 RoBERTa-base、DistilBERT-base 和多语言 BERT；用 Integrated Gradients 在 BERT embedding 层计算词级归因。",
+    "problem_zh": "邮件营销推荐系统需要预测开放率以优化邮件内容；既有工作主要依赖主题行的手工特征，未充分利用 preheader、发送方域名和行业信息。论文旨在用端到端 Transformer 回归模型联合建模这些邮箱可见信号，并提升开放率预测与可解释性。",
+    "technical_depth": 0.8
+  },
+  "doi": null,
+  "final_score": 0.7305000000000001,
+  "id": "arxiv-2612.19434",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-18T18:42:11.731784Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-11T21:58:08Z",
+  "relevance_score": 0.65,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文研究邮件营销中的打开率预测，明确将其定位为内容推荐的基础组件，涉及内容推荐目标但未匹配方法、场景或任务标签。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Leveraging Joint Subject-Preheader-Sender Encoding for Transformer based Email Open Rate Prediction",
+  "url": "https://arxiv.org/abs/2612.19434v1"
+}

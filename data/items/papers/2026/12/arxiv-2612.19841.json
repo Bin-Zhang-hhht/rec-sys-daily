@@ -1,0 +1,129 @@
+{
+  "abstract": "Generative recommendation has become an important direction in recommender systems. During reinforcement learning (RL) alignment of end-to-end generative recommenders, however, low signal-to-noise ratios and sparse rewards limit the gains from RL. The prevailing view is that these difficulties can be addressed by improving RL algorithms or by using a ranking model to provide additional supervision. Our main theorem shows that, for a range of RL algorithms including GRPO, supervised fine-tuning can fully reproduce their effects in no-thinking generative recommenders at substantially lower cost. Its weights are given by a function that depends solely on the probabilities of trajectories with nonzero reward. We call this family of methods Lim-PO. Our experiments demonstrate significant gains in both training performance and efficiency. These results suggest a new approach to designing post-training algorithms for generative recommendation. Generative recommendation has become an important direction in recommender systems. During reinforcement learning (RL) alignment of end-to-end generative recommenders, however, low signal-to-noise ratios and sparse rewards limit the gains from RL. The prevailing view is that these difficulties can be addressed by improving RL algorithms or by using a ranking model to provide additional supervision. Our main theorem shows that, for a range of RL algorithms including GRPO, supervised fine-tuning can fully reproduce their effects in no-thinking generative recommenders at substantially lower cost. Its weights are given by a function that depends solely on the probabilities of trajectories with nonzero reward. We call this family of methods Lim-PO. Our experiments demonstrate significant gains in both training performance and efficiency. These results suggest a new approach to designing post-training algorithms for generative recommendation.",
+  "arxiv_id": "2612.19841",
+  "authors": [
+    "Ziyun Huang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对于已使用SID编码且拥有可验证正反馈日志的生成式推荐系统，可将部分RL rollout训练替换为基于已知正SID路径的加权监督微调，降低GPU采样与训练成本。",
+      "该方法可复用现有SFT训练管线，通过用户批大小调节质量与计算成本；适合以“达到目标验证指标所需时间”衡量训练效率的工程团队。",
+      "落地前提是准确的SID映射、按用户枚举正例路径以及高效计算奖励均值和标准差；列表级召回或覆盖优化还需实现组合奖励矩计算。",
+      "离线Hit/Recall/NDCG提升不必然转化为在线CTR、GMV或用户满意度；上线前仍需A/B测试，并监控过度优化已知正例导致的探索不足、覆盖下降和反馈回路风险。"
+    ],
+    "business_transferability": 0.62,
+    "contributions_zh": [
+      "在固定长度轨迹、可验证且参数无关奖励、有限且连通的轨迹空间等假设下，证明GRPO单步更新随rollout数趋于无穷，几乎必然且均方收敛到Lim-GRPO的加权监督梯度。",
+      "提出Lim-PO统一形式，将带停止梯度的路径/词元加权监督目标表示为GRPO、RLOO、S-DPO、HCGRec等算法在相应条件下的总体极限。",
+      "利用训练数据中已知的非零奖励SID路径，通过teacher forcing直接计算路径概率、奖励矩和权重，无需采样大量rollout即可实现与RL极限更新等价的监督训练。",
+      "在Amazon三个类目和RecIF数据集上报告推荐质量与训练效率提升；并给出有限rollout条件下GRPO估计误差严格大于零的下界。"
+    ],
+    "evidence_quality": 0.78,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "4.1 Lim-GRPO: Weighted Supervised Fine-Tuning"
+      },
+      {
+        "page": 3,
+        "section": "4.2 The Infinite-Rollout Limit of GRPO (Theorem 4.2)"
+      },
+      {
+        "page": 4,
+        "section": "Theorem 4.3 (unified form with path and token weights)"
+      },
+      {
+        "page": 5,
+        "section": "5.1 Experimental Setup"
+      },
+      {
+        "page": 5,
+        "section": "5.2 Recommendation Quality"
+      },
+      {
+        "page": 5,
+        "section": "5.3 Lim-PO Is Substantially Faster than Reinforcement Learning"
+      },
+      {
+        "page": 10,
+        "section": "A.4 Strict Estimation Error with Finite Rollouts"
+      },
+      {
+        "page": 15,
+        "section": "B.5 Recommendation Quality and Time to Target"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "GRPO",
+        "RLOO",
+        "HCGRec",
+        "普通监督微调（RecIF）"
+      ],
+      "datasets": [
+        "Amazon Beauty",
+        "Amazon Sports",
+        "Amazon Toys",
+        "RecIF"
+      ],
+      "findings_zh": [
+        "在Amazon三个类目上，Lim变体相对原方法平均提升Hit@1 6.9%、Recall@5 7.7%、NDCG@5 8.0%；Lim-GRPO在每个数据集上取得最高Recall@5和NDCG@5。",
+        "Amazon九组配对的达到目标时间几何平均加速为1.54倍；但并非每组都更快，例如Beauty上的GRPO配对为0.68倍。",
+        "RecIF上Lim-GRPO达到5% Hit@1用时210.1秒，而最快GRPO为330.2秒，加速1.57倍；达到1.6% Recall@32用时90.3秒，而GRPO为690.4秒，加速7.65倍。",
+        "RecIF峰值验证结果中，Lim-GRPO的Hit@1为5.603%（GRPO 5.556%），Recall@32为1.898%（GRPO 1.701%）；普通SFT的六组配置按峰值验证均停留在初始模型。",
+        "稀疏性证据显示：Amazon上GRPO使用32次rollout时，初始化阶段至少出现一个非零奖励的概率仅5.51%；RecIF六次Recall@32 GRPO运行中，37,236次用户呈现中仅3,024次产生非恒定列表奖励，占8.12%。"
+      ],
+      "metrics": [
+        "Hit@1",
+        "Recall@5",
+        "NDCG@5",
+        "验证Expected Hit@1",
+        "达到目标分数的训练时间",
+        "加速比",
+        "Recall@32"
+      ]
+    },
+    "limitations_zh": [
+      "理论与方法主要针对无思考、固定长度SID、有限且参数无关轨迹空间、奖励可验证且非零支持集已知的生成式推荐设置；对依赖在线反馈或不可枚举奖励的场景适用性未验证。",
+      "Lim-PO需要枚举每个用户的已知正奖励轨迹并计算奖励矩；列表级Recall@32实现包含O(x_u^2)的正项配对项，正例规模大时计算成本仍需控制。",
+      "定理刻画的是rollout数趋于无穷时的总体极限；有限rollout的严格估计误差下界针对GRPO式更新，并不自动保证所有有限采样RL算法均被严格支配。",
+      "实证主要来自三个Amazon类目和RecIF，模型为303M T5式推荐器与OneRec-1.7B的LoRA训练；缺少在线生产A/B测试和长期业务指标验证，且部分时间加速配对结果并不占优。"
+    ],
+    "method_zh": "Lim-PO在无思考、固定长度SID生成设置下工作。对用户u的已知非零奖励SID路径集合Y_u逐条teacher forcing评分，得到当前策略路径概率p_{u,y}，并计算奖励均值μ_u与标准差σ_u；以w_{θ,u}(y)=p_{u,y}r_{u,y}/(σ_u+ε)作为停止梯度的冻结权重，最小化加权交叉熵-(1/L)Σ_{y∈Y_u} sg[w_{θ,u}(y)] log p_ϑ(y|u)，每步更新后按新策略重算权重。该方法进一步推广到词元级权重w_{y,t}=pθ(y|u)G_t(y)/(s_t+ε)，并统一覆盖GRPO、RLOO、S-DPO、HCGRec等；其中RLOO取a_u=1，GRPO取a_u=(σ_u+ε)^-1。",
+    "problem_zh": "端到端生成式推荐中的强化学习对齐面临奖励稀疏、低信噪比和SID前缀依赖问题；GRPO等需大量rollout，且组内奖励相同时优势为零。本文研究在无思考生成式推荐中，能否利用训练数据里已知的正奖励SID路径，直接构造加权监督微调更新，以复现多种RL算法的总体梯度并降低训练成本。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.865,
+  "id": "arxiv-2612.19841",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-18T18:42:11.731784Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model",
+    "reinforcement_learning"
+  ],
+  "published_at": "2026-12-12T10:35:35Z",
+  "relevance_score": 0.96,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出用监督微调替代强化学习以提升生成式推荐模型训练效果与效率。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Lim-PO: Replacing Reinforcement Learning with Fine-Tuning for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.19841v1"
+}

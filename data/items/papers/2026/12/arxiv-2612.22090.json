@@ -1,0 +1,153 @@
+{
+  "abstract": "Dynamic recommendation systems rely on evolving user-item interaction graphs and increasingly shape users' exposure and opportunities over time. Although recent studies have investigated fairness-aware dynamic graph learning, most of them focus on mitigating prediction disparity at individual snapshots, leaving the temporal formation mechanism of unfairness insufficiently explored. This limitation is particularly important in dynamic recommendation, where unfairness is not merely a static outcome but can be gradually amplified through evolving interactions, degree accumulation, and neighborhood dependencies. However, diagnosing such evolving unfairness is challenging because it requires distinguishing the effects of temporal structural changes from ordinary prediction variation, identifying the stages at which disparity emerges, and localizing the structural factors that contribute to its formation. To address this problem, we propose CLiF-DyG, a temporal counterfactual learning framework for diagnosing evolving unfairness in dynamic recommendations. CLiF-DyG constructs factual and counterfactual structural trajectories within a temporal horizon and compares their prediction distributions via energy distance, to capture temporal diagnostic signals and learn local responsibility scores. Experiments on three public datasets show that CLiF-DyG provides explainable unfairness diagnosis and supports targeted structural intervention, achieving disparity reduction while preserving competitive hit-based performance. The code is available in https://anonymous.4open.science/r/CLiF-DyG/ Dynamic recommendation systems rely on evolving user-item interaction graphs and increasingly shape users' exposure and opportunities over time. Although recent studies have investigated fairness-aware dynamic graph learning, most of them focus on mitigating prediction disparity at individual snapshots, leaving the temporal formation mechanism of unfairness insufficiently explored. This limitation is particularly important in dynamic recommendation, where unfairness is not merely a static outcome but can be gradually amplified through evolving interactions, degree accumulation, and neighborhood dependencies. However, diagnosing such evolving unfairness is challenging because it requires distinguishing the effects of temporal structural changes from ordinary prediction variation, identifying the stages at which disparity emerges, and localizing the structural factors that contribute to its formation. To address this problem, we propose CLiF-DyG, a temporal counterfactual learning framework for diagnosing evolving unfairness in dynamic recommendations. CLiF-DyG constructs factual and counterfactual structural trajectories within a temporal horizon and compares their prediction distributions via energy distance, to capture temporal diagnostic signals and learn local responsibility scores. Experiments on three public datasets show that CLiF-DyG provides explainable unfairness diagnosis and supports targeted structural intervention, achieving disparity reduction while preserving competitive hit-based performance. The code is available in https://anonymous.4open.science/r/CLiF-DyG/",
+  "arxiv_id": "2612.22090",
+  "authors": [
+    "Yicong Li",
+    "Daheng Zhu",
+    "Cheng Chen",
+    "Kaize Shi",
+    "Shuaiqi Liu",
+    "Shuai Xu",
+    "Tianzi Zang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可用于动态推荐系统的公平审计：按时间快照监控诊断信号，识别不公平出现的阶段，并定位关键历史边、节点或物品。",
+      "可对高责任历史交互进行定向降权或抑制，作为曝光调节和结构治理手段，以减少度数累积和邻域传播造成的不公平，同时尽量保留偏好信息。",
+      "业务落地需要构建时序交互日志、图快照、可选敏感标签和离线反事实评估流程，并在上线前进行A/B测试与合规审查。",
+      "计算开销虽近似线性，但局部诊断依赖采样K和窗口H；中等规模平台可分期审计，超大规模平台需进一步做采样、缓存或并行优化。",
+      "该方法不仅用于事后公平指标改善，还可为系统设计、政策调整和暴露机会分配提供可解释的结构性依据。"
+    ],
+    "business_transferability": 0.58,
+    "contributions_zh": [
+      "提出面向动态推荐图的度诱导结构不公平诊断视角，将不公平视为可随时间累积和放大的结构性现象。",
+      "提出CLiF-DyG，在时间窗口H内重建事实与反事实结构轨迹，并用能量距离比较预测分布以捕获时间诊断信号。",
+      "推导边-时间责任分数，用于定位贡献于观察差异的历史交互和结构因素。",
+      "通过责任引导的边保留权重支持定向结构干预，在三个公开数据集上验证公平性改善与有竞争力的命中性能。",
+      "在敏感标签可用时补充属性公平分析，并给出时间复杂度和干预有效性验证。"
+    ],
+    "evidence_quality": 0.76,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2.2 Problem Definition"
+      },
+      {
+        "page": 3,
+        "section": "3.1 Dynamic Structural Representation"
+      },
+      {
+        "page": 3,
+        "section": "3.2 Unfairness Diagnosis with Temporal Horizon"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Diagnostic Intervention"
+      },
+      {
+        "page": 5,
+        "section": "4.1 Experiment Settings"
+      },
+      {
+        "page": 6,
+        "section": "4.3 Baseline Comparison (RQ1)"
+      },
+      {
+        "page": 7,
+        "section": "4.4 Ablation Study (RQ2)"
+      },
+      {
+        "page": 8,
+        "section": "4.5 Effectiveness of Unfairness Diagnosis (RQ3)"
+      },
+      {
+        "page": 9,
+        "section": "6 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "GCL4SR",
+        "SHT",
+        "TailGNN",
+        "FairDGE",
+        "FairSAD",
+        "DegFairGNN/DegFair",
+        "FairSIN",
+        "TADA",
+        "FairDDA",
+        "BASRec"
+      ],
+      "datasets": [
+        "Amazon Automotive（5个时间快照，4,600用户，36,663物品，无敏感标签）",
+        "MovieLens-1M（15个时间快照，6,040用户，3,706物品，敏感标签为Gender）",
+        "Yelp（15个时间快照，30,431用户，20,033物品，敏感标签为Gender）"
+      ],
+      "findings_zh": [
+        "在Amazon Automotive上，CLiF-DyG取得HR@20=0.1147、F1@20=0.0109，同时rHR=0.0187、rND=0.0234、EO=0.0129、DP=0.0169；与SASRec、GCL4SR、SHT等相比显著降低多项公平差异，但HR@20低于BASRec的0.1250。",
+        "在MovieLens-1M上，CLiF-DyG取得HR@20=0.3730、rHR=0.1408、rND=0.0857、EO=0.0113、DP=0.0074；其EO和DP为该表最优或接近最优，但HR@20低于BASRec的0.4203。",
+        "论文总体声称CLiF-DyG在不同数据集上保持有竞争力的排序性能并一致降低差异；但Yelp表中Ours行出现“±(x_-)”格式残留且部分公平指标数值偏高，无法逐项支持稳健结论。",
+        "消融显示移除L_cf或L_resp会改变公平指标：例如Amazon上w/o L_cf的EO上升55.8%，w/o L_resp的EO上升62.2%；ML-1M上w/o L_resp的rND上升135.8%，但部分指标方向混合。",
+        "时间窗口H的影响依赖数据集动态：Amazon上H=2使HR@20下降30.2%，H=3下降7.2%；ML-1M上H=3的rND下降0.2%但EO上升13.8%。",
+        "诊断有效性验证中，按高责任分数移除每个用户的三条交互后，rND下降15.87%、EO下降24.78%，HR@20仅下降1.34%、NDCG@20下降0.71%、PREC@20下降1.60%。",
+        "被诊断的高责任节点具有较高敏感用户交互比例和较大边际公平影响；移除诊断源后，示例用户u1023、u2318、u0775的真实物品排名分别从48→11、33→18、62→24，分数也提升。",
+        "案例研究表明CLiF-DyG可在时间窗口[10,12]内定位不公平来源并通过降低高责任交互权重缩窄head与tail物品之间的排名差距。"
+      ],
+      "metrics": [
+        "HR@15",
+        "HR@20",
+        "F1@15",
+        "F1@20",
+        "NDCG@20（消融）",
+        "PREC@20（诊断验证）",
+        "rHR",
+        "rND",
+        "EO",
+        "DP"
+      ]
+    },
+    "limitations_zh": [
+      "时间窗口H的选择依赖数据集动态，论文指出Amazon快照少，增大H会引入过时信号并降低准确率、破坏公平稳定性；ML-1M上过大H也会略微恶化公平。",
+      "局部诊断需要对K条候选边逐一mask，计算复杂度随K和H线性增加，论文依赖较小的H与采样边集K，可能限制大规模图上的直接应用。",
+      "框架主要聚焦度诱导的结构不公平；属性公平分析依赖敏感标签，Amazon没有敏感标签，且属性公平扩展主要放在未提供的附录中。",
+      "实验为三个公开离线数据集上的评估，未展示在线部署、长期反馈闭环或真实业务环境验证；论文将异质图和大规模动态图列为未来工作。",
+      "部分实验结果存在可复核性问题：Yelp的Ours行格式异常，且若干消融指标变化方向混合，降低了结论的稳健性。"
+    ],
+    "method_zh": "CLiF-DyG将动态推荐图建模为随时间演化的快照序列，并在结构编码中同时聚合邻域表示和显式加入节点度数，通过循环式结构编码器g(·)使节点表示编码度演化。诊断时在时间窗口H内构造反事实轨迹：对每个快照中的观测边(u,i)，从未与u交互的候选中选择与i结构最相似的i*，以(u,i*)替换(u,i)，窗口外快照保持不变；反事实传播继承事实轨迹的非结构残差，并以前一时刻事实状态初始化。全局诊断用能量距离比较事实与反事实的标准化推荐分数分布，得到L_cf；局部诊断逐一mask历史边，计算事实与反事实预测变化之差R_e=Δ_e−tildeΔ_e作为边-时间责任分数。干预阶段用责任分数引导可学习边保留权重w_e，在消息传递中调制边消息，并以L_resp包含责任抑制、干预稀疏性和跨快照平滑项；总损失为L=L_rec+λL_cf+L_resp。每快照时间复杂度约为O((K+1)H|E|)。",
+    "problem_zh": "现有公平动态图推荐多关注单个快照或最终预测差异的缓解，未充分揭示不公平随时间通过交互演化、度数累积和邻域依赖形成的机制。诊断难点在于：需要区分时间结构变化与普通预测波动，识别差异出现的阶段，并定位贡献于差异形成的历史结构因素。",
+    "technical_depth": 0.82
+  },
+  "doi": null,
+  "final_score": 0.7719999999999999,
+  "id": "arxiv-2612.22090",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-18T18:42:11.731784Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "graph_neural_network"
+  ],
+  "published_at": "2026-12-14T12:09:03Z",
+  "relevance_score": 0.82,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出CLiF-DyG框架，用时间反事实学习诊断动态推荐图中的结构性不公平。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Evolving Structural Unfairness Diagnosis in Dynamic Recommendation Graphs via Counterfactual Learning",
+  "url": "https://arxiv.org/abs/2612.22090v1"
+}

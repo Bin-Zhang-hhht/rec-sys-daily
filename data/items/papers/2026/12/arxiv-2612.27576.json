@@ -1,0 +1,159 @@
+{
+  "abstract": "Traditional recommender systems generate lists of the most relevant items for a user's profile and may omit less prominent aspects of the user's preferences. Calibrated recommender systems address this issue by using the user's preference distribution as the target of the recommendation list. Along a calibrated recommendation pipeline, each user is represented by three G-dimensional distributions, where G is the number of genres: the preference distribution, the candidate-item distribution, and the distribution of the recommendation list. This paper investigates the structure of these distributions. We fit fifteen labeling models on the preference distributions of three movie datasets, project the users of every later stage onto the groups found on the preferences, and assess group preservation with matching-invariant measures, of which the ARI and the AMI are also chance-corrected, cohesion with the Silhouette coefficient, and reproducibility across folds, with dispersion and approximate statistical tests over five folds. The genre distributions show a weak and coarse structure: almost all partition and mixture models find two to four groups with a Silhouette of at most 0.32, reproducible for partition models on the larger datasets and dominated by the presence of rare single-genre categories. After candidate generation, the users' assignments to the preference groups agree only at chance level and concentrate in one group, although the users do not always become more similar; the uncalibrated top-10 list does not recover the assignments, and calibration restores a large part of them, to an extent that depends on the recommender, while, with the divergence used, calibration weights from 0.1 to 1.0 replace part of the recommended items but keep the genres of the lists and their miscalibration, and have no further structural effect. Traditional recommender systems generate lists of the most relevant items for a user's profile and may omit less prominent aspects of the user's preferences. Calibrated recommender systems address this issue by using the user's preference distribution as the target of the recommendation list. Along a calibrated recommendation pipeline, each user is represented by three G-dimensional distributions, where G is the number of genres: the preference distribution, the candidate-item distribution, and the distribution of the recommendation list. This paper investigates the structure of these distributions. We fit fifteen labeling models on the preference distributions of three movie datasets, project the users of every later stage onto the groups found on the preferences, and assess group preservation with matching-invariant measures, of which the ARI and the AMI are also chance-corrected, cohesion with the Silhouette coefficient, and reproducibility across folds, with dispersion and approximate statistical tests over five folds. The genre distributions show a weak and coarse structure: almost all partition and mixture models find two to four groups with a Silhouette of at most 0.32, reproducible for partition models on the larger datasets and dominated by the presence of rare single-genre categories. After candidate generation, the users' assignments to the preference groups agree only at chance level and concentrate in one group, although the users do not always become more similar; the uncalibrated top-10 list does not recover the assignments, and calibration restores a large part of them, to an extent that depends on the recommender, while, with the divergence used, calibration weights from 0.1 to 1.0 replace part of the recommended items but keep the genres of the lists and their miscalibration, and have no further structural effect.",
+  "arxiv_id": "2612.27576",
+  "authors": [
+    "Diego Correa da Silva",
+    "Denis Robson Dantas Boaventura",
+    "Mayki dos Santos Oliveira",
+    "Eduardo Ferreira da Silva",
+    "Joel Machado Pires",
+    "Frederico Araújo Durão"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "不要把基于类型的粗粒度分组直接当作精细口味细分；细粒度分组在当前表示下既不凝聚也不可复现。",
+      "若用于公平审计或分组报告，应优先使用K-Means、BKM或FCM等粗划分模型，并先报告跨折ARI和有效组数，只有可复现且非平凡时才使用。",
+      "应把候选生成视为结构风险点：监控候选阶段ARI、κ和最大组占比，判断偏好组是否被抹去；仅看单用户校准指标无法发现用户是否被推向其他群体。",
+      "校准能恢复组结构，但只能从候选池中选择，因此候选生成质量决定了校准可恢复的上限；业务上需同时监控候选集和最终列表。",
+      "在调λ时不能只看与未校准列表的重叠；还应检查不同λ校准列表之间的物品重叠、类型覆盖和失校准，避免出现λ变化只换物品不变类型的“假权衡”。",
+      "非典型用户监控可用Elliptic Envelope或Isolation Forest，并把典型/非典型划分与偏好组分开解释；LOF和OCSVM-SGD稳定性较差。"
+    ],
+    "business_transferability": 0.62,
+    "contributions_zh": [
+      "据作者所知，首次系统分析校准推荐中基于类型的用户分布结构，覆盖15种标注模型、3种推荐器和3个电影数据集。",
+      "提出分阶段结构评估协议：只在偏好分布上拟合一次标注模型，将后续阶段用户投影到同一组，使用匹配不变且部分经偶然性校正的指标，并区分描述质量、稳定性与可复现性。",
+      "实证表明候选生成会抹去用户组归属，未校准top-10无法恢复，校准则能恢复大部分组归属，且恢复程度受候选集保留内容限制。",
+      "发现在所用C_emanon2散度和线性权衡下，λ从0.1到1.0只替换部分推荐物品，但保持列表类型构成和失校准程度，未进一步改变结构。",
+      "给出不同监控目的应选用何种标注模型的实践建议，并评估协议在最多6.4万用户和384类型维度下的运行时间。"
+    ],
+    "evidence_quality": 0.78,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "I. Introduction"
+      },
+      {
+        "page": 1,
+        "section": "V-A Stage-wise Structural Evaluation Protocol"
+      },
+      {
+        "page": 1,
+        "section": "VI. Methodology"
+      },
+      {
+        "page": 1,
+        "section": "VII-A Manipulation Check"
+      },
+      {
+        "page": 1,
+        "section": "VII-B RQ1"
+      },
+      {
+        "page": 1,
+        "section": "VII-C RQ2"
+      },
+      {
+        "page": 1,
+        "section": "VII-D RQ3"
+      },
+      {
+        "page": 1,
+        "section": "VII-E Which Labeling Models Describe and Which Preserve the Structure"
+      },
+      {
+        "page": 1,
+        "section": "VII-F Scalability"
+      },
+      {
+        "page": 1,
+        "section": "VII-H Practical Implications"
+      },
+      {
+        "page": 1,
+        "section": "VIII-A Limitations"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "未校准top-10列表C@0.0（λ=0）作为校准对照",
+        "SVD、BPR、ALS三种矩阵分解推荐器生成100个候选",
+        "15种标注模型：K-Means、BKM、Agglomerative、Spectral、Birch、FCM、GM、BGM、DBSCAN、OPTICS、IF、LOF、OCSVM、OCSVM-SGD、EE",
+        "偶然水平：ARI/AMI约0，以及独立标注的期望B-cubed F1"
+      ],
+      "datasets": [
+        "MovieLens 1M（清洗后4323用户、3366物品、938581交互、18类型）",
+        "Yahoo Movies（清洗后404用户、1454物品、33992交互、19类型）",
+        "Twitter Movies（清洗后5852用户、9488物品、569487交互、24类型）"
+      ],
+      "findings_zh": [
+        "偏好分布结构弱而粗：几乎所有划分和混合模型在MovieLens与Twitter Movies上选2组，MovieLens高斯混合为3组，Yahoo Movies为2–4组；轮廓系数最高约0.32，MovieLens约0.32、Twitter约0.24–0.26、Yahoo约0.13–0.16。",
+        "粗粒度划分可复现，细粒度结构不可复现：MovieLens和Twitter Movies上K-Means、BKM、FCM、Spectral等k=2的跨折ARI约0.71–0.73，Yahoo约0.47–0.49；数十组结构既不凝聚也不可复现。",
+        "组结构主要由类别加权策略放大的罕见单类型类别驱动：MovieLens和Twitter Movies上纪录片解释了K-Means质心大部分离散度，移除后轮廓系数降至0.19和0.13。",
+        "候选生成阶段组归属基本消失：候选阶段ARI为-0.01到0.11，处于偶然水平，129个模型×推荐器×数据集组合中从偏好到候选均显著下降，且更多用户集中到一个参考组。",
+        "未校准top-10列表不恢复组归属：C@0.0时ARI约-0.04到0.06，Cohen κ接近0；候选截断主要破坏凝聚性，并增加用户间平均距离。",
+        "校准能恢复大量组归属，但受推荐器候选质量限制：粗粒度划分模型平均80%–87%用户回到偏好组；SVD后ARI 0.62–0.94、94%–98%用户恢复，BPR 0.42–0.65、84%–92%，ALS 0.03–0.45、70%–87%。",
+        "校准提升凝聚性并拉回用户间距离，但高轮廓系数不等同于保留组归属，必须与ARI等成员保持指标一起解读。",
+        "在本文配置下λ=0.1到1.0不改变结构：C@0.1与C@1.0的ARI和轮廓系数在大多数组合中±0.05内等价；物品会变化，但类型构成和失校准基本不变。",
+        "异常检测器可用于监控非典型用户但不描述偏好组；稳定性本身不是结构理解的证据。",
+        "可扩展性上，粗划分/混合模型及IF、OCSVM-SGD、EE近似线性，6.4万用户最多约3秒；DBSCAN、LOF、核OCSVM近似二次；Agglomerative和Spectral超二次且受内存限制。"
+      ],
+      "metrics": [
+        "ARI",
+        "AMI",
+        "B-cubed F1",
+        "成对Jaccard",
+        "保留率与Cohen κ",
+        "每组建模Jaccard",
+        "轮廓系数（Silhouette）",
+        "有效组数N_eff与最大组占比",
+        "跨折可复现性ARI",
+        "用户分布间平均欧氏距离",
+        "KL失校准",
+        "MAP@10",
+        "列表物品Jaccard重叠",
+        "运行时间与经验复杂度指数"
+      ]
+    },
+    "limitations_zh": [
+      "所有数据集均为电影领域，分布均由低维类型（18–24维）推导，不能直接外推到音乐、新闻、兴趣点或其他属性。",
+      "结构结果依赖类别加权策略；其他分布表示（标准化分布、标签、流行度组等）可能产生不同结构。",
+      "实验仅使用三种矩阵分解推荐器、一个线性权衡目标、一个C_emanon2散度、一个贪心选择器、100候选和top-10列表。",
+      "由于C_emanon2无界且受10^-5下限影响，λ≥0.1可能使类型覆盖成为字典序优先目标，从而掩盖λ的权衡作用；更小权重或归一化散度可能不同。",
+      "相关性项S_ndcg按同列表理想排序归一化，奖励按分数降序而非高分，可能影响校准列表的相关性和结构。",
+      "Twitter Movies的评分阈值4在0–10尺度上偏宽松，96.6%交互被视为相关；更严格阈值可能改变用户数和结构。",
+      "五折训练交互重叠，置信区间和统计检验仅为近似；部分模型的投影为近似（Agglomerative/Spectral约0.91–0.97 ARI，LOF约0.89–0.90）。",
+      "异常检测器只评估10%污染率；规模实验依赖重采样用户和扩展类型列，只测运行时间，不测结构随规模变化。"
+    ],
+    "method_zh": "论文采用实证分析而非新算法。先按类别加权策略从二值化交互、候选集和top-10列表推导用户×类型分布矩阵；在偏好分布上用15种标注模型（划分、混合、密度和异常检测）拟合并选择配置，再将各阶段用户投影到偏好组；用ARI、AMI、B-cubed F1、成对Jaccard、保留率/Cohen κ和每组建模Jaccard衡量组保持，用轮廓系数衡量凝聚性，用跨折ARI衡量可复现性，并用均值欧氏距离衡量离散度；通过五折均值、置信区间、配对t检验、TOST等价检验、Friedman检验和Nemenyi比较进行评估。",
+    "problem_zh": "传统推荐系统常产生失校准列表，用户主导兴趣压过次要兴趣；校准推荐以用户偏好分布为目标，但既有研究多关注最终校准指标，未系统检验偏好、候选、未校准列表和校准列表中的用户分布结构。本文要回答：基于类型的用户偏好分布有多少组、是否凝聚且可复现；用户在后续阶段是否保留偏好组；结构在哪个阶段变化，以及校准权重λ是否有影响。",
+    "technical_depth": 0.86
+  },
+  "doi": null,
+  "final_score": 0.8574999999999999,
+  "id": "arxiv-2612.27576",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-18T18:42:11.731784Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-16T21:57:54Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文分析校准推荐系统中用户偏好、候选物品与推荐列表的分布结构及分组保持情况。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [
+    "retrieval"
+  ],
+  "title": "Understanding Distribution Structure on Calibrated Recommendation Systems: A Study on Genre-Based Movie Recommendation",
+  "url": "https://arxiv.org/abs/2612.27576v1"
+}

@@ -1,0 +1,104 @@
+{
+  "abstract": "Social-media feeds are produced by recommender systems that learn from the behaviour they help to shape, so the effects of a feed algorithm cannot be read off from short experiments or from models that treat the algorithm as a fixed filter. Agent-based models (ABMs) can represent this coupling, but the literature that informs them is divided between opinion-dynamics models with stylised algorithms and recommender-system simulators with simple users. As preparatory work for an ABM of the interaction between social-media users and platforms, we review 41 papers retrieved from Web of Science and Scopus at the intersection of recommender systems, social media, simulation and agents. Information was extracted from each paper with a large language model (LLM) and checked by hand against the full texts. We organise the corpus into five themes and record how the models use empirical data; of the 24 papers whose main contribution is a simulation or opinion-dynamics model, 11 rely on synthetic data alone. We also propose a four-stage abstraction of platform curation, consisting of candidate retrieval, relevance scoring, diversity re-ranking and policy filtering, grounded in published descriptions of industrial recommenders. None of the reviewed models combines all four stages, and most reduce curation to a single ranking or selection rule. The review closes with five gaps, the design guidelines they suggested, and an account of how those guidelines were revised when the companion model was built. Social-media feeds are produced by recommender systems that learn from the behaviour they help to shape, so the effects of a feed algorithm cannot be read off from short experiments or from models that treat the algorithm as a fixed filter. Agent-based models (ABMs) can represent this coupling, but the literature that informs them is divided between opinion-dynamics models with stylised algorithms and recommender-system simulators with simple users. As preparatory work for an ABM of the interaction between social-media users and platforms, we review 41 papers retrieved from Web of Science and Scopus at the intersection of recommender systems, social media, simulation and agents. Information was extracted from each paper with a large language model (LLM) and checked by hand against the full texts. We organise the corpus into five themes and record how the models use empirical data; of the 24 papers whose main contribution is a simulation or opinion-dynamics model, 11 rely on synthetic data alone. We also propose a four-stage abstraction of platform curation, consisting of candidate retrieval, relevance scoring, diversity re-ranking and policy filtering, grounded in published descriptions of industrial recommenders. None of the reviewed models combines all four stages, and most reduce curation to a single ranking or selection rule. The review closes with five gaps, the design guidelines they suggested, and an account of how those guidelines were revised when the companion model was built.",
+  "arxiv_id": "2612.20599",
+  "authors": [
+    "Sumit Mukherjee",
+    "António Fonseca"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "推荐平台应将策展管线拆分为候选召回、相关性评分、多样性重排和策略过滤，以便定位指标变化的来源，并支持跨阶段A/B测试或反事实模拟。",
+      "治理与合规团队可用该四阶段框架比较多样性要求、个性化限制和策略过滤等干预在不同管线阶段的效果与副作用。",
+      "仅优化参与度可能放大极化、集中注意力并降低少数群体可见性；平台需同时监测曝光多样性、消费、社区隔离以及观点或兴趣极化。",
+      "仿真模型应从用户行为日志推断兴趣，而非假设可获取真实偏好；用户异质性应采用有经验依据的类型，而不是缺乏校准数据的算法素养分数。",
+      "短期在线实验可能低估长期反馈回路；产品与模型评估应把模拟步映射到真实时间，并采用多水平、跨平台验证以及同随机种子的随机、时间序和热度基线对照。"
+    ],
+    "business_transferability": 0.55,
+    "contributions_zh": [
+      "对2018—2026年间Web of Science和Scopus检索得到的41篇论文进行LLM辅助抽取与人工核验的结构化综述，并归纳为五个主题聚类。",
+      "提出平台策展的四阶段抽象：候选召回、相关性评分、多样性重排和策略过滤；指出语料中没有模型同时结合四个阶段，多数将策展简化为单一排序或选择规则。",
+      "人工重编码24篇以仿真或观点动力学模型为主的论文：13篇以某种方式使用经验数据，11篇仅依赖合成数据；并总结经验数据在拟合、校准、初始条件和验证中的不同角色。",
+      "识别五项缺口——阶段未分离、实证基础不均、用户异质性不足、长期时间尺度缺失、跨阶段干预比较不足——并据此提出ABM设计指南。",
+      "报告伴随模型实现后对指南的采纳与修订，例如平台仅从日志行为学习用户、用户持有主题兴趣而非政治观点、未实现策略过滤、未包含关注图或链接推荐。"
+    ],
+    "evidence_quality": 0.74,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 2,
+        "section": "2 Corpus and review method"
+      },
+      {
+        "page": 4,
+        "section": "4.2 Multi-stage curation pipelines: a four-stage abstraction"
+      },
+      {
+        "page": 5,
+        "section": "5 Gaps"
+      },
+      {
+        "page": 6,
+        "section": "7 From guidelines to implementation"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "不适用（结构化文献综述，无模型实验基线）",
+        "人工核验作为LLM抽取结果的对照"
+      ],
+      "datasets": [
+        "Web of Science和Scopus检索得到的41篇论文（2018—2026）",
+        "由LLM抽取的41条记录展平形成的31列结构化表"
+      ],
+      "findings_zh": [
+        "语料中仿真研究最多（17篇），其次为综述（9篇）；基于参与度的信息流排序最常见（19篇），极化、同质性、回声室和过滤气泡是主要研究现象。",
+        "在24篇以仿真或观点动力学模型为主的论文中，11篇仅使用合成数据；多水平验证和跨平台验证均不常见。",
+        "按四阶段抽象，无模型同时结合学习式召回、参与度评分、列表级多样性重排和策略过滤；RECOSIM最接近，但其过滤并非内容政策执行。",
+        "实证研究区分曝光与态度：推荐系统改变用户观看或消费的内容，但短期政治态度效应有限；经验校准可逆转模型的定性结论。",
+        "算法不仅通过内容曝光发挥作用，也可通过链接推荐影响网络连接；社区碎片化来自用户与推荐系统的耦合适应，而非单纯过滤。"
+      ],
+      "metrics": [
+        "论文类型、算法家族、现象等多标签/单标签计数",
+        "人工重编码的实证数据使用比例（24篇中13篇使用经验数据、11篇仅合成数据）",
+        "五个主题聚类的最终人工分配结果"
+      ]
+    },
+    "limitations_zh": [
+      "检索式要求recommender或algorithm、social media、simulation和agent同时出现，偏向仿真研究和近期工作，并遗漏不提及social media的推荐反馈回路研究。",
+      "Table 1的编码由LLM生成，类别较粗且存在重叠，只能作为语料画像而非精确测量；尽管进行了人工核验和重编码，仍存在主观性。",
+      "四阶段抽象是作者提出的参考框架，并非来源文献中的统一规范；真实系统会合并、拆分或重排阶段，策略执行也可发生在召回前或排序中。",
+      "作为伴随模型的前期综述，本文没有原始实验或系统实现验证；伴随模型未实现策略过滤和关注图，因此未覆盖完整四阶段。",
+      "关于用户异质性、长期时间尺度和跨阶段干预比较的结论受原始文献证据基础限制，部分结论仅针对本语料而非整个文献领域。"
+    ],
+    "method_zh": "结构化文献综述：以(recommender OR algorithm) AND \"social media\" AND simulation AND agent检索Web of Science和Scopus，纳入41篇论文；使用Gemini API按18字段JSON schema抽取信息（temperature 0，文本截断至80,000字符），第二次API调用提出主题聚类和综述草稿；随后人工核对Crossref记录、论文首页及每项关于语料论文的陈述，并人工重编码24篇仿真或观点动力学论文的实证数据使用情况；在此基础上提出四阶段策展抽象、五项研究缺口和ABM设计指南。",
+    "problem_zh": "社交媒体推荐系统与用户行为相互塑造，但现有研究分为两类：推荐系统仿真器对算法建模细致而用户偏好简单，观点动力学ABM关注社会影响却常将算法简化为固定过滤器。这使平台策展的反馈回路、各阶段效应归因、长期动态以及跨算法或跨阶段干预比较难以研究。本文作为伴随ABM的前期工作，旨在梳理现有模拟如何表示平台、如何验证以及与真实平台策展的差距，并转化为设计指南。",
+    "technical_depth": 0.6
+  },
+  "doi": null,
+  "final_score": 0.7305000000000001,
+  "id": "arxiv-2612.20599",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-18T18:42:11.731784Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-13T09:51:41Z",
+  "relevance_score": 0.8,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文综述社交媒体推荐中的平台算法与基于智能体的仿真研究，并提出四阶段推荐策展抽象。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [
+    "retrieval"
+  ],
+  "title": "Algorithmic Platforms as Adaptive Agents in Social Systems: An LLM-Assisted Structured Review to Inform Agent-Based Simulation of Social Media Recommendation",
+  "url": "https://arxiv.org/abs/2612.20599v1"
+}

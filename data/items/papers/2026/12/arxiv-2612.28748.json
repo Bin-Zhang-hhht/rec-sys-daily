@@ -1,0 +1,142 @@
+{
+  "abstract": "Modern generative recommendation (GR) is largely built around generalization: semantic IDs (SIDs) allow related items to share discrete tokens and transfer knowledge across items. Yet generalization alone is insufficient for recommendation: when interaction patterns recur across users, effectively reusing such recurring knowledge is equally important. This raises a key question: when should a generative recommender generalize, and when should it remember? We revisit GR from a data-centric perspective by distinguishing interaction instances according to whether their target transitions are supported by recurring cross-user behaviors, yielding memory and generalization subsets. Our analysis shows that memory specialization improves performance on the memory subset at the cost of generalization and overall performance, while gradients from the two subsets frequently conflict. To address this trade-off, we propose MemOPSD, a memory-driven on-policy self-distillation framework. MemOPSD trains a memory-specialized teacher on recurring interactions and selectively transfers its knowledge only to memory samples while retaining the original GR objective on all training instances, strengthening memory without indiscriminately imposing memory-oriented supervision on generalization data. Since conventional distillation relies on fixed prefixes that differ from student-generated states at inference time, MemOPSD further performs on-policy distillation along student-generated SID trajectories, transferring memory knowledge at the states actually visited by the student. Extensive experiments on three benchmark datasets and four GR backbones demonstrate consistent improvements in overall and memory recommendation performance. The code is available at https://github.com/wangyu0627/MemOPSD. Modern generative recommendation (GR) is largely built around generalization: semantic IDs (SIDs) allow related items to share discrete tokens and transfer knowledge across items. Yet generalization alone is insufficient for recommendation: when interaction patterns recur across users, effectively reusing such recurring knowledge is equally important. This raises a key question: when should a generative recommender generalize, and when should it remember? We revisit GR from a data-centric perspective by distinguishing interaction instances according to whether their target transitions are supported by recurring cross-user behaviors, yielding memory and generalization subsets. Our analysis shows that memory specialization improves performance on the memory subset at the cost of generalization and overall performance, while gradients from the two subsets frequently conflict. To address this trade-off, we propose MemOPSD, a memory-driven on-policy self-distillation framework. MemOPSD trains a memory-specialized teacher on recurring interactions and selectively transfers its knowledge only to memory samples while retaining the original GR objective on all training instances, strengthening memory without indiscriminately imposing memory-oriented supervision on generalization data. Since conventional distillation relies on fixed prefixes that differ from student-generated states at inference time, MemOPSD further performs on-policy distillation along student-generated SID trajectories, transferring memory knowledge at the states actually visited by the student. Extensive experiments on three benchmark datasets and four GR backbones demonstrate consistent improvements in overall and memory recommendation performance. The code is available at https://github.com/wangyu0627/MemOPSD.",
+  "arxiv_id": "2612.28748",
+  "authors": [
+    "Yu Wang",
+    "Yonghui Yang",
+    "Le Wu",
+    "Pengyang Shao",
+    "Yunshan Ma",
+    "Richang Hong"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "适合存在大量跨用户重复物品转移的场景（如系列购买、配件搭配、复购/连续消费），可用跨用户训练历史自动构造记忆标签并在离线评估中监控记忆与泛化两个切片。",
+      "方法可在不改变线上推理架构和解码流程的情况下部署：只需部署优化后的学生模型，记忆标签仅用于训练和离线分析，不依赖目标物品标签。",
+      "业务上可将其作为GR骨干的后训练插件，但需分别验证整体、记忆和泛化指标，避免只追求记忆子集提升而损害长尾或非重复转移推荐。",
+      "训练成本高于单模型：需要额外训练一个同架构记忆教师，并在后训练中执行多次rollout和教师-学生前向；对实时性敏感的业务需评估离线训练预算。",
+      "λ、rollout数R、rollout温度和蒸馏温度需要按数据集/骨干调参；在缺乏验证集或重复转移样本较少时，收益和稳定性可能下降。",
+      "上线前应关注记忆样本占比与分布漂移；若业务重复转移比例低，Memory-TIGER式专精可能带来较小增量并伴随泛化权衡。"
+    ],
+    "business_transferability": 0.68,
+    "contributions_zh": [
+      "从数据中心视角按“最后相邻物品转移是否出现在其他用户训练历史中”划分记忆/泛化样本，并分析记忆专精的性能权衡及记忆-泛化梯度冲突。",
+      "提出MemOPSD：训练同架构、仅在记忆数据上专精的教师，仅在记忆样本上施加教师蒸馏，同时在全量训练集上保留原始GR目标。",
+      "进一步采用on-policy SID自蒸馏，在学生对完整SID轨迹采样所得的前缀状态上进行token级知识迁移，缓解固定前缀蒸馏与推理前缀不一致的问题。",
+      "在3个Amazon Reviews 2023数据集和4个GR骨干上验证整体与记忆性能提升，并通过消融、规模、语言模型族、超参数、案例和梯度冲突分析检验方法。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract; 1 Introduction; Figure 1"
+      },
+      {
+        "page": 3,
+        "section": "3.1 Problem Formulation; 3.2 Selective Memory Specialization and Transfer"
+      },
+      {
+        "page": 3,
+        "section": "3.3 On-Policy SID Self-Distillation; 3.4 Joint Optimization"
+      },
+      {
+        "page": 4,
+        "section": "4.2 Performance Comparisons (RQ1); Table 1"
+      },
+      {
+        "page": 5,
+        "section": "4.3 Ablation Study (RQ2); 4.4 Case Study (RQ3)"
+      },
+      {
+        "page": 9,
+        "section": "Appendix F.1 Memory and Generalization Performance; Table 7"
+      },
+      {
+        "page": 10,
+        "section": "Appendix F.3 Ablation of Distillation Configurations; Table 9"
+      },
+      {
+        "page": 12,
+        "section": "Appendix F.5 Case Study: Gradient Analysis; Figure 8"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "Bert4Rec",
+        "FDSA",
+        "S3Rec",
+        "CL4SRec",
+        "HSTU",
+        "RPG",
+        "TIGER",
+        "LETTER",
+        "CARE",
+        "LatentR3",
+        "TIGER + MemOPSD",
+        "LETTER + MemOPSD",
+        "CARE + MemOPSD",
+        "LatentR3 + MemOPSD"
+      ],
+      "datasets": [
+        "Amazon Reviews 2023: Industrial and Scientific",
+        "Amazon Reviews 2023: Video Games",
+        "Amazon Reviews 2023: Office Products"
+      ],
+      "findings_zh": [
+        "在四个GR骨干上，MemOPSD均带来整体提升，Table 1报告的相对增益范围为1.39%至9.07%，且结果平均自5次运行并标注统计显著性。",
+        "记忆子集上提升明显：TIGER的Memory NDCG@10在Industrial and Scientific、Video Games、Office Products上分别由0.2063升至0.2241、0.1853升至0.2085、0.2595升至0.2742，相对提升8.63%、12.52%、5.66%。",
+        "泛化子集表现因数据集和骨干而异：Industrial and Scientific上四个骨干均提升；Video Games上TIGER基本不变、LETTER和LatentR3提升、CARE下降；Office Products上TIGER提升、LETTER基本不变、CARE和LatentR3下降，显示记忆增强可能伴随泛化权衡。",
+        "消融显示移除GR损失会持续降低性能；移除OPSD蒸馏会降低多个骨干在Video Games和Office Products上的NDCG@10；用真实前缀KD替代on-policy前缀蒸馏通常更差，甚至可能低于原骨干。",
+        "蒸馏配置消融中，Group F（仅记忆教师、仅记忆蒸馏、按记忆样本归一化）取得最高的整体和记忆NDCG@10/Recall@10；其优于仅在记忆样本上增加CE监督的Group E，支持教师引导蒸馏的额外价值。",
+        "扩展实验显示MemOPSD在2.4M、4.6M、9.1M模型规模以及Qwen3、MiniCPM4、BitCPM4、Gemma3等语言模型骨干上普遍提升，但更大模型并不总是更好。",
+        "梯度冲突诊断显示Video Games和Office Products的记忆-泛化冲突率分别由50.99%降至46.43%、由51.89%降至45.08%，同时整体NDCG@10提升；作者明确表示这不证明冲突下降导致性能提升。",
+        "案例研究表明，在Video Games的重复转移样本上，TIGER将目标排在27位，MemOPSD提升到第1位，并改变早期SID分支概率；但该次随机rollout仍选择了替代分支，因此收益体现在条件概率和排序上。"
+      ],
+      "metrics": [
+        "Recall@5",
+        "Recall@10",
+        "NDCG@5",
+        "NDCG@10",
+        "Memory/Generalization subset NDCG@10",
+        "Memory/Generalization subset Recall@10",
+        "relative improvement (%)",
+        "statistical significance (p < 0.05)"
+      ]
+    },
+    "limitations_zh": [
+      "论文明确说明该设计不保证无冲突优化，也不保证泛化性能不变；实验确实观察到部分数据集/骨干上的泛化下降。",
+      "记忆标签仅依据最后相邻转移的跨用户重复性；论文指出泛化子集并不意味着组合泛化或分布外泛化。",
+      "记忆样本比例在Industrial and Scientific仅3.98%、Office Products仅4.44%，Video Games为14.35%，记忆子集评估的样本规模有限且数据分布不平衡。",
+      "案例中的随机rollout仍选择了替代SID分支，说明展示的是条件概率和排序改善，而非该次生成一定命中。",
+      "运行时间对比未计入教师训练时间；且rollout数R增加并不稳定带来收益，λ和R需按数据集与骨干在验证集选择。",
+      "梯度冲突率只衡量方向不一致，不捕捉梯度幅值或排序变化；作者明确不宣称冲突降低与性能提升存在因果关系。",
+      "实验仅覆盖Amazon Reviews 2023的三个公开数据集和离线评估，未提供在线A/B或生产部署验证。"
+    ],
+    "method_zh": "MemOPSD将实例按最终相邻转移的跨用户重复性打上固定记忆标签：若(v_{t-1}, v_t)出现在其他用户的训练历史中则为记忆样本，否则为泛化样本。先在全量训练集上训练学生，并在仅记忆数据上训练同架构教师。后训练阶段，全量样本保留原始GR监督；仅记忆样本额外接受冻结教师的蒸馏。蒸馏时，学生用温度T_s从当前策略独立采样R条完整SID轨迹，教师与学生共享同一学生生成前缀，并最小化逐token温度缩放KL散度；梯度只通过学生分布传播。总损失为L_GR + λL_OPSD，其中L_OPSD按批次内记忆样本数归一化，无记忆样本时为零。推理时仅使用学生模型，无需记忆标签。",
+    "problem_zh": "生成式推荐（GR）通常依赖语义ID共享来泛化，但用户历史中还存在跨用户重复出现的目标转移，即“记忆”知识。论文从数据中心视角区分记忆与泛化样本，并指出：只在记忆数据上专精的模型能提升记忆子集，却会损害泛化和整体表现；同时记忆与泛化样本的梯度经常冲突。核心问题是：何时应让GR泛化，何时应让GR记住，以及如何在学生实际访问的自回归SID前缀上迁移记忆知识。",
+    "technical_depth": 0.87
+  },
+  "doi": null,
+  "final_score": 0.87,
+  "id": "arxiv-2612.28748",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-18T18:42:11.731784Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-17T14:13:29Z",
+  "relevance_score": 0.94,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文从数据视角讨论生成式推荐中记忆与泛化的权衡，并提出MemOPSD自蒸馏框架。",
+  "targets": [],
+  "tasks": [],
+  "title": "Generalize or Remember? Rethinking Generative Recommendation from a Data-Centric Perspective",
+  "url": "https://arxiv.org/abs/2612.28748v1"
+}
