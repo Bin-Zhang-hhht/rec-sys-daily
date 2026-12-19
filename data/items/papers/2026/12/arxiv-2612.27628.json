@@ -1,0 +1,127 @@
+{
+  "abstract": "Recent successes of large language models (LLMs) and reasoning models have inspired LLM-native generative retrieval, leveraging their language and reasoning capabilities. Such a model first tokenizes items and users as semantic IDs (SIDs), grounds them in language, then learns the recommendation system itself: what items and users are, and why they interact. As the backbone remains a LLM, it can also emit a rationale before the SIDs it recommends. Reasoning recommendation models have therefore attracted attention. We report on this approach for large-scale In-Feed Recommendations (IFR), describing three challenges and solutions. First, inference-time reasoning narrows exploration: a single rationale conditions the entire beam and collapses retrieval diversity, costly on IFR where user interests are highly diffuse. We show reasoning data retains its meaning when used as recommendation foundation rather than emitted at inference. Second, because the model is trained on logged sequences, serving reproduces the training data's temporal distribution, biasing toward old items for returning users with older histories. We solve this by conditioning SID generation on a recency token, guiding the model toward current items. Third, the SID corpus is not fixed. New items arrive continuously, leaving a trained model biased toward SIDs seen in training and weak on new items; we address this with incremental training via rolling-window masked sequence updates. Recent successes of large language models (LLMs) and reasoning models have inspired LLM-native generative retrieval, leveraging their language and reasoning capabilities. Such a model first tokenizes items and users as semantic IDs (SIDs), grounds them in language, then learns the recommendation system itself: what items and users are, and why they interact. As the backbone remains a LLM, it can also emit a rationale before the SIDs it recommends. Reasoning recommendation models have therefore attracted attention. We report on this approach for large-scale In-Feed Recommendations (IFR), describing three challenges and solutions. First, inference-time reasoning narrows exploration: a single rationale conditions the entire beam and collapses retrieval diversity, costly on IFR where user interests are highly diffuse. We show reasoning data retains its meaning when used as recommendation foundation rather than emitted at inference. Second, because the model is trained on logged sequences, serving reproduces the training data's temporal distribution, biasing toward old items for returning users with older histories. We solve this by conditioning SID generation on a recency token, guiding the model toward current items. Third, the SID corpus is not fixed. New items arrive continuously, leaving a trained model biased toward SIDs seen in training and weak on new items; we address this with incremental training via rolling-window masked sequence updates.",
+  "arxiv_id": "2612.27628",
+  "authors": [
+    "Wenhan Gao",
+    "Sourabh Kulkarni",
+    "Shubhanshu Mishra",
+    "Wenjun Zhao",
+    "Alvin Chen",
+    "Jiarui Feng",
+    "Xiyuan Wang",
+    "Wenyu Wang",
+    "Luoshu Wang",
+    "Yao Wu",
+    "Zheng Wu",
+    "Nazanin Khosravani",
+    "Li Yu",
+    "Ke Pan",
+    "Haomin Yu",
+    "Chenglin Wei",
+    "Tao Jia",
+    "Dongqi Fu",
+    "Jerry Fu",
+    "Sri Reddy",
+    "Hong Li"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对已采用 LLM 主干做生成式检索的推荐团队：不要在信息流检索链路上直接输出链式推理；把 rationale 数据下沉为预训练/继续预训练的基础知识，可同时保住可解释性数据带来的语义收益与检索多样性。",
+      "对回访/沉睡用户运营：用交互时间年龄桶作为显式条件 token 是低成本高收益的改动；在 stale 用户群体上召回提升幅度（Photo like +12.43）远大于整体用户（+2.05），是回流场景优先投入的抓手。",
+      "对内容冷启动与新内容分发：需要承认 LLM 生成式检索器对新 SID 几乎无零样本能力（0.59% vs 11.06% 量级差距），因此必须建设高频（例如小时级）增量训练管线，否则新内容在召回环节天然失配。",
+      "R-MSU 是算力受限团队的实用方案：把 loss 掩码到新增事件、旧前缀仅作上下文，可在不到 1/20 的新增数据成本上拿到接近全量训练的效果（28.77% vs 30.69%），意味着 LLM 原生推荐系统可以在生产中以增量方式持续更新而不必周期重训。",
+      "落地前提是强基础设施：多 token 语义 ID 体系、自然语言 grounding、小时级增量训练管道与 250 item/月度年龄等窗口治理策略，均需长期平台投入；中小团队更可能先在离散 recency 特征与增量训练策略上做轻量验证。"
+    ],
+    "business_transferability": 0.6,
+    "contributions_zh": [
+      "指出推理时推理对 IFR 检索的结构性伤害：受限于带约束的集束搜索（constrained beam search）返回 K 个 item，单一 rationale 会把生成导向与该叙事相符的 item，牺牲边际分布覆盖度；并提出把显式推理数据作为『推荐基础（recommendation foundation）』训练数据（两篇 post 为何被共同互动、以及某用户为何与近期 item 互动的 rationale），而不是在推理时输出。",
+      "提出 Recency Conditioned Generation：在 token 流中显式化时间——把每次互动相对上次互动的时间年龄离散成桶并与 item 一起发出，推理时以如 <REC_2h> 的 recency token 条件化生成，使模型能区分活跃会话中的用户与断访一周后回归的用户。",
+      "量化并解决 SID 语料漂移：报告模型对 seen SID 元组 Recall@50 为 11.06%，对 unseen 仅 0.59%（公有 Amazon 评论数据上 OneRec 亦从 16.27% 降到 1.28% Recall@10），由此提出需要高频增量刷新。",
+      "提出 Rolling-window Masked Sequence Updates (R-MSU)：滚动窗口在新时间锚点下按训练约束（互动年龄上限与最大历史长度）重建每条历史；掩码序列更新把完整序列送入模型以获得完整注意力上下文，但 loss 只计算在上一锚点之后新到达的互动上，使每个事件无论增量训练多少轮都只贡献一次 loss。"
+    ],
+    "evidence_quality": 0.58,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2 Reasoning as Recommendation Foundation"
+      },
+      {
+        "page": 2,
+        "section": "3 Recency Conditioned Generation"
+      },
+      {
+        "page": 2,
+        "section": "4 Rolling-window Masked Sequence Updates"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "无推理时推理的生成式检索（以及『有/无 recommendation foundation』两种训练设定的对照）",
+        "Gemma-1B 与 Gemma-4B 两种主干规模（模型规模对照）",
+        "无 recency token（No Recency）与加 recency token（Recency）的对照",
+        "朴素增量训练（naive incremental training，用全部新序列训练、重复学习同一前缀）",
+        "全量fresh data 从头/完整训练（Full training，30.69%）",
+        "OneRec / OneRec-Think（作为参照的先行生成式推理推荐模型）"
+      ],
+      "datasets": [
+        "Meta 内部大规模 IFR 生产数据（用于 Recall@50 的 next-item 评估与表 1 的 Recall@400 评估；含『stale-history viewers』即最近一次互动至少在 3 天前、占评估人群 3% 的子集）",
+        "公有 Amazon 评论数据集（用于跨数据集验证 seen/unseen SID 元组缺口，引用 OneRec 结果）"
+      ],
+      "findings_zh": [
+        "推理时推理在 IFR 上效果不佳：虽然 rationale 流畅可信，但由于带约束集束搜索 conditioned on 单条 rationale 会收窄分布，需改用『推理数据作推荐基础』。图 1 显示在 Next-item Recall@50 上，使用与不使用 recommendation foundation 的曲线随模型与数据规模变化存在明显差异（Gemma-4B 优于 Gemma-1B）。",
+        "Recency 条件化显著提升新内容召回：All viewers 上 Photo like 17.78 → 19.83（+2.05），Video like 28.66 → 30.69（+2.03）；Stale history viewers 上提升远大于整体：Photo like 3.69 → 16.12（+12.43），Video like 17.94 → 26.74（+8.80）。",
+        "生成式检索器对未见 SID 元组几乎失效：训练 cutoff 后下一条 item 的 Recall@50 在 seen SID 元组上为 11.06%，在 unseen 上仅 0.59%；在公有 Amazon 评论数据上 OneRec 的 Recall@10 在 seen 与 unseen 之间从 16.27% 降到 1.28%。",
+        "R-MSU 在极小新增数据预算下接近全量训练效果：朴素增量训练 Photo like Recall@400 仅 22.34%，R-MSU 在不到 1/20 的新增数据上达到 28.77%，接近全量训练全部数据的 30.69%。",
+        "R-MSU 的机制保证每个互动事件恰好被计损一次（loss 仅落在上一锚点之后的新增互动上），保留的前缀只作为注意力上下文，从而避免对陈旧互动的过度强调与偏差。"
+      ],
+      "metrics": [
+        "Next-item Recall@50（图 1，模型×数据规模对照）",
+        "Recall@400 (%)，统计训练 cutoff 之后一小时内所有 item，分『All viewers』与『Stale history viewers』（表 1）",
+        "Photo like / Video like 两类事件分别的 Recall@400",
+        "seen SID 元组 vs unseen SID 元组的 Recall@50（内部数据）与 Recall@10（Amazon 评论数据）"
+      ]
+    },
+    "limitations_zh": [
+      "形式为 2 页的 WSDM'27 展示型短文（presentation summary），缺少模型架构、SID 构建/量化细节、训练超参与数据规模的系统性描述。",
+      "核心实验均在 Meta 内部 IFR 生产数据上，数据与实现不可外部复现；跨数据集证据仅引用公开的 Amazon 评论数据上 OneRec 的二手数字。",
+      "图 1 仅给出曲线形态描述，未在正文中给出 recommendation foundation 的具体绝对数值与显著性检验；表 1 只报告两个事件类型、单一时间窗口（cutoff 后 1 小时）的结果。",
+      "缺少在线 A/B 实验证据（无线上指标如活跃度、停留时长、点击率），仅有离线召回类指标。",
+      "未报告服务成本/延迟、级联或模型规模带来的推理开销，也未与生产级传统判别式排序模型做直接对照。",
+      "未说明 R-MSU 的窗口长度、训练周期（小时级）敏感性分析，以及 recency 桶划分方案与阈值（如 <REC_2h>）的选择依据。",
+      "推理时推理可能有其他配置（如受限 rationale、集束内多样性控制）未被探索，结论仅基于其尝试过的设置。"
+    ],
+    "method_zh": "系统基于预训练 LLM 主干（实验中使用 Gemma-1B 与 Gemma-4B）：① 将 item 与用户 tokenize 为多 token 的语义 ID（SID）；② 用自然语言 grounding 这些新 token，把 SID 接入语言模型的语义空间；③ 在协同信号与互动历史上训练，学习真实互动及其语义理解；④ 后训练以特化生成式检索。针对三大挑战分别采用：以 rationale 数据做 recommendation foundation 预训练而非推理时推理（图 1 对照）；在每个互动上标注相对前一次互动的时间年龄桶并在生成条件中加入 recency token（表 1 对照）；以及 R-MSU 增量刷新——包含滚动窗口重建（场景 A：数组右移、超出 250 item 上限丢弃最旧；场景 B：时间边界剪枝，超过 1 个月阈值的旧 item 被剪除）与掩码 loss（仅新事件计损、保留前缀仅作上下文），典型以小时级周期重训。",
+    "problem_zh": "将 LLM 原生的生成式检索（Generative Retrieval）扩展到 Meta 大规模信息流推荐（In-Feed Recommendations, IFR）时面临三个工程与建模挑战：(1) 推理时链式推理（inference-time reasoning）会以单条 rationale 条件化整条 beam，导致检索结果多样性坍缩，而 IFR 用户兴趣高度弥散；(2) 模型在日志序列上训练，服务时会复现训练数据的时间分布，对历史陈旧的回访用户偏向推荐旧内容；(3) SID 语料库并非静态，新内容持续到来，训练好的模型偏向已见 SID 组合，对未见过的 SID 元组（新内容）生成能力极弱，而每次从头训练在算力上不可行。",
+    "technical_depth": 0.55
+  },
+  "doi": null,
+  "final_score": 0.8055,
+  "id": "arxiv-2612.27628",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-19T18:29:30.960890Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-16T23:02:36Z",
+  "relevance_score": 0.99,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文报告将LLM原生生成式检索扩展至大规模信息流推荐时面临的推理多样性、时序偏差和新物品冷启动挑战及解决方案。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Challenges and Solutions: Scaling LLM-Native Generative Retrieval to Large-scale In-Feed Recommendations",
+  "url": "https://arxiv.org/abs/2612.27628v1"
+}

@@ -1,0 +1,17 @@
+{
+  "blogs": [
+    {
+      "item_id": "url-7e614c1b0085699319ccbd5b",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该Netflix技术博客介绍如何将语义ID接入大语言模型以实现生成式标题推荐，并比较自回归与多标记SID预测。"
+    }
+  ],
+  "date": "2026-12-20",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.27628",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该论文报告将LLM原生生成式检索扩展至大规模信息流推荐时面临的推理多样性、时序偏差和新物品冷启动挑战及解决方案。"
+    }
+  ]
+}
