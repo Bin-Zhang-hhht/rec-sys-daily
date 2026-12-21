@@ -1,0 +1,132 @@
+{
+  "abstract": "Generative recommendation aims to create and recommend novel items beyond fixed catalogs, addressing users' evolving or unrepresented preferences that existing catalogs cannot adequately capture. It is important to generate content aligned with users' historical preferences while reliably extrapolating beyond observed history. We formulate this task as collaborative preference-field completion in continuous item space, with user-based and item-based collaborative filtering providing two completion mechanisms. We instantiate this formulation in GReCF, our proposed reference-free generative recommender in the image modality. GReCF represents users with adaptive multi-interest themes, anchors each generation to one theme, and injects user and theme conditions into a pretrained diffusion model through residual preference attention. Shared training transfers evidence across users, while masked-interest training learns relations among co-occurring themes to support extrapolation beyond observed history. To support generative recommendation research, we construct CIGR, a synthetic dataset with one million positive interactions. We also introduce an extrapolation-focused evaluation protocol specifically for the generative recommendation task. Across three datasets, GReCF achieves competitive ranking, strong personalization, favorable image quality, high coverage, and reliable CF extrapolation with few unsupported generations. We further investigate the cold-start generation capability of GReCF and show that it preserves initial interests while enabling CF extrapolation. Generative recommendation aims to create and recommend novel items beyond fixed catalogs, addressing users' evolving or unrepresented preferences that existing catalogs cannot adequately capture. It is important to generate content aligned with users' historical preferences while reliably extrapolating beyond observed history. We formulate this task as collaborative preference-field completion in continuous item space, with user-based and item-based collaborative filtering providing two completion mechanisms. We instantiate this formulation in GReCF, our proposed reference-free generative recommender in the image modality. GReCF represents users with adaptive multi-interest themes, anchors each generation to one theme, and injects user and theme conditions into a pretrained diffusion model through residual preference attention. Shared training transfers evidence across users, while masked-interest training learns relations among co-occurring themes to support extrapolation beyond observed history. To support generative recommendation research, we construct CIGR, a synthetic dataset with one million positive interactions. We also introduce an extrapolation-focused evaluation protocol specifically for the generative recommendation task. Across three datasets, GReCF achieves competitive ranking, strong personalization, favorable image quality, high coverage, and reliable CF extrapolation with few unsupported generations. We further investigate the cold-start generation capability of GReCF and show that it preserves initial interests while enabling CF extrapolation.",
+  "arxiv_id": "2612.30575",
+  "authors": [
+    "Zhongzheng Wang",
+    "Zhewei Li",
+    "Yuanhe Tian",
+    "Quanming Yao",
+    "Shuxin Zheng"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "适用于内容供给不受固定商品池限制的图像型推荐场景，如创意灵感、视觉内容发现和个性化素材生成；系统可直接生成候选内容而非仅排序已有条目。",
+      "多兴趣主题表示与主题锚定有助于在单次推荐中覆盖用户多个兴趣，避免生成结果坍缩到单一主导偏好，并可解释各生成批次对应的兴趣方向。",
+      "共享训练与掩码兴趣训练使推荐器能借助相似用户和共现兴趣进行有证据的外推，适合历史稀疏或冷启动用户，但需监控由生成内容反馈循环带来的主题自我强化。",
+      "部署依赖冻结的预训练扩散模型与轻量适配器，论文报告仅优化偏好适配器和额外注意力投影；但训练使用 8 张 A100 80GB，推理每用户生成 10 张图并需 20–30 步去噪，算力成本需纳入业务评估。",
+      "评估不能只看排序或视觉质量，还应同时监控覆盖率、协同外推比例和无支持生成比例；LLM Judge 可作为规模化审计工具，但需人工抽检与多评判者校准。"
+    ],
+    "business_transferability": 0.6,
+    "contributions_zh": [
+      "将生成式推荐形式化为连续物品空间中的协同偏好场补全问题，分别给出基于用户和基于物品的连续协同过滤补全机制，并说明离散目录推荐是其退化情形。",
+      "提出 GReCF：一种无参考图像的生成式图像推荐器，使用自适应多兴趣主题表示、主题锚定双条件、残差偏好注意力以及掩码兴趣训练。",
+      "构建 CIGR 合成数据集，包含 10,000 用户、100,000 图像和 1,000,000 正交互，并提供面向外推的评估协议。",
+      "在三个数据集上评估全池排序、个性化、覆盖率、图像质量和协同偏好外推，并通过消融、冷启动、人工验证与跨 LLM 评判鲁棒性分析支持结论。"
+    ],
+    "evidence_quality": 0.84,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "ABSTRACT"
+      },
+      {
+        "page": 3,
+        "section": "3.1 Formulation of Continuous-Space Collaborative Filtering"
+      },
+      {
+        "page": 5,
+        "section": "3.2.4 Masked-Interest Training for Collaborative Preference Completion"
+      },
+      {
+        "page": 5,
+        "section": "4.1 CIGR: Continuous Item-Space Generative Recommendation Dataset"
+      },
+      {
+        "page": 6,
+        "section": "5.1 Overall Results"
+      },
+      {
+        "page": 7,
+        "section": "5.2 Ablation Study"
+      },
+      {
+        "page": 7,
+        "section": "5.3 Cold-Start Generation"
+      },
+      {
+        "page": 12,
+        "section": "F Human Validation and Cross-Judge Robustness"
+      },
+      {
+        "page": 13,
+        "section": "G Cold-Start Iterative Generation"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "ViPer",
+        "REBECA",
+        "GNR",
+        "NaviGen"
+      ],
+      "datasets": [
+        "CIGR：10,000 用户、100,000 图像、1,000,000 正交互的合成图像推荐数据集",
+        "MovieLens-CF5K：5,000 用户、6,194 电影海报、497,770 条评分不低于 4.0 的交互",
+        "PixelRec50K-GT50：2,433 用户、55,607 视频封面、190,297 条隐式正交互"
+      ],
+      "findings_zh": [
+        "GReCF(SD1.5) 在 CIGR 的 7 个全池排序指标中 5 个最佳，在 MovieLens-CF5K 的 7 个指标全部第一，并在 PixelRec50K-GT50 上领先或持平其中 5 个指标。",
+        "GReCF(SD1.5) 在 CIGR 和 MovieLens-CF5K 上取得有竞争力的 CLIP Similarity 与最低 LPIPS，在 PixelRec50K-GT50 上取得最高 CLIP Similarity 和 Coverage；在 CIGR 上取得最高美学分数，但在 MovieLens-CF5K 上美学分数较低。",
+        "来源归因显示，CIGR、MovieLens-CF5K、PixelRec50K-GT50 上分别有 95.18%、99.13%、94.43% 的输出由 History 或 CF 证据支持，CF 比例分别为 16.53%、31.78%、46.93%，Other 比例较低。",
+        "消融显示：用历史物品均值替代自适应多兴趣表示会降低 CLIP Similarity 与 HitRate@10；移除主题锚会降低 Coverage 与 HitRate@10；移除掩码兴趣训练会使 History 从 78.65% 升至 94.43%、CF 从 16.53% 降至 4.66%。",
+        "冷启动五轮评估中，平均 CLIP Similarity、LPIPS、Coverage 分别为 0.7281、0.4827、0.9240；平均来源为 82.00% History、13.84% CF、4.16% Other，CF 从第 1 轮 36.20% 降至第 5 轮 7.10%。",
+        "40 名志愿者对 21 个数据集—方法组的抽样二分类判断显示，LLM 评判平均人工验证准确率为 96.18%，错误率为 3.82%；跨不同 Qwen 评判时 History+CF 与 Other 比例总体稳定，但 History 与 CF 边界会重新分配。"
+      ],
+      "metrics": [
+        "HitRate@10/@20/@50",
+        "Recall@20/@100",
+        "NDCG@20/@100",
+        "CLIP Similarity",
+        "LPIPS",
+        "LAION Aesthetic Score",
+        "Coverage",
+        "LLM Judge 来源归因比例（History/CF/Other）",
+        "人工验证准确率",
+        "跨 LLM 评判一致性"
+      ]
+    },
+    "limitations_zh": [
+      "论文没有独立的局限性章节；结果显示 GReCF(SD1.5) 在 MovieLens-CF5K 上的美学分数较低，表明存在领域相关的视觉质量限制。",
+      "SDXL1.0 与 PixArt 等替代骨干总体未稳定优于 SD1.5，说明跨骨干适用性成立但收益并不一致。",
+      "主要评估依赖合成数据集 CIGR 以及基于 Qwen3-VL-32B 的两阶段 LLM Judge；作者指出 History 与 CF 的语义边界是主观的，不同评判者之间会产生重新分配。",
+      "冷启动实验中，将此前生成图像加入历史并作为正反馈会产生自我强化，CF 归因从第 1 轮 36.20% 明显下降到后续轮次，第 5 轮为 7.10%。",
+      "高 CF 比例通常伴随较多 Other 输出；论文据此强调需要在 CF 外推与无支持生成之间取得平衡。"
+    ],
+    "method_zh": "GReCF 将用户历史编码为自适应数量的多兴趣主题原型及其权重；训练时以目标图像最近主题作为锚点，并将完整用户主题条件与单个主题锚点条件通过两个并行偏好注意力分支注入冻结扩散 UNet 的交叉注意力层，形成对群体先验的残差修正。共享训练近似基于用户的协同补全，掩码兴趣训练在部分样本中移除目标主题并从其他可见主题选择锚点，同时仍重建原目标图像，以学习共现主题之间的转换并近似基于物品的协同补全。推理时无参考图像，轮流以各主题为锚生成多张推荐图像。",
+    "problem_zh": "传统推荐只能从固定目录中排序或检索物品，无法满足用户未被现有目录覆盖或不断演化的偏好。生成式推荐需要在连续物品空间中生成与用户历史偏好一致、又能由协同过滤证据支撑地外推到未观察兴趣的新内容，且不能依赖参考图像或固定商品池。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.885,
+  "id": "arxiv-2612.30575",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-21T18:37:13.734723Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "collaborative_filtering",
+    "large_language_model"
+  ],
+  "published_at": "2026-12-18T11:54:03Z",
+  "relevance_score": 0.98,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出无需参考图像的GReCF生成式推荐框架，通过连续空间协同偏好场补全、多兴趣主题与扩散模型实现新物品推荐，并构建CIGR数据集和外推评估协议。",
+  "targets": [],
+  "tasks": [],
+  "title": "GReCF: Generative Recommendation via Continuous-Space Collaborative Filtering",
+  "url": "https://arxiv.org/abs/2612.30575v1"
+}

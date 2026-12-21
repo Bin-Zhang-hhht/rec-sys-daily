@@ -1,0 +1,138 @@
+{
+  "abstract": "LLM agents can now implement new modeling ideas in hours, shifting the bottleneck in large-scale recommender systems from ideation to evaluation, where verifying a change in production still takes weeks to months. A common way to evaluate faster is to train on a random subsample of traffic, but random subsampling thins out the user-item interaction graph and degrades model quality. We instead propose the Regional Sandbox: train the unchanged production architecture on all data from one small, self-contained region, preserving dense local interactions at a fraction of the cost. Evaluated on the ranking model of a major short-form video platform, the Regional Sandbox matches production quality in a live regional experiment, whereas an equal-size random-subsample model significantly degrades satisfied user engagement. It trains an order of magnitude faster in streaming mode -- and nearly two orders of magnitude faster on a materialized snapshot -- while producing an offline signal with lower run-to-run noise and higher directional agreement with production than random subsampling. We further propose a multi-evaluator agent framework that coordinates sandbox and production evaluations through a shared journal, enabling engineers and LLM agents to find changes later adopted in production. LLM agents can now implement new modeling ideas in hours, shifting the bottleneck in large-scale recommender systems from ideation to evaluation, where verifying a change in production still takes weeks to months. A common way to evaluate faster is to train on a random subsample of traffic, but random subsampling thins out the user-item interaction graph and degrades model quality. We instead propose the Regional Sandbox: train the unchanged production architecture on all data from one small, self-contained region, preserving dense local interactions at a fraction of the cost. Evaluated on the ranking model of a major short-form video platform, the Regional Sandbox matches production quality in a live regional experiment, whereas an equal-size random-subsample model significantly degrades satisfied user engagement. It trains an order of magnitude faster in streaming mode -- and nearly two orders of magnitude faster on a materialized snapshot -- while producing an offline signal with lower run-to-run noise and higher directional agreement with production than random subsampling. We further propose a multi-evaluator agent framework that coordinates sandbox and production evaluations through a shared journal, enabling engineers and LLM agents to find changes later adopted in production.",
+  "arxiv_id": "2612.30146",
+  "authors": [
+    "Yi Wu",
+    "Klemen Kloboves",
+    "Ruixiao Sun",
+    "Daokun Jiang",
+    "Mengyu Fu",
+    "Yujie Zhou",
+    "Libo Wang",
+    "Yincheng Mao",
+    "Zhenrui Yue",
+    "Bhaswati Das Gupta",
+    "Sagar Savla",
+    "Xiaojie Dai",
+    "Liang Liu",
+    "Hong Yan"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "把生产级模型评估从数天或数周压缩到小时或天级，可显著增加每日实验次数，适配工程师与 LLM agent 的自动化迭代流程。",
+      "区域沙盒可作为低成本 live 实验入口；区域流量上的实验未显著损伤用户体验，而等规模随机子采样会造成约 5% 的满足度损失，因此不宜仅用随机抽样替代。",
+      "在线模式减少加速卡与预处理内存，离线物化模式进一步移除 CPU 预处理瓶颈，可降低并行探索多种模型改动的边际成本。",
+      "共享 journal 的多评估器调度可把廉价沙盒探索与全量训练/在线验证连接起来；记录“沙盒有效但生产不迁移”的结果，有助于减少对代理指标的过拟合。",
+      "落地前提是拥有相对自包含、跨区消费较低的区域流量以及成熟的生产训练和实验基础设施；跨平台和外推效果需要额外验证。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "提出 Regional Sandbox：保持生产模型架构、训练管线和特征不变，在单一自包含区域的全量数据上训练，以约 4% 数据量保留密集局部交互。",
+      "在区域 live A/B 实验中，Regional Sandbox 与生产模型质量相当且未显著降低满足用户参与度；同等规模的随机子采样模型则使该指标相对生产下降约 5%。",
+      "相比生产训练器，在线流式模式约快 10×，离线物化快照模式约快 90×，同时使用更少加速卡和数据预处理内存；离线信号比同等规模随机子采样噪声低约 40%，并与更多生产改动方向一致（24/29 对 19/29）。",
+      "提出多评估器 agent 框架：通过共享 journal 协调 sandbox/full-size 与 offline/online 评估器，按预算异步启动和停止实验，并记录迁移结果以指导后续探索。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "§1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "§2 Background and Related Work"
+      },
+      {
+        "page": 2,
+        "section": "§3 Regional Sandbox Design (Table 1)"
+      },
+      {
+        "page": 3,
+        "section": "§4 Live A/B Experiment"
+      },
+      {
+        "page": 3,
+        "section": "§5 Speed and Resources (Tables 2–3)"
+      },
+      {
+        "page": 4,
+        "section": "§6 Offline Faithfulness and Variance (Table 4, Figure 2)"
+      },
+      {
+        "page": 5,
+        "section": "§7 Multi-Evaluator Agent (Algorithm 1)"
+      },
+      {
+        "page": 6,
+        "section": "§8 Case Studies"
+      },
+      {
+        "page": 6,
+        "section": "§9 Limitations and Future Work"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Production trainer：使用全部区域数据，作为速度、资源和 live A/B 对照。",
+        "Small Data Sandbox：训练同一生产模型，但使用随机约 4% 数据，与 Regional Sandbox 在相同芯片、步数和学习率设置下比较。",
+        "生产模型在对应时间点的版本，作为 29 项离线改动的基线。"
+      ],
+      "datasets": [
+        "某大型短视频平台的生产排序模型训练数据；速度对比使用同一 7 天数据，区域约占总数据的 4%。",
+        "该区域流量用于区域 live A/B，比较生产模型、Regional Sandbox 与同等规模随机子采样模型。",
+        "固定时间窗内 29 项已进入生产训练器的改动，覆盖架构、优化器、嵌入和学习率；在相同 3 天窗口上回测。",
+        "4 个不同 3 天起始窗口，每个窗口对沙盒基线重复运行 6 次，用于 A/A 方差评估。"
+      ],
+      "findings_zh": [
+        "在线流式模式训练约快 10×，离线物化模式约快 90×；两种模式均使用约 0.5× 加速卡，在线模式使用约 0.25× 数据预处理内存，离线模式不需要该内存。",
+        "区域 live A/B 中，Regional Sandbox 与生产模型质量相当且未显著损伤满足用户参与度；同等规模随机子采样模型使该指标相对生产下降约 5%。",
+        "在四个 3 天窗口中，Regional Sandbox 的 A/A 噪声均低于 Small Data Sandbox；汇总标准差为 0.95 对 1.60 bps，约低 40%。",
+        "在 29 项生产改动上，Regional Sandbox 的方向一致率为 24/29（83%），Small Data Sandbox 为 19/29（66%）；大改动（>3 bps）两者相近（14/17 对 13/17），优势主要来自小改动（10/12 对 6/12）。",
+        "生产验证案例包括：超参数和学习率调度带来最高约 +0.1% AUC；更大词表与更宽嵌入带来最高约 +0.08% 生产 AUC；新骨干网络提升约 19% 训练吞吐并带来 +0.04% 生产 AUC；在约 90% 稠密参数上限搜索中，找到在 AUC 不变时削减近 10% 稠密参数的方案。"
+      ],
+      "metrics": [
+        "AUC（以 bps 表示；比较最终 12 小时的 ΔAUC）",
+        "方向一致性：沙盒 ΔAUC 符号是否与生产 ΔAUC 一致",
+        "A/A run-to-run 噪声：重复运行的 AUC 标准差（bps）",
+        "满足用户参与度（satisfied user engagement）",
+        "相对生产训练器的训练时间和资源使用",
+        "生产环境 AUC 收益、训练吞吐和稠密参数量变化"
+      ]
+    },
+    "limitations_zh": [
+      "仅评估了一个生产排序模型和一个手工挑选的区域；沙盒 live 实验也只能限于该区域流量。",
+      "尚未实现将用户—视频图自动划分为多个密集、自包含簇，因此当前依赖单个地理区域，且并行独立沙盒的吞吐与覆盖仍待扩展。",
+      "多评估器 agent 算法被有意保持为高层框架，论文重点是评估环境和多评估器循环，并非具体 agent 设计。",
+      "区域约占 4% 数据且需调整训练超参数，例如日步数和学习率；在数据分布或跨区消费不同的其他平台上能否同样忠实仍需验证。"
+    ],
+    "method_zh": "Regional Sandbox 使用一个规模约占总数据 4%、跨区域消费较少的自包含区域流量，保留生产架构、训练管线和特征。它有两种模式：在线流式模式持续训练区域数据流，用于区域 live A/B；离线物化模式先将区域训练数据预解析并写入磁盘，随后每次离线运行直接从磁盘读取，避免重复日志解析。因数据量约少 25 倍，日训练步数降为约 0.04×，学习率提高至 4×。论文还给出高层多评估器 agent 算法：定期更新共享 journal，依据提示、计划和计算预算决定停止或异步启动哪些“想法—评估器”实验，覆盖 sandbox/full-size 和 offline/online 四类评估器。",
+    "problem_zh": "LLM agent 已能快速生成并实现推荐模型改动，但生产级评估仍耗时数周至数月：离线对比需数天训练，在线 A/B 还需预热和运行。小模型代理会改变哪些改动有效，随机抽样则稀疏化用户—物品交互图并损伤模型质量；因此需要一个快速、低成本且能忠实预测生产效果的评估沙盒。",
+    "technical_depth": 0.74
+  },
+  "doi": null,
+  "final_score": 0.85,
+  "id": "arxiv-2612.30146",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-21T18:37:13.734723Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-18T06:38:07Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出区域沙盒方法以在保持局部交互密度的前提下快速评估短视频推荐排序模型，并给出多评估器智能体框架协调沙盒与生产评估。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Fast, Cheap, and Faithful: A Regional Sandbox for Autonomous RecSys Research",
+  "url": "https://arxiv.org/abs/2612.30146v1"
+}

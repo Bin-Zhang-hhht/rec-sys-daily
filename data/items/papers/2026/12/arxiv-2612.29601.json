@@ -1,0 +1,150 @@
+{
+  "abstract": "Generative recommendation (GR) has emerged as a promising paradigm for end-to-end item retrieval, directly generating semantic identifiers (SIDs) of target items from user interaction histories. Recent studies have highlighted the value of dense recommendation (DR) knowledge for improving performance in GR. However, existing approaches primarily exploit DR knowledge for SID learning or auxiliary dense retrieval, leaving its potential for training the generative model itself underexplored. We propose DEGET, a progressive Dense-to-Generative Transfer framework that integrates DR knowledge of dense matching into GR's native encoder-decoder architecture. DEGET first jointly optimizes the semantic projector and encoder through full-catalog dense matching, enabling them to capture user preference knowledge from DR. The learned projector is then used to quantize items into SIDs. With the entire encoder and dense item representations frozen, which preserve user preference knowledge learned from the full catalog, DEGET trains the decoder to express this dense knowledge through SID generation, thereby grounding the shared SID embeddings in DR knowledge. These SID embeddings are subsequently combined with the frozen item representations for SID-based history encoding, and joint encoder-decoder adaptation internalizes the transferred knowledge within GR. Extensive experiments on real-world datasets demonstrate substantial improvements over strong recommendation baselines. By preserving baseline SID tokenizers and applying DEGET's progressive transfer strategy, existing GR methods also achieve consistent performance gains. Our code is available at https://github.com/yxhuang-Jade/DEGET. Generative recommendation (GR) has emerged as a promising paradigm for end-to-end item retrieval, directly generating semantic identifiers (SIDs) of target items from user interaction histories. Recent studies have highlighted the value of dense recommendation (DR) knowledge for improving performance in GR. However, existing approaches primarily exploit DR knowledge for SID learning or auxiliary dense retrieval, leaving its potential for training the generative model itself underexplored. We propose DEGET, a progressive Dense-to-Generative Transfer framework that integrates DR knowledge of dense matching into GR's native encoder-decoder architecture. DEGET first jointly optimizes the semantic projector and encoder through full-catalog dense matching, enabling them to capture user preference knowledge from DR. The learned projector is then used to quantize items into SIDs. With the entire encoder and dense item representations frozen, which preserve user preference knowledge learned from the full catalog, DEGET trains the decoder to express this dense knowledge through SID generation, thereby grounding the shared SID embeddings in DR knowledge. These SID embeddings are subsequently combined with the frozen item representations for SID-based history encoding, and joint encoder-decoder adaptation internalizes the transferred knowledge within GR. Extensive experiments on real-world datasets demonstrate substantial improvements over strong recommendation baselines. By preserving baseline SID tokenizers and applying DEGET's progressive transfer strategy, existing GR methods also achieve consistent performance gains. Our code is available at https://github.com/yxhuang-Jade/DEGET.",
+  "arxiv_id": "2612.29601",
+  "authors": [
+    "Yuxi Huang",
+    "Silin Zhou",
+    "Chenhao Wang",
+    "Rui Zhang",
+    "Shen Gao",
+    "Shuo Shang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "现有稠密推荐系统可作为DE阶段底座，再逐步接decoder并做轻量联合微调，从而转为纯生成式推理；这为复用既有推荐模型和训练资产提供路径。",
+      "推理端保持GR效率：论文中DEGET在Beauty上的推理时间、吞吐和显存均接近TIGER，且不需要部署额外稠密召回或重排通道。",
+      "可保留既有SID tokenizer对TIGER、ActionPiece等GR系统做增量升级，无需重做物品标识体系；也可扩展到decoder-only GR架构。",
+      "在交互规模更大的2023数据集上DEGET超过DE；但在较小数据集上需先与强稠密基线做离线对照，不能假设生成式方案必然优于稠密方案。",
+      "工程落地需要处理三阶段训练、负采样策略和可选的HCPD类蒸馏；HCPD教师分数可在GE后预计算并缓存，推理时无需教师。",
+      "冷启动场景需额外设计：优先考虑复用具备冷启动能力的稠密底座，或引入GR冷启动技术，并在上线前评估新物品表示与召回效果。",
+      "上线前应进行在线A/B测试，重点关注延迟、吞吐、显存、冷启动、目录更新、生成多样性以及点击/转化等业务指标。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "识别DR与GR之间在语义物品表示、用户偏好表示和可学习SID嵌入三类关键表示上的表示级断连，并统一刻画为三个相互关联的缺口。",
+      "提出DEGET，通过DE→GE→T三阶段及Encode-Express-Internalize过程，将DR知识逐步迁移并内化到GR原生encoder-decoder中，且不引入额外DR推理路径。",
+      "在Amazon Reviews 2014/2023六个数据集上验证有效性，并表明DEGET可兼容TIGER、ActionPiece等现有SID tokenizer，并可扩展到decoder-only的RPG。",
+      "提供理论分析：说明物品与完整SID一一映射下的目标概率对应关系、GE阶段目标等价于最小化条件KL散度，并分析T阶段加和输入在给定SID token条件下保留稠密物品信息。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 2,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 4,
+        "section": "3.2 DE-stage (Encode)"
+      },
+      {
+        "page": 5,
+        "section": "3.2 GE-stage (Express)"
+      },
+      {
+        "page": 6,
+        "section": "3.2 T-stage (Internalize)"
+      },
+      {
+        "page": 8,
+        "section": "4.2 Main Results"
+      },
+      {
+        "page": 9,
+        "section": "4.3 Ablation Study"
+      },
+      {
+        "page": 10,
+        "section": "4.4 Understanding Progressive Dense-to-Generative Transfer"
+      },
+      {
+        "page": 14,
+        "section": "Appendix C Formal Analysis of Progressive Transfer"
+      },
+      {
+        "page": 20,
+        "section": "Appendix F.2 Training Objectives"
+      },
+      {
+        "page": 22,
+        "section": "Appendix H Efficiency Analysis"
+      },
+      {
+        "page": 23,
+        "section": "Appendix I Applicability of DEGET to Decoder-only GR"
+      },
+      {
+        "page": 25,
+        "section": "Appendix J.2 Cold-Start Recommendation"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Dense Recommendation: SASRec, FDSA, BERT4Rec, S3-Rec, LIGER (Dense)",
+        "Generative Recommendation: TIGER, LETTER, EAGER, UNGER, ReSID, ETEGRec, DIGER, LIGER (GR), UniGRec, ActionPiece; Amazon 2023 additionally Pctx, DECOR, Latte",
+        "Hybrid Recommendation: LIGER, MemGen-GR",
+        "LLM-based GR: EAGER-LLM, PLUM, OneRec-Think, PauseRec",
+        "Decoder-only GR: RPG, MHL"
+      ],
+      "datasets": [
+        "Amazon Reviews 2014: Beauty, Sports, Toys",
+        "Amazon Reviews 2023: Musical Instruments (Instrument), Industrial and Scientific (Scientific), Video Games (Game)",
+        "Amazon Reviews 2014 Beauty/Sports for decoder-only DEGET-RPG evaluation"
+      ],
+      "findings_zh": [
+        "在Amazon Reviews 2014上，DEGET在Beauty、Sports、Toys上整体优于稠密、生成和混合推荐基线；相对LIGER的平均NDCG@10提升11.86%。",
+        "将DEGET的渐进迁移策略应用于TIGER和ActionPiece并保留其原始SID tokenizer时，平均NDCG@10分别提升21.03%和13.10%。",
+        "在Amazon Reviews 2023上，DEGET相对TIGER平均提升15.46%，相对LIGER平均提升5.09%，并在表中所有数据集与指标上相对TIGER达到p<0.01显著性。",
+        "消融显示完整DE+GE+T优于各生成式消融；DE+GE+T在2014上与DE相当，DE+T持续优于T，说明GE和T互补；仅增加投影语义输入而不做DR预训练不足以获得同等收益。",
+        "SID构造与历史编码消融显示DEGET-SID+DEGET-Rep在所有数据集和指标上最佳；原始语义表示作为锚点反而会降低DEGET-SID表现，说明语义表示需先经DR监督适配。",
+        "输入扩展消融显示Item Rep+SID在L个位置时最佳；将同一物品表示重复L次最弱，说明SID token为历史编码提供了补充性的细粒度模式。",
+        "迁移分析显示T阶段相对DE的NDCG@20约为97.6%，GE约为76.0%；与DE的Top-20重合率从GE的37.5%升至T的48.3%。T阶段encoder保留约81.8%的DE NDCG@20和40.1%的Top-20重合率；仅用SID输入时两项指标显著下降。",
+        "从GE到T的NLL下降主要来自第三层残差码，说明T阶段主要改善对共享前缀物品的细粒度区分。",
+        "效率分析显示DEGET推理接近TIGER：Beauty上15.96秒对15.80秒、吞吐1401.20对1415.57用户/秒、显存2.34对2.32 GiB；含离线tokenization的总训练时间为73.74分钟，低于TIGER的89.32分钟。",
+        "附录结果显示：在2023数据上DEGET在所有指标上超过DE；加入HCPD后DEGET(+HCPD)在所有2014数据集与指标上超过DE和标准DEGET；DEGET-RPG相对RPG在Beauty和Sports平均相对提升24.43%并优于MHL。"
+      ],
+      "metrics": [
+        "Recall@5, Recall@10, NDCG@5, NDCG@10",
+        "Additional Recall@20 and NDCG@20 on Amazon Reviews 2014",
+        "Leave-last-out evaluation without sampled negatives; beam size 20 for 2014 and 50 for 2023"
+      ]
+    },
+    "limitations_zh": [
+      "冷启动仍是DEGET的限制；论文仅提出复用具备冷启动能力的稠密推荐器或结合GR冷启动技术，未提供冷启动实验验证。",
+      "三阶段训练管线比单阶段基线更复杂，需要分阶段学习率、早停和训练目标设计；虽然总训练时间可低于TIGER，但工程调参成本更高。",
+      "在Amazon Reviews 2014上DEGET并不总超过DE，部分指标略低于DE；论文明确指出DR知识内化不保证GR一定优于DR。",
+      "增加decoder深度没有跨数据集一致收益，且会增加自回归解码计算；论文最终采用4层decoder。",
+      "DE阶段全目录InfoNCE计算成本高；随机负采样更实用但最优负样本数随数据集变化，Beauty/Toys以全目录最好，Sports以1024负样本最好。",
+      "理论信息保持结论仅针对LayerNorm前的加和表示；LayerNorm通常不可逆，因此不能保证后续encoder隐藏状态精确保持信息。",
+      "实验均为公开数据集上的离线评估，历史长度截断为20，缺少在线A/B、生产延迟/成本、长期业务指标与冷启动场景验证；工业应用仅作讨论。"
+    ],
+    "method_zh": "DEGET分三阶段。DE阶段用Sentence-T5加PCA得到语义表示s_i，可训练投影Proj得到v_i，并与双向encoder通过全目录InfoNCE（含物品偏置b_j和温度τ）联合优化；随后冻结Proj和encoder，把Proj作为RQ-VAE编码器，对v_i做残差量化并加碰撞token得到SID。GE阶段冻结Proj和encoder，仅训练decoder和共享SID嵌入，以冻结encoder输出的历史表示H为条件进行SID下一token预测。T阶段将每个历史物品展开为L个SID位置，输入为x_{i,l}=LayerNorm(e_{c_{i,l}}+v_i)，其中v_i冻结、SID嵌入共享；解冻encoder并以较小学习率联合微调encoder-decoder。推理时仅做SID自回归生成，不做稠密候选打分。",
+    "problem_zh": "生成式推荐（GR）通过自回归生成语义ID（SID）实现端到端物品召回，但常弱于强稠密推荐（DR）；现有方法主要将DR知识用于SID学习或并行稠密检索，尚未系统迁移到GR原生编码器-解码器及SID生成过程。论文将这一断开归纳为三类表示缺口：语义-协同表示缺口、稠密-生成能力缺口、SID grounding缺口。",
+    "technical_depth": 0.91
+  },
+  "doi": null,
+  "final_score": 0.908,
+  "id": "arxiv-2612.29601",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-21T18:37:13.734723Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-17T19:57:23Z",
+  "relevance_score": 0.96,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出DEGET渐进式稠密到生成迁移框架，将稠密推荐匹配知识融入生成式推荐的编码器-解码器架构以提升物品检索效果。",
+  "targets": [],
+  "tasks": [],
+  "title": "Internalizing Dense Recommendation Knowledge for Generative Recommendation via Progressive Transfer",
+  "url": "https://arxiv.org/abs/2612.29601v1"
+}

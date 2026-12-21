@@ -1,0 +1,84 @@
+{
+  "abstract": "Social media platforms personalize young users' feeds through recommender systems, shaping what they encounter online. Personalization makes feeds enjoyable but raises concerns about excessive use, homogeneous recommendations, and exposure to harmful content. Pressured by regulation, platforms increasingly offer controls that promise users agency, yet whether young users can find, understand, and use them is unclear. In a mixed-methods workshop study in Switzerland, 18 children (10-14) and 12 older adolescents (16-20) drew and discussed their filter bubbles, attempted to diversify preconfigured Instagram feeds, and completed an algorithmic awareness scale before and after. Children's awareness scores rose on all dimensions, yet this did not translate into effective control: they could not locate explicit personalization controls and used actions, such as commenting, that recommenders read as engagement, thereby inadvertently reinforcing patterns they tried to get rid of; older adolescents used purpose-built controls to reach their goals. We derive five design requirements and their policy implications, arguing that platform assessments should evaluate controls' practical usability, not merely their availability. Social media platforms personalize young users' feeds through recommender systems, shaping what they encounter online. Personalization makes feeds enjoyable but raises concerns about excessive use, homogeneous recommendations, and exposure to harmful content. Pressured by regulation, platforms increasingly offer controls that promise users agency, yet whether young users can find, understand, and use them is unclear. In a mixed-methods workshop study in Switzerland, 18 children (10-14) and 12 older adolescents (16-20) drew and discussed their filter bubbles, attempted to diversify preconfigured Instagram feeds, and completed an algorithmic awareness scale before and after. Children's awareness scores rose on all dimensions, yet this did not translate into effective control: they could not locate explicit personalization controls and used actions, such as commenting, that recommenders read as engagement, thereby inadvertently reinforcing patterns they tried to get rid of; older adolescents used purpose-built controls to reach their goals. We derive five design requirements and their policy implications, arguing that platform assessments should evaluate controls' practical usability, not merely their availability.",
+  "arxiv_id": "2612.30589",
+  "authors": [
+    "Luka Bekavac",
+    "Alice Palmieri",
+    "Jannis Strecker-Bischoff",
+    "Simon Mayer",
+    "Aurelia Tamò-Larrieux"
+  ],
+  "deep_reading": {
+    "analysis_basis": "abstract_fallback",
+    "business_implications_zh": [
+      "平台合规与产品评估不应只检查个性化控制是否存在，还应测试年轻用户能否发现、理解并实际使用这些控制。",
+      "控制设计需要针对不同年龄段的认知与操作能力，避免仅提升算法意识却无法带来有效控制。",
+      "平台应识别并避免让评论等普通互动被推荐系统误读为强化信号，从而与用户试图减少某类推荐的目标相冲突。",
+      "监管评估可将“实际可用性”纳入平台问责指标，推动控制界面可发现性和操作反馈的改进。",
+      "对儿童和较年长青少年应采用差异化的控制引导与产品支持策略。"
+    ],
+    "business_transferability": 0.56,
+    "contributions_zh": [
+      "通过混合方法工作坊研究，考察儿童和较年长青少年对推荐系统个性化及控制选项的理解与实际使用能力。",
+      "发现儿童算法意识量表各维度得分均有提升，但这种意识未转化为有效控制：他们找不到明确的个性化控制项，并使用了评论等会被推荐系统解读为参与度的行为，反而强化了原本想摆脱的模式。",
+      "发现较年长青少年能够使用专门设计的控制选项达成目标，表明不同年龄群体的控制可用性存在差异。",
+      "提出五项设计需求及其政策启示，主张平台评估应检验控制选项的实际可用性，而不仅是其是否存在。"
+    ],
+    "evidence_quality": 0.32,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "无机器学习基线；研究对比儿童组与较年长青少年组的表现"
+      ],
+      "datasets": [
+        "预先配置的Instagram信息流（研究工作坊设置）"
+      ],
+      "findings_zh": [
+        "儿童在算法意识量表所有维度上的得分均有所上升。",
+        "儿童的意识提升未转化为有效控制：他们无法定位明确的个性化控制选项。",
+        "儿童使用评论等会被推荐系统读作参与度的行为，可能无意中强化其试图摆脱的推荐模式。",
+        "较年长青少年能够使用专门构建的控制选项来实现目标。",
+        "研究据此提出五项设计需求，并认为平台评估应关注控制选项的实际可用性，而非仅关注其是否存在。"
+      ],
+      "metrics": [
+        "算法意识量表的前后得分（各维度）",
+        "尝试使信息流多样化的任务表现与控制选项使用情况"
+      ]
+    },
+    "limitations_zh": [
+      "仅依据摘要，未提供完整论文、详细方法、样本构成细目或定量结果。",
+      "研究样本规模较小，且仅涉及瑞士的18名儿童和12名较年长青少年，外推性有限。",
+      "摘要未说明工作坊任务、控制选项类型及量表维度的具体细节。",
+      "摘要未报告长期效果、不同平台间的比较或控制可用性改进后的实际影响。"
+    ],
+    "method_zh": "在瑞士开展混合方法工作坊研究：18名儿童（10-14岁）和12名较年长青少年（16-20岁）绘制并讨论自己的“过滤气泡”，尝试使预先配置的Instagram信息流多样化，并在前后完成算法意识量表。",
+    "problem_zh": "社交媒体推荐系统个性化年轻用户的信息流，带来成瘾性使用、推荐同质化和有害内容暴露等担忧。平台在监管压力下提供控制选项以赋予用户自主权，但年轻用户能否找到、理解并有效使用这些控制仍不清楚。",
+    "technical_depth": 0.22
+  },
+  "doi": null,
+  "final_score": 0.5660000000000001,
+  "id": "arxiv-2612.30589",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-21T18:37:13.734723Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-18T12:03:43Z",
+  "relevance_score": 0.72,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该研究通过瑞士青少年工作坊考察其管理社交媒体个性化推荐的能力，发现儿童虽提高算法意识却难以有效控制信息流，并据此提出设计需求与政策启示。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "\"I Don't Like That, Show Me Less\": Why Adolescent's Attempts to Manage Personalization on Social Media Backfire, and How Design and Policy Can Support Them Better",
+  "url": "https://arxiv.org/abs/2612.30589v1"
+}
