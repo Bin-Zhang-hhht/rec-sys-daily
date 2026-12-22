@@ -1,0 +1,144 @@
+{
+  "abstract": "Optimizing long-term user engagement poses a fundamental credit assignment problem in generative recommendation. Generative recommenders make decisions one token at a time, yet the effects of these decisions unfold over an entire session. Assigning the same credit to every token can therefore reinforce poor decisions on a successful page and penalize useful decisions on a page that performs poorly overall. To this end, we propose Session-to-Token Policy Optimization (S2T-PO), a post-training framework that connects session-level feedback to individual token decisions. Specifically, S2T-PO traces how each token in an item's semantic identifier (SID) contributes to the estimated long-term value of a page. This pathwise credit assignment allows the model to reinforce useful decisions even on less preferred pages while preserving the overall advantage of each page. Compared with the strongest baseline in each setting, S2T-PO improves Total Reward by 2.38%-3.94% on three KuaiSim benchmarks and Exit Page by 1.69%-3.46% on two Agent4Rec benchmarks. In a seven-day A/B test at Kuaishou, Advertiser Value rose by 2.56% for ads in mini-games and 9.36% for ads in the novel reader. Since September 2026, S2T-PO has been fully deployed across multiple advertising scenarios at Kuaishou, serving over 300 million ad retrieval requests per day on advertising inventory with daily ad spend exceeding RMB 10 million. Optimizing long-term user engagement poses a fundamental credit assignment problem in generative recommendation. Generative recommenders make decisions one token at a time, yet the effects of these decisions unfold over an entire session. Assigning the same credit to every token can therefore reinforce poor decisions on a successful page and penalize useful decisions on a page that performs poorly overall. To this end, we propose Session-to-Token Policy Optimization (S2T-PO), a post-training framework that connects session-level feedback to individual token decisions. Specifically, S2T-PO traces how each token in an item's semantic identifier (SID) contributes to the estimated long-term value of a page. This pathwise credit assignment allows the model to reinforce useful decisions even on less preferred pages while preserving the overall advantage of each page. Compared with the strongest baseline in each setting, S2T-PO improves Total Reward by 2.38%-3.94% on three KuaiSim benchmarks and Exit Page by 1.69%-3.46% on two Agent4Rec benchmarks. In a seven-day A/B test at Kuaishou, Advertiser Value rose by 2.56% for ads in mini-games and 9.36% for ads in the novel reader. Since September 2026, S2T-PO has been fully deployed across multiple advertising scenarios at Kuaishou, serving over 300 million ad retrieval requests per day on advertising inventory with daily ad spend exceeding RMB 10 million.",
+  "arxiv_id": "2612.35210",
+  "authors": [
+    "Kaifeng Guo",
+    "Yu Rong",
+    "Yukang Liang",
+    "Jingtong Gao",
+    "Wenlin Zhang",
+    "Xialong Liu",
+    "Peng Jiang",
+    "Qingpeng Cai",
+    "Xiangyu Zhao"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对广告和内容推荐平台，S2T-PO可在不改变线上服务接口、排序和混排链路的情况下，用会话级长期反馈后训练生成式检索策略，服务期不需要在线评论家，工程落地路径相对清晰。",
+      "在线结果说明长期信用分配可转化为业务指标：ADVV在迷你游戏提升2.56%、小说阅读器提升9.36%，而曝光和成本增幅均低于1%，显示收益主要来自每次曝光的价值提升而非流量或消耗扩张。",
+      "该方法适合存在延迟反馈、整页/整会话多行为信号、且已使用SID或分层标识的生成式推荐系统；对需要优化长期留存、观看深度或广告主价值的场景具有参考价值。",
+      "企业若采用该方法，需要准备评论家集成、候选页面采样和路径归因的训练基础设施，并针对业务反馈定义即时奖励和长期回报；这些成本发生在训练期，线上主要保留原生成式解码开销。",
+      "由于论文只验证了检索策略替换而不改动下游排序/混排，业务团队可将其视为生成式召回/检索层的长期优化模块，而不是端到端重排系统的替代方案。"
+    ],
+    "business_transferability": 0.82,
+    "contributions_zh": [
+      "提出长期生成式推荐中的“会话到token信用分配”问题，要求仅凭会话级回报识别应被强化或抑制的SID token决策。",
+      "提出S2T-PO路径式后训练框架：通过逐个揭示条目的SID token并查询评论家价值，把整页价值沿SID路径分解到条目和token；使用零和的中心化token残差，在同一SID内部可强化一个token、惩罚另一个token，同时保持token优势之和等于页面优势。",
+      "设计保守长期评论家集成与组相对页面优势：用多个bootstrap评论家的均值减分歧惩罚估计页面/部分页面价值，在同一上下文的候选页面组内归一化得到页面优势，并结合页面级Huber回归、条目/前缀校准和成对排序监督。",
+      "使用信用感知的token级PPO式裁剪目标与KL正则更新生成器，并用EMA更新rollout策略；作者报告在五个交互式基准上相对13个基线取得领先，并在Kuaishou完成在线A/B与生产部署。",
+      "在线实验报告广告主价值（ADVV）在迷你游戏提升2.56%、小说阅读器提升9.36%，曝光与成本提升均低于1%；论文称S2T-PO已部署于多个广告场景，服务每日超过3亿次广告检索请求，日广告消耗超过1000万元人民币。"
+    ],
+    "evidence_quality": 0.88,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3 Methodology"
+      },
+      {
+        "page": 5,
+        "section": "4.1 Datasets and Evaluation Protocols"
+      },
+      {
+        "page": 6,
+        "section": "4.4 Overall Performance (RQ1)"
+      },
+      {
+        "page": 7,
+        "section": "4.6 Component Analysis (RQ3)"
+      },
+      {
+        "page": 8,
+        "section": "4.7 Online Evaluation at Kuaishou (RQ4)"
+      },
+      {
+        "page": 10,
+        "section": "Appendix A.2 Conservation of Page Advantage"
+      },
+      {
+        "page": 11,
+        "section": "Appendix B Critic Training Objective"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Random",
+        "GRU4Rec",
+        "SASRec",
+        "BERT4Rec",
+        "DDPG",
+        "A2C",
+        "TD3",
+        "HAC",
+        "TIGER-base",
+        "TIGER+DPO",
+        "TIGER+S-DPO",
+        "TIGER+GRPO",
+        "TIGER+SPRec"
+      ],
+      "datasets": [
+        "KuaiRand-Pure（KuaiSim）",
+        "KuaiRand-1K（KuaiSim）",
+        "KuaiRand-27K（KuaiSim）",
+        "MovieLens-1M（Agent4Rec式交互环境）",
+        "Amazon Beauty（Agent4Rec式交互环境）",
+        "Kuaishou线上A/B：迷你游戏与小说阅读器广告场景"
+      ],
+      "findings_zh": [
+        "在KuaiRand-Pure、KuaiRand-1K、KuaiRand-27K上，S2T-PO相对各设置最强基线的Total Reward分别提升2.38%、2.82%、3.94%；相对TIGER-base提升约9.67%–9.92%。",
+        "三个KuaiSim设置上Depth相对最强基线提升0.72%–1.07%，Avg Reward提升1.68%–2.93%；Coverage分别为0.79、0.75、0.91，高于交互式RL基线的最佳值0.09、0.33、0.42。",
+        "在Agent4Rec上，MovieLens和Beauty的Exit Page分别从最强基线的16.18提升到16.74、从15.36提升到15.62，即提升3.46%和1.69%；S2T-PO在Recall、Click、Likes上也领先，但Precision由SASRec最高。",
+        "组件消融显示路径式归因有贡献：KuaiRand-Pure上无item与token归因时Total Reward为4.98，仅item归因时为5.11，完整S2T-PO为5.26；MovieLens的Exit Page从16.12到16.42再到16.74，Beauty从15.12到15.38再到15.62。",
+        "评论家监督消融显示完整目标把Item MAE从0.221降到0.136、Prefix MAE从0.109降到0.066、成对排序准确率从58.4%升到70.4%，并把KuaiRand-Pure Total Reward从5.1211提升到5.2550。",
+        "超参数敏感性显示KuaiRand-Pure上Total Reward在β=0.5、W=8、C=8、λ_KL=0.03、ε_clip=0.20、η_EMA=0.98附近达到或接近最佳；候选组从2增至8带来主要收益，继续增至16/32变化较小。",
+        "Rollout验证中，条目信用与回报变化的Spearman相关系数在三个KuaiRand数据集上为0.61、0.58、0.63；KuaiRand-Pure上token信用与相邻折扣前缀价值差的Spearman相关系数为0.55，95%置信区间为[0.40,0.67]。",
+        "七天线上A/B中，S2T-PO相对GRPO训练的生成式检索对照，迷你游戏和小说阅读器的ADVV分别提升2.56%和9.36%，Exposure分别提升0.65%和0.83%，Cost分别提升0.54%和0.62%；按曝光估算的ADVV变化约为1.90%和8.46%。"
+      ],
+      "metrics": [
+        "KuaiSim：Total Reward、Depth、Avg Reward、Coverage、Click%、Long View%",
+        "Agent4Rec：Recall、Precision、Click、Exit Page、Likes",
+        "线上：Exposure、Cost、Advertiser Value（ADVV），以及按曝光估算的ADVV变化"
+      ]
+    },
+    "limitations_zh": [
+      "长期价值估计依赖评论家集成；论文明确指出噪声或弱支持数据下价值估计可能乐观，需要用评论家分歧惩罚、KL正则和裁剪来约束，但迁移到新场景仍需重新训练和校准评论家。",
+      "路径式信用归因在训练期计算成本较高：每个上下文需评估W个候选页，每个页面的每个条目需评估约NL+1个评论家状态，复杂度为O(B_ctx C W (NL+1) T_Q)。",
+      "线上A/B结果仅覆盖七天和两个广告场景（迷你游戏、小说阅读器）；虽然论文称已推广到多个广告场景，但公开表中只展示这两个场景的细分提升。",
+      "部署只改变生成式检索策略，保持既有排序与混排阶段不变；因此论文结果不覆盖对下游排序、混排或出价机制的联合优化收益。",
+      "离线评估依赖KuaiSim和Agent4Rec式模拟环境，Agent4Rec使用gpt-5.4且温度为0；模拟用户行为与真实长期用户动态之间可能存在差异。",
+      "方法依赖固定的合法SID映射、字典树和SID生成器；跨领域应用需要可用的SID体系、日志数据和候选生成接口。"
+    ],
+    "method_zh": "S2T-PO把会话建模为有限时域MDP：每页即时奖励由用户多类行为按权重汇总，训练评论家预测折扣长期回报R_t，评估时报告未折扣的Total Reward。条目由L层SID token表示，基础生成器为TIGER式自回归策略，并用合法SID字典树约束解码。方法分三步：(1) 用C个bootstrap评论家以Huber回归学习页面回报，价值估计采用均值减去β倍评论家标准差；评论家还接受按条目证据分配的条目/前缀校准目标和成对排序损失，以稳定对部分SID状态的估计。(2) 对同一上下文由冻结rollout策略生成W个候选完整页面，用保守评论家打分q_w，再在候选组内标准化得到页面优势A_w。(3) 对每个页面中的每个条目，将其SID先全部替换为PAD，再从左到右逐个揭示原token，评论家对每个部分页面评分q_{w,k,ℓ}；相邻价值差给出token信用Δ_{w,k,ℓ}=q_{w,k,ℓ}-q_{w,k,ℓ-1}，其和等于翻转该条目的条目信用。随后在页内对token信用去均值并按批尺度Z归一化得到零和残差δ，最终token优势为A_w/(NL)+δ，从而保持ΣÃ=A_w。策略用冻结旧策略下的token概率比做PPO式裁剪，并加KL正则；评论家输出作为停止梯度目标，rollout策略用EMA从学习策略更新。服务时只替换生成式检索策略，不需要评论家调用或额外信用计算。",
+    "problem_zh": "生成式推荐通过语义标识（SID）逐token自回归生成条目和页面，但用户反馈与长期参与收益只在整页或整段会话层面显现，形成“会话到token”的信用分配问题：把同一页面回报平均分配给所有token会错误强化成功页面中的差决策，也会惩罚失败页面中的有效决策；同时，离线长期价值估计在弱支持页面上可能过于乐观，导致信用归因不可靠。",
+    "technical_depth": 0.92
+  },
+  "doi": null,
+  "final_score": 0.919,
+  "id": "arxiv-2612.35210",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-22T18:42:54.434030Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-21T16:57:39Z",
+  "relevance_score": 0.96,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出S2T-PO，将会话级反馈路径化分配给语义ID令牌以优化生成式推荐的长期用户参与。",
+  "targets": [],
+  "tasks": [],
+  "title": "From Sessions to Tokens: Pathwise Credit Assignment for Long-Term User Engagement in Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.35210v1"
+}

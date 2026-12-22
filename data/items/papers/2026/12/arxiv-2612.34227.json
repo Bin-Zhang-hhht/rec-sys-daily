@@ -1,0 +1,162 @@
+{
+  "abstract": "Recommending music for content creation is highly challenging due to extreme reward sparsity. To address this, we cast next-music recommendation as autoregressive generation over discrete Semantic IDs using a Llama-3.2-3B backbone, evaluating three post-training recipes from a shared SFT anchor: Direct Preference Optimization (DPO), Group Relative Policy Optimization (GRPO), and Self-Distillation Policy Optimization (SDPO). Testing on an industrial platform with hundreds of millions of users reveals that only DPO improves upon SFT at the decision-critical end, a result that holds under an alternate Semantic-ID codebook, and at roughly 7-16x lower computational training cost. Conversely, the on-policy options fail, and direct entropy and rollout-diversity measurements locate why: the low-entropy SFT anchor still samples distinct rollouts, but not rollouts a sparse reward can tell apart, so GRPO's group advantages vanish and SDPO's feedback-conditioned teacher never separates from its student. Interventions that manufacture sampling diversity without making it reward-bearing do not help and often collapse recall entirely. Ultimately, simple preference optimization stands as a much stronger default for sparse-reward generative recommendation than elaborate on-policy or distillation-based architectures. Recommending music for content creation is highly challenging due to extreme reward sparsity. To address this, we cast next-music recommendation as autoregressive generation over discrete Semantic IDs using a Llama-3.2-3B backbone, evaluating three post-training recipes from a shared SFT anchor: Direct Preference Optimization (DPO), Group Relative Policy Optimization (GRPO), and Self-Distillation Policy Optimization (SDPO). Testing on an industrial platform with hundreds of millions of users reveals that only DPO improves upon SFT at the decision-critical end, a result that holds under an alternate Semantic-ID codebook, and at roughly 7-16x lower computational training cost. Conversely, the on-policy options fail, and direct entropy and rollout-diversity measurements locate why: the low-entropy SFT anchor still samples distinct rollouts, but not rollouts a sparse reward can tell apart, so GRPO's group advantages vanish and SDPO's feedback-conditioned teacher never separates from its student. Interventions that manufacture sampling diversity without making it reward-bearing do not help and often collapse recall entirely. Ultimately, simple preference optimization stands as a much stronger default for sparse-reward generative recommendation than elaborate on-policy or distillation-based architectures.",
+  "arxiv_id": "2612.34227",
+  "authors": [
+    "Yihan Wu",
+    "Longfei Yun",
+    "Zhuosheng Liu",
+    "Ziyun Xu",
+    "Fei Liu",
+    "Xuexin Ren",
+    "Yiting Kong",
+    "Mingze Gao",
+    "Guohao Xiao",
+    "Pengfei Wang",
+    "Xiangjun Fan",
+    "Wenjie Fu",
+    "Hong Yan",
+    "Haoran Liu",
+    "Junfeng Pan"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对奖励极度稀疏、冷启动严重的生成式推荐场景，应优先把DPO作为默认后训练起点，而不是先投入复杂on-policy或自蒸馏方案；前者在论文中更稳、更便宜且在线上带来正向收益。",
+      "若业务界面最终只消费排序top-1（或极少数头部结果），应围绕R@1和粗粒度层级召回优化；若未来同时展示多个模型排序结果，则必须重新引入覆盖率目标，避免DPO的尾部覆盖损失变成产品问题。",
+      "上线on-policy方法前，可用低成本诊断先判断奖励有效多样性：策略熵、组内零奖励方差比例、rollout合法SID率、教师-学生重叠优势等；若组内奖励长期无方差，GRPO类方法很可能空耗算力。",
+      "不要用单纯提高采样多样性（nucleus、KL、升温等）来“救”稀疏奖励RL；论文显示这类干预可制造多样候选但无法形成奖励可区分的梯度，甚至导致召回归零。",
+      "算力预算敏感的业务应优先选择DPO：论文中其训练成本约为SDPO的1/6.7、GRPO的1/16.4，而三者serving架构与推理成本相同，收益/成本比更优。",
+      "该案例适合迁移到“多模态内容SEMANTIC ID + LLM生成式召回 + 稀疏行为反馈”的推荐系统，但迁移时需验证标识符层级、奖励密度、冷启动比例和下游消费top-k方式是否与论文设定一致。"
+    ],
+    "business_transferability": 0.72,
+    "contributions_zh": [
+      "构建并评估一个工业级LLM原生生成式音乐排序器：以Llama-3.2-3B为骨干，扩展SID词表，使用RQ-KMeans语义ID、语义 grounding 与SFT，并在同一SFT锚点上比较SFT-only、SFT+DPO、SFT+GRPO、SFT+SDPO。",
+      "报告在稀疏奖励与冷启动条件下，最简单的DPO是唯一稳定超过SFT锚点的方法，且提升集中在排序头部（R@1和粗粒度层级召回）；GRPO基本与SFT持平，SDPO全面回退，并且在另一套512×3 SID码本下排序结论不变。",
+      "给出机制性解释：低熵SFT锚点仍能采样到不同rollout，但这些rollout对稀疏三层奖励不可区分；GRPO组内优势消失，SDPO的反馈条件教师坍缩到学生；并用五个干预实验和K=4/8/16/32消融验证。",
+      "报告训练与推理成本：DPO比SDPO/GRPO低约7–16倍训练算力，而三者推理架构相同；线上A/B测试显示DPO生成式排序器相对现有排序器取得持续正向收益。"
+    ],
+    "evidence_quality": 0.78,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3 Method"
+      },
+      {
+        "page": 5,
+        "section": "4.1 Setup"
+      },
+      {
+        "page": 5,
+        "section": "4.2 Offline Results"
+      },
+      {
+        "page": 6,
+        "section": "4.3 Robustness to SID Configuration"
+      },
+      {
+        "page": 6,
+        "section": "4.4 Online A/B Test"
+      },
+      {
+        "page": 7,
+        "section": "4.5 Why the On-policy Methods Fail"
+      },
+      {
+        "page": 9,
+        "section": "4.6 Training and Serving Computational Cost"
+      },
+      {
+        "page": 9,
+        "section": "5 Conclusion"
+      },
+      {
+        "page": 10,
+        "section": "6 Limitations"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SFT-only（共享SFT锚点）",
+        "SFT+DPO",
+        "SFT+GRPO",
+        "SFT+SDPO",
+        "Global popularity（全局流行度）",
+        "Recent history（用户近期历史）",
+        "Regional popularity（同国家/语言区域流行度）",
+        "Item co-occurrence（物品共现）"
+      ],
+      "datasets": [
+        "线上创作场景日志中的音乐创作事件；SFT使用12.8M（摘要/简介处称约13M）条(prompt, next-track SID)样本",
+        "30天成功创作/分享事件窗口，每活跃用户最多5条，形成120K后训练/评估池：100K训练、20K留出测试，按(user, sample index)哈希划分",
+        "替代512×3 RQ-KMeans码本实验：每格n=2,048个评估样本",
+        "线上A/B测试：约一个月跟踪期、每臂数百万曝光账户",
+        "GRPO rollout数量消融：K∈{4,8,16,32}，固定SFT初始化、数据、优化器、学习率、采样温度和训练时长"
+      ],
+      "findings_zh": [
+        "在20K留出测试集上，仅DPO超过SFT锚点，且提升集中在决策关键的头部：R@1从2.46%升至2.71%，L1从34.56%升至36.39%，L1+L2从7.21%升至7.47%；但R@5/10/15略低（7.55/10.98/13.66 vs 7.78/11.43/13.91）。",
+        "GRPO与SFT基本无差别：R@1为2.51%，层级召回L1=34.53%、L1+L2=7.33%；SDPO全面回退：R@1=2.13%，L1=29.28%、L1+L2=6.29%，粗粒度层约损失5个点。",
+        "生成式排序器显著优于非生成式基线：最强R@1启发式为item co-occurrence 1.10%，最强R@15为regional popularity 4.48%，而SFT锚点已达2.46%和13.91%。",
+        "改用512×3 SID码本后绝对召回约减半，但排序不变：DPO仍领先，GRPO处于或低于锚点，SDPO未超过SFT。",
+        "线上A/B测试中，DPO生成式排序器相对现有排序器在多数天取得统计显著正向提升，并报告约+0.2%至+0.6%的相对优势区间，未观察到相对高度优化现有管线的回退风险。",
+        "机制诊断显示：SFT策略token熵仅1.68 nats/token，但GRPO仍产生8.00个唯一rollout和8.00个唯一合法SID/组；缺少的不是字符串多样性，而是可被稀疏奖励区分的多样性。",
+        "K=8时81.1%的GRPO组奖励方差为零，K=32时仍有52.8%；平均token熵从K=4的2.243降至K=32的1.563，平均|L_GRPO|始终约10^-4或以下，说明增大rollout组不能恢复有效梯度。",
+        "五个GRPO干预均未恢复学习；nucleus sampling（top-p=0.9）和KL正则（β=0.05）虽产生近100%唯一合法top-15候选，却把exact-SID召回压到0.00%，说明制造非奖励可区分的多样性会损害召回。",
+        "SDPO的反馈条件教师未能与学生分离：top-k重叠率从0.60升至约0.74后平台，重叠token优势约-0.009，熵差约0.51 nats，损失从第一步就在ln2上限约5%附近，best-of-K（K=8）召回约7.7%且平坦。",
+        "DPO训练成本最低：10K样本、64×A100共同负载下DPO 29.4 GPU-hours，SDPO 196.2（6.7×），GRPO 481.75（16.4×）；完整运行墙钟为DPO 34m/64 GPU、SDPO 4h14m/64 GPU、GRPO 6h33m/128 GPU。",
+        "三种后训练产物推理架构相同，serving成本一致；8×A100-80GB、vLLM、2000 prompt benchmark下约8.3 prompts/s、124.5 sequences/s（每prompt n=15）。",
+        "同L1困难负样本消融与随机负样本在R@1上完全相同（3.55%），仅在尾部覆盖略有变化（R@5/10/15为10.73/15.83/18.98 vs 10.35/15.10/18.05），未发现随机负样本夸大DPO头部优势的证据。"
+      ],
+      "metrics": [
+        "Exact-match Recall@1/5/10/15",
+        "Hierarchical Recall@1：L1（genre）、L1+L2（genre+style）、Full（三层全匹配）",
+        "线上A/B测试相对提升及置信区间",
+        "策略token熵H_tok、序列熵H_seq、有效不同序列数exp(H_seq)、每组唯一rollout数、唯一合法SID数、合法SID率",
+        "GRPO组内零奖励方差比例、平均|L_GRPO|、rollout数消融",
+        "SDPO教师-学生top-k重叠率、重叠token优势、熵差、JSD损失、best-of-K recall",
+        "训练GPU-hours及相对DPO成本、serving prompts/s、sequences/s、output tokens/s"
+      ]
+    },
+    "limitations_zh": [
+      "RQ-KMeans层级把大部分可恢复信号集中在粗粒度L1（genre），而SFT已较好捕获该层，留给更深层或token级对齐方法的提升空间有限。",
+      "实验限于工业音乐创作场景；对其他生成式推荐领域、不同奖励结构或物品标识符的泛化性仍待验证。",
+      "DPO的优势是头部质量提升而非全面提升，以Recall@5/10/15覆盖率为代价；只有在下游实际消费单个top-1曲目时该权衡才合理，若展示多个模型排序曲目则需联合优化头部与覆盖。",
+      "GRPO/SDPO负结果是对特定低熵锚点+稀疏分层奖励 regime 的诊断，不应解读为对on-policy后训练的普遍否定；更强奖励有效多样性或更稠密奖励可能改变结论。",
+      "虽有多种prompt增强，但未做系统性输入或prompt消融，结果对prompt设计的敏感性未知。",
+      "离线召回每个配置仅一次评估运行，未报告DPO头部提升大小的置信区间。",
+      "随机负样本存在已知构造偏差（多数负样本在L1即不同），论文用同L1困难负样本做了检验，但该偏差仍是DPO构造属性。",
+      "替代512×3码本下绝对召回显著下降（约减半），说明更大标识空间使监督更稀疏；结论依赖排序不变而非绝对性能。"
+    ],
+    "method_zh": "论文把下一首创作音乐推荐建模为离散语义ID的自回归序列生成。每首音乐的多模态嵌入经三层RQ-KMeans（L=3，码本大小B=256，另做512×3稳健性实验）量化为SID；Llama-3.2-3B词表扩展2+L·B=770个SID相关token，先做SID词表对齐的继续预训练，再在约1280万条创作事件上做SFT，得到共享锚点π_θ0。后训练均以LoRA适配，比较三种目标：DPO使用离线(chosen, rejected) SID偏好对和冻结参考模型做sigmoid偏好损失；GRPO对K=8个在线rollout按组归一化优势优化，并使用分层前缀奖励；SDPO让学生采样K=8个rollout，以冻结SFT模型在反馈块条件下作为自教师，最小化优势加权JSD蒸馏损失，并设置真实标签回退。推理时以beam width 15解码SID并映射回曲库。",
+    "problem_zh": "面向短视频等创作场景的下一首音乐推荐存在极端奖励稀疏与冷启动问题：用户选择音乐是为了创作内容而非被动收听，只有少数曝光曲目被使用，且许多用户创作频率低、协作历史不足，导致传统判别式排序和常规LLM推荐难以获得可靠学习信号。论文研究在将音乐表示为离散语义ID并由语言模型自回归生成时，哪种后训练对齐方法最适合这种稀疏奖励、冷启动场景。",
+    "technical_depth": 0.82
+  },
+  "doi": null,
+  "final_score": 0.8135,
+  "id": "arxiv-2612.34227",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-22T18:42:54.434030Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-21T07:52:39Z",
+  "relevance_score": 0.85,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文将下一首音乐推荐建模为基于离散语义ID的自回归生成，并对比DPO、GRPO与SDPO后发现稀疏奖励下只有DPO优于SFT且训练成本更低。",
+  "targets": [],
+  "tasks": [],
+  "title": "Preference Optimization for LLM-Native Music Recommendation",
+  "url": "https://arxiv.org/abs/2612.34227v1"
+}

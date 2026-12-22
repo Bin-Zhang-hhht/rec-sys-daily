@@ -1,0 +1,131 @@
+{
+  "abstract": "Tour-recommendation systems, including the recent wave of LLM-based travel planners, typically stop at plan generation: given a user request, they produce a single itinerary and stop. Once the trip starts, however, tourists are left to handle disruptions such as rain, growing queues, transit breakdowns, or user fatigue. We present AdaptTour, an agentic system that continues replanning after departure; its contribution is the overall control architecture. Mid-trip signals (weather, queue length, transit disruption, user fatigue, and free-text feedback) are fused into a single context snapshot, typed triggers pass through a debounced registry, and a replanner locks the executed prefix and re-optimises the tail, re-enforcing every constraint at each pass: money budget, accessibility, per-member vetoes and boosts, and carbon preference. The LLM is used only to score candidates, with a deterministic fallback for omitted candidates, and to generate the rationale presented to the traveller; selection, sequencing, routing, and constraint checking remain deterministic. Weather is live, while crowd, transit, and fatigue are simulated for the demonstration and explicitly labelled as such in the interface. The system provides a curated five-city catalogue of POIs (Singapore, Melbourne, London, New York, Paris), per-city fare tables, five travel modes, and OSRM-routed map polylines cached on disk for offline-capable visualisation. Source code, tests, and JSONL scenario traces are publicly available to support reproduction. Tour-recommendation systems, including the recent wave of LLM-based travel planners, typically stop at plan generation: given a user request, they produce a single itinerary and stop. Once the trip starts, however, tourists are left to handle disruptions such as rain, growing queues, transit breakdowns, or user fatigue. We present AdaptTour, an agentic system that continues replanning after departure; its contribution is the overall control architecture. Mid-trip signals (weather, queue length, transit disruption, user fatigue, and free-text feedback) are fused into a single context snapshot, typed triggers pass through a debounced registry, and a replanner locks the executed prefix and re-optimises the tail, re-enforcing every constraint at each pass: money budget, accessibility, per-member vetoes and boosts, and carbon preference. The LLM is used only to score candidates, with a deterministic fallback for omitted candidates, and to generate the rationale presented to the traveller; selection, sequencing, routing, and constraint checking remain deterministic. Weather is live, while crowd, transit, and fatigue are simulated for the demonstration and explicitly labelled as such in the interface. The system provides a curated five-city catalogue of POIs (Singapore, Melbourne, London, New York, Paris), per-city fare tables, five travel modes, and OSRM-routed map polylines cached on disk for offline-capable visualisation. Source code, tests, and JSONL scenario traces are publicly available to support reproduction.",
+  "arxiv_id": "2612.34647",
+  "authors": [
+    "Kwan Hui Lim",
+    "Aldy Gunawan",
+    "Carmen Kar Hang Lee"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "旅游平台可将差异化从“生成初始行程”延伸到“出发后的持续自适应控制”，在天气、排队、交通和用户状态变化时主动重规划，从而降低行程中断带来的用户体验损失。",
+      "将 LLM 限定在候选评分与理由生成、把预算、无障碍、成员约束、排序和路由保留为确定性逻辑，有利于成本控制、结果审计和合规审查，更适合受监管或高客单的旅行服务。",
+      "类型化触发器、去抖与冷却机制、已执行前缀锁定可限制重规划频率并避免撤销已完成安排，适合控制 LLM 调用成本、减少行程抖动并保留已支付或已确认行程。",
+      "成员否决与偏好提升、家庭/朋友档案、轮椅与感官友好过滤、节奏选择等能力，可支持多人同行和包容性旅游产品，但需要真实用户验证约束对体验的影响。",
+      "分段 CO2e 与低碳偏好开关可用于可持续旅行报告、企业差旅政策或绿色选项推荐；论文中的 4.4 倍降幅来自单一代表运行，商业化前需在真实流量上验证。",
+      "开源的 JSONL 审计轨迹、缓存 OSRM 几何和测试套件便于试点与复现，但真实部署仍需接入实时拥挤、交通、疲劳数据及真实预订系统，并补齐时延与规模化验证。"
+    ],
+    "business_transferability": 0.68,
+    "contributions_zh": [
+      "提出 AdaptTour 的闭环途中重规划控制架构：天气、拥挤、交通中断、疲劳和自由文本反馈等类型化触发器经去抖注册表进入重规划器，锁定已执行前缀并重新优化剩余行程，且每次修订都重新检查约束。",
+      "明确 LLM 与确定性模块的分工：LLM 仅用于候选 POI 评分和生成理由文本，缺失候选由确定性回退补齐；检索、过滤、选择、排序、路径规划和约束检查均由确定性逻辑完成，使控制循环可审计。",
+      "将多信号融合为单一 ContextSnapshot，并提供按信号消融的标志位，以隔离各信号贡献；同时把预算、无障碍、成员否决与偏好提升、低碳偏好等能力实现为循环中反复检查的约束，而非提示词暗示。",
+      "构建覆盖新加坡、墨尔本、伦敦、纽约、巴黎的五城市精选 POI 目录、五种出行方式、各城市票价表、轮椅/感官友好/节奏开关，以及缓存在磁盘上的 OSRM 路径几何，用于离线可复现的可视化；系统、测试和 JSONL 场景轨迹已开源。"
+    ],
+    "evidence_quality": 0.45,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2.2 Adaptive Tour Recommendation with Agentic LLMs"
+      },
+      {
+        "page": 3,
+        "section": "3.1 Signal Sources and Trigger Registry"
+      },
+      {
+        "page": 3,
+        "section": "3.2 Multi-Signal Context Fusion"
+      },
+      {
+        "page": 3,
+        "section": "3.3 Agentic Replanning Loop"
+      },
+      {
+        "page": 4,
+        "section": "3.4 Retrieval, Routing, and Geometry"
+      },
+      {
+        "page": 4,
+        "section": "3.5 Beyond the Replanning Loop"
+      },
+      {
+        "page": 4,
+        "section": "3.6 User Interface"
+      },
+      {
+        "page": 4,
+        "section": "4 Demonstration Scenarios"
+      },
+      {
+        "page": 5,
+        "section": "5 Conclusion and Future Work"
+      }
+    ],
+    "experiments": {
+      "baselines": [],
+      "datasets": [
+        "五城市精选 POI 目录：新加坡、墨尔本、伦敦、纽约、巴黎，每城 15 个 POI 和 5 至 10 个住宿",
+        "演示用 JSONL 场景轨迹与记录式天气/交通回放数据",
+        "五城市参数化测试套件与缓存的 OSRM 路径几何"
+      ],
+      "findings_zh": [
+        "降雨场景中，新加坡四人家庭行程于 11:30 遇到 4.5 mm/h、峰值 6 mm/h 的降雨；经 60 秒去抖后 weather_rain_onset 触发，重规划器锁定上午前缀并设置 require_indoor，将 Gardens by the Bay 段落替换为 ArtScience 与国家博物馆，聊天面板记录“2 dropped, 2 inserted”，使用 gpt-4o-mini 时总 LLM 成本低于 0.05 美元。",
+        "多日住宿匹配场景中，两人家庭请求 2026-06-01 至 2026-06-03 的新加坡行程；find-accommodation 接口在每晚 300 美元上限下筛出两个满足儿童友好和近 MRT 条件的候选并由 LLM 评分，所选酒店锚定三天行程且跨天固定 POI 以避免重复；一次依赖模型的运行返回三天、十四次访问、497.82 美元费用与票价、3.21 kg CO2e。",
+        "低碳比较场景中，在访问 POI 保持不变且预算足以允许网约车时，开启 prefer_low_carbon 会把中距离路段从网约车切换为步行、骑行和公共交通；一次运行中行程 CO2e 从 6.07 kg 降至 1.38 kg，约 4.4 倍降幅。",
+        "自由文本场景中，“the kids want dinner now, skip the next museum”作为 user_request 触发器进入与天气、拥挤相同的融合管线；界面先显示简短解释，随后重规划器删除即将到来的博物馆并插入附近餐饮点，同时更新理由文本。",
+        "可复现性检查显示，切换城市会以不同票价表重跑同一计划，例如新加坡 MRT 为每公里 0.10 美元而巴黎地铁为 0.65 美元；对 09:00 至 17:00 窗口扫描节奏设置，两人家庭档案分别返回 3、4、4 个停留点，对应 405、390、370 分钟 POI 内时间；启用 require_wheelchair 会剔除不可达 POI 并排除骑行方式。",
+        "论文明确说明确定性组件可精确复现，但 POI 选择取决于实时模型，因此上述运行是代表性结果而非严格可复现结果；当前评估为场景式，尚未给出与基线系统的定量比较。"
+      ],
+      "metrics": [
+        "会话 LLM 成本",
+        "行程费用与交通票价",
+        "CO2e 排放",
+        "访问次数与停留点数量",
+        "POI 内停留分钟数",
+        "重规划次数"
+      ]
+    },
+    "limitations_zh": [
+      "评估目前仅为场景式演示，没有定量研究或基线对比；作者将使用 TripTide 干扰场景开展定量评估并测量时延列为下一步工作。",
+      "只有天气信号来自实时 Open-Meteo 适配器；拥挤、交通中断和疲劳均为演示用模拟信号，虽设计为可替换为真实数据源，但尚未接入真实提供商。",
+      "POI 选择依赖实时 LLM，演示结果受模型影响，论文只能给出代表性运行；确定性目录、票价和路由可复现。",
+      "预订执行器为沙盒式，仅向审计轨迹写入带合成确认码的预订，不进行外部调用。",
+      "候选列表虽限制前 k=12，但上下文提示尚未端到端限宽：快照中的拥挤或关闭 POI 仍会全部列出，作者指出在扩展至城市规模前需将上下文限定到 upcoming 和候选 POI。",
+      "目录规模有限，仅覆盖五个城市且每城 15 个 POI，尚未展示城市规模部署效果。",
+      "跨天重规划、移动端部署、真实提供商预订和更多真实数据源连接仍列为未来方向。"
+    ],
+    "method_zh": "AdaptTour 是一个 Python 服务，带单页 Web UI，由九个核心模块围绕“途中重规划闭环”和“多信号上下文融合”两条流程组织。信号源包括 JSONL 回放器、无需 API key 的 Open-Meteo 实时天气适配器，以及模拟的拥挤、交通和疲劳源；注册表支持七类触发器，并设置逐触发器去抖和冷却时间，二者按场景时间计时。融合模块将信号合并为 ContextSnapshot，记录天气、拥挤、交通、用户状态、行程位置、已执行前缀、累计费用与 CO2e，并可通过 disable 标志将特定信号置零以做消融。重规划器在每次信号观测时运行：第一阶段锁定已完成前缀，仅对剩余尾部重新评分；硬约束取交集，闭馆、手动移除和成员否决类别并入排除集，降雨或风暴加入 require_indoor，拥挤候选项乘以 0.5 惩罚，被提升成员类别乘以 1.25，自由文本同时按关键词解析并原文送入评分提示；候选集以 T=0.0 进行一次 LLM 评分并采用容错 JSON 解析，遗漏候选由流行度与类别匹配的确定性混合分补齐；随后用 T=0.3 生成不超过六十词的理由并写入聊天面板和 JSONL 审计日志。检索模块先做结构化过滤，再按 alpha=0.7 的类别匹配与归一化流行度排序，仅取前 k=12 个候选进入模型。路由覆盖步行、共享单车、公共交通、网约车和驾车五种方式，并结合城市票价表、距离、同行人数、剩余预算、低碳与轮椅标志选择方式；OSRM 路径折线缓存到磁盘，SSE 推送重规划结果并在地图上重绘。",
+    "problem_zh": "现有旅游推荐系统和 LLM 旅行规划器通常只生成初始行程，生成后即停止；旅途中出现的降雨、排队变长、交通中断、用户疲劳或自由文本反馈不会被系统持续处理。TravelPlanner 等主流基准也主要评估初始计划质量。此外，近期系统尚未联合提供预算约束、无障碍预过滤、逐次访问的结构化推理、途中成员否决与偏好提升、带审计日志的沙盒预订、以及分段碳核算六项能力。",
+    "technical_depth": 0.66
+  },
+  "doi": "10.1145/3799682.3840259",
+  "final_score": 0.7090000000000001,
+  "id": "arxiv-2612.34647",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-22T18:42:54.434030Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-21T12:22:22Z",
+  "relevance_score": 0.82,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "AdaptTour 是面向行程中途扰动的智能体式旅游推荐系统，融合天气、排队、交通与用户疲劳等信号，并在锁定已执行前缀后对剩余行程重新优化且逐次强约束。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Real-Time Adaptive Tour Recommendation with Agentic AI",
+  "url": "https://arxiv.org/abs/2612.34647v1"
+}

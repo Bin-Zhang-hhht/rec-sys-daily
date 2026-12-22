@@ -1,0 +1,149 @@
+{
+  "abstract": "A detail that varies little across product descriptions can determine what a user chooses next. Sequential recommenders that compress text embeddings before learning from behavior risk losing such details, especially for rare items with few interactions. We introduce DualSpec, which learns directed item relations before compression. A linear teacher uses the same coefficients to predict the next item and reconstruct the original language embeddings. The teacher can rank items directly, but each past item contributes a fixed score at a given position. We distill these scores into a neural student that also learns from observed choices how the influence of an item varies with its context. We test which semantic directions matter by fixing the student's initialization and varying the features available to the teacher. Restricting the teacher to the leading 128 of 3,072 principal components reduces long-tail NDCG@10 by 11.3% on Beauty and 5.4% on Toys. On both datasets, the remaining components alone outperform the leading 128 on rare targets. Across three Amazon categories, combining student and teacher scores improves NDCG@10 by 71.6% to 89.5% over the strongest baseline in each category. The student alone (DualSpec-Lite) retains 84% to 91% of these gains. On Yelp, adding teacher scores improves discovery of unseen items but lowers the ranks of repeat targets. This explains why the student achieves the highest NDCG while the combined model achieves the highest recall. Code is available at https://github.com/LIZESHENG13/DualSpec. A detail that varies little across product descriptions can determine what a user chooses next. Sequential recommenders that compress text embeddings before learning from behavior risk losing such details, especially for rare items with few interactions. We introduce DualSpec, which learns directed item relations before compression. A linear teacher uses the same coefficients to predict the next item and reconstruct the original language embeddings. The teacher can rank items directly, but each past item contributes a fixed score at a given position. We distill these scores into a neural student that also learns from observed choices how the influence of an item varies with its context. We test which semantic directions matter by fixing the student's initialization and varying the features available to the teacher. Restricting the teacher to the leading 128 of 3,072 principal components reduces long-tail NDCG@10 by 11.3% on Beauty and 5.4% on Toys. On both datasets, the remaining components alone outperform the leading 128 on rare targets. Across three Amazon categories, combining student and teacher scores improves NDCG@10 by 71.6% to 89.5% over the strongest baseline in each category. The student alone (DualSpec-Lite) retains 84% to 91% of these gains. On Yelp, adding teacher scores improves discovery of unseen items but lowers the ranks of repeat targets. This explains why the student achieves the highest NDCG while the combined model achieves the highest recall. Code is available at https://github.com/LIZESHENG13/DualSpec.",
+  "arxiv_id": "2612.34193",
+  "authors": [
+    "Zesheng Li",
+    "Yudian Wang",
+    "Chengchang Pan",
+    "Honggang Qi"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可将线性教师作为离线关系挖掘与蒸馏引擎，线上仅部署DualSpec-Lite，从而避免3,072维LLM嵌入的在线推理和教师表存储。",
+      "若业务目标偏向召回与新品/长尾发现，可在推理时启用DualSpec的教师分数融合；若更重视重复消费排序或NDCG，应优先使用独立学生或按会话重复概率调低α。",
+      "对长尾SKU和低交互商品，利用全秩文本与行为联合关系可提升曝光与目录覆盖；应同步监控尾部曝光占比和覆盖率，避免集中在少数稀有物品。",
+      "目录规模较大时可采用分块和PCG流式教师拟合以避免I×I稠密矩阵；目录可完整放入内存时稠密求解更快。",
+      "上线前应在验证集选择α、邻居预算B、语义权重cη等，并按典型批量的延迟预算决定是否保留教师分支；开源代码有利于复现和离线A/B准备。"
+    ],
+    "business_transferability": 0.8,
+    "contributions_zh": [
+      "提供直接的谱截断证据：在Beauty和Toys上，限制教师仅使用前128个主成分会使长尾NDCG@10分别下降11.3%和5.4%，而丢弃的129–3072维主成分在稀有目标上优于前128维。",
+      "提出DualSpec-T线性教师：同一组有向物品关系系数联合完成下一物品预测与全秩文本嵌入重构，结合零对角约束和Woodbury-PCG流式求解以支持较大目录。",
+      "提出DualSpec-Lite蒸馏学生：使用K折交叉拟合教师目标、真实历史与稀有物品合成历史进行排序蒸馏，并加入零初始化历史门控区分已见物品；推理阶段无需存储教师。",
+      "提出完整DualSpec推理：以标准化分数融合学生与稀疏教师分数；在三个Amazon类目和Yelp上评估，并拆分发现事件与重复事件解释Yelp上NDCG和Recall的差异。",
+      "展示方法在384–4096维多种文本编码器和GRU4Rec、BERT4Rec等序列骨干上的迁移性，并报告训练、推理成本及教师拟合的可扩展性。"
+    ],
+    "evidence_quality": 0.87,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "4.1 Learning item relations before compression"
+      },
+      {
+        "page": 1,
+        "section": "4.2 Transferring relations to a compact model"
+      },
+      {
+        "page": 1,
+        "section": "4.3 Training and inference"
+      },
+      {
+        "page": 1,
+        "section": "5.1 Experimental Setup"
+      },
+      {
+        "page": 1,
+        "section": "5.2 Overall Performance and Exposure (RQ1)"
+      },
+      {
+        "page": 1,
+        "section": "5.3 Masking, Calibration, and Domain Controls (RQ2)"
+      },
+      {
+        "page": 1,
+        "section": "5.4 What Drives the Student's Gains? (RQ3)"
+      },
+      {
+        "page": 1,
+        "section": "5.6 Inference Cost and Teacher Scalability (RQ5)"
+      },
+      {
+        "page": 1,
+        "section": "6 Discussion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "ID-only SASRec",
+        "LLM2X",
+        "WhitenRec+",
+        "LLMEmb",
+        "AlphaRec",
+        "AlphaFuse",
+        "ACE",
+        "ACE+GATE",
+        "DualSpec-T + ACE直接融合",
+        "逐对近因规则SEQRULEs",
+        "独立行为/语义专家",
+        "GRU4Rec",
+        "BERT4Rec"
+      ],
+      "datasets": [
+        "Amazon Beauty",
+        "Amazon Toys",
+        "Amazon Sports",
+        "Yelp",
+        "100K物品/1M前缀合成目录（教师可扩展性测试）"
+      ],
+      "findings_zh": [
+        "在四个数据集上DualSpec的Recall@10和Recall@20均最高；在三个Amazon类目上相对各指标最强基线，Recall@10提升42.2%–46.9%，NDCG@10提升71.6%–89.5%。",
+        "DualSpec-Lite在Beauty、Toys、Sports上的NDCG@10分别为0.0716、0.0840、0.0422，保留完整模型相对最强基线绝对增益的84%–91%；在Yelp上独立学生NDCG@10最高（0.0391±0.0002，对比ACE的0.0386±0.0001）。",
+        "尾部曝光和目录覆盖提升：Beauty尾部Top-10曝光由28.4%升至48.7%，Yelp覆盖由80.4%升至87.9%；Toys尾部NDCG@10由ACE的0.0270±0.0002升至学生的0.0690±0.0002和组合模型的0.0753±0.0009。",
+        "消融表明蒸馏是学生增益的主要来源；移除蒸馏使Beauty和Toys的NDCG@10由0.0716和0.0840降至0.0584和0.0650；在蒸馏存在时，引导初始化与纯文本初始化的差异不超过0.0003。",
+        "谱截断实验显示：教师仅用前128主成分使尾部NDCG@10从0.0566降至0.0502（Beauty）、从0.0743降至0.0703（Toys），而仅用129–3072残差主成分达到0.0584和0.0718，在稀有目标上优于前128主成分。",
+        "Yelp上加入教师分数提高Recall@10至0.0702、Recall@20至0.1012，但使NDCG@10下降0.0022；发现事件NDCG@10从ACE的0.0171升至组合模型的0.0266，重复事件中学生的0.2438高于组合模型的0.1851，重复损失加权后解释总体下降。",
+        "跨编码器与骨干有效：Beauty上SBERT、text-embedding-ada-002、NV-Embed-v2的DualSpec NDCG@10为0.0723、0.0738、0.0728，较ACE提升79.9%–85.9%，尾部提升2.74×–3.19×；Beauty上GRU4Rec和BERT4Rec的DualSpec NDCG@20分别为0.0838和0.0839。",
+        "成本可接受：Toys上学生每epoch训练9.1秒、总训练590秒，教师及五个折教师拟合增加21秒；1,024用户推理ACE、DualSpec-Lite、DualSpec分别为8.09、10.12、11.40毫秒，单用户分别为1.85、2.25、2.72毫秒；B从128降至32时存储由8.7降至2.2MB并保留98.8%的NDCG@10。",
+        "教师可扩展求解：10步PCG相对稠密求逆在Toys和Yelp上分别降低峰值显存65%和77%，Top-128邻居重叠为1.000、相对误差不超过2×10^-5；100K合成目录、1M前缀单次拟合约198.1秒、7.3GB显存。"
+      ],
+      "metrics": [
+        "Recall@10",
+        "NDCG@10",
+        "Recall@20",
+        "NDCG@20",
+        "Tail NDCG@10",
+        "Tail exposure@10",
+        "Catalog coverage@10",
+        "推理延迟",
+        "峰值显存",
+        "教师Top-128邻居重叠率与相对误差"
+      ]
+    },
+    "limitations_zh": [
+      "数据集为5-core公开数据，稀有物品仍有一定交互；作者明确指出未测试无历史物品的冷启动划分或全局时间切分后的需求漂移。",
+      "Yelp上教师融合会降低重复消费目标的排序质量；按历史重复消费概率自适应调整融合权重是作者提出的后续方向，尚未验证。",
+      "主要结论来自离线全目录排序和多个公开数据集，未报告在线A/B测试、真实业务约束或长期反馈效果。",
+      "完整DualSpec推理需保留并查询教师，增加延迟和存储；DualSpec-Lite虽无需教师推理，但训练仍依赖教师拟合与K折交叉拟合成本。",
+      "部分增益对设置较敏感且幅度有限，例如Toys上交叉拟合带来的平均NDCG@10提升约0.0005；推理融合权重α和教师相关超参数需在验证集选择。"
+    ],
+    "method_zh": "DualSpec先在完整D维LLM文本空间中学习有向物品关系，再压缩到d维序列骨干。教师DualSpec-T从训练历史构造近期加权前缀矩阵X和下一物品矩阵Y，将中心化、单位化的文本特征F与X联合放入带零对角约束的岭回归目标，同时最小化下一物品预测误差、文本重构误差和W的Frobenius范数；其闭式解由A=X^T X+ηF^T F+λI和C=X^T Y+ηF^T F导出，并通过逐列对角修正满足零对角约束。得到稀疏化有向关系R后，用R的邻居传播全秩文本特征H=(1-ρ)F_raw+ρN F_raw，再做谱压缩得到锚点E0，并学习零初始化残差Δ，使E=E0+Δ。学生使用SASRec等序列骨干，以余弦相似度打分，并通过真实历史排序蒸馏和以稀有物品为起点的合成历史排序蒸馏获得教师对稀有候选的偏好信息；为避免教师目标泄漏，采用K折交叉拟合。重复消费由零初始化历史门控g(S)=β+w^T u单独学习，对已见物品统一加分。完整DualSpec在推理时还将学生分数与稀疏教师分数逐历史标准化后按α融合。",
+    "problem_zh": "序列推荐通常将冻结LLM生成的3,072维物品文本嵌入压缩到128维序列骨干，但压缩会在观察用户行为前丢弃低方差却可能决定稀有商品匹配的语义方向；同时稀有物品在交互日志中作为标签稀疏，难以仅靠行为恢复这些差异。论文研究如何在全秩文本空间先学习有向物品关系，再蒸馏到紧凑模型，并区分重复消费与发现新物品。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.879,
+  "id": "arxiv-2612.34193",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-22T18:42:54.434030Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-21T07:25:32Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "DualSpec 在压缩文本嵌入之前学习有向物品关系，以线性教师模型蒸馏出神经学生模型，在三个亚马逊类目上显著提升NDCG@10。",
+  "targets": [],
+  "tasks": [],
+  "title": "DualSpec: Joint Spectral Inversion and Distillation for LLM-enhanced Sequential Recommendation",
+  "url": "https://arxiv.org/abs/2612.34193v1"
+}

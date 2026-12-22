@@ -1,0 +1,151 @@
+{
+  "abstract": "Semantic IDs (SIDs) compress continuous item representations into discrete codes for generative recommendation. However, relying solely on a single SID limits the information available for prediction in two respects: a single SID space struggles to capture diverse item relationships, and quantization obscures fine-grained item information. To address these limitations, we introduce multiple independently constructed SID views to capture different types of item relationships and dense representations to supplement information lost during quantization. Yet richer input information does not necessarily translate into better recommendation performance. We propose CVGR$^2$, a Complementary-View Generative Recommendation and Re-Ranking framework that jointly models multiple SID views through interleaved temporal-view interaction while retaining independent prediction spaces and incorporating dense refinement. Its reranker further exploits multi-view predictions by combining generation evidence with directly learned item-level relevance. In both generation and re-ranking, we observe that joint training may favor readily exploitable signals, limiting the utilization of other complementary pathways. To mitigate this issue, we introduce Learn-Before-Fuse (LBF), a training strategy that first establishes complementary predictive capabilities before introducing more readily exploitable signals for refinement. Extensive controlled experiments demonstrate the benefits of multi-view modeling, dense refinement, history-aware re-ranking, and LBF. Across ten public datasets, CVGR$^2$ improves mean Recall@10 by 23.06% over the strongest baseline. Semantic IDs (SIDs) compress continuous item representations into discrete codes for generative recommendation. However, relying solely on a single SID limits the information available for prediction in two respects: a single SID space struggles to capture diverse item relationships, and quantization obscures fine-grained item information. To address these limitations, we introduce multiple independently constructed SID views to capture different types of item relationships and dense representations to supplement information lost during quantization. Yet richer input information does not necessarily translate into better recommendation performance. We propose CVGR$^2$, a Complementary-View Generative Recommendation and Re-Ranking framework that jointly models multiple SID views through interleaved temporal-view interaction while retaining independent prediction spaces and incorporating dense refinement. Its reranker further exploits multi-view predictions by combining generation evidence with directly learned item-level relevance. In both generation and re-ranking, we observe that joint training may favor readily exploitable signals, limiting the utilization of other complementary pathways. To mitigate this issue, we introduce Learn-Before-Fuse (LBF), a training strategy that first establishes complementary predictive capabilities before introducing more readily exploitable signals for refinement. Extensive controlled experiments demonstrate the benefits of multi-view modeling, dense refinement, history-aware re-ranking, and LBF. Across ten public datasets, CVGR$^2$ improves mean Recall@10 by 23.06% over the strongest baseline.",
+  "arxiv_id": "2612.35385",
+  "authors": [
+    "Zhongjin Zhang",
+    "Cong Fu",
+    "Jiazhi Xia"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "在具有文本、图关系和行为等多源物品表示的业务中，可保留多个独立SID视图以扩大候选覆盖，避免将可能冲突的关系压缩进单一SID空间。",
+      "生成式召回后应搭配直接建模用户历史与候选物品相关性的重排器，尤其适合多视图支持稀疏、仅少数解码器召回的候选。",
+      "当预训练稠密表示或生成器证据等信号过早加入会形成训练捷径时，可采用分阶段训练：先学习待建立的互补预测能力，再引入易利用信号精化。",
+      "上线前需评估重排训练数据充足性和候选覆盖率；在监督不足的小数据集或长尾品类上，重排收益可能不稳定。",
+      "共享ITV编码器比维护多个独立生成器更节省参数和训练时间，但完整方案仍需为额外重排阶段预留计算与服务成本。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "提出CVGR^2框架，通过多视图SID、交错时序-视图（ITV）编码器、视图独立解码器、稠密残差精化和历史感知重排器联合利用互补物品信息。",
+      "提出Learn-Before-Fuse（LBF）训练策略：先生成阶段先训练多视图SID预测器再引入稠密残差，重排阶段先学习历史条件物品级相关性再引入SID匹配证据。",
+      "在10个Amazon Reviews 2023数据集上验证，CVGR^2平均Recall@10相对最强基线ReSID提升23.06%，并通过受控实验分析多视图建模、稠密精化、重排互补性和分阶段融合的贡献。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2.2 Complementary-View Generation"
+      },
+      {
+        "page": 3,
+        "section": "2.4 Learn-Before-Fuse"
+      },
+      {
+        "page": 4,
+        "section": "3.2 Overall Performance"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Complementary SID Views and ITV"
+      },
+      {
+        "page": 5,
+        "section": "3.4 Dense Refinement and LBF"
+      },
+      {
+        "page": 6,
+        "section": "3.5 Complementary Ranking Views and LBF"
+      },
+      {
+        "page": 7,
+        "section": "4 Conclusion"
+      },
+      {
+        "page": 9,
+        "section": "G.2 Multi-Seed Evaluation of Dense Refinement"
+      },
+      {
+        "page": 10,
+        "section": "G.5 Re-Ranker Training Data Sufficiency"
+      },
+      {
+        "page": 10,
+        "section": "G.7 Generator-Side Efficiency"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "HGN",
+        "SASRec",
+        "BERT4Rec",
+        "S3-Rec",
+        "TIGER",
+        "LETTER",
+        "EAGER",
+        "ETEGRec",
+        "LIGER",
+        "ReSID"
+      ],
+      "datasets": [
+        "Musical Instruments (MI)",
+        "Video Games (VG)",
+        "Industrial & Scientific (IS)",
+        "Baby Products (BP)",
+        "Arts, Crafts & Sewing (ACS)",
+        "Sports & Outdoors (SO)",
+        "Toys & Games (TG)",
+        "Health & Household (HH)",
+        "Beauty & Personal Care (BPC)",
+        "Books (BK)"
+      ],
+      "findings_zh": [
+        "整体性能：CVGR^2在10个数据集中的8个取得最佳R@10，平均R@10较ReSID提升23.06%；CVGR^2-SUM较ReSID平均提升9.95%，重排相对CVGR^2-SUM再提升11.92%。MI和IS上重排略降R@10，论文将其与有效重排训练实例较少联系起来。",
+        "多视图SID互补性：独立生成器在BP和BPC上的聚合R@10均超过任一单视图生成器；ITV在保留视图特定预测空间的同时取得最佳聚合R@10，并保留较多不同候选证据。",
+        "稠密精化与LBF：LBF在文本、图、FAMAE三类稠密表示上均优于Early引入；图LBF取得最佳结果。FAMAE经LBF从3.3465提升至4.5810但仍低于SID-only的4.6496。四随机种子实验中，Graph LBF在全部10个数据集上均值R@10高于SID-only。",
+        "重排互补性：历史条件物品级相关性在SID支持稀疏时更有效，SID匹配证据在三个解码器均命中时更强；联合融合优于任一单独视图。LBF相对Joint Fusion新增Top-10命中中81.5%来自一视图和二视图支持组；相对CVGR^2-SUM的净新增Top-10命中中96.7%来自一/二视图组。",
+        "LBF与其他平衡策略比较：在BP上，LBF在生成器和重排器两列均取得最高R@10，优于Early Fusion、Dense-path Dropout、OGM-GE-adapted、Stochastic Path Training和UMT-adapted。",
+        "效率：CVGR^2-SUM相比三个独立生成器参数少23.2%、每步训练时间少22.2%，且R@10更高；与参数匹配的ReSID*相比，参数量多2.9%、每步训练时间多12.4%，R@10相对提升9.9%。该效率比较不含重排阶段。"
+      ],
+      "metrics": [
+        "Recall@5",
+        "Recall@10",
+        "NDCG@5",
+        "NDCG@10",
+        "候选覆盖率（Coverage）",
+        "平均并集大小（Avg. Union Size）",
+        "单视图命中占比（1-view Share）",
+        "参数量与训练时间（效率）"
+      ]
+    },
+    "limitations_zh": [
+      "实验仅覆盖Amazon Reviews 2023的10个数据集和留一法序列评估协议，对其他领域、数据规模和工业在线场景的泛化性尚未验证。",
+      "重排器依赖足够的直接监督：MI和IS的有效重排训练实例较少，重排后R@10略低于CVGR^2-SUM；论文指出历史条件排序函数对监督量敏感。",
+      "稠密精化的增量收益依赖表示来源和引入时机；FAMAE经LBF仍低于SID-only，图稠密精化的平均增益被描述为“适度但一致”。",
+      "框架包含多阶段训练和额外重排阶段；主效率比较仅覆盖生成器侧，未包含重排成本。",
+      "重排只在生成器返回的候选并集上进行，目标未出现在候选集中时仍计为未命中；候选覆盖受beam size和SID视图组合影响。"
+    ],
+    "method_zh": "CVGR^2使用多个独立构建的SID视图（行为FAMAE、文本Sentence-T5、图Node2Vec，分别用GAOQ量化）和稠密物品表示。其ITV编码器交替执行时序注意力和视图注意力，在保留视图独立表示流的同时交换跨视图信息；各视图保留独立自回归解码器和预测空间。稠密表示以槽位特定投影残差加到SID输入中。生成后，历史感知重排器将SID解码证据（视图分数、排名、跨视图统计、不确定性等）与直接学习的历史条件物品级相关性融合。LBF在生成中先训练多视图SID预测器再加入稠密残差，在重排中先训练历史条件物品级排序器再冻结基础排序器并加入生成证据。",
+    "problem_zh": "单一语义ID（SID）空间难以表达多样化的物品关系，且量化会丢失细粒度物品信息；但简单引入多视图SID和稠密表示并不必然提升推荐效果，因为联合训练可能偏向易利用信号，抑制互补路径的学习。论文要解决的是：如何在生成式推荐中有效建模并利用互补物品信息。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.907,
+  "id": "arxiv-2612.35385",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-22T18:42:54.434030Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-21T18:12:31Z",
+  "relevance_score": 0.96,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出CVGR²，通过互补语义ID视图、稠密表示与重排提升生成式推荐效果。",
+  "targets": [],
+  "tasks": [],
+  "title": "Exploiting Complementary Item Information for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.35385v1"
+}

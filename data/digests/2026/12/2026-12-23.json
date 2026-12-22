@@ -1,0 +1,36 @@
+{
+  "blogs": [],
+  "date": "2026-12-23",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.35210",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出S2T-PO，将会话级反馈路径化分配给语义ID令牌以优化生成式推荐的长期用户参与。"
+    },
+    {
+      "item_id": "arxiv-2612.35385",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出CVGR²，通过互补语义ID视图、稠密表示与重排提升生成式推荐效果。"
+    },
+    {
+      "item_id": "arxiv-2612.34193",
+      "rank": 3,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：DualSpec 在压缩文本嵌入之前学习有向物品关系，以线性教师模型蒸馏出神经学生模型，在三个亚马逊类目上显著提升NDCG@10。"
+    },
+    {
+      "item_id": "arxiv-2612.30399",
+      "rank": 4,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出度修正模体闭合图对比推荐模型，在保留高阶模体信号的同时缓解流行度偏置。"
+    },
+    {
+      "item_id": "arxiv-2612.34227",
+      "rank": 5,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文将下一首音乐推荐建模为基于离散语义ID的自回归生成，并对比DPO、GRPO与SDPO后发现稀疏奖励下只有DPO优于SFT且训练成本更低。"
+    },
+    {
+      "item_id": "arxiv-2612.34647",
+      "rank": 6,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：AdaptTour 是面向行程中途扰动的智能体式旅游推荐系统，融合天气、排队、交通与用户疲劳等信号，并在锁定已执行前缀后对剩余行程重新优化且逐次强约束。"
+    }
+  ]
+}

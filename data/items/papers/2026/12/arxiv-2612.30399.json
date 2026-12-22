@@ -1,0 +1,143 @@
+{
+  "abstract": "Graph-based recommender systems achieve reasonable performance by modeling user-item interactions as a bipartite graph and propagating collaborative signals via higher-order neigh borhoods. However, there is remain the key issue of sparse interaction sensitivity and pop ularity bias in existing graph collaborative filtering and graph contrastive learning methods. More specifically, high-degree items generally participate in various ways and local subgraphs, making it hard to find whether an observed motif is really informative or only a consequence of node degree. Toaddress this key limitation, we proposed a Degree-Null Motif Surprisal Closure model for recommendation. This method evaluates motif closures against a degree-preserving null expectation and retains only those closures that are surprising beyond popularity effects. Furthermore, a sparse motif-enhanced graph view is formed from retained closures and inte grated with a LightGCN-style recommendation backbone. Furthermore, it is optimized with a ranking loss and graph contrastive regularization. The proposed method preserves useful higher-order motif signals while reducing noisy signals from popular items with the help of comparing each and every motif structure with a degree-preserving null model. Graph-based recommender systems achieve reasonable performance by modeling user-item interactions as a bipartite graph and propagating collaborative signals via higher-order neigh borhoods. However, there is remain the key issue of sparse interaction sensitivity and pop ularity bias in existing graph collaborative filtering and graph contrastive learning methods. More specifically, high-degree items generally participate in various ways and local subgraphs, making it hard to find whether an observed motif is really informative or only a consequence of node degree. Toaddress this key limitation, we proposed a Degree-Null Motif Surprisal Closure model for recommendation. This method evaluates motif closures against a degree-preserving null expectation and retains only those closures that are surprising beyond popularity effects. Furthermore, a sparse motif-enhanced graph view is formed from retained closures and inte grated with a LightGCN-style recommendation backbone. Furthermore, it is optimized with a ranking loss and graph contrastive regularization. The proposed method preserves useful higher-order motif signals while reducing noisy signals from popular items with the help of comparing each and every motif structure with a degree-preserving null model.",
+  "arxiv_id": "2612.30399",
+  "authors": [
+    "Muhammad Naeem",
+    "Jian Yu",
+    "Zardad Khan",
+    "Pola Wang",
+    "Zhizhong Liu",
+    "Guiling Wang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "适用于交互稀疏、长尾/流行度偏置显著的推荐场景（如电商、图书、时尚、API服务推荐），通过度数校准过滤热门物品驱动的伪motif信号。",
+      "可作为LightGCN或图对比推荐骨干的结构视图插件，在已有图推荐管线中增加高阶闭合证据。",
+      "top-ρ稀疏化可控制新增闭合边规模，有助于在长尾探索与热门利用之间做工程化权衡。",
+      "上线前需评估motif枚举与零模型计算成本、ρ/η/γ_t/λ调参成本，并进行A/B测试验证真实业务指标。",
+      "在流行度分布较温和的数据上增益可能有限；商业部署应关注相对最佳基线的实际提升（论文报告总体平均5.62%、中位2.50%）而非仅看相对平均基线的大幅提升。"
+    ],
+    "business_transferability": 0.68,
+    "contributions_zh": [
+      "提出度数校准的motif surprisal机制，用度保持零模型比较观测motif支持与期望支持，从而识别超越流行度效应的闭合结构。",
+      "构建稀疏motif增强传播图：仅保留在度保持零期望下显著的闭合，形成稀疏闭合矩阵C，并构造R+ηC的motif增强邻接。",
+      "将度数零模型motif图与LightGCN式传播骨干结合，并用BPR排序损失与InfoNCE图对比正则联合优化。",
+      "在5个基准数据集上按Recall@K和NDCG@K评估，并报告统计检验与排序分析。"
+    ],
+    "evidence_quality": 0.74,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 1,
+        "section": "4.3 Degree-Null Motif Closure"
+      },
+      {
+        "page": 1,
+        "section": "4.4 Motif-Closed Graph Propagation"
+      },
+      {
+        "page": 1,
+        "section": "4.5 Motif-Guided Graph Contrastive Learning"
+      },
+      {
+        "page": 1,
+        "section": "4.6 Training and Evaluation Protocol"
+      },
+      {
+        "page": 1,
+        "section": "4.7.1 Experimental settings"
+      },
+      {
+        "page": 1,
+        "section": "4.7.2 Baselines"
+      },
+      {
+        "page": 1,
+        "section": "4.7.4 Performance metrics and comparison (Table 3)"
+      },
+      {
+        "page": 1,
+        "section": "Table 4; Table 5"
+      },
+      {
+        "page": 1,
+        "section": "5 Conclusion and Directions for Future Work"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "LightGCN",
+        "NCL",
+        "SGL",
+        "SelfCF",
+        "SimGCL",
+        "GDMSR",
+        "MGCN"
+      ],
+      "datasets": [
+        "Douban-Book",
+        "iFashion",
+        "Amazon-Kindle",
+        "Amazon-Book",
+        "MashupAPI"
+      ],
+      "findings_zh": [
+        "在5个数据集、5次运行下，DNMS相对平均基线的总体平均提升为45.10%，相对最佳基线的总体平均提升为5.62%（Table 3）。",
+        "各数据集相对平均基线的平均提升分别为：Douban-Book +57.32%、iFashion +35.91%、Amazon-Kindle +66.74%、Amazon-Book +11.76%、MashupAPI +53.76%。",
+        "DNMS在稀疏且流行度偏置较强的iFashion和MashupAPI上表现突出，并在Douban-Book、Amazon-Kindle等数据集上也优于基线。",
+        "Amazon-Book上结果混合：部分指标低于基线，但总体平均提升11.76%；MashupAPI的R@40低于LightGCN和MGCN，但其他多数指标更高。",
+        "统计比较显示，DNMS对最佳基线为33胜7负0平，Wilcoxon p=8.98×10^-5，效应量0.677，中位相对提升2.50%；Friedman平均排名1.375，p=3.51×10^-19。",
+        "K敏感性分析显示，随着K从5增至40，Recall和NDCG增长，DNMS在图中持续优于基线。"
+      ],
+      "metrics": [
+        "Recall@K",
+        "NDCG@K",
+        "K={5,10,20,40}",
+        "Wilcoxon/Holm统计检验",
+        "Friedman/Nemenyi统计检验"
+      ]
+    },
+    "limitations_zh": [
+      "文中主要使用rectangle-cell closure作为核心motif模板，未系统评估多种motif模板的贡献。",
+      "未报告消融实验来分别量化度保持零模型、top-ρ稀疏化、η、γ_t等组件的独立贡献。",
+      "未给出motif枚举与零模型计算的时间/空间复杂度分析，大规模图上的可扩展性需要额外验证。",
+      "Amazon-Book上部分指标下降，说明方法并非在所有数据集-指标组合上稳定占优。",
+      "相对平均基线的提升较大，但相对最佳基线的总体平均提升为5.62%、中位提升2.50%，实际增益需结合强基线评估。",
+      "超参数敏感性主要围绕对比学习权重λ和K展开，ρ、η、γ_t等闭合相关参数的敏感性讨论较少。"
+    ],
+    "method_zh": "DNMS从训练交互图构建用户-物品二分图，并采用Chung-Lu式度保持零模型定义p_ui=min(1,d_u d_i/m)。对每个候选(u,i)和motif模板t，枚举若加入该边可完成的开放motif实例Ω_t(u,i)，计算每个实例的零概率q_ω=∏p_ab，得到观测支持c_t(u,i)与期望支持μ_t(u,i)，并计算r_t(u,i)=log((c_t+ε)/(μ_t+ε))；再按s_ui=Σα_t[r_t-γ_t]_+聚合。对每个用户按s_ui排序并保留top-ρ候选，形成稀疏C，构造A_DN=[[0,R+ηC],[(R+ηC)^T,0]]。原始图与motif图分别用对称归一化邻接做LightGCN式传播并平均各层嵌入，预测分数为e_u^T e_i。训练目标为BPR排序损失、InfoNCE对比损失（对齐同一节点在原始图与度数零模型motif图中的表示）和L2正则之和。所有motif闭合与C仅由训练图构建，验证和测试交互不参与。",
+    "problem_zh": "现有图协同过滤与图对比学习在稀疏交互和流行度偏置下，难以判断高阶motif闭合是真正具有信息量，还是仅由节点度数/物品流行度造成；高流行物品会自然出现在大量motif实例中，原始motif频率容易被度数效应放大。",
+    "technical_depth": 0.78
+  },
+  "doi": null,
+  "final_score": 0.845,
+  "id": "arxiv-2612.30399",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-22T18:42:54.434030Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "collaborative_filtering"
+  ],
+  "published_at": "2026-12-18T09:42:55Z",
+  "relevance_score": 0.94,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出度修正模体闭合图对比推荐模型，在保留高阶模体信号的同时缓解流行度偏置。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Degree-Corrected Motif Closure for Graph Contrastive Recommendation",
+  "url": "https://arxiv.org/abs/2612.30399v1"
+}
