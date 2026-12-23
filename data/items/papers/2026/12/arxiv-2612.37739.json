@@ -1,0 +1,136 @@
+{
+  "abstract": "Generative models have shown strong promise in sequential recommendation by casting next-item prediction as transporting a probability distribution toward the target item, offering richer expressiveness than discriminative recommenders. However, most existing generative recommenders share two limitations. First, they start generation from random noise, discarding the rich context in the user's history. Second, they model diverse user behaviors with a single generative flow, entangling two conflicting preference dynamics: stable long-term preferences and volatile short-term interests. We propose PMFlow, a Personalized Multi-Flow matching framework for sequential recommendation that addresses both issues. PMFlow initializes generation from a Personalized Prior derived from the user's history, which shortens the flow trajectory, and models these dual preference dynamics with a Multi-Flow Architecture: a Global Preference Flow for long-term taste and an Instant Interest Flow for immediate, context-driven transitions. Fusing the two flows at inference balances historical consistency with immediate context. Experiments on four benchmark datasets show that PMFlow consistently outperforms state-of-the-art discriminative, diffusion-based, and flow-based baselines. Generative models have shown strong promise in sequential recommendation by casting next-item prediction as transporting a probability distribution toward the target item, offering richer expressiveness than discriminative recommenders. However, most existing generative recommenders share two limitations. First, they start generation from random noise, discarding the rich context in the user's history. Second, they model diverse user behaviors with a single generative flow, entangling two conflicting preference dynamics: stable long-term preferences and volatile short-term interests. We propose PMFlow, a Personalized Multi-Flow matching framework for sequential recommendation that addresses both issues. PMFlow initializes generation from a Personalized Prior derived from the user's history, which shortens the flow trajectory, and models these dual preference dynamics with a Multi-Flow Architecture: a Global Preference Flow for long-term taste and an Instant Interest Flow for immediate, context-driven transitions. Fusing the two flows at inference balances historical consistency with immediate context. Experiments on four benchmark datasets show that PMFlow consistently outperforms state-of-the-art discriminative, diffusion-based, and flow-based baselines.",
+  "arxiv_id": "2612.37739",
+  "authors": [
+    "Chengkai Liu",
+    "Jianling Wang",
+    "Kai Yin",
+    "Lingfeng Shi",
+    "James Caverlee"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对电商、内容或本地服务平台，将用户历史直接编码为生成先验，可减少从随机噪声生成目标物品的难度，尤其有利于交互稀疏和长尾物品推荐。",
+      "双流设计可同时保留用户长期画像与近期场景意图，适用于促销、旅行、季节性需求等短期兴趣变化明显的业务，降低推荐过度漂移或错失即时需求的风险。",
+      "λ=0.8可作为优先考虑近期上下文、同时保留长期偏好的起始配置，但实际业务需按人群、场景和数据稀疏度重新调参并做离线回测。",
+      "推理时10步ODE求解在论文中已足够，但上线前仍需在目标基础设施上验证延迟、吞吐和成本，再决定是否进行在线A/B测试。",
+      "该框架可视为可扩展的多偏好生成推荐范式，但用户级自适应融合和多偏好扩展目前仍是未来工作，不宜直接视为已具备生产成熟度。"
+    ],
+    "business_transferability": 0.62,
+    "contributions_zh": [
+      "识别无信息先验的局限，提出从用户历史编码构建个性化先验（全局均值池化状态与最后时间步状态），替代高斯噪声以缩短生成路径。",
+      "设计多流匹配架构，将双偏好动态显式解耦为全局偏好流（长期品味）和即时兴趣流（近期上下文驱动），并通过融合权重平衡二者。",
+      "引入先验分类损失、条件流匹配损失和推荐损失进行端到端训练，并在推理阶段用ODE求解两个流后融合预测。",
+      "在四个基准数据集上相较判别式、扩散式和流式基线取得一致提升，并分析物品流行度、序列长度和融合权重λ的影响。"
+    ],
+    "evidence_quality": 0.8,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3.3 Personalized Prior (RQ1)"
+      },
+      {
+        "page": 4,
+        "section": "3.4 Multi-Flow Matching Architecture (RQ2)"
+      },
+      {
+        "page": 4,
+        "section": "3.6 Training"
+      },
+      {
+        "page": 5,
+        "section": "4.1 Experimental Settings"
+      },
+      {
+        "page": 5,
+        "section": "4.2 Overall Performance"
+      },
+      {
+        "page": 6,
+        "section": "4.3 Ablation Study"
+      },
+      {
+        "page": 7,
+        "section": "4.4 In-depth Analysis"
+      },
+      {
+        "page": 8,
+        "section": "6 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "GRU4Rec",
+        "SASRec",
+        "BERT4Rec",
+        "DiffuRec",
+        "DreamRec",
+        "FlowRec",
+        "FMRec"
+      ],
+      "datasets": [
+        "Amazon Beauty",
+        "Steam",
+        "Yelp",
+        "MovieLens-1M"
+      ],
+      "findings_zh": [
+        "PMFlow在四个数据集的所有报告指标上均优于全部基线，相对最佳基线提升最高达3.89%，且作者标注为p<0.05的统计显著提升。",
+        "生成式方法整体优于GRU4Rec、SASRec、BERT4Rec等判别式方法；流匹配方法整体优于DiffuRec和DreamRec等扩散式方法。",
+        "消融显示移除个性化先验导致最大退化，性能回落至FlowRec/FMRec附近；仅保留即时兴趣流也会稳定退化，说明双流解耦有效。",
+        "在Yelp上，PMFlow在长尾物品组取得最高准确率；在MovieLens-1M上，对短序列和长序列用户均优于基线。",
+        "融合权重λ在Beauty和Steam上从0.4到1.0变化时，性能先升后降，并在λ=0.8达到最佳；λ=1.0退化为仅用即时兴趣流并出现下降。",
+        "推理使用10个采样步即可达到论文报告的最佳性能。"
+      ],
+      "metrics": [
+        "HR@5",
+        "HR@10",
+        "HR@20",
+        "NDCG@5",
+        "NDCG@10",
+        "NDCG@20"
+      ]
+    },
+    "limitations_zh": [
+      "论文仅在四个离线基准数据集上采用留一法划分评估，未报告在线A/B测试、生产流量或真实业务部署结果。",
+      "虽然强调流匹配可用较少采样步数降低推理开销，但未报告与扩散式/流式基线在GPU时延、吞吐或显存上的对比数据。",
+      "融合权重λ是全局固定的标量超参数；按用户自适应学习λ仅被列为未来工作，当前未实现。",
+      "框架聚焦于全局偏好与即时兴趣两类动态；扩展到两类以上偏好动态仅作为未来方向提出。",
+      "论文标注统计显著性p<0.05，但未报告多次运行的方差、置信区间或具体显著性检验细节；消融实验只在Beauty和Steam上进行。",
+      "未提供代码、复现实验包或超参数搜索成本等实现细节。"
+    ],
+    "method_zh": "PMFlow先用带因果掩码的Transformer编码用户交互序列，得到隐藏状态；以隐藏状态均值池化构造全局个性化先验x0^G，以最后时间步隐藏状态构造即时个性化先验x0^I。训练时在源先验与目标物品嵌入x1之间做线性插值xt=t x1+(1-t)x0^k，用两个独立MLP分别拟合全局流和即时流的向量场，并以CFM均方误差回归目标向量场x1-x0^k；同时对两个先验施加物品分类交叉熵损失。为训练推荐损失，模型从插值点一步估计各流终端状态，按λ融合后计算交叉熵。总损失为L_CFM+αL_prior+βL_rec。推理时从两个个性化先验出发，用Euler法各积分N步（实验用10步），再按λ融合终端状态，与物品嵌入矩阵点积排序返回Top-K。",
+    "problem_zh": "现有生成式序列推荐通常从无信息的高斯噪声开始生成，丢弃了用户历史与下一物品之间的相关性，导致生成轨迹过长；同时用单一生成流同时建模稳定的长期偏好和易变的短期兴趣，使两种相互冲突的偏好动态纠缠，难以兼顾历史一致性与即时上下文。",
+    "technical_depth": 0.86
+  },
+  "doi": null,
+  "final_score": 0.889,
+  "id": "arxiv-2612.37739",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-23T18:33:50.613038Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-22T18:58:13Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "提出 PMFlow，用由用户历史构建的个性化先验初始化流匹配生成，并以全局偏好流与即时兴趣流双流架构建模长期与短期偏好，在四个序列推荐基准上优于判别式、扩散与流式基线。",
+  "targets": [],
+  "tasks": [],
+  "title": "Personalized Flow Matching with Dual Preference Dynamics for Sequential Recommendation",
+  "url": "https://arxiv.org/abs/2612.37739v1"
+}

@@ -1,0 +1,168 @@
+{
+  "abstract": "Generative recommendation predicts the next item by autoregressively generating its semantic identifier (SID), making SID construction critical to recommendation performance. Existing hierarchical SID methods commonly use residual quantization (RQ), where each level selects a codeword and directly subtracts it from the residual. This update ignores the projection magnitude along the selected codeword and can produce non-orthogonal, non-minimum-norm residuals, leading to redundant decomposition across levels. Therefore, we propose Scale-aware Residual Quantization (SRQ), which computes projection magnitudes and subtracts the selected codeword with its corresponding scale, yielding an orthogonal, minimum-norm residual. To use the continuous magnitudes for autoregressive generation, we discretize them into quantile-based magnitude tokens. Together with codeword tokens, they form Scale-aware Identifiers for Generative Recommendation (SIGER). Moreover, SIGER can be integrated into two-stage training, unified tokenizer-recommender training, and LLM-based post-training. Analysis shows that SIGER improves residual orthogonality and codebook utilization, reducing SID collision from $5.26\\%$ to $2.99\\%$ with codeword tokens alone and to $0.04\\%$ with $128$ magnitude bins. These identifier-level improvements translate into stronger recommendation performance: SIGER improves two-stage baselines by up to $9.6\\%$ Recall@5 and $9.9\\%$ NDCG@5, improves over unified baselines by up to $2.4\\%$ NDCG@5 on Beauty and $8.0\\%$ Recall@10 on Pet, and achieves the best performance on Office in the LLM-based setting. Further ablations on 2-level and code-only variants show that SIGER encodes semantic information more compactly and demonstrate the effectiveness of scale-aware decomposition. Generative recommendation predicts the next item by autoregressively generating its semantic identifier (SID), making SID construction critical to recommendation performance. Existing hierarchical SID methods commonly use residual quantization (RQ), where each level selects a codeword and directly subtracts it from the residual. This update ignores the projection magnitude along the selected codeword and can produce non-orthogonal, non-minimum-norm residuals, leading to redundant decomposition across levels. Therefore, we propose Scale-aware Residual Quantization (SRQ), which computes projection magnitudes and subtracts the selected codeword with its corresponding scale, yielding an orthogonal, minimum-norm residual. To use the continuous magnitudes for autoregressive generation, we discretize them into quantile-based magnitude tokens. Together with codeword tokens, they form Scale-aware Identifiers for Generative Recommendation (SIGER). Moreover, SIGER can be integrated into two-stage training, unified tokenizer-recommender training, and LLM-based post-training. Analysis shows that SIGER improves residual orthogonality and codebook utilization, reducing SID collision from $5.26\\%$ to $2.99\\%$ with codeword tokens alone and to $0.04\\%$ with $128$ magnitude bins. These identifier-level improvements translate into stronger recommendation performance: SIGER improves two-stage baselines by up to $9.6\\%$ Recall@5 and $9.9\\%$ NDCG@5, improves over unified baselines by up to $2.4\\%$ NDCG@5 on Beauty and $8.0\\%$ Recall@10 on Pet, and achieves the best performance on Office in the LLM-based setting. Further ablations on 2-level and code-only variants show that SIGER encodes semantic information more compactly and demonstrate the effectiveness of scale-aware decomposition.",
+  "arxiv_id": "2612.36146",
+  "authors": [
+    "Peiyao Xiao",
+    "Juan Zha",
+    "Zheng Li",
+    "Huiyuan Chen",
+    "Chaosheng Dong",
+    "Xiaoyu Lu",
+    "Kaiyi Ji",
+    "Haiyang Zhang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对于已采用RQ-VAE或RQ-KMeans型SID的生成式推荐系统，SIGER可作为tokenizer层替换方案，无需改动自回归推荐器架构即可接入。",
+      "在码本层级较浅、SID碰撞严重的场景，加入幅度token的收益更明显，可优先考虑2级码本+幅度token以兼顾分辨率和生成难度。",
+      "在3级及以上码本、碰撞已较低的场景，应通过离线实验比较仅码字SRQ与带幅度token版本，避免额外token带来延迟和预测难度。",
+      "上线前应同时监控SID碰撞率、码本覆盖率/熵、幅度量化误差、每物品token数和训练/推理成本，按业务延迟预算选择B。",
+      "由于方法会改变标识符词表与序列长度，实际落地通常需要重新训练或微调tokenizer和推荐器，并重新校准受限束搜索与候选映射。",
+      "在LLM推荐或RL后训练场景中，可先验证SIGER对SFT的影响，再评估RL阶段是否需要为幅度token设计专门奖励。"
+    ],
+    "business_transferability": 0.74,
+    "contributions_zh": [
+      "从几何分解角度指出标准RQ的关键缺陷：残差更新使用固定单位系数会留下非正交、非最小范数残差，且在不同Amazon数据集上RQ-VAE确实存在明显残差-码字相关性。",
+      "提出尺度感知残差量化SRQ：按投影系数缩放所选码字并更新残差，使残差与所选码字正交；进一步将连续幅度离散为分位数幅度token，形成SIGER标识符。",
+      "将SIGER作为tokenizer级方法接入两阶段训练、统一tokenizer-推荐器训练以及LLM SFT-then-RL后训练三种生成式推荐范式。",
+      "系统实验表明SIGER提升码本利用率和SID分辨率，降低碰撞率，并在多数据集、多范式下提升Recall与NDCG；消融验证了幅度token数量、浅层码本和仅码字变体的效果。",
+      "将尺度感知分解推广到RQ-KMeans，得到SRQ-KMeans，并在全部报告指标上优于RQ-KMeans，说明方法不局限于RQ-VAE。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "3.1 Residual-Quantization-Based Item Tokenization"
+      },
+      {
+        "page": 4,
+        "section": "4.1 Scale-Aware Residual Quantization (SRQ)"
+      },
+      {
+        "page": 5,
+        "section": "4.2 Generative Recommender"
+      },
+      {
+        "page": 6,
+        "section": "4.3 Extension to Other Paradigms"
+      },
+      {
+        "page": 7,
+        "section": "5.1 Codebook Analysis"
+      },
+      {
+        "page": 8,
+        "section": "5.2 Main Results"
+      },
+      {
+        "page": 10,
+        "section": "6 Conclusion"
+      },
+      {
+        "page": 11,
+        "section": "A.1 Hyperparameter Choices"
+      },
+      {
+        "page": 13,
+        "section": "A.3 Additional Results"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Caser",
+        "GRU4Rec",
+        "SASRec",
+        "BERT4Rec",
+        "TIGER",
+        "LETTER",
+        "EAGER",
+        "OneRec",
+        "DiscRec-T",
+        "ETEG-Rec",
+        "UniGRec",
+        "MiniOneRec",
+        "RK-Means",
+        "R-VQ",
+        "RQ-VAE",
+        "RQ-KMeans",
+        "HSTU",
+        "LCRec",
+        "BIGRec",
+        "D^3",
+        "S-DPO"
+      ],
+      "datasets": [
+        "Amazon Beauty",
+        "Amazon Toys",
+        "Amazon Sports",
+        "Amazon Pet",
+        "Amazon Industrial",
+        "Amazon Office"
+      ],
+      "findings_zh": [
+        "几何性质验证：RQ-VAE在Beauty、Toys、Sports上各层残差与所选码字的平均绝对余弦约为0.15–0.26，而SRQ-VAE按构造使残差正交。",
+        "码本利用提升：Beauty一级码本使用从158/256提升到256/256，熵从6.97提升到7.73；Toys和Sports的一级使用也从117/256、134/256提升到全部256。",
+        "碰撞率显著下降：三级设置下，仅码字SRQ-VAE将碰撞率从5.26%降至2.99%（Beauty）、9.62%降至4.51%（Toys）、9.48%降至6.54%（Sports）；加入B=32幅度token后分别降至0.21%、0.48%、0.69%。",
+        "两阶段训练中，最佳SRQ变体相比最强RQ基线在Beauty、Toys、Sports上Recall@5分别提升5.2%、9.6%、2.1%，NDCG@5分别提升9.9%、9.1%、5.9%。",
+        "统一训练中，最佳SIGER-U在Beauty上相对UniGRec提升Recall@5 2.2%、NDCG@5 2.4%；在Pet上提升Recall@10 8.0%、NDCG@10 3.1%，但整体增益中等，作者归因于SASRec教师主要监督码字token。",
+        "LLM SFT-then-RL设置中，SIGER在Industrial取得最佳Recall@5、Recall@10和NDCG@10；在Office上六项指标均最佳，相对MiniOneRec提升Recall@3 5.9%、NDCG@3 4.2%、NDCG@10 2.4%。",
+        "消融显示幅度token并非总是有益：2级码本下增加幅度token显著降低碰撞并提升性能；3级码本下碰撞已较低，额外token会增加自回归预测难度，收益不稳定。",
+        "仅码字SRQ变体在不增加token长度时也优于RQ-VAE，说明缩放残差分解本身改善码字层级；SRQ-KMeans也在12项报告指标上全面优于RQ-KMeans。",
+        "效率方面，加入幅度token使2级设置每物品token数从3增至5、3级从4增至7，相对训练时间为1.17×和1.28×。"
+      ],
+      "metrics": [
+        "Recall@3",
+        "Recall@5",
+        "Recall@10",
+        "NDCG@3",
+        "NDCG@5",
+        "NDCG@10",
+        "SID collision rate",
+        "codebook usage/entropy",
+        "magnitude quantization error",
+        "relative training time"
+      ]
+    },
+    "limitations_zh": [
+      "幅度token将标识符长度从L扩展到2L，增加历史与目标的token开销，并要求模型正确预测更多token；在3级码本等分辨率已足够时性能收益不稳定。",
+      "连续幅度离散化会损失精度，需要更大的bin数B来降低量化误差和碰撞，但更大B也会增加词表与预测负担。",
+      "统一训练中的增益相对有限，作者指出SASRec教师主要监督码字预测，未直接指导幅度bin token。",
+      "RL阶段沿用MiniOneRec的混合奖励，未针对幅度bin token设计额外奖励，作者将其留作未来工作。",
+      "实验主要基于公开Amazon数据集和离线指标，未报告在线A/B测试、真实业务延迟或大规模工业部署效果。",
+      "碰撞率和码本分析主要围绕SID与tokenizer质量，推荐性能仍依赖具体推荐器、数据集和训练配置。"
+    ],
+    "method_zh": "SIGER的核心是尺度感知残差量化SRQ。给定第l层残差v_l和码字e_l^k，先计算投影系数λ_l^k=<v_l,e_l^k>/||e_l^k||^2，并选择使||v_l-λ_l^k e_l^k||^2最小的码字，随后以v_{l+1}=v_l-λ_l e_l^{c_l}更新残差，从而使新残差与所选码字正交。SRQ-VAE以缩放后的码字参与重构和量化损失训练，并保留每层码字与连续幅度。为兼容自回归生成，方法按每个层级的经验分布进行分位数分箱，将λ_l离散为B个幅度bin，并以bin内均值解码，形成长度2L的SIGER-ID：(c_1,...,c_L,b_1,...,b_L)。推荐器在码字位置做K分类、在幅度位置做B分类，统一以交叉熵进行自回归训练，无需回归头或额外幅度损失，推理时使用受限束搜索。在统一训练中，用缩放码字距离构造可微软分配并更新残差，幅度bin保持确定性；在SFT-then-RL中，将原SID替换为SIGER标识符，沿用LLM SFT与GRPO式RL后训练流程。",
+    "problem_zh": "现有生成式推荐通常使用残差量化（RQ）构造层级语义标识符（SID），但每层仅选择码字并以单位系数直接相减，忽略了残差在所选码字方向上的投影幅度。这会导致残差与所选码字非正交、残差范数非最小，并在后续层级重复编码同一语义方向，进而造成SID碰撞、码本利用率低和推荐性能受限。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.923,
+  "id": "arxiv-2612.36146",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-23T18:33:50.613038Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-22T02:32:47Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "提出尺度感知残差量化（SRQ）与 SIGER 语义标识，通过带幅度的码字减法获得正交最小范数残差并离散化为分位数幅度 token，显著降低 SID 冲突并提升生成式推荐效果。",
+  "targets": [],
+  "tasks": [],
+  "title": "Scale-aware Identifiers for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.36146v1"
+}

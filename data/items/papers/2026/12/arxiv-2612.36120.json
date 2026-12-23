@@ -1,0 +1,171 @@
+{
+  "abstract": "Search and recommendation systems increasingly build retrievers from large language models, often as encoders that turn a request or item into one vector. If such a retriever could be understood by reading its neurons, one could check why an item was retrieved. \\citet{cammarata2026clean} had a model explain neurons in Qwen3-32B, and 89.6\\% of explanations passed a test: a tester, seeing only an explanation, generates examples that should activate the neuron and near misses that should not, and, by our reading, the explanation passes if more examples than near misses activate it strongly. We apply this test to three 30B models from one lineage: a language model and a text encoder fine-tuned from it, both open-weight, and a retriever we fine-tuned on public short-video histories, optionally steered by an instruction such as ``\\texttt{Next category:~real estate marketing}''. First, by this test, neurons stay nearly as clean after retrieval training. Second, no small set of neurons shared by all users recovers the retriever's precision gains. Third, for each category the shift is low-dimensional at the retriever's output: ten sparse-autoencoder features recover 90\\% of that gain, and other users' average shift recovers 93\\%. In summary, most sampled neurons stay clean, but the retriever's decisions combine many of them. Search and recommendation systems increasingly build retrievers from large language models, often as encoders that turn a request or item into one vector. If such a retriever could be understood by reading its neurons, one could check why an item was retrieved. \\citet{cammarata2026clean} had a model explain neurons in Qwen3-32B, and 89.6\\% of explanations passed a test: a tester, seeing only an explanation, generates examples that should activate the neuron and near misses that should not, and, by our reading, the explanation passes if more examples than near misses activate it strongly. We apply this test to three 30B models from one lineage: a language model and a text encoder fine-tuned from it, both open-weight, and a retriever we fine-tuned on public short-video histories, optionally steered by an instruction such as ``\\texttt{Next category:~real estate marketing}''. First, by this test, neurons stay nearly as clean after retrieval training. Second, no small set of neurons shared by all users recovers the retriever's precision gains. Third, for each category the shift is low-dimensional at the retriever's output: ten sparse-autoencoder features recover 90\\% of that gain, and other users' average shift recovers 93\\%. In summary, most sampled neurons stay clean, but the retriever's decisions combine many of them.",
+  "arxiv_id": "2612.36120",
+  "authors": [
+    "Benyu Zhang",
+    "Jianpeng Cheng",
+    "Qiang Zhang",
+    "Huiying Li",
+    "Yanli Liu",
+    "Jun Xiao"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "推荐系统不能把“神经元解释通过率高”直接等同于“可用少数神经元解释或调试单次检索”。个性化历史检索的决策高度分散，共享神经元排名需要数千个单元才能恢复大部分精度增益，且无法恢复一半用户独特 top-250 物品。",
+      "对指令驱动的类别控制，工程上更可行的是在输出端使用低维类别方向或少量 SAE 特征，而不是逐个编辑神经元：一个类别平均偏移向量可恢复 93% 精度增益，约 10 个特征可恢复 90%。",
+      "指令过滤行为应单独测试否定、排除、组合等非训练模板。该检索器在单一“Next category: c”模板下把否定读成肯定类别，生产环境若依赖否定指令会造成严重偏差。",
+      "审计管线可以复用语言模型阶段的神经元解释，但微调后深层神经元的激活模式已明显改变；上线前应按模型版本重新审计，而不是假定解释自动迁移。",
+      "评估“可解释性是否有效”需要分层指标：类别精度增益比物品级 top-250 重叠容易恢复得多；如果业务关注具体推荐物品的可追溯性，应把物品重叠作为更严格指标。",
+      "对类别指令特征的审计要设置“只给类别名”的基线，否则高通过率可能只是测试者容易生成类别词，而不能证明特征学到了细粒度语义。",
+      "个性化推荐解释可能需要用户级或用户子空间级归因；共享全局排名在历史移动上迁移差，而指令偏移的类别排名跨用户迁移较好，两者应使用不同审计与控制策略。",
+      "该论文明确不声明检索质量，且类别标签有噪声；业务落地前仍需在自有数据上验证更强检索器、更多模板、更多语言和更长类别名的表现。"
+    ],
+    "business_transferability": 0.62,
+    "contributions_zh": [
+      "首次沿同一模型谱系（Muse Glimmer 30B 语言模型 → MetaEncoder 30B 双编码器 → LoRA 微调的预填充推荐检索器）测试同一批神经元解释是否保持可解释。",
+      "在留出用户上系统计数需要多少神经元或 SAE 特征才能重建检索器的精度增益，并与稀疏自编码器特征比较。",
+      "提出并区分两类决策：无指令时的“历史向量移动”和指令带来的“查询偏移”；前者高度个性化且依赖大量神经元，后者在输出端对每个类别接近一个低维方向。",
+      "使用随机初始化、权重打乱、借用他人解释等控制，验证近失例测试能区分训练网络与未训练网络。",
+      "发现对单个类别指令，输出端约 10 个 SAE 特征可恢复 90% 的精度增益，约 200 个神经元可恢复 80%，而一个类别平均偏移向量可恢复 93%。"
+    ],
+    "evidence_quality": 0.85,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "Section 1 Introduction"
+      },
+      {
+        "page": 1,
+        "section": "Section 3.1 Three stages of one lineage"
+      },
+      {
+        "page": 1,
+        "section": "Section 3.2 The retriever"
+      },
+      {
+        "page": 1,
+        "section": "Section 3.4 Dictionary features and recovery curves"
+      },
+      {
+        "page": 1,
+        "section": "Section 3.5 The near-miss test"
+      },
+      {
+        "page": 1,
+        "section": "Section 4.1 Neuron explanations along the lineage"
+      },
+      {
+        "page": 1,
+        "section": "Section 4.2 Without an instruction, a shared ranking needs thousands of neurons"
+      },
+      {
+        "page": 1,
+        "section": "Section 4.3 Recovering the shift's precision gain takes about 200 neurons"
+      },
+      {
+        "page": 1,
+        "section": "Section 4.4 Ten dictionary features, or one vector, recover 90% of the shift's precision gain"
+      },
+      {
+        "page": 1,
+        "section": "Section 4.5 What the shift is"
+      },
+      {
+        "page": 1,
+        "section": "Section 4.6 The history's move is personal; the instruction's shift is shared"
+      },
+      {
+        "page": 1,
+        "section": "Section 5 Limitations"
+      },
+      {
+        "page": 1,
+        "section": "Appendix C.7 The instruction as a vector"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "未训练控制：随机初始化 Glimmer 副本与权重打乱副本，近失例测试基本规则通过率为 31.0% 和 24.5%，训练模型为 88.5%。",
+        "借用解释控制：随机借同深度层他人的解释，通过率约 0–0.17%；最相似解释通过率约 3.2–3.8%。",
+        "随机单元控制：随机神经元、随机变化特征、同层随机神经元及同范数随机向量。",
+        "共享排名、每用户排名（样本内、乐观）与混合历史/未来类别加权排名。",
+        "不使用单元的参考：将变化投影到其他用户变化张成的 99 个主方向；类别平均偏移向量 m_c。",
+        "决策特征解释的类别名称基线：“The instruction asks for the category c”。",
+        "匹配的非决策特征基线，按测试形式和查询触发次数匹配。",
+        "召回对比基线：历史向量、历史向量加类别质心（Rocchio）、SASRec、MetaEncoder 同提示词。"
+      ],
+      "datasets": [
+        "FineWeb sample-10BT 英文网页文本，审计最大值基于 9.93B 个 token 位置；控制实验使用 0.1B token 子样本。",
+        "OpenOneRec RecIF 公开短视频推荐数据：162,074 个用户、12.66M 个物品，用户分为 90,000 训练、45,000 字典训练、27,074 评估。",
+        "由 Claude Opus 5.5 将物品标题映射到 2,000 个英文兴趣类别；2,000 个物品重复映射的平均逐项 F1 为 0.715。",
+        "评估使用 1,500 个评估用户，预指定 oracle-category recall@250 任务；归因分析使用其中 200 个用户。"
+      ],
+      "findings_zh": [
+        "神经元解释沿谱系仅小幅下降：在 FineWeb 上，Glimmer、MetaEncoder、检索器的基本规则通过率分别为 87.7%、84.0%、83.0%，检索器相对语言模型下降 4.7 个百分点 [1.8, 7.5]。",
+        "控制显示该测试并非总能通过：训练后的 100 个其他 Glimmer 神经元极点通过率为 88.5%，随机初始化和权重打乱副本仅 31.0% 和 24.5%；严格规则下分别为 65.0%、0.5%、2.5%。",
+        "第二标注模型 Codex 的通过率为各阶段 76–78%，从 Glimmer 到检索器的变化为 -2.0 个百分点 [-5.7, +1.7]，方向不确定；若要求两个模型族的解释都通过，下降 6.3 个百分点 [2.5, 10.2]。",
+        "无指令时，用户历史移动把未来正反馈类别精度从平均历史向量的 8.3% 提升到用户历史向量的 37.4%；但所有用户共享一个神经元排名时，恢复 80% 精度增益需要约 5,000 个神经元，区间 [500, 10,000]，而样本内每用户排名只需 50 个。",
+        "历史移动的个性化物品难以由神经元重建：即使全部 1.04M 神经元也仅恢复 45.1% 的 top-250 重叠；没有任何共享、每用户或随机神经元排名达到一半。将历史移动投影到其他用户移动张成的 99 个方向，可保留 93.4% 的精度增益但只保留 15.8% 的 top-250 重叠。",
+        "对指令偏移，按类别共享排名恢复 80% 精度增益约需 200 个神经元 [200, 500]；真实和远类别约 200，近类别约 500。神经元解释整体较干净：指令顶部极点达到 94.0% 通过率（1B token 最大值），在检索器任务输入上达到 98.7%。",
+        "输出端稀疏自编码器特征更集中：前 5 和前 10 个特征分别恢复 75.6% 和 90.5% 的指令精度增益，恢复 80% 只需 10 个特征，而神经元需约 200 个；但 TopK 的稀疏性本身也解释了部分优势。",
+        "每个类别的指令偏移在输出端近似一个方向：同类别其他用户平均偏移 m_c 单独可恢复 93.0% 的精度增益 [91.4, 94.4]；用户偏移与留一均值偏移的中位 cos² 为 0.93–0.95，去掉 hinge 后为 0.95–0.96。",
+        "激活修补显示偏移信息已在指令行形成：在指令最后三个 token 和读出位置复制所有 MLP 神经元，可复现中位 97.1% 的精度增益，仅在读出位置复制则为 41.4%。",
+        "指令偏移的排名跨用户可迁移，而历史移动的排名迁移差：50 个神经元时，样本内每用户排名恢复历史移动 82.0%，共享排名仅 27.7%；对指令偏移则为 53.9% 对 52.2%（差异未检验）。用指令排名按历史类别加权来恢复历史移动，比用其他用户历史构建的共享排名更差，1,000 个神经元时为 52.6% 对 75.1%。",
+        "决策特征解释的查询侧通过率为 95.6%，高于匹配非决策特征的 87.9%（按测试形式和触发频次重加权后 +7.7 个百分点 [2.6, 12.9]）；但只给类别名的解释也通过 87.1%，说明部分通过率可由类别名称本身解释。",
+        "历史移动的高信用特征解释中，238 个可测试特征有 94.5% 在查询侧通过；按解释文本分类，至少 23.2% 的移动绝对特征信用落在描述“用户或 feed 类型”的特征上（下界）。",
+        "检索器把否定指令当作其类别指令：对“Next category: not X”，X 占前 250 的 70.2%，达到“Next category: X”增益的 93.6%，说明该单一模板下否定未被正确理解。"
+      ],
+      "metrics": [
+        "近失例测试通过率：例子中强响应数量多于近失例即通过；严格规则还要求盲最大文本达到最大值的 50%。",
+        "无阈值 AUROC：随机例子响应高于随机近失例的概率，并列计 0.5。",
+        "强例子与强近失例比例。",
+        "R(n)：前 n 个单位恢复某变化精度增益、d 方向分数变化或 top-250 重叠的比例。",
+        "precision@250：前 250 个检索物品中带相关类别的比例；指令偏移使用被指令类别，历史移动使用用户未来正反馈类别。",
+        "score along d：向量朝变化引入物品方向与移出物品方向的平均内积差。",
+        "top-250 overlap：重建查询与目标查询前 250 物品的重叠比例。",
+        "recall@250：预指定评估中，在前 250 个全目录物品中找到后验正反馈物品的比例。"
+      ]
+    },
+    "limitations_zh": [
+      "主要结果依赖一个标注模型族 Claude Opus 5.5；虽然 Codex 复现，但第二模型改变绝对通过率，且区间主要重采样神经元而非重采样标注运行。",
+      "基本通过规则是作者对原研究的解读；该规则会让 25–31% 的未训练极点通过，且近失例很少为强响应，许多通过实际只依赖至少一个强例子。",
+      "模型谱系每一步同时改变使用方式、训练目标和训练数据，因此阶段间差异不能归因于单一因素。",
+      "FineWeb 审计只覆盖历史适配器路径；指令路径只审计了指令相关顶部神经元，而且是在更短、更容易的请求行任务输入上测试。",
+      "历史移动和指令偏移从不同起点、用不同排名方式测量，神经元/特征计数比较的是集中程度而非同一量；每用户排名是样本内且乐观。",
+      "神经元线性分解遗漏嵌入以及经过两个或以上注意力头的路径；恢复曲线采用冻结贡献，忽略后续网络响应；激活修补只是样本内试点，且行修补只复制最后三个 token。",
+      "研究只覆盖一个指令模板、一个模型谱系、一个数据集和一个主要检索器随机种子；没有对检索质量本身作强声明，更强检索器是否同样干净仍未知。",
+      "特征计数优势部分来自 TopK 稀疏性约束；决策特征经由类别指令选择，且高触发特征的类别名解释与真实解释通过率接近，测试信息量有限。",
+      "类别标签由 Claude 映射，重复映射平均 F1 为 0.715，precision 指标包含标签噪声。",
+      "通过测试只说明解释的例子比近失例更强，并不证明该单元只有一个主要职责，也未检验是否存在无关的第二职责。"
+    ],
+    "method_zh": "方法上，作者以 Muse Glimmer 30B 为起点，经 MetaEncoder 30B 对比学习编码器，再用两个 LoRA 适配器微调为推荐检索器：历史适配器处理用户历史和物品，指令适配器处理“Next category: c”指令行与读出标记。审计采用 Cammarata 的近失例测试：Claude Opus 5.5 充当标注者、测试文本生成者和判断者，Codex 作为第二模型族重复实验；对 300 个随机神经元（600 个正负极点）在 FineWeb 英文网页文本上生成解释，测试者仅看解释生成 5 个例子、5 个近失例、1 个盲最大文本和 5 个远概念文本，依据激活达到该单元语料最大值的 30% 判定强响应。随后在 OpenOneRec 的 200 个归因用户上，将用户随机分为 100 个选择用户和 100 个留出用户，对真实、近、远类别指令计算单位“信用”，用冻结归一化和注意力的线性分解把输出向量拆分为神经元或 SAE 特征贡献，并按 R(n) 曲线衡量前 n 个单位恢复精度增益、d 方向分数变化和 top-250 重叠的比例。另训练输出端与第 38 层 TopK 稀疏自编码器，并进行激活修补试点、类别平均偏移向量、历史加权排名转移和负指令等分析。",
+    "problem_zh": "该论文研究：当大语言模型被微调为推荐系统中的预填充式检索器后，（1）其神经元解释是否仍然“干净”且可通过近失例测试；（2）检索器的决策能否由少量共享神经元或稀疏自编码器特征重建；（3）用户历史驱动的个性化检索与指令驱动的类别偏移在可解释性和单元集中度上有何差异。",
+    "technical_depth": 0.94
+  },
+  "doi": null,
+  "final_score": 0.797,
+  "id": "arxiv-2612.36120",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-23T18:33:50.613038Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-22T01:59:19Z",
+  "relevance_score": 0.8,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "将神经元解释测试应用于同源三个 30B 模型，发现检索训练后神经元仍保持可解释性，但检索器的类别增益由大量神经元共同承担且可在输出端低维恢复。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Do Neurons Stay Clean When a Language Model Becomes a Retriever?",
+  "url": "https://arxiv.org/abs/2612.36120v1"
+}
