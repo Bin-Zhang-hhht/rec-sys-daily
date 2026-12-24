@@ -1,0 +1,41 @@
+{
+  "blogs": [],
+  "date": "2026-12-25",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.38501",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：提出CARE自适应校准框架，包裹任意推荐骨干模型并在交互流上输出带有限样本性能保证的变长推荐集合。"
+    },
+    {
+      "item_id": "arxiv-2612.36042",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文诊断Jev等大决策模型作为零样本推荐器在序列、对话与生成式推荐中的表现及失效模式。"
+    },
+    {
+      "item_id": "arxiv-2612.34300",
+      "rank": 3,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出UniMixer-V2，在推荐模型中协同扩展特征交互与序列建模并提升在线推理效率。"
+    },
+    {
+      "item_id": "arxiv-2612.29693",
+      "rank": 4,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出CRISP，将物品序列建模与离散语义ID生成解耦，以提升生成式检索推荐的效果和效率。"
+    },
+    {
+      "item_id": "arxiv-2612.31943",
+      "rank": 5,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出池化重采样负样本训练方法，以降低大规模目录下序列推荐的softmax训练成本并提升召回。"
+    },
+    {
+      "item_id": "arxiv-2612.34367",
+      "rank": 6,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出DG-HCA，用双粒度分层信用分配改进基于推理的生成式推荐强化学习训练。"
+    },
+    {
+      "item_id": "arxiv-2612.38365",
+      "rank": 7,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：构建AccessRec基准，基于Yelp和TripAdvisor评论识别有无无障碍需求的用户，并评估17种推荐系统在两类用户间的准确性与公平性差异。"
+    }
+  ]
+}

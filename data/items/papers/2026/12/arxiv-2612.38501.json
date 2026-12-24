@@ -1,0 +1,127 @@
+{
+  "abstract": "Modern recommender systems are typically trained offline and deployed with parameters held fixed between periodic refreshes, yet user behavior can evolve substantially during deployment. This can cause ranking utility to degrade over time and makes it difficult to provide formal guarantees about recommendation quality. We propose CARE, an adaptive calibration framework that wraps an arbitrary backbone recommender and outputs variable-size recommendation sets with finite-sample performance guarantees over interaction streams. CARE combines (i) a loss-based monitoring module that localizes behavioral changes and triggers threshold recalibration, and (ii) an online aggregation rule that promotes compact recommendation sets by dynamically reweighting candidate set predictors. We provide theoretical results establishing finite-sample guarantees for utility-based risk control and bounds on the expected set size relative to the best constituent predictor. Experiments across multiple datasets and backbone models demonstrate that CARE improves robustness and maintains compact recommendation sets while preserving the desired statistical guarantees. Modern recommender systems are typically trained offline and deployed with parameters held fixed between periodic refreshes, yet user behavior can evolve substantially during deployment. This can cause ranking utility to degrade over time and makes it difficult to provide formal guarantees about recommendation quality. We propose CARE, an adaptive calibration framework that wraps an arbitrary backbone recommender and outputs variable-size recommendation sets with finite-sample performance guarantees over interaction streams. CARE combines (i) a loss-based monitoring module that localizes behavioral changes and triggers threshold recalibration, and (ii) an online aggregation rule that promotes compact recommendation sets by dynamically reweighting candidate set predictors. We provide theoretical results establishing finite-sample guarantees for utility-based risk control and bounds on the expected set size relative to the best constituent predictor. Experiments across multiple datasets and backbone models demonstrate that CARE improves robustness and maintains compact recommendation sets while preserving the desired statistical guarantees.",
+  "arxiv_id": "2612.38501",
+  "authors": [
+    "Nitin Bisht",
+    "Huan Huo",
+    "Xiuwen Gong",
+    "Guandong Xu"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可在不改动现有推荐骨干的前提下增加轻量校准层，降低因用户偏好漂移导致的推荐质量不可控风险，并减少对高频重训的依赖。",
+      "适合电商、流媒体、本地生活等交互流场景；平台可在展示预算内根据风险目标动态调整推荐集合大小，而不必固定单一Top-N。",
+      "效用函数U_metric可由业务定义，因此可扩展到多样性、公平性、曝光限制或内容安全等目标；理论上可按用户群分别校准以维持群组覆盖。",
+      "额外计算开销较小，论文报告最多约1.5分钟校准时间，适合作为周期性刷新之外的在线可靠性保障组件。",
+      "对骨干质量仍有依赖：在打分较弱或校准较差的模型上，为达到相同风险目标可能需要更大推荐集合，业务需评估展示成本与可靠性收益。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "将交互流推荐表述为不确定性感知的集合预测任务，提出CARE框架，在用户行为演化下生成满足用户指定α风险的紧凑且有效的推荐集合。",
+      "提出DAUO在线校准算法，联合更新各基模型的阈值和聚合权重，在风险覆盖与集合紧凑性之间取得平衡。",
+      "提出结合损失差异距离d_ldd与概念敏感散度d_con的标量非平稳性度量，用于贝叶斯变点检测、动态分段和局部阈值重校准。",
+      "给出有限样本理论保证：Theorem 1控制聚合集合期望大小相对于最佳基模型的界；Theorem 2证明最终阈值下期望效用风险以至少1-δ概率接近α。",
+      "在五个数据集、四种骨干模型和多类基线上验证CARE可提升鲁棒性、保持统计控制并保持集合紧凑性。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 3,
+        "section": "4. The Proposed Framework / 4.1 Compact Set Construction / 4.2 Adaptive Recalibration"
+      },
+      {
+        "page": 5,
+        "section": "5. Theoretical Analysis (Theorems 1-2)"
+      },
+      {
+        "page": 7,
+        "section": "6. Experiments / 6.2.2 Results Compared to Conformal Baselines"
+      },
+      {
+        "page": 31,
+        "section": "F.5 Semi-Synthetic Drift Test"
+      },
+      {
+        "page": 32,
+        "section": "H. Discussion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "NeuMF",
+        "CASER",
+        "SASRec",
+        "FMLP-Rec",
+        "TiSASRec",
+        "CDR",
+        "Oracle4Rec",
+        "Split Conformal",
+        "EnbPI",
+        "Online Conformal"
+      ],
+      "datasets": [
+        "Book-Crossing",
+        "Last.fm",
+        "Taobao",
+        "MovieLens (MovieLens-1M)",
+        "Gowalla"
+      ],
+      "findings_zh": [
+        "在Book-Crossing和Last.fm及四个骨干模型上，加入CARE普遍提升MRR、Recall和NDCG；例如Book-Crossing上NeuMF的MRR/Recall由0.246/0.502提升到0.289/0.557，FMLP-Rec由0.335/0.599提升到0.357/0.628。",
+        "与偏好感知基线TiSASRec、CDR、Oracle4Rec相比，带CARE的骨干模型在相同评估协议下保持竞争力；CARE作为模型无关包装器补充骨干推荐器而非替代它。",
+        "在α=0.10的共形基线比较中，CARE取得更好的覆盖-集合大小权衡：在Book-Crossing上覆盖率约0.90左右且集合大小较紧凑；Split Conformal覆盖率约0.82-0.83，低于名义0.90；EnbPI提升覆盖但扩大集合；Online Conformal仍比CARE多约1-2个物品。",
+        "时间效率方面，CARE在四个骨干和五个数据集上最多增加约1.5分钟墙钟时间，因为只做阈值、分段起点和权重的轻量更新，不重新训练骨干网络。",
+        "半合成漂移压力测试中，CARE在低、中、高漂移强度下均维持约0.90目标覆盖；漂移越强检测延迟越低，渐进漂移的检测延迟高于突变漂移，但仍保持覆盖。",
+        "消融显示：去除d_ldd后覆盖率降至0.872且集合大小升至44.7；去除d_con后覆盖率接近目标但集合波动率χ从0.12升至0.23。",
+        "参数分析显示：α增大时性能指标和集合大小下降；δ变化影响较小；基模型数量L在{5,10,20}变化时集合大小和覆盖较稳定，与Theorem 1的O(sqrt(log L))增长项一致。"
+      ],
+      "metrics": [
+        "MRR",
+        "Recall",
+        "NDCG",
+        "Coverage",
+        "Average prediction set size",
+        "Training/calibration wall-clock time",
+        "Detection delay D_T",
+        "Set volatility χ",
+        "Semi-synthetic drift intensity and shift speed"
+      ]
+    },
+    "limitations_zh": [
+      "有限样本效应仍存在：较小校准批次虽然保持有效性，但可能导致更保守的预测集合。",
+      "CARE的效果受骨干模型打分质量限制；论文指出NeuMF等打分或校准较弱的骨干会产生比FMLP-Rec大约15%的集合。",
+      "理论依赖假设：每个基模型和分段内存在可实现α风险的阈值；分段窗口内用户效用损失需有界且可交换；Theorem 2的末端保证还假设T+1时刻没有新的变点。",
+      "真实推荐数据缺少偏好漂移的真实时间戳，因此漂移压力测试采用半合成注入方式，而非完全真实漂移标注。",
+      "实验中对显示条数设置了每用户15的上限，并在基线与CARE之间做曝光匹配；实际部署仍需要处理平台展示预算和集合截断策略。"
+    ],
+    "method_zh": "CARE是一个即插即用的校准层。它使用L个由不同用户子集或bootstrap训练的基推荐模型，每个模型按阈值λ_l^t生成集合C_l^{t+1}={i | M_l(i|H_u)≥λ_l^t}；随后按权重w^t进行随机加权多数聚合，若某物品的加权支持度超过(1+k(t))/2则纳入聚合集合，其中k(t)~Uniform[0,1]。聚合权重按累计集合大小的指数加权更新，偏向产生更小集合的基模型。为应对偏好变化，方法用d_ldd和d_con构造损失型偏好变化指标d_pref，并嵌入贝叶斯变点模型推断各模型当前稳定窗口起点；在稳定窗口上估计平均风险R̄_l^t，并按λ_l^{t+1}=λ_l^t-ρ(R̄_l^t-α)更新阈值，从而在风险过高时降低阈值、扩大集合，在风险过低时提高阈值、缩小集合。算法1将预测、反馈、分段、窗口风险、阈值和权重更新组织为DAUO在线循环。",
+    "problem_zh": "推荐系统通常离线训练并在部署期固定参数，但用户行为会随时间变化，导致排序效用下降；周期刷新也无法保证刷新间隔内的性能。论文要解决的是：在非平稳交互流中，为任意骨干推荐器提供模型无关、带有限样本高概率保证的校准机制，输出紧凑的推荐集合并控制基于效用的风险。",
+    "technical_depth": 0.93
+  },
+  "doi": null,
+  "final_score": 0.9045,
+  "id": "arxiv-2612.38501",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-24T18:42:53.508333Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-23T07:41:50Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "提出CARE自适应校准框架，包裹任意推荐骨干模型并在交互流上输出带有限样本性能保证的变长推荐集合。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Adaptive Calibration for Reliable Recommendations",
+  "url": "https://arxiv.org/abs/2612.38501v1"
+}

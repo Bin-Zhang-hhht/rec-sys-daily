@@ -1,0 +1,136 @@
+{
+  "abstract": "Recommender systems (RSs) are the algorithmic backbone for various personalization applications, and location-based services are no exception. Although a core task in such services is recommending points of interest like hotels and restaurants that users will visit, discussions are scarce on comparing recommendation quality between two user groups: users with accessibility needs and general users without them. Users with accessibility needs often have specialized demands when visiting a venue, yet their minority status severely challenges data-driven RSs to capture these needs. Current fairness studies in RSs typically define user groups by demographic attributes or statistics (e.g., age, gender, or interaction frequency), leaving a data gap for accessibility needs because this information is never recorded in existing datasets. To fill this gap and facilitate accessibility-oriented fairness research, we curate AccessRec from two platforms, Yelp and TripAdvisor, spanning 3 regions and comprising 130,161 users. Through the analysis of nearly one million reviews, three human annotators jointly identify 5,522 users who self-disclose accessibility needs based on textual evidence. Employing AccessRec, we evaluate 17 recommenders from various paradigms. Despite having more interactions on average, users with accessibility needs consistently receive lower accuracy than the general group. We investigate this disparity through interaction patterns and learned representations, evaluate 5 plug-in debiasing methods, and find a lack of consistent solutions for balancing intra-group utility and inter-group parity across all settings. These findings highlight the urgency of accessibility-aware RSs, positioning AccessRec as a foundational resource for advancing research on historically overlooked users with accessibility needs. AccessRec is available at https://anonymous.4open.science/r/AccessRec/. Recommender systems (RSs) are the algorithmic backbone for various personalization applications, and location-based services are no exception. Although a core task in such services is recommending points of interest like hotels and restaurants that users will visit, discussions are scarce on comparing recommendation quality between two user groups: users with accessibility needs and general users without them. Users with accessibility needs often have specialized demands when visiting a venue, yet their minority status severely challenges data-driven RSs to capture these needs. Current fairness studies in RSs typically define user groups by demographic attributes or statistics (e.g., age, gender, or interaction frequency), leaving a data gap for accessibility needs because this information is never recorded in existing datasets. To fill this gap and facilitate accessibility-oriented fairness research, we curate AccessRec from two platforms, Yelp and TripAdvisor, spanning 3 regions and comprising 130,161 users. Through the analysis of nearly one million reviews, three human annotators jointly identify 5,522 users who self-disclose accessibility needs based on textual evidence. Employing AccessRec, we evaluate 17 recommenders from various paradigms. Despite having more interactions on average, users with accessibility needs consistently receive lower accuracy than the general group. We investigate this disparity through interaction patterns and learned representations, evaluate 5 plug-in debiasing methods, and find a lack of consistent solutions for balancing intra-group utility and inter-group parity across all settings. These findings highlight the urgency of accessibility-aware RSs, positioning AccessRec as a foundational resource for advancing research on historically overlooked users with accessibility needs. AccessRec is available at https://anonymous.4open.science/r/AccessRec/.",
+  "arxiv_id": "2612.38365",
+  "authors": [
+    "Van Quoc Chuong Nguyen",
+    "Tong Chen",
+    "Hung Vinh Tran",
+    "Shazia Sadiq",
+    "Jie Wang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "本地生活、酒店和POI平台应将无障碍需求用户作为单独监控群体，按用户组报告HR/NDCG及相对差距，而不能只看总体准确率。",
+      "小差距不等于好服务：如果模型整体准确率低，即使组间差距小也可能没有满足需求；需要同时评估组内效用和组间公平。",
+      "评论中的无障碍线索可用于构建用户群体标签和支持推荐解释，但需要人工校验以保证标签质量。",
+      "通用去偏方法不能作为可靠的一揽子解决方案；平台应针对长尾地点、非共享行为转移和差异化可访问性约束设计专门方法。",
+      "无障碍需求用户交互历史更长却仍被低质量服务，说明增加数据量本身不足；针对其需求进行建模具有明确的业务改进空间。"
+    ],
+    "business_transferability": 0.7,
+    "contributions_zh": [
+      "发布ACCESSRec：来自Yelp PA、Yelp FL和TripAdvisor AU的三个区域数据集，包含130,161名用户、47,478个物品和超过170万次交互，并提供5,522名经三名标注者共识识别的无障碍需求用户及其评论证据。",
+      "在统一leave-one-out全物品排序协议下，评测17个推荐模型（通用协同过滤、序列推荐和生成式推荐）以及5种去偏方法。",
+      "分析交互模式、学习到的表示和共享转移模式，揭示无障碍需求用户虽然平均交互历史更长，却获得更低推荐准确率，并评估去偏方法在组内效用和组间公平之间的权衡。"
+    ],
+    "evidence_quality": 0.88,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 4,
+        "section": "Section 4.2"
+      },
+      {
+        "page": 5,
+        "section": "Section 5.1"
+      },
+      {
+        "page": 6,
+        "section": "Section 6.1"
+      },
+      {
+        "page": 7,
+        "section": "Section 6.2"
+      },
+      {
+        "page": 8,
+        "section": "Section 6.3"
+      },
+      {
+        "page": 9,
+        "section": "Section 7"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "MF-BPR",
+        "LightGCN",
+        "SGL",
+        "SimGCL",
+        "FPMC",
+        "GRU4Rec",
+        "SASRec",
+        "DuoRec",
+        "BSARec",
+        "HSTU",
+        "LRURec",
+        "LSTPM",
+        "GeoSAN",
+        "VQ-Rec",
+        "TIGER",
+        "LETTER",
+        "RPG",
+        "IPW",
+        "Reg",
+        "S-DRO",
+        "In-UCDS",
+        "UFR"
+      ],
+      "datasets": [
+        "Yelp PA",
+        "Yelp FL",
+        "TripAdvisor AU"
+      ],
+      "findings_zh": [
+        "所有被测推荐模型在三个数据集和各项指标上均对无障碍需求用户U_a的推荐准确率低于一般用户U_g，且相对差距为负；尽管U_a平均交互历史更长。Yelp上的差距大于TripAdvisor；TripAdvisor上通用模型差距最小但准确率也最低。",
+        "序列和生成式模型总体上比通用协同过滤模型更好地服务U_a；DuoRec在三个数据集上取得最高HR@10，RPG在TripAdvisor上取得最高NDCG@10。",
+        "表示分析显示U_a更倾向选择较不热门的地点；模型会将U_a嵌入指向较少访问的地点，但预测分布比真实目标分布更明显；在Yelp上三类范式都难以处理很少被访问的地点。",
+        "共享转移模式具有更高HR@10，尤其对LRURec和RPG明显；U_a较少遵循其他用户也有的共享转移模式，部分解释了性能差距；TripAdvisor AU两组共享转移比例最接近，差距也最小。",
+        "去偏方法没有在所有设置下一致成功：In-UCDS对通用和序列骨干最有效，Reg对生成式骨干最有效；UFR通常通过降低一般用户准确率来缩小差距；S-DRO和IPW改进有限，IPW常扩大差距；Yelp FL成功最多，Yelp PA成功很少。"
+      ],
+      "metrics": [
+        "HR@10",
+        "NDCG@10",
+        "HR@20",
+        "NDCG@20",
+        "组间性能差Δ",
+        "相对差距RG",
+        "去偏方法成功率与一般用户准确率下降容忍度τ"
+      ]
+    },
+    "limitations_zh": [
+      "用户组标签依赖评论文本中的自我披露或可观察证据；未在评论中表达无障碍需求者可能被归入一般组，且一般组不表示没有无障碍需求。",
+      "数据集仅覆盖英文评论、三个地区和酒店/本地商户场景，跨语言、跨平台和跨场景的外推需要进一步验证。",
+      "人工标注成本高（约1,050小时），候选筛选采用高召回设置，可能带入较多假阳性候选。",
+      "去偏方法评估仅覆盖5种方法和6个代表性骨干，结论不保证适用于其他模型或超参数设置。",
+      "推荐模型不接收评论文本，仅使用交互和物品元数据；无障碍标签主要用于公平性评测与去偏。"
+    ],
+    "method_zh": "构建ACCESSRec：从Yelp Open Dataset的Pennsylvania和Florida子集及自采TripAdvisor Australia酒店评论中构造区域数据集，并进行5-core过滤；用约900个关键词与Qwen2.5-14B-Instruct高召回筛选候选用户，取并集后交由三名英文标注者查看完整评论历史，按至少两人同意的共识规则标注无障碍需求用户并标注证据片段；最后在统一leave-one-out全物品排序协议下评测推荐模型和去偏方法。",
+    "problem_zh": "现有推荐系统公平性研究通常依据人口属性或活跃度划分用户组，但缺少可识别无障碍需求用户的标签；因此在POI、酒店和本地生活推荐中，无法评估推荐系统是否公平服务这一少数群体。",
+    "technical_depth": 0.75
+  },
+  "doi": null,
+  "final_score": 0.851,
+  "id": "arxiv-2612.38365",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-24T18:42:53.508333Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-23T05:25:30Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "构建AccessRec基准，基于Yelp和TripAdvisor评论识别有无无障碍需求的用户，并评估17种推荐系统在两类用户间的准确性与公平性差异。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Do Recommender Systems Serve Users with Accessibility Needs? Introducing the AccessRec Benchmark",
+  "url": "https://arxiv.org/abs/2612.38365v1"
+}

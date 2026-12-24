@@ -1,5 +1,5 @@
 {
-  "last_success_at": "2026-12-23T18:33:50.613038Z",
+  "last_success_at": "2026-12-24T18:42:53.508333Z",
   "recommended_item_ids": [
     "arxiv-2608.09440",
     "arxiv-2608.16274",
@@ -438,7 +438,14 @@
     "arxiv-2612.34647",
     "arxiv-2612.36146",
     "arxiv-2612.37739",
-    "arxiv-2612.36120"
+    "arxiv-2612.36120",
+    "arxiv-2612.38501",
+    "arxiv-2612.36042",
+    "arxiv-2612.34300",
+    "arxiv-2612.29693",
+    "arxiv-2612.31943",
+    "arxiv-2612.34367",
+    "arxiv-2612.38365"
   ],
   "schema_version": "1",
   "sources": {
@@ -446,62 +453,62 @@
       "cursor": null,
       "etag": "W/\"26462b02581168460472b913bbfb0607\"",
       "last_modified": "Thu, 17 Dec 2026 19:20:03 GMT",
-      "last_success_at": "2026-12-23T18:27:45.129874Z"
+      "last_success_at": "2026-12-24T18:26:35.709686Z"
     },
     "arxiv": {
       "cursor": null,
       "etag": null,
       "last_modified": null,
-      "last_success_at": "2026-12-23T18:27:45.129874Z"
+      "last_success_at": "2026-12-24T18:26:35.709686Z"
     },
     "discord_engineering": {
       "cursor": null,
       "etag": null,
-      "last_modified": "Tue, 22 Dec 2026 18:28:06 GMT",
-      "last_success_at": "2026-12-23T18:27:45.129874Z"
+      "last_modified": "Tue, 22 Dec 2026 18:26:27 GMT",
+      "last_success_at": "2026-12-24T18:26:35.709686Z"
     },
     "etsy_codeascraft": {
       "cursor": null,
       "etag": null,
       "last_modified": null,
-      "last_success_at": "2026-12-23T18:27:45.129874Z"
+      "last_success_at": "2026-12-24T18:26:35.709686Z"
     },
     "google_research": {
       "cursor": null,
       "etag": null,
       "last_modified": "Wed, 23 Dec 2026 15:21:10 GMT",
-      "last_success_at": "2026-12-23T18:27:45.129874Z"
+      "last_success_at": "2026-12-24T18:26:35.709686Z"
     },
     "meta_engineering": {
       "cursor": null,
       "etag": "W/\"9837b4f0db6cea9c31005af9fb311c0c\"",
       "last_modified": "Mon, 21 Dec 2026 17:00:22 GMT",
-      "last_success_at": "2026-12-23T18:27:45.129874Z"
+      "last_success_at": "2026-12-24T18:26:35.709686Z"
     },
     "netflix_techblog": {
       "cursor": null,
       "etag": null,
       "last_modified": null,
-      "last_success_at": "2026-12-23T18:27:45.129874Z"
+      "last_success_at": "2026-12-24T18:26:35.709686Z"
     },
     "nvidia_developer": {
       "cursor": null,
       "etag": "\"b96bfe2ecf0662859c6cf932db9eb979\"",
       "last_modified": "Mon, 21 Dec 2026 21:03:59 GMT",
-      "last_success_at": "2026-12-23T18:27:45.129874Z"
+      "last_success_at": "2026-12-24T18:26:35.709686Z"
     },
     "pinterest_engineering": {
       "cursor": null,
       "etag": null,
       "last_modified": null,
-      "last_success_at": "2026-12-23T18:27:45.129874Z"
+      "last_success_at": "2026-12-24T18:26:35.709686Z"
     },
     "spotify_engineering": {
       "cursor": null,
       "etag": null,
       "last_modified": null,
-      "last_success_at": "2026-12-23T18:27:45.129874Z"
+      "last_success_at": "2026-12-24T18:26:35.709686Z"
     }
   },
-  "updated_at": "2026-12-23T18:33:50.613038Z"
+  "updated_at": "2026-12-24T18:42:53.508333Z"
 }

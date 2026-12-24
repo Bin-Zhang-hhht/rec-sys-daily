@@ -1,0 +1,185 @@
+{
+  "abstract": "Ranking models in recommender systems have long been developed along two major directions: feature interaction and sequence modeling. However, they have largely developed independently. This separation makes their joint optimization difficult. The feature interaction module cannot directly perceive the sequence modeling process. Meanwhile, the preceding sequence modeling module may not align with the subsequent feature interactions, which hinders the co-scaling of sequential behaviors and non-sequential features. In this work, using the advantages of UniMixer's unified theoretical framework, we propose UniMixer-V2, which includes a normalized UniMixer (nUniMixer) framework to relax the constraints on the global and local mixing matrices, an nUniMixer-Seq architecture to achieve the co-scaling of feature interaction and sequence modeling within a single module, and a UI-nUniMixer-Seq architecture to share the user-side computation. UniMixer-V2 achieves substantial improvements in both scaling efficiency and performance, where a Dual-Axis Heterogeneous Mixer (DAHM) module is developed to achieve global element-wise feature mixing. Compared with nUniMixer-Seq, UI-nUniMixer-Seq achieves 4-5x higher queries per second (QPS) per machine during online inference serving. Extensive offline and online experiments across diverse tasks and application scenarios demonstrate the superior scalability of UniMixer-V2. In the advertising delivery scenario on Kuaishou, nUniMixer achieves cumulative active days +4.775% without requiring additional GPUs for inference, and in the push notification scenario, nUniMixer-Seq achieves daily active users (DAU) +0.063% with inference resource consumption increasing by only 9%, respectively. Ranking models in recommender systems have long been developed along two major directions: feature interaction and sequence modeling. However, they have largely developed independently. This separation makes their joint optimization difficult. The feature interaction module cannot directly perceive the sequence modeling process. Meanwhile, the preceding sequence modeling module may not align with the subsequent feature interactions, which hinders the co-scaling of sequential behaviors and non-sequential features. In this work, using the advantages of UniMixer's unified theoretical framework, we propose UniMixer-V2, which includes a normalized UniMixer (nUniMixer) framework to relax the constraints on the global and local mixing matrices, an nUniMixer-Seq architecture to achieve the co-scaling of feature interaction and sequence modeling within a single module, and a UI-nUniMixer-Seq architecture to share the user-side computation. UniMixer-V2 achieves substantial improvements in both scaling efficiency and performance, where a Dual-Axis Heterogeneous Mixer (DAHM) module is developed to achieve global element-wise feature mixing. Compared with nUniMixer-Seq, UI-nUniMixer-Seq achieves 4-5x higher queries per second (QPS) per machine during online inference serving. Extensive offline and online experiments across diverse tasks and application scenarios demonstrate the superior scalability of UniMixer-V2. In the advertising delivery scenario on Kuaishou, nUniMixer achieves cumulative active days +4.775% without requiring additional GPUs for inference, and in the push notification scenario, nUniMixer-Seq achieves daily active users (DAU) +0.063% with inference resource consumption increasing by only 9%, respectively.",
+  "arxiv_id": "2612.34300",
+  "authors": [
+    "Mingming Ha",
+    "Jianxi Feng",
+    "Linxun Chen",
+    "Lei Liang",
+    "Guanchen Wang",
+    "Zhaojie Liu",
+    "BaoLin Ye",
+    "Xiao Liang",
+    "Yanan Niu",
+    "Han Li",
+    "Wenwu Ou"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对于拥有大规模异构特征和多域行为序列的广告、推送、短视频等排序场景，nUniMixer类结构可在不显著增加甚至降低单次推理计算的情况下提升离线排序指标，适合在固定在线预算下替换现有token-mixing或注意力主干。",
+      "UI-nUniMixer-Seq的用户/物品解耦与用户侧计算共享，特别适合单请求内对多个候选目标排序的业务；每机器QPS提升45%意味着可用相同机器承载更高吞吐，或把节省资源用于扩大模型。",
+      "nUniMixer-Seq把原始行为序列引入每一层联合优化，表明历史行为长度和序列信息在推送等高序列依赖场景具有直接业务价值；增加序列长度可带来AUC增益，但需同步评估FLOPs和推理资源。",
+      "在线结果提供了业务指标层面的验证：广告场景中累计活跃天数提升4.775%且无额外GPU，推送场景中DAU提升0.063%且推理资源仅增9%，说明该类扩展有潜力将离线AUC增益转化为留存/活跃与成本效率。",
+      "落地时应按场景做ROI导向的维度选择：本文显示沿深度扩展通常比沿宽度扩展更有效，但提升并非无限；需在token数、层数、MoE专家数、序列长度之间做受控消融，并配合在线A/B验证。",
+      "由于全球逐元素混合与MHA各有适用任务，企业不宜盲目完全替换注意力；可采用A-nDAHM式混合或在易受MHA多头划分削弱全局混合的场景中优先测试nDAHM。",
+      "该方法依赖丰富的异构特征和较长的行为序列数据及相应工程管线；数据基础较弱或序列较短的业务，收益可能低于Kuaishou场景，需先建立特征token化、序列预处理和高效推理支持。"
+    ],
+    "business_transferability": 0.82,
+    "contributions_zh": [
+      "提出Dual-Axis Heterogeneous Mixer（DAHM），通过局部异构混合与按维度分组的全局异构混合实现全局逐元素特征混合，同时避免显式构造大规模置换投影。",
+      "提出归一化UniMixer（nUniMixer）：以BallNorm按列约束局部与全局混合矩阵到闭单位球，并对隐藏状态做ℓ2归一化，从而摆脱对混合矩阵稀疏性和双随机性的依赖，简化训练并提升缩放效率。",
+      "提出nUniMixer-Seq，将原始多行为序列注入每个模块，通过MixCross/nMixCross把nDAHM的全局混合与交叉注意力序列检索统一起来，实现行为序列与非序列特征的协同扩展；并给出等价公式以避免构造[T,T+L]和[T+L,D]中间变量、降低OOM风险。",
+      "提出User-Item Decoupled nUniMixer-Seq（UI-nUniMixer-Seq），将用户侧与物品侧的DAHM和交叉注意力解耦，使用户侧计算可在同一请求内跨多个目标共享；在线推理中相对nUniMixer-Seq实现每机器QPS高45%。",
+      "在四个公开数据集和Kuaishou广告投放、推送通知场景完成离线、缩放律、消融和在线A/B验证；nUniMixer与nUniMixer-Seq已分别部署于广告投放和推送通知场景。",
+      "揭示DAHM与多头注意力（MHA）在特征混合视角下的联系，并提出A-nDAHM作为结合样本级注意力权重与全局逐元素混合的初步方案。"
+    ],
+    "evidence_quality": 0.88,
+    "evidence_refs": [
+      {
+        "page": 3,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 5,
+        "section": "4.1 Dual-Axis Heterogeneous Mixer"
+      },
+      {
+        "page": 6,
+        "section": "4.2 Normalized DAHM"
+      },
+      {
+        "page": 7,
+        "section": "4.3 Pertoken Normalized SwiGLU and MoE"
+      },
+      {
+        "page": 8,
+        "section": "4.4 nUniMixer vs. nTransformer"
+      },
+      {
+        "page": 9,
+        "section": "5 nUniMixer-Seq"
+      },
+      {
+        "page": 11,
+        "section": "6 User-Item Decoupled nUniMixer-Seq"
+      },
+      {
+        "page": 13,
+        "section": "7.1 Experimental Setup"
+      },
+      {
+        "page": 14,
+        "section": "7.2 Performance and Efficiency Comparison"
+      },
+      {
+        "page": 15,
+        "section": "7.3 Scaling Laws for Ranking Models"
+      },
+      {
+        "page": 15,
+        "section": "7.4 Ablation Studies"
+      },
+      {
+        "page": 16,
+        "section": "7.5 Online Results"
+      },
+      {
+        "page": 18,
+        "section": "9 Conclusion, Limitation, and Future Work"
+      },
+      {
+        "page": 23,
+        "section": "B.3 Experimental Setup and Results of nTransformer, nUniMixer, and A-nDAHM"
+      },
+      {
+        "page": 24,
+        "section": "B.4 Parallel and Serial Architectures for nUniMixer-Seq"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "HiFormer",
+        "FAT",
+        "RankMixer",
+        "TokenMixer-Large",
+        "MixFormer",
+        "HeMix",
+        "Wukong",
+        "EST",
+        "OneTrans",
+        "UniMixer",
+        "Heterogeneous Attention（广告投放参考模型）",
+        "nTransformer（附录对比）",
+        "A-nDAHM（消融/替代结构对比）"
+      ],
+      "datasets": [
+        "QK-Video（TenRec短视频子集，4个任务）",
+        "KuaiRand（短视频推荐，6个任务）",
+        "TAAC-25（腾讯广告算法竞赛工业广告数据，2个任务）",
+        "MerRec（Mercari C2C电商数据，5个任务）",
+        "Kuaishou广告投放场景用户留存日志数据（超过7亿样本、一年采集，包含数百个异构特征）",
+        "Kuaishou推送通知系统在线流数据（超过8亿样本、120天，包含13域行为序列）"
+      ],
+      "findings_zh": [
+        "在四个公开数据集的17个任务中，nUniMixer和nUniMixer-Seq合计在13个任务上取得最高AUC，其中nUniMixer在9个、nUniMixer-Seq在4个任务上领先；HeMix在QK-Video Like和MerRec Purchase上第一，OneTrans在TAAC-25 Click和MerRec Checkout上第一。",
+        "nUniMixer平均每批约46.25 GFLOPs，处于UniMixer、HeMix、RankMixer和TokenMixer-Large的45.94–47.81 GFLOPs区间；nUniMixer-Seq为53.44 GFLOPs，明显低于EST的335.00、OneTrans的516.14和MixFormer的908.44。",
+        "nUniMixer-Seq在17个任务中有9个任务的AUC高于EST和MixFormer，有8个任务高于全部三个基线（EST、OneTrans、MixFormer）。",
+        "在Kuaishou广告投放场景，nUniMixer-4-Blocks达到AUC 0.754199（ΔAUC +0.9622%）、UAUC 0.743929（ΔUAUC +1.010%），参数量103.2M、FLOPs/Batch 1.51T；相较参考异构注意力模型有提升，并在更小参数/计算预算下优于多种SOTA模型。",
+        "在Kuaishou推送通知场景，nUniMixer-Seq取得Kuaishou CTR AUC 0.85090（ΔAUC +0.061%）和Kuaishou Lite CTR AUC 0.86270（ΔAUC +0.129%），优于TokenMixer-Large；UI-nUniMixer-Seq相较nUniMixer-Seq略有性能下降，但在线每机器QPS高45%。",
+        "Scaling law实验显示，AUC相对参考模型的增益随参数量和FLOPs增加呈近似幂律趋势；UniMixer具有最大的缩放指数，nUniMixer具有最大的缩放系数。nUniMixer在2、4、8个block上随深度增加持续提升，原文认为沿深度扩展比沿宽度扩展更高效。",
+        "消融显示，移除或替换DAHM、移除nDAHM中的BallNorm、移除逐token SwiGLU中的BallNorm均导致AUC下降，其中逐token SwiGLU中的BallNorm与DAHM影响较大；将可学习残差更新改为RMSNorm也造成AUC下降。",
+        "nUniMixer-Seq的性能随原始行为序列长度增加而提升：推送场景序列长度156、221、365时Kuaishou CTR AUC分别为0.85090、0.85123、0.85189；长度365时仍优于TokenMixer-Large的0.85029。",
+        "附录显示，nUniMixer的nDAHM在17个任务中的10个取得最高AUC，A-nDAHM在5个任务上最高；nTransformer的FLOPs约为nUniMixer的1.39倍。并行nUniMixer-Seq在17个任务中的12个上AUC高于串行版本，并在KuaiRand、TAAC-25、MerRec的宏平均AUC上更高。",
+        "在线A/B中，广告投放场景以UniMixer为对照组，5.48%流量、超过5500 QPS下，nUniMixer使D1-D30累计活跃天数提升4.775%，且无需额外GPU；推送通知场景以TokenMixer-Large为对照组，5.88%流量下，nUniMixer-Seq使DAU提升0.063%，推理资源消耗仅增加9%。"
+      ],
+      "metrics": [
+        "AUC",
+        "ΔAUC",
+        "UAUC",
+        "ΔUAUC",
+        "参数量（M）",
+        "FLOPs/Batch或GFLOPs/Batch",
+        "每机器QPS",
+        "累计活跃天数（CAD）",
+        "日活跃用户（DAU）",
+        "在线推理资源消耗"
+      ]
+    },
+    "limitations_zh": [
+      "原文明确指出，无法对“全局逐元素混合更重要”还是“MHA从不同表示子空间捕获的信息更有价值”给出普适结论；A-nDAHM只是结合两者的最直接方案之一，仍需按场景、FLOPs预算和效率设计更优集成策略。",
+      "作者将固定在线资源下如何通过计算复用把离线扩展收益转化为在线收益列为尚未解决的关键挑战。",
+      "模型可沿token维度、token数量、层数、MoE专家数等多个方向扩展，如何评估这些扩展维度并保留高ROI模块仍是开放问题。",
+      "UI-nUniMixer-Seq相对nUniMixer-Seq存在轻微性能退化，其45% QPS提升与性能下降之间存在取舍。",
+      "并行与串行nUniMixer-Seq并非在所有任务上一致占优：串行版本在QK-Video的Follow/Like/Share、KuaiRand的Forward、MerRec的Checkout上更高，说明结构选择依赖任务。",
+      "在线验证集中于Kuaishou的广告投放和推送通知两个场景，且依赖其多域行为序列与大规模异构特征；对其他推荐场景的外推仍需验证。",
+      "长序列与高token数下直接计算[T,T+L]和[T+L,D]中间变量易导致OOM，实际部署需要依赖文中的等价重写；这增加了实现复杂度。"
+    ],
+    "method_zh": "UniMixer-V2包含nUniMixer、nUniMixer-Seq和UI-nUniMixer-Seq。输入先按语义组将非序列特征投影为多个非序列token，并通过多头交叉注意力与GLU将多域行为序列压缩为序列token；原始多域行为序列另行投影为token集合S供每层检索。nUniMixer的核心nDAHM先对每个token做局部异构混合，再转置后按嵌入维度使用不同的全局混合矩阵做全局混合，并通过基矩阵组合动态生成异构权重；BallNorm按列归一化参数矩阵，隐藏状态和输出使用ℓ2归一化，随后用可学习残差系数更新。前馈部分采用逐token的npSwiGLU或npMoE，投影矩阵同样使用BallNorm并按token生成异构参数。nUniMixer-Seq在每个模块中用nMixCross将nDAHM与异构交叉注意力结合：隐藏状态从原始行为序列中检索信息，并与特征混合结果统一归一化和残差更新；等价重写为(W_Global H + A S W_V)/max(1, sqrt(Norm^2(W_Global)+Norm^2(A)))的形式，避免高矩形矩阵乘法的显存开销。UI-nUniMixer-Seq进一步将token和序列划分为用户侧与物品侧，分解全局混合矩阵与交叉注意力，使用户侧信号可在同一请求内跨多个目标复用，物品侧仍可访问用户侧与物品侧信息。训练采用Adam优化稠密与稀疏参数，公开实验使用16 GPU，工业实验使用40 GPU的混合分布式框架。",
+    "problem_zh": "工业推荐排序模型的特征交互与序列建模长期独立发展，导致二者难以联合优化：特征交互模块无法直接感知序列建模过程，前序序列模块也可能与后续特征交互不对齐，从而阻碍历史行为与非序列特征的协同扩展。与此同时，UniMixer虽已通过等价参数化降低混合矩阵的计算与存储成本，但仍受限于局部混合后再全局混合的结构，不支持全局逐元素特征混合；为满足双随机与稀疏约束所需的Sinkhorn-Knopp迭代和温度退火也增加了训练复杂度。如何在有限推理预算下联合扩展特征交互与序列建模，是本文要解决的核心问题。",
+    "technical_depth": 0.93
+  },
+  "doi": null,
+  "final_score": 0.8980000000000001,
+  "id": "arxiv-2612.34300",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-24T18:42:53.508333Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-21T08:40:20Z",
+  "relevance_score": 0.92,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出UniMixer-V2，在推荐模型中协同扩展特征交互与序列建模并提升在线推理效率。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "UniMixer-V2: Co-Scaling Feature Interaction and Sequence Modeling in Recommenders",
+  "url": "https://arxiv.org/abs/2612.34300v2"
+}

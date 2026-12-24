@@ -1,0 +1,167 @@
+{
+  "abstract": "Generative retrieval (GR) quantizes items into discrete Semantic IDs (SIDs) and autoregressively decodes targets without nearest neighbor search. Echoing LLMs, prevailing GR frameworks flatten an $N$-item sequence into $N \\times L$ tokens for $L$ SID layers, imposing quantization loss and additional computational costs ($O(N^2L^2)$ for attention and $O(NL)$ for linear layers). Although seminal GR literature implicitly assumes that user history must be tokenized into SIDs to predict SID targets, this input discretization is not necessary. Sequential embedding-based retrieval (Seq-EBR, e.g., SASRec, HSTU) can be trained generatively, but it neither discretizes items nor suffers from these issues. We present a core equivalence between GR and Sequential EBR, and based on this insight, we propose Continuous Representations with Isolated Semantic-ID Prediction (CRISP). CRISP aims to decouple item sequence modeling from discrete SID generation to leverage the strengths of both GR and Seq-EBR. To do this, CRISP introduces span-isolated attention, a hierarchical history pointer (HHP), and an SID output head such that inference only sees a compact item embedding sequence, retains ANN-free generative retrieval ability, and benefits from in-context learning like LLMs. Experiments demonstrate that CRISP achieves SOTA performance, on average +33.8% Recall@32 on RecIF-Bench alongside a $>4\\times$ inference speedup and +9.6% HR@10 on Amazon over OneRec. Generative retrieval (GR) quantizes items into discrete Semantic IDs (SIDs) and autoregressively decodes targets without nearest neighbor search. Echoing LLMs, prevailing GR frameworks flatten an $N$-item sequence into $N \\times L$ tokens for $L$ SID layers, imposing quantization loss and additional computational costs ($O(N^2L^2)$ for attention and $O(NL)$ for linear layers). Although seminal GR literature implicitly assumes that user history must be tokenized into SIDs to predict SID targets, this input discretization is not necessary. Sequential embedding-based retrieval (Seq-EBR, e.g., SASRec, HSTU) can be trained generatively, but it neither discretizes items nor suffers from these issues. We present a core equivalence between GR and Sequential EBR, and based on this insight, we propose Continuous Representations with Isolated Semantic-ID Prediction (CRISP). CRISP aims to decouple item sequence modeling from discrete SID generation to leverage the strengths of both GR and Seq-EBR. To do this, CRISP introduces span-isolated attention, a hierarchical history pointer (HHP), and an SID output head such that inference only sees a compact item embedding sequence, retains ANN-free generative retrieval ability, and benefits from in-context learning like LLMs. Experiments demonstrate that CRISP achieves SOTA performance, on average +33.8% Recall@32 on RecIF-Bench alongside a $>4\\times$ inference speedup and +9.6% HR@10 on Amazon over OneRec.",
+  "arxiv_id": "2612.29693",
+  "authors": [
+    "Wenhan Gao",
+    "Jiarui Feng",
+    "Alvin Chen",
+    "Jian Luo",
+    "Ruichen Xu",
+    "Wenyu Wang",
+    "Limei Wang",
+    "Junjie Yang",
+    "Dongqi Fu",
+    "Chenglin Wei",
+    "Tao Jia",
+    "Ke Pan",
+    "Li Yu",
+    "Sri Reddy",
+    "Jerry Fu",
+    "Nipun Mathur",
+    "Hong Li",
+    "Lars Backstrom"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "将历史上下文保持为单token稠密向量可显著缩短序列长度，适合工业推荐中更长用户序列和更低推理成本，尤其在高历史长度场景下收益扩大。",
+      "无ANN的生成式SID检索可减少外部向量索引依赖与索引陈旧问题；精确交叉熵监督可避免采样负样本偏差。",
+      "与GRPO等偏好优化兼容，有利于上线后的迭代对齐和策略优化，但需要配套的SID码本、物品嵌入和beam search/重排管线。",
+      "HHP对存在重复消费模式的领域（短视频、商品、广告）更有价值，可显式利用历史中的SID前缀与复制行为。",
+      "从已有生成式推荐或语言模型检查点热启动可降低训练成本；若业务需要推理与开放语言能力，仍需评估额外的语言协同训练投入。",
+      "生产落地需重新评估码本深度/词表、beam size、SID+dense重排策略、硬件kernel与长序列显存，并验证SID码本更新带来的维护成本。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "从概念上统一Seq-EBR与GR：指出Seq-EBR可视为L=1、K=|V|的单层码本GR；Seq-EBR因全目录归一化不可行而被迫使用负采样和ANN。",
+      "提出CRISP，将连续物品序列建模与离散SID目标生成解耦：历史物品以单个稠密向量输入，目标物品通过紧凑SID码本自回归生成。",
+      "引入span-isolated attention、层级历史指针（HHP）和SID输出头，使训练时可并行监督所有SID层，推理时只需输入紧凑物品历史与当前目标SID前缀。",
+      "实验显示CRISP在RecIF-Bench和Amazon数据集上达到SOTA，并实现显著推理/训练加速与GRPO兼容性。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3 A Unified View on Seq-EBR and GR"
+      },
+      {
+        "page": 4,
+        "section": "4.3 CRISP: Architecture"
+      },
+      {
+        "page": 7,
+        "section": "5.1 Main Recommendation Domain Results"
+      },
+      {
+        "page": 8,
+        "section": "5.2 CRISP Efficiency Analysis"
+      },
+      {
+        "page": 9,
+        "section": "5.3 Additional Experiments and Ablation Studies"
+      },
+      {
+        "page": 10,
+        "section": "6 Conclusion and Future Work"
+      },
+      {
+        "page": 11,
+        "section": "A.1 RecIF-Bench"
+      },
+      {
+        "page": 12,
+        "section": "B.1 CRISP: Scaling to 8B"
+      },
+      {
+        "page": 13,
+        "section": "B.2 Cold-Start Evaluation"
+      },
+      {
+        "page": 14,
+        "section": "B.3 Additional Information on CRISP Efficiency Analysis"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "BERT4Rec",
+        "GRU4Rec",
+        "HSTU",
+        "ReaRec",
+        "TIGER",
+        "LC-Rec",
+        "OneRec-1.7B",
+        "OneRec-8B"
+      ],
+      "datasets": [
+        "RecIF-Bench（约1.2亿交互、20万用户；Short Video、Ad、Product、Label-Conditioned Recommendation、Label Prediction）",
+        "Amazon Beauty",
+        "Amazon Sports",
+        "Amazon Toys"
+      ],
+      "findings_zh": [
+        "CRISP-1.7B在RecIF-Bench的13项指标上均优于包括OneRec-1.7B在内的基线，平均Recall@32相对提升33.8%；Label-Conditioned Recall@32提升62.5%，Label Prediction AUC提升16.33%。",
+        "在Amazon Beauty、Sports、Toys上，CRISP在全部12项指标上优于OneRec，平均Recall@10/HR@10提升约9.6%。",
+        "效率方面，N=512时SFT实测加速4.8×、推理4.1×；N=8192时分别达到8.8×和8.1×；RL在N=2048/4096时加速2.2×/3.8×，OneRec在N=8192时OOM。",
+        "HHP消融显示Recalling@32在所有任务上提升，Video从0.0285提升到0.0364（约28%），提升幅度与目标SID在历史中重复的比例一致。",
+        "初始化实验显示语言预训练有帮助，推荐语料上的OneRec-1.7B-pretrain初始化在所有任务上优于随机初始化和Qwen3-1.7B-Base初始化。",
+        "扩展至8B时，CRISP-8B在13项指标中的11项优于OneRec-8B，但相对优势缩小，并在Product的Pass@32与Recall@32上略低于OneRec-8B。",
+        "冷启动评估中，CRISP在Video、Product、Label-Conditioned上的Cold-R@32分别比OneRec高13%、115%和43%；Ad因没有模型能检索超过2个冷目标而被省略。",
+        "端到端训练成本为42个8×H200节点小时，低于OneRec的214节点小时；但论文明确说明这不是同口径比较，因为OneRec还训练通用文本与推理数据。"
+      ],
+      "metrics": [
+        "Pass@1",
+        "Pass@32",
+        "Recall@32",
+        "Label Prediction AUC",
+        "Recall@5",
+        "Recall@10",
+        "NDCG@5",
+        "NDCG@10",
+        "HR@10"
+      ]
+    },
+    "limitations_zh": [
+      "CRISP输入和输出不包含文本，尚未与通用自然语言建模或推理数据原生融合；作者将语言集成列为未来工作，并指出其资源开销很大。",
+      "在8B规模上相对OneRec的优势缩小；作者认为OneRec从语言、推理数据和规模中获益更多，推理型推荐器可能进一步受益于扩展。",
+      "Amazon实验因担心无语言协同训练时完整Qwen骨干过拟合，改用11.5M参数的小Transformer，并非完整LLM规模验证。",
+      "训练成本对比并非严格同口径：OneRec额外使用通用文本、推理数据和蒸馏，而CRISP省略这些数据。",
+      "冷启动仍显著困难；Ad冷目标评估被省略，因为所有模型均无法检索超过2个冷目标。",
+      "效率结论基于单张H200和特定批处理/序列长度设置；RL短序列下固定开销占主导，预训练实测加速低于FLOP预测；工业历史长度超过512的部分通过拼接真实历史外推。",
+      "方法仍依赖预训练物品嵌入与RQ-KMeans等SID构建流程，目标表示中仍存在离散SID，只是历史上下文不再离散化。"
+    ],
+    "method_zh": "CRISP的核心是输入历史用连续稠密物品向量（每个物品1个token），目标检索用L层离散SID（HHP与SID头）。训练序列交错排列物品嵌入e_i与目标SID前缀嵌入s_i^ℓ；span-isolated attention限制物品位置只能关注此前物品，SID token只能关注自身目标span及此前的物品状态，从而避免历史SID token影响上下文编码。SID输出头在紧凑码本词表上做精确softmax交叉熵，无需目录级负采样；HHP根据共享SID前缀的历史物品构造复制分布，并通过学习门控与生成分布混合。推理时省略历史SID span，只保留连续物品历史与当前目标前缀，仍可自回归生成SID，实现ANN-free检索。位置编码按物品位置i和SID位置i+ℓ-1对齐，避免训练/推理不一致。Amazon实验使用小Transformer并联合SID生成损失与Seq-EBR稠密对比损失。",
+    "problem_zh": "现有生成式推荐（GR）通常把N个历史物品展平为N×L个离散Semantic ID（SID）token，导致输入量化损失、序列长度膨胀，并带来O(N²L²)注意力与O(NL)线性层开销；而Seq-EBR使用连续物品向量但依赖ANN/MIPS检索和有偏负采样。论文试图在保留无ANN生成式检索与精确交叉熵监督的同时，避免历史序列的离散化和长度膨胀。",
+    "technical_depth": 0.92
+  },
+  "doi": null,
+  "final_score": 0.8955,
+  "id": "arxiv-2612.29693",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-24T18:42:53.508333Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling",
+    "large_language_model"
+  ],
+  "published_at": "2026-12-17T21:33:09Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出CRISP，将物品序列建模与离散语义ID生成解耦，以提升生成式检索推荐的效果和效率。",
+  "targets": [],
+  "tasks": [],
+  "title": "Generative Recommendation Is Not Language Processing: Decoupling Item Sequences from Discrete Tokens in Generative Retrieval",
+  "url": "https://arxiv.org/abs/2612.29693v1"
+}

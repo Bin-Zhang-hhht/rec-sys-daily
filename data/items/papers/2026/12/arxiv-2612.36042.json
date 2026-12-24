@@ -1,0 +1,169 @@
+{
+  "abstract": "Large Decision Models such as Jev have drawn wide attention for making choices: given a situation and a question, they return a probability for every allowed answer. This makes them natural rankers for recommender systems, but in practical recommendation pipelines, the choice of decision interface and input context can affect both ranking reliability and inference efficiency. We diagnose three Large Decision Models as zero-shot recommenders in sequential, conversational, and generative recommendation, comparing three ways of asking them against trained recommenders, text retrievers, and LLM prompting. Diagnostic experiments then vary item popularity, candidate order, context, item titles, and stated dislikes. On all three dialogue datasets, all three models outperform baselines, and they are fast because they read answer probabilities instead of generating text. They also break in clear ways: they rely on titles they already know, listwise choice favors the first candidate, and stated dislikes are recognized but only partly obeyed. Large Decision Models can already recommend and we show where to trust them and where not to. Large Decision Models such as Jev have drawn wide attention for making choices: given a situation and a question, they return a probability for every allowed answer. This makes them natural rankers for recommender systems, but in practical recommendation pipelines, the choice of decision interface and input context can affect both ranking reliability and inference efficiency. We diagnose three Large Decision Models as zero-shot recommenders in sequential, conversational, and generative recommendation, comparing three ways of asking them against trained recommenders, text retrievers, and LLM prompting. Diagnostic experiments then vary item popularity, candidate order, context, item titles, and stated dislikes. On all three dialogue datasets, all three models outperform baselines, and they are fast because they read answer probabilities instead of generating text. They also break in clear ways: they rely on titles they already know, listwise choice favors the first candidate, and stated dislikes are recognized but only partly obeyed. Large Decision Models can already recommend and we show where to trust them and where not to.",
+  "arxiv_id": "2612.36042",
+  "authors": [
+    "Sheldon Yu",
+    "Junda Wu",
+    "Hanling Wang",
+    "Zhouhang Xie",
+    "Zhendong Chu",
+    "Zhenwei Tang",
+    "Sizhe Zhou",
+    "Qianqian Tong",
+    "Sungchul Kim",
+    "Julian McAuley",
+    "Jiawei Han",
+    "Tong Yu"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "在冷启动、缺少训练标签或需要快速接入自然语言上下文的推荐场景中，可将大型决策模型作为零样本排序器，尤其适合对话推荐和低延迟候选重排；但在成熟交互日志的主排序中不宜直接替代训练型序列推荐器。",
+      "部署时应优先保留原始用户历史或对话，不应以LLM摘要替代原文；标题和基础元数据是关键排序信号，需要确保线上标题可用并监测标题被匿名化或缺失时的性能退化。",
+      "若候选顺序本身没有业务含义，应优先使用Noul或Score等逐候选接口以降低首位偏置；若必须使用Choice，应随机化或轮换候选顺序，并监控首位候选被选中的比例与重排稳定性。",
+      "历史或对话的呈现顺序会显著影响结果，模型可能更重视输入开头而非真实时间顺序；上线前应按模型进行模板消融和顺序测试，避免把输入渲染方式误当成序列建模能力。",
+      "模型识别明确不喜欢项的能力较强，但执行不充分；不能仅依赖模型隐式遵守用户排除条件，应增加规则过滤、负反馈后处理，并重点监测具体电影或品类排除条件。",
+      "在生成式推荐链路中，通常应保留生成器自身排序；只有当某个前缀下聚集大量相似候选且模型置信度经校准后足够可靠时才考虑重排。",
+      "概率和边际置信度并非在所有模型和数据集上都可靠，例如部分模型的margin AUROC接近随机；将置信度用于门控、回退或跳过重排前，必须在目标业务数据上检查AUROC和ECE。"
+    ],
+    "business_transferability": 0.8,
+    "contributions_zh": [
+      "在序列推荐、对话推荐和生成式推荐三类场景中，系统评估JevK5、Winnow-E4B和OpenJev作为零样本排序器的表现与失败模式。",
+      "比较Choice、Noul和Score三种决策接口，并在5个数据集及2个跨域组合上，将三类决策模型与训练型推荐器、文本检索器和LLM提示基线进行比较。",
+      "通过改变流行度、候选顺序、上下文、标题、历史顺序、历史长度和用户明确不喜欢项等诊断实验，分析模型依赖的信号并给出排序器使用建议。",
+      "评估生成式推荐中TIGER生成器与决策模型的分工，以及决策模型置信度在困难候选上的校准与门控效果。"
+    ],
+    "evidence_quality": 0.88,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 2,
+        "section": "2.2 Decision Interfaces"
+      },
+      {
+        "page": 3,
+        "section": "3 Experimental Setup"
+      },
+      {
+        "page": 4,
+        "section": "4.1 Overall Performance and Transfer"
+      },
+      {
+        "page": 5,
+        "section": "4.3 Order and Length of the Input"
+      },
+      {
+        "page": 6,
+        "section": "5.1 Overall Performance and Efficiency"
+      },
+      {
+        "page": 7,
+        "section": "5.3 Position, Length, and Stated Dislikes"
+      },
+      {
+        "page": 7,
+        "section": "6 Generative Recommendation"
+      },
+      {
+        "page": 8,
+        "section": "Limitations"
+      },
+      {
+        "page": 12,
+        "section": "A.1.4 Cross-Domain Recommendation"
+      },
+      {
+        "page": 15,
+        "section": "A.2.3 Position, Length, and Stated Dislikes"
+      },
+      {
+        "page": 17,
+        "section": "A.3.3 Confidence on Hard Candidates"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Pop",
+        "SASRec",
+        "BERT4Rec",
+        "BM25",
+        "bge-base",
+        "Qwen3.5-4B prompting",
+        "BPRMF（附录早期分析）",
+        "TIGER自身排序（生成式参考）",
+        "SASRec top-20（生成式重排参考）"
+      ],
+      "datasets": [
+        "MovieLens-1M",
+        "Amazon Movies & TV (2018, 5-core)",
+        "ReDial",
+        "Reddit-Movie",
+        "INSPIRED",
+        "跨域：Amazon Books→Movies & TV（近域）",
+        "跨域：Amazon Books→CDs & Vinyl（远域）",
+        "附录早期分析另含Beauty和LastFM"
+      ],
+      "findings_zh": [
+        "在三个对话数据集上，三个大型决策模型在NDCG@5、@10和@20上均优于所有基线；OpenJev在ReDial、Reddit-Movie和INSPIRED的NDCG@10分别为74.2、69.6和69.8，对应最佳基线为63.9、59.0和59.3。",
+        "在交互日志上训练型序列模型仍明显领先：ML-1M上SASRec和BERT4Rec的NDCG@10分别为81.0和81.9，而最佳大型决策模型OpenJev为60.3；三个决策模型在NDCG@5、@10、@20上均超过Qwen3.5-4B提示和文本检索器。",
+        "最佳接口依赖模型和数据集：JevK5在ML-1M上偏好逐候选接口（Noul/Score为51.8/51.4 NDCG@10，Choice为41.3），OpenJev偏好Choice（66.9对60.3），而对话数据集上接口差异通常较小。",
+        "JevK5高度依赖已知标题：隐藏标题使ML-1M的NDCG@5从45.3降至29.9，ReDial从65.6降至49.3；流行负样本也使ML-1M下降13.5、ReDial下降8.7，但模型并未明显偏好高流行度物品。",
+        "原始历史或对话上下文优于LLM摘要：ML-1M上摘要使NDCG@5下降9.1，ReDial下降7.3；摘要加回少量近期项只能恢复约1.2或0.8个点。",
+        "Choice存在明显首位偏置：在随机候选列表中把首位候选排第一的比例最高达19.3%（ReDial仅末轮）和15.3%（ML-1M 5条历史），而随机为5%；Noul和Score接近随机。Choice的Hit@1在目标位于第1位时为26.2，第15位时降至10.5。",
+        "JevK5更重视输入开头，而历史按旧到新呈现，因此把与目标最相似的项移至最旧位置可提升ML-1M +8.1、Amazon +3.0 NDCG@5；反转历史反而帮助JevK5（ML-1M +6.7、Amazon +2.3），但使SASRec下降30.2和9.3。",
+        "历史长度影响因数据集而异：ML-1M上JevK5在短历史下更好（k≤20为46.6–47.1，k=50为42.9），Amazon约需20条（k=5为44.8、k=50为50.3），超过50条无提升；对话轮数从1轮增至4轮显著提升，约4轮后趋平。",
+        "JevK5能高精度识别明确不喜欢项：Noul概率从46.6%升至86.4%，AUC为0.963；但不喜欢物品仍占其Top-5的22.8%，69.1%的对话至少保留一个，且类型不喜欢（24.4%降至12.6%）比具体电影不喜欢（38.0%降至26.0%）执行得更好。",
+        "生成式推荐中生成器自身排序通常更好：在TIGER top-20 beam上TIGER为32.7对JevK5的25.7 NDCG@5（ML-1M），61.3对45.8（Amazon）；JevK5仅在Amazon深度1的大候选组上胜出（+3.5 NDCG@5），置信门控也仅在此处带来+6.5。",
+        "推理效率优势明显：Choice在ML-1M约0.18–0.39秒、ReDial约0.10–0.15秒完成20候选排序，ML-1M上比Qwen3.5-4B提示的中位8.9秒快23–48倍；逐候选接口慢2–13倍，训练型和文本排序器低于12毫秒。"
+      ],
+      "metrics": [
+        "NDCG@1/5/10/20",
+        "Hit@1及Hit@K",
+        "配对Δ与95% bootstrap置信区间",
+        "流行度提升（top pick与目标流行度百分位差）",
+        "候选重排的对称KL散度",
+        "AUROC/AUC",
+        "ECE",
+        "推理延迟中位数p50与p95",
+        "TIGER全目录Recall@10"
+      ]
+    },
+    "limitations_zh": [
+      "数据集主要是英语和电影领域，跨域对均以图书为源域，结论对其他语言、品类和业务场景的外部有效性有限。",
+      "部分输入由LLM生成，其质量以及可能编造的情节细节会影响结果，尤其是隐藏标题实验中的描述。",
+      "IMDb类型覆盖有限，类型不喜欢实验只有105个对话，整体不喜欢实验由电影不喜欢样本主导。",
+      "提示措辞和问题模板固定，且只使用单一采样种子，未测量这些选择对结果的敏感性。",
+      "生成式推荐中落入候选列表的冷启动或长尾目标少于40个，无法可靠分析；TIGER前缀列表仅覆盖5%–10%目标，SASRec top-20覆盖约38%和20%，重排结论需谨慎。",
+      "附录保留的早期分析使用部分不同数据集与运行，Beauty检索目标仅找到3.5%的用户，样本较薄。"
+    ],
+    "method_zh": "将候选列表中的每个物品以标题等文本表示，并把用户历史或对话渲染为自然语言状态。Choice用一次listwise问题在候选位置集合上输出概率；Noul对每个候选问yes/no问题；Score对每个候选问五级可能性问题并取期望分。主实验采用1个目标加19个随机负样本的同一候选列表，评测NDCG@K与Hit@K；诊断实验通过单因素扰动计算配对指标差，并用95% bootstrap区间判断显著性。生成式推荐中先由TIGER按语义ID前缀生成候选组或beam，再由JevK5 Choice排序或重排，评估置信度AUROC、ECE和门控收益。",
+    "problem_zh": "大型决策模型（Large Decision Model，如Jev）可接收自然语言状态与固定答案集，并一次性返回每个答案的概率，因此有潜力作为推荐系统排序器；但实际流程中，决策接口与输入上下文会同时影响排序可靠性和推理效率。论文旨在诊断三类大型决策模型作为零样本推荐器在序列、对话和生成式推荐中的能力、依赖信号、失败模式与可信使用边界。",
+    "technical_depth": 0.84
+  },
+  "doi": null,
+  "final_score": 0.9025,
+  "id": "arxiv-2612.36042",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-24T18:42:53.508333Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-22T00:16:42Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文诊断Jev等大决策模型作为零样本推荐器在序列、对话与生成式推荐中的表现及失效模式。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Large Decision Model and JEV as Recommender System: A Diagnostic Perspective",
+  "url": "https://arxiv.org/abs/2612.36042v2"
+}

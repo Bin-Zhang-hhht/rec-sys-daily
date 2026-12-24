@@ -1,0 +1,154 @@
+{
+  "abstract": "Generative recommendation with explicit reasoning typically relies on sequence-level reinforcement learning, where a single outcome-level advantage is broadcast to all tokens in a rollout. However, for hierarchical Semantic IDs (SIDs), such coarse-grained supervision can induce conflicting credit signals: incorrect suffix decisions may be reinforced by positive advantages, while correct prefix decisions may be suppressed by negative ones. To address this issue, we propose \\textbf{DG-HCA}, a Dual-Granularity Hierarchical Credit Assignment framework for reasoning-based generative recommendation. DG-HCA grounds policy optimization in retrieval feedback from Constrained Beam Search and decomposes credit at two complementary granularities. At the reasoning-trajectory level, Ranking-Driven Reasoning Credit evaluates trajectories according to their retrieval quality. At the SID-action level, Target-Path SID Credit performs relative credit assignment over hierarchical decisions along the ground-truth path, while Target-Path Recovery provides additional supervision when Beam Search deviates from the target SID. Extensive experiments on three public Amazon datasets demonstrate that DG-HCA achieves competitive recommendation performance and obtains the best NDCG@10 on all three datasets. Ablation studies further verify the effectiveness of SID-level credit assignment and Target-Path Recovery. These results highlight the importance of aligning reinforcement-learning credit with the structured generation process in reasoning-based generative recommendation. Generative recommendation with explicit reasoning typically relies on sequence-level reinforcement learning, where a single outcome-level advantage is broadcast to all tokens in a rollout. However, for hierarchical Semantic IDs (SIDs), such coarse-grained supervision can induce conflicting credit signals: incorrect suffix decisions may be reinforced by positive advantages, while correct prefix decisions may be suppressed by negative ones. To address this issue, we propose \\textbf{DG-HCA}, a Dual-Granularity Hierarchical Credit Assignment framework for reasoning-based generative recommendation. DG-HCA grounds policy optimization in retrieval feedback from Constrained Beam Search and decomposes credit at two complementary granularities. At the reasoning-trajectory level, Ranking-Driven Reasoning Credit evaluates trajectories according to their retrieval quality. At the SID-action level, Target-Path SID Credit performs relative credit assignment over hierarchical decisions along the ground-truth path, while Target-Path Recovery provides additional supervision when Beam Search deviates from the target SID. Extensive experiments on three public Amazon datasets demonstrate that DG-HCA achieves competitive recommendation performance and obtains the best NDCG@10 on all three datasets. Ablation studies further verify the effectiveness of SID-level credit assignment and Target-Path Recovery. These results highlight the importance of aligning reinforcement-learning credit with the structured generation process in reasoning-based generative recommendation.",
+  "arxiv_id": "2612.34367",
+  "authors": [
+    "Yuqi Lu",
+    "Jiayuan Ma",
+    "Jiajun Sun",
+    "Chenrui Wang",
+    "Jianrui Shi",
+    "Jing Li"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对于采用分层 Semantic ID 的生成式推荐系统，应避免把结果级奖励均匀广播到所有生成 token；按前缀/后缀和局部兄弟动作分配信用，可减少错误后缀被强化和正确前缀被抑制的问题。",
+      "训练阶段引入与线上一致的约束 Beam Search 反馈，可在不改变推理检索流程的情况下让信用信号更贴近实际候选质量，适合已有生成式检索基础设施的团队。",
+      "该方案更适合候选召回阶段而非最终排序阶段：当系统有下游重排模块时，应优先提升 Recall@10 等覆盖率指标，因为重排器无法找回未被召回的物品。",
+      "Thinking 模式可作为长尾、稀疏历史场景的可选能力而非默认路径；按用户历史稀疏度选择性启用可降低延迟，但需要结合线上延迟预算和重排链路验证。",
+      "落地需要支持在线/同步 rollout、Beam Search、LoRA 训练与 KL 正则等基础设施；同时应先完成推理模式初始化，再上细粒度信用分配，否则直接跳过 Stage 2 可能导致效果下降。",
+      "零和局部信用分配可避免 Beam 分支数不同导致监督强度失衡，这一设计对存在层级决策或结构化动作空间的推荐与搜索系统具有可迁移性。"
+    ],
+    "business_transferability": 0.72,
+    "contributions_zh": [
+      "提出并说明层级 SID 生成中的 Credit Assignment Conflicts 现象，并随机抽取三个 Amazon 数据集各 5k 训练实例分析训练中的优势，表明序列级优势会给 SID token 级决策提供误导性监督。",
+      "提出 DG-HCA：在推理轨迹层用 Ranking-Driven Reasoning Credit 根据约束 Beam Search 的检索质量评估轨迹；在 SID 动作层用 Target-Path SID Credit 沿目标 SID 路径对兄弟动作做相对信用分配，并在 Beam 偏离目标路径时加入 Target-Path Recovery。",
+      "设计基于 Beam 排名与目标前缀覆盖度的证据加权、零和局部信用分配、长度归一化的多 token recovery 策略比率以及统一起伏裁剪的联合优化目标。",
+      "给出三阶段训练流程（SID-语言对齐、推理模式引导、DG-HCA），并在三个公开 Amazon 数据集上取得最好 NDCG@10，配合消融、训练动态、通用能力与理论分析验证组件作用。"
+    ],
+    "evidence_quality": 0.84,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 5,
+        "section": "3.4 Dual-Granularity Hierarchical Credit Assignment"
+      },
+      {
+        "page": 7,
+        "section": "4.1 Performance Comparison on Recommendation Task"
+      },
+      {
+        "page": 8,
+        "section": "4.2 Ablation Study"
+      },
+      {
+        "page": 9,
+        "section": "5.2 Non-thinking Mode Performance"
+      },
+      {
+        "page": 15,
+        "section": "Appendix B Analysis of Thinking and Non-thinking Modes"
+      },
+      {
+        "page": 16,
+        "section": "Appendix C Implementation Details for Training"
+      },
+      {
+        "page": 19,
+        "section": "Appendix E.3 More Ablation Studies"
+      },
+      {
+        "page": 20,
+        "section": "Appendix F Theoretical Analysis"
+      },
+      {
+        "page": 29,
+        "section": "Appendix G.3 How Does Skipping Stage 2 Reasoning GRPO Affect Model Performance?"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Caser",
+        "GRU4Rec",
+        "SASRec",
+        "TIGER",
+        "HSTU",
+        "LETTER",
+        "LC-Rec",
+        "ReaRec",
+        "R²ec",
+        "SIDReasoner",
+        "OneRec-Think",
+        "SAPO"
+      ],
+      "datasets": [
+        "Amazon Video Games（Games）",
+        "Amazon Office Products（Office）",
+        "Amazon Industrial and Scientific（Industrial）"
+      ],
+      "findings_zh": [
+        "DG-HCA 在三个数据集上均取得最佳 NDCG@10：Industrial 0.1026、Games 0.0572、Office 0.1257；同时在三个数据集上取得最佳 Recall@10，并在多数指标上优于基线。",
+        "阶段递进有效：Stage 3 相比 Stage 2 在三个数据集的大多数指标上提升，说明细粒度层级信用分配在推理模式引导之外带来额外收益。",
+        "消融显示移除 SID 级信用分配的 A1 明显退化，表明仅优化 CoT 轨迹不足以定位层级 SID 错误；禁用 Target-Path Recovery 的 A3 也低于完整 DG-HCA。",
+        "额外消融显示移除 CoT 分支损失会使四项指标一致下降；增大 SID 分支权重 eta 不带来一致收益，默认 eta=0.02 将 SID 监督作为弱辅助信号较合适。",
+        "Beam 候选数从 5 增至 10 显著提升，继续增至 20 仅在 NDCG@5/10 上有有限收益且成本更高，默认 B=10 是性能与效率折中。",
+        "Thinking 模式并非总是优于非 Thinking：在 Stage 3 中 Thinking 分别使 Industrial、Games、Office 的 Recall@10 提高 0.28、0.32、0.22 个百分点，并在长尾召回上更有价值；但平均延迟为 2.09 秒/样本，非 Thinking 为 0.33 秒/样本，按稀疏长尾历史自适应启用可将平均延迟降至 0.87 秒。",
+        "通用能力评估中，三阶段流程未出现明显性能崩溃，MMLU 有所提升；训练动态显示 DG-HCA 下响应长度与策略熵未出现明显坍塌。",
+        "跳过 Stage 2 直接由 Stage 1 进入 Stage 3 会导致性能下降，说明 Stage 2 为后续层级信用分配提供了必要的推理策略初始化。"
+      ],
+      "metrics": [
+        "Recall@5",
+        "NDCG@5",
+        "Recall@10",
+        "NDCG@10",
+        "MMLU",
+        "IFEval",
+        "GSM8K",
+        "LogiQA",
+        "平均单样本推理延迟",
+        "长尾子集 Recall@10/NDCG@10"
+      ]
+    },
+    "limitations_zh": [
+      "同一推理轨迹内的所有 CoT token 仍共享同一轨迹级信用信号，无法细粒度归因到单个推理步骤；作者指出原因是推荐领域缺乏密集偏好监督和成熟的过程奖励模型。",
+      "实验主要基于 Qwen3-1.7B、三个 Amazon 数据集和 D=3 的 SID，Stage 1/2 沿用 SIDReasoner 协议且使用预计算 RQ-VAE SID，未验证其他主干、数据集、SID 深度或端到端 tokenizer 训练。",
+      "Stage 3 受计算约束使用每实例 6 条轨迹和 Beam 宽度 10；继续增大 Beam 虽有少量 NDCG 增益但训练时间与计算成本更高。",
+      "Thinking 模式推理成本高，虽对长尾与 Recall@10 有帮助，但并非所有请求都适用；自适应混合策略仍是基于特定数据集的启发式，未报告在线 A/B 或生产部署结果。",
+      "分桶分析显示推荐收益仍受物品流行度约束，尤其是未见目标且长尾的 U-T 桶提升有限，长尾改进主要体现在 S-T 桶。",
+      "Target-Path Recovery 仅用于策略优化，不插回 Beam，也不改变原始检索结果，因此其收益依赖训练阶段的信用分配而非推理时搜索改造。",
+      "基线 OneRec-Think 与 SAPO 的部分结果直接引用自 SAPO 论文（dagger 标记），并非全部在本实验设置下重新训练。"
+    ],
+    "method_zh": "方法以 RQ-VAE 将物品文本语义量化为 D 层 SID（实验 D=3）。Stage 1 做 SID 与语言空间的对齐和多任务 SFT；Stage 2 用 GRPO 以结果级分层前缀奖励和有效性奖励引导模型形成推荐推理模式；Stage 3 用与推理时一致的约束 Beam Search 获取候选，对每条推理轨迹计算基于目标 SID 排名、前缀匹配或无效轨迹的奖励并组内归一化为 CoT 优势。随后沿目标 SID 路径构造局部动作组，对每个目标父状态下 Beam 探索出的兄弟动作做零和信用分配，目标动作得正信用，竞争动作平分负信用；当 Beam 未覆盖完整目标 SID 时，把剩余目标后缀作为 recovery 动作加入局部组，并使用 rank discount、前缀支持度 q 和饱和参数 kappa 形成 Beam 证据，再缩放信用幅度。最终联合优化 CoT token 的 clipped surrogate、SID 动作层的 clipped surrogate 和 KL 正则，并保持推理阶段的 Beam Search 过程不变。",
+    "problem_zh": "论文聚焦显式推理式生成推荐中的强化学习信用分配问题：现有方法通常把序列级结果优势广播到整个 rollout，而分层 Semantic ID（SID）生成中，错误后缀可能被正优势强化，正确前缀也可能被负优势抑制，产生 Credit Assignment Conflicts。作者还指出推荐奖励稀疏、组内零优势以及无法区分单 token 贡献等问题，使粗粒度 GRPO 难以适配分层 SID 的生成结构。",
+    "technical_depth": 0.93
+  },
+  "doi": null,
+  "final_score": 0.864,
+  "id": "arxiv-2612.34367",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-24T18:42:53.508333Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "reinforcement_learning",
+    "large_language_model"
+  ],
+  "published_at": "2026-12-21T09:24:04Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出DG-HCA，用双粒度分层信用分配改进基于推理的生成式推荐强化学习训练。",
+  "targets": [],
+  "tasks": [],
+  "title": "DG-HCA: Dual-Granularity Hierarchical Credit Assignment for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.34367v1"
+}
