@@ -1,0 +1,129 @@
+{
+  "abstract": "Recommender systems (RS) research is dominated almost entirely by Business-to-Consumer (B2C) benchmarks, such as e-commerce and media streaming, partly because of the wide availability of public datasets in these domains. The Business-to-Business (B2B) domain remains comparatively unexplored, largely because inter-and intra-company transactional data are highly proprietary and no comparable public datasets exist. To support the development of RS tailored to the B2B setting, we introduce B2B-Parts-Rec, the first publicly available large-scale dataset of real-world B2B industrial procurement transactions, comprising 24,512 orders with 285,919 order lines collected over six years from a global network of industrial companies operating in the food and beverage manufacturing sector. After a rigorous anonymization process, we release an analysis pipeline that characterizes the domain's distinctive statistical properties, including a strong popularity skew, marked seasonality, and a pronounced dominance of repeat purchases over item discovery. Furthermore, we provide a reproducible evaluation framework for sequential recommendation models, including a repeat-aware baseline, considering two complementary evaluation protocols. To demonstrate that our dataset indeed contains features suitable for designing novel B2B recommendation models, we conduct experiments with a two-stage hybrid re-ranking approach, FASER (Feature-Augmented Sequential Ranking). FASER combines SASRec with LightGBM and serves as a proof of concept showing that explicitly encoding B2B-specific contextual features, such as machine compatibility and purchase recency, can lead to marked performance gains over existing sequential baselines. All code is publicly available at https://github.com/Infraste03/B2B-Parts-Rec, and the dataset is archived on Zenodo at https://zenodo.org/records/19492687. Recommender systems (RS) research is dominated almost entirely by Business-to-Consumer (B2C) benchmarks, such as e-commerce and media streaming, partly because of the wide availability of public datasets in these domains. The Business-to-Business (B2B) domain remains comparatively unexplored, largely because inter-and intra-company transactional data are highly proprietary and no comparable public datasets exist. To support the development of RS tailored to the B2B setting, we introduce B2B-Parts-Rec, the first publicly available large-scale dataset of real-world B2B industrial procurement transactions, comprising 24,512 orders with 285,919 order lines collected over six years from a global network of industrial companies operating in the food and beverage manufacturing sector. After a rigorous anonymization process, we release an analysis pipeline that characterizes the domain's distinctive statistical properties, including a strong popularity skew, marked seasonality, and a pronounced dominance of repeat purchases over item discovery. Furthermore, we provide a reproducible evaluation framework for sequential recommendation models, including a repeat-aware baseline, considering two complementary evaluation protocols. To demonstrate that our dataset indeed contains features suitable for designing novel B2B recommendation models, we conduct experiments with a two-stage hybrid re-ranking approach, FASER (Feature-Augmented Sequential Ranking). FASER combines SASRec with LightGBM and serves as a proof of concept showing that explicitly encoding B2B-specific contextual features, such as machine compatibility and purchase recency, can lead to marked performance gains over existing sequential baselines. All code is publicly available at https://github.com/Infraste03/B2B-Parts-Rec, and the dataset is archived on Zenodo at https://zenodo.org/records/19492687.",
+  "arxiv_id": "2612.36801",
+  "authors": [
+    "Francesca Stefano",
+    "Francesco Zanichelli",
+    "Dietmar Jannach"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "B2B备件推荐应优先支持重复购买、客户忠诚度和维护周期预测，而不是像B2C那样强调新品发现。",
+      "机器兼容性与产品型号兼容性是最强信号；企业可将item-machine共现、产品型号支持度等特征用于候选生成或重排。",
+      "近期性和复购频率特征能补充兼容性信号，适合构建面向维护周期的推荐逻辑。",
+      "价格和折扣信号在该场景中价值有限，符合需求价格不敏感的特征；企业不宜过度依赖折扣驱动推荐。",
+      "订单具有明显季节性和多物品篮子特征（平均11.66件/单），可用于库存计划、采购提醒以及在客户编辑订单时推荐附加物品。",
+      "匿名化流水线与可复现基准可用于企业间安全共享采购数据、供应商对标和模型评测，但单一行业和小客户群意味着上线前仍需跨行业验证。",
+      "未来业务评估应纳入缺货率、维护停机时间、利润与价格敏感度等运营指标，而不仅是排序准确性。"
+    ],
+    "business_transferability": 0.76,
+    "contributions_zh": [
+      "发布B2B-PARTS-REC：首个公开的大规模真实工业B2B采购数据集，包含24,512个订单和285,919条订单行，覆盖六年、全球食品饮料制造客户网络，并提供机器、产品型号、价格、项目、区域及量化描述嵌入等匿名字段。",
+      "提供数据分析流水线，量化该领域的流行度偏斜、季节性、价格不敏感和重复购买主导等统计特性。",
+      "提供可复现评估框架：支持Leave-One-Out与Temporal Split两种协议，采用全目录排序的Recall@20和NDCG@20，并以RecBole实现多种序列推荐基线和RepeatNet。",
+      "提出FASER两阶段混合重排方法作为概念验证，表明显式编码机器兼容性、复购周期等B2B特定特征可提升SASRec等序列基线。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "2.2 Dataset Analysis"
+      },
+      {
+        "page": 4,
+        "section": "3.1 Framework Design: Evaluation Methodology and Baselines"
+      },
+      {
+        "page": 5,
+        "section": "3.2 FASER: A Feature-Augmented Sequential Ranking Approach"
+      },
+      {
+        "page": 6,
+        "section": "4 Results"
+      },
+      {
+        "page": 8,
+        "section": "5 Limitations"
+      },
+      {
+        "page": 10,
+        "section": "Appendix C Feature Selection: Statistical Details"
+      },
+      {
+        "page": 11,
+        "section": "Appendix E Statistical Significance Tests: Full Statistics"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "FPMC",
+        "GRU4Rec",
+        "NARM",
+        "NextItNet",
+        "BERT4Rec",
+        "SASRec",
+        "FDSA",
+        "RepeatNet",
+        "Popularity Baseline"
+      ],
+      "datasets": [
+        "B2B-PARTS-REC"
+      ],
+      "findings_zh": [
+        "LOO协议下SASRec是最强基线，Recall@20=0.3699、NDCG@20=0.1950；FASER达到0.424/0.221，Recall@20提升约15%且p<0.01，但LOO的NDCG@20提升在配对t检验中p=0.0955、Wilcoxon中p=0.0576，统计显著性不足。",
+        "Temporal Split下SASRec为0.5923/0.4014，FASER为0.6224/0.4182，Recall@20提升约5%、NDCG@20提升约4.6%，均p<0.0001；模型总体排序基本保持，但FPMC和RepeatNet的相对位置发生变化。",
+        "消融显示B2B兼容性+近期性/频率特征组合最佳；仅兼容性特征已明显优于SASRec，item_machine_support的重要性约为下一重要特征的两倍；仅价格特征几乎无增益，符合价格不敏感分析；加入物品描述嵌入也未带来实质提升。",
+        "流行度基线在所有时间窗下均远弱于FASER：LOO最高Recall@20约0.0411（30–60天），Temporal Split最高约0.0965（180天），说明B2B采购更依赖客户特定运营需求而非全局热门趋势。",
+        "去除当前订单内物品后，FASER仍优于SASRec：Recall@20=0.234±0.009对0.146，NDCG@20=0.130±0.004对0.081，表明增益不依赖订单内上下文。",
+        "数据分析显示74.47%的交易为重复购买，87.21%的客户至少复购过一次；前10%物品贡献77.9%交互，11.5%物品贡献80%交互，约42%物品仅被订购一次；销量与月份的互信息为0.503 bits，价格弹性约-0.069，折扣与销量的互信息约0.008 bits。"
+      ],
+      "metrics": [
+        "Recall@20",
+        "NDCG@20"
+      ]
+    },
+    "limitations_zh": [
+      "数据仅来自食品饮料制造这一单一工业部门，虽作者认为采购动态具有代表性，但仍需扩展到其他B2B采购场景。",
+      "客户数量较少（实验使用219个客户，完整发布238个），这是B2B供应商关系的结构性特征，仍需更大客户群验证泛化能力。",
+      "评估仅使用Recall@20和NDCG@20等排名准确性指标，未直接衡量缺货预防、维护停机等业务结果，需要面向业务的评估指标。",
+      "基准采用逐订单行预测的next-item设置，未评估next-basket推荐；虽然发布数据包含ORDER_ID可支持该任务。",
+      "未提供专门的冷启动分析，尽管约42%的物品在六年内仅被订购一次。",
+      "LOO协议仅219个配对测试事件，统计功效有限，且LOO下NDCG@20提升不显著；源文不同位置的总量统计还存在小幅不一致，解读时需谨慎。"
+    ],
+    "method_zh": "数据构建采用多步匿名化：标识符通过持久UUID映射替换，公司名移除，文本描述经all-MiniLM-L6-v2编码后用FAISS乘积量化，订单日期做固定时间偏移。每个订单行视为一次交互，按REQUEST_DATE排序并保留订单内顺序。评估使用LOO与Temporal Split（70%/15%/15%），在全目录上计算Recall@20和NDCG@20。基线包括FPMC、GRU4Rec、NARM、NextItNet、BERT4Rec、SASRec、FDSA、RepeatNet及流行度基线。FASER第一阶段由SASRec生成top-200候选；第二阶段用LightGBM LambdaRank基于B2B兼容性、近期性/频率、全局流行度和价格等特征重排。特征统计仅来自训练集，经组内AUC、Wilcoxon检验和Benjamini-Hochberg FDR筛选，最终保留7个特征；使用Optuna进行30次试验、5个随机种子，最终分数按Score_SASRec + w×Score_LightGBM融合，w在验证集上网格搜索。",
+    "problem_zh": "推荐系统研究长期由B2C电商、媒体等公开基准主导，B2B工业采购因交易数据高度专有、缺乏公开数据集而研究不足。B2B备件采购的需求由维护周期、机器兼容性和运营计划驱动，购买间隔不规则、重复购买和季节性明显，现有B2C模型与基准难以直接迁移。",
+    "technical_depth": 0.68
+  },
+  "doi": "10.1145/3862868.3871548",
+  "final_score": 0.863,
+  "id": "arxiv-2612.36801",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-25T18:37:41.931155Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-22T11:14:10Z",
+  "relevance_score": 0.94,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文发布首个大规模B2B工业采购推荐数据集B2B-Parts-Rec，并提供序列推荐评测框架及SASRec与LightGBM结合的重排基线。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "B2B-Parts-Rec: A Novel Dataset to Study Business-to-Business Recommendation Problems",
+  "url": "https://arxiv.org/abs/2612.36801v1"
+}

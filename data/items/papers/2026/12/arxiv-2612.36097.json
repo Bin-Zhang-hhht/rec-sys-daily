@@ -1,0 +1,130 @@
+{
+  "abstract": "Poisoning attacks threaten sequential recommender systems by injecting malicious user profiles into training data to promote target items. Existing autoregressive methods train surrogate generators and construct poisoning sequences using target-oriented next-item predictions. However, their attack-oriented design introduces two limitations: (1) during generator training, overly restrictive formulations of target-oriented objectives may distort the generator's learned preference structure, leading to unrealistic poisoning sequences; (2) during sequence generation, repeatedly selecting similar high-scoring items leads to homogeneous poisoning profiles. Together, these limitations reduce profile realism and diversity, thereby compromising both attack stealthiness and effectiveness. To address these challenges, we propose Co-optimized Refinement Poisoning (CoRePo), consisting of two components: Preference-Constrained Target Generation Optimization jointly trains the generator with the recommendation objective and a relaxed band-constrained attack objective that supports plausible next-item selection while limiting disruption to learned preferences. Controlled Candidate Refinement combines inter-sequence frequency penalization, representation-distance reranking, and target-aware validity filtering to reduce profile homogenization and promote target items across broader user preference groups. Experiments on three real-world datasets show that, with only 10% of user interaction sequences observable, CoRePo achieves a 48.81% average relative improvement in target-item HR@10 over the strongest baseline, with only a marginal impact on recommendation performance for genuine users. Poisoning attacks threaten sequential recommender systems by injecting malicious user profiles into training data to promote target items. Existing autoregressive methods train surrogate generators and construct poisoning sequences using target-oriented next-item predictions. However, their attack-oriented design introduces two limitations: (1) during generator training, overly restrictive formulations of target-oriented objectives may distort the generator's learned preference structure, leading to unrealistic poisoning sequences; (2) during sequence generation, repeatedly selecting similar high-scoring items leads to homogeneous poisoning profiles. Together, these limitations reduce profile realism and diversity, thereby compromising both attack stealthiness and effectiveness. To address these challenges, we propose Co-optimized Refinement Poisoning (CoRePo), consisting of two components: Preference-Constrained Target Generation Optimization jointly trains the generator with the recommendation objective and a relaxed band-constrained attack objective that supports plausible next-item selection while limiting disruption to learned preferences. Controlled Candidate Refinement combines inter-sequence frequency penalization, representation-distance reranking, and target-aware validity filtering to reduce profile homogenization and promote target items across broader user preference groups. Experiments on three real-world datasets show that, with only 10% of user interaction sequences observable, CoRePo achieves a 48.81% average relative improvement in target-item HR@10 over the strongest baseline, with only a marginal impact on recommendation performance for genuine users.",
+  "arxiv_id": "2612.36097",
+  "authors": [
+    "Tao Jin",
+    "Guohao Wang",
+    "Zhengwei Gu",
+    "Zeyu Wang",
+    "Songtao Peng",
+    "Shanqing Yu",
+    "Qi Xuan",
+    "Xin Zheng"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "电商、内容和社交平台的序列推荐系统应将少量协同注入的虚假用户视为高影响风险：在约1%虚假用户预算下即可显著提升冷门目标物品曝光，可能被用于刷榜、推广冷启动商品或操纵推荐排序。",
+      "数据访问控制具有直接业务价值：论文显示观察10%用户完整序列即可训练有效代理，平台需限制完整序列批量暴露、异常查询和第三方数据聚合。",
+      "推荐安全监测不能只依赖单一异常检测；结合嵌入空间无监督检测、序列间Jaccard相似度、物品覆盖度和频率异常，可更早发现同质化投毒画像。",
+      "对抗训练等模型侧防御能降低部分攻击效果，但CoRePo在ADVTrain下仍保留较强攻击性能，业务上需采用数据审计、注入预算压力测试、红队评估和模型鲁棒训练的多层防御。",
+      "对冷门物品推荐和榜单公平性应建立专项审计：若目标物品在缺乏真实需求支持下快速进入大量用户Top-K列表，应触发针对投毒攻击的复核。"
+    ],
+    "business_transferability": 0.74,
+    "contributions_zh": [
+      "提出 Preference-Constrained Target Generation Optimization（PCTGO）：在代理模型训练中联合优化推荐损失和带约束的攻击损失，用非目标物品最高分与第K高分构成目标分数区间，仅惩罚区间外违规，避免目标物品过度主导并减少对原偏好结构的扰动。",
+      "提出 Controlled Candidate Refinement（CCR）：在自回归生成中结合序列间频率惩罚（IFP）、序列表示距离重排（DR）和目标感知有效性过滤（VF），降低跨投毒序列同质化并丰富序列内转移模式。",
+      "在三个Amazon数据集和SASRec、CL4SRec两个受害模型上验证：仅观察10%用户序列时，目标物品HR@10相对最强基线平均提升48.81%，同时对正常推荐性能影响较小。",
+      "补充防御与隐蔽性分析：在ADVTrain对抗训练下保持较强攻击效果，并在K-Means、kNN、OC-SVM无监督检测中取得较低TPR和较低异常可区分性。"
+    ],
+    "evidence_quality": 0.9,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract; 1 Introduction"
+      },
+      {
+        "page": 6,
+        "section": "4.1 Analysis of the Target-Oriented Objectives in Surrogate Training"
+      },
+      {
+        "page": 10,
+        "section": "5.2 Preference-Constrained Target Generation Optimization Module; 5.3 Controlled Candidate Refinement Module"
+      },
+      {
+        "page": 15,
+        "section": "6.1 Setup; 6.2 Effectiveness; 6.3 Ablation Study"
+      },
+      {
+        "page": 22,
+        "section": "7 Attack Performance Under Defense"
+      },
+      {
+        "page": 24,
+        "section": "8 Embedding-space Imperceptibility under Unsupervised Detection"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "No Attack",
+        "Random Attack",
+        "Bandwagon Attack",
+        "GTA",
+        "CLeaR",
+        "SSL Attack",
+        "DDSP"
+      ],
+      "datasets": [
+        "Amazon Beauty",
+        "Amazon Sports and Outdoors",
+        "Amazon Toys and Games"
+      ],
+      "findings_zh": [
+        "在3个数据集×2个受害模型的24个Atk设置中，CoRePo在23个设置取得最佳攻击效果，剩余1个设置排名第二。",
+        "在CL4SRec上，CoRePo将目标物品Atk HR@10相对最强基线从Beauty的0.0317提升到0.0618、Sports的0.0407提升到0.0605、Toys的0.0432提升到0.0687；Atk NDCG@10也分别从0.0189、0.0238、0.0241提升到0.0306、0.0328、0.0348。",
+        "正常推荐性能退化较小，Table 2中大量RD接近0甚至略为负值，说明攻击在提升目标物品曝光的同时对整体推荐效用影响有限。",
+        "消融显示三个生成控制互补：移除IFP&VF&DR后，SASRec-Beauty的Atk HR@10由0.0620降至0.0209；单独移除IFP在SASRec-Sports由0.0617降至0.0455，移除DR在SASRec-Beauty由0.0620降至0.0478，移除VF在SASRec-Beauty由0.0620降至0.0308。",
+        "超参数分析显示λ_atk在考察范围内相对不敏感；论文选择l_warm=3、Beauty/Toys的γ=0.4、Sports的γ=0.8，并按数据集和受害模型选择λ_dist=0.1或0.4。",
+        "在ADVTrain防御下，Table 4报告CoRePo的Atk H@10下降在Beauty为11.43%、Sports为23.24%，而DDSP分别为51.43%和82.88%。",
+        "在Beauty+SASRec的无监督嵌入空间检测中，CoRePo的TPR为K-Means 10.76%、kNN 10.04%、OC-SVM 13.18%，均低于对比攻击；AUC分别为0.62、0.62、0.66，在K-Means和OC-SVM上最优、在kNN上与SSL Attack接近。"
+      ],
+      "metrics": [
+        "HR@10",
+        "NDCG@10",
+        "HR@20",
+        "NDCG@20",
+        "Rec（正常推荐）",
+        "Atk（攻击效果）",
+        "RD（推荐性能变化）",
+        "AtkDrop",
+        "TPR",
+        "AUC",
+        "CSE",
+        "CTO@K",
+        "SeqNLL",
+        "WinNLL"
+      ]
+    },
+    "limitations_zh": [
+      "实验范围主要限于三个Amazon类别数据集和SASRec、CL4SRec两个序列推荐模型，目标物品从冷门组随机选取，投毒预算固定为真实用户数的1%，生成序列长度固定为6；跨领域和其他推荐架构的泛化性未充分验证。",
+      "防御评估仅使用ADVTrain一种对抗训练方法，嵌入空间无监督检测结果仅在Beauty数据集和SASRec设置下报告。",
+      "方法包含多个需按数据集或受害模型选择超参数（如γ、λ_dist），并依赖有限黑盒输出进行验证与模型特定超参数选择，实际部署中的调参成本和可迁移性仍有限。",
+      "攻击设定仍假设可观察10%用户的完整交互序列并具备有限黑盒查询能力；在更严格的数据访问或查询限制下性能如何变化，论文未系统报告。",
+      "论文报告了攻击效果和部分隐蔽性指标，但未报告生成与训练的计算成本、运行时间或在线部署时延。"
+    ],
+    "method_zh": "CoRePo由PCTGO和CCR组成。PCTGO训练SASRec代理生成器：对每个用户取非目标物品最高分与第K高分作为上下界，使用stop-gradient固定边界，以pseudo-Huber惩罚目标分数越界，得到带约束攻击损失，并与二元交叉熵推荐损失联合优化。CCR在自回归生成时先对每步预测分数做min-max归一化，再用全局物品计数g(i)构造饱和频率惩罚g(i)/(g(i)+1)调整候选分数，取Top-Kc候选；随后按候选物品嵌入与当前序列表示的L2距离进行重排，经softmax采样下一物品；最后通过目标感知有效性过滤只保留包含目标物品且目标首次出现位置晚于warm-up阈值的序列，并更新频率计数。",
+    "problem_zh": "论文研究序列推荐系统（SRS）在有限观测条件下的投毒攻击：攻击者仅能观察约10%用户的完整交互序列和有限黑盒输出，通过注入少量虚假用户序列推广冷门目标物品。现有基于代理模型的自回归投毒存在两类问题：训练阶段的目标导向目标函数会扭曲代理模型学到的偏好结构，使投毒序列不真实；生成阶段贪心选择高分物品会导致不同投毒序列高度同质化，限制目标物品在多样用户偏好上下文中的覆盖。",
+    "technical_depth": 0.86
+  },
+  "doi": null,
+  "final_score": 0.872,
+  "id": "arxiv-2612.36097",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-25T18:37:41.931155Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-22T05:10:01Z",
+  "relevance_score": 0.9,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文提出CoRePo方法，通过偏好约束的目标生成优化和受控候选细化提升针对序列推荐系统的投毒攻击真实性与效果。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "CoRePo: Co-optimized Refinement Poisoning Attacks on Sequential Recommenders",
+  "url": "https://arxiv.org/abs/2612.36097v1"
+}

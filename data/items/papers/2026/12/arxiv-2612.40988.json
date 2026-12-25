@@ -1,0 +1,129 @@
+{
+  "abstract": "Generative recommendation (GR) has emerged as a promising paradigm for ranking over long user interaction histories, but efficient serving still remains challenging. Existing systems mainly follow two paradigms: full recomputation incurs excessive online NPU computation, while full KV caching reduces computation at the cost of a prohibitive cache footprint and expensive remote KV accesses. Moreover, KV cache optimizations from LLM serving rely on shared or similar content across requests and do not capture the heterogeneous structure of the GR history KV cache. To enable efficient long-history GR serving, we present REFORGE, a system that jointly optimizes KV management and NPU configuration. Our key insight is to manage action-KV and item-KV differently: the small action space enables intra-user reuse, while the large item space calls for hybrid caching and recomputation. Based on this insight, REFORGE makes three contributions. First, it reuses highly similar action-KV within local history windows, reducing redundant storage and memory accesses while preserving recommendation quality. Second, it combines user-activity-aware KV placement with cost-guided selective item-KV recomputation, balancing remote KV access and NPU computation. Third, it introduces an area-normalized Cube/Vector cycle metric and searches area- and power-constrained NPU configurations that better match GR execution. Evaluations on real-world recommendation datasets show that REFORGE improves serving throughput by an average of $3.035\\times$ over full KV caching with negligible accuracy loss. Generative recommendation (GR) has emerged as a promising paradigm for ranking over long user interaction histories, but efficient serving still remains challenging. Existing systems mainly follow two paradigms: full recomputation incurs excessive online NPU computation, while full KV caching reduces computation at the cost of a prohibitive cache footprint and expensive remote KV accesses. Moreover, KV cache optimizations from LLM serving rely on shared or similar content across requests and do not capture the heterogeneous structure of the GR history KV cache. To enable efficient long-history GR serving, we present REFORGE, a system that jointly optimizes KV management and NPU configuration. Our key insight is to manage action-KV and item-KV differently: the small action space enables intra-user reuse, while the large item space calls for hybrid caching and recomputation. Based on this insight, REFORGE makes three contributions. First, it reuses highly similar action-KV within local history windows, reducing redundant storage and memory accesses while preserving recommendation quality. Second, it combines user-activity-aware KV placement with cost-guided selective item-KV recomputation, balancing remote KV access and NPU computation. Third, it introduces an area-normalized Cube/Vector cycle metric and searches area- and power-constrained NPU configurations that better match GR execution. Evaluations on real-world recommendation datasets show that REFORGE improves serving throughput by an average of $3.035\\times$ over full KV caching with negligible accuracy loss.",
+  "arxiv_id": "2612.40988",
+  "authors": [
+    "Ruiyang Chen",
+    "Pingyi Huo",
+    "Zhuoran Song",
+    "Yihan Lu",
+    "Xiaolong Lin",
+    "Haozhe Jiang",
+    "Baolong Cui",
+    "Tingkai Wang",
+    "Xiaoyao Liang",
+    "Yunfei Du",
+    "Haibing Guan"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对长历史GR排序服务，优先实施action-KV局部复用通常能以很小的AUC代价换取约39%到48%的历史KV访问下降，适合作为低风险的在线优化起点。",
+      "item-KV不应在“全缓存”与“全重计算”间二选一；按用户活跃度分层放置，并结合存储层级选择重计算比例，可以更充分地利用DRAM容量和原本空闲的NPU计算。",
+      "在硬件采购或芯片定制上，GR工作负载需要比LLM更偏向Vector的资源配比；在固定面积和功耗预算下重分配Cube/Vector资源，可在不增加预算的情况下提升服务吞吐。",
+      "系统落地应将KV放置、重计算策略、嵌入访问布局和NPU配置联合设计；仅优化存储或仅升级NPU都难以同时解决长历史KV的容量、带宽和计算瓶颈。"
+    ],
+    "business_transferability": 0.74,
+    "contributions_zh": [
+      "提出面向GR异构历史KV的action-KV复用（AKR）：利用小action空间和同一action在局部窗口内的高相似性，仅保留代表性anchor，并用轻量元数据在线重建，从而减少冗余action-KV存储与访问。",
+      "提出自适应item-KV管理：结合用户活跃度进行DRAM/SSD分层放置，并用存储感知成本模型决定每个用户在线重计算item-KV的数量，以平衡远程KV读取与NPU计算。",
+      "提出面向GR的NPU Cube/Vector资源重配置：以面积归一化的Cube/Vector周期比R接近1为目标，在面积和功耗预算内搜索Cube核数、Vector核数和Vector宽度配置。",
+      "在真实推荐数据集与多种NPU平台上评估，报告相对全量KV缓存平均3.035倍吞吐提升、可忽略的AUC损失，并在部分配置下以更低面积和功耗获得更高吞吐。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "Section 1 Introduction"
+      },
+      {
+        "page": 5,
+        "section": "Section 4 Action-KV Reuse Algorithm"
+      },
+      {
+        "page": 6,
+        "section": "Section 5.2 Adaptive Item-KV Management"
+      },
+      {
+        "page": 9,
+        "section": "Section 5.3 NPU Configuration"
+      },
+      {
+        "page": 10,
+        "section": "Section 6.1 Experimental Methodology"
+      },
+      {
+        "page": 11,
+        "section": "Section 6.3 Efficiency Evaluation"
+      },
+      {
+        "page": 13,
+        "section": "Section 6.4 Detailed Analysis"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Full KV Cache（CA，代表OneTrans/MTServe，使用适配自MTServe的LRU策略）",
+        "Full Recompute（RE，代表HSTU/OneRec）",
+        "O1：在CA基础上启用action-KV复用（AKR）",
+        "O1+O2：在O1基础上启用自适应item-KV管理"
+      ],
+      "datasets": [
+        "KuaiRand-1K",
+        "MovieLens-20M"
+      ],
+      "findings_zh": [
+        "AKR在KuaiRand-1K上平均将NKV降至0.5198，即减少48.02%历史KV访问，AUC平均绝对下降0.002862；在MovieLens-20M上平均NKV降至0.6082，即减少39.18%访问，AUC平均绝对下降0.004147。",
+        "在Ascend NPU1上覆盖HSTU-small/middle/large、4K/6K/8K历史长度和batch 1/2/4的27种负载中，RE的几何平均吞吐仅为CA的0.460倍；O1达到CA的1.929倍，O1+O2达到2.659倍，完整REFORGE达到3.035倍。",
+        "在HSTU-large、8K历史、batch 1的时延敏感负载上，REFORGE将吞吐从26.33 QPS提升到69.11 QPS，加速2.625倍；相对Ascend NPU1基线，其计算单元面积减少1.82%、功耗降低13.63%。",
+        "在200ms P99时延SLO下，RE和CA分别仅能承载约45和82 queries/s；O1提升到182 queries/s，O1+O2提升到306 queries/s，REFORGE提升到342 queries/s。",
+        "在四个NPU平台上，REFORGE相对CA的几何平均吞吐加速分别为Ascend NPU1 2.604倍、Ascend NPU2 3.351倍、Ascend NPU3 3.656倍、MTIA 2i 2.252倍，表明其可泛化到不同计算与内存能力的平台。",
+        "用户活跃度感知放置（UP）在10万用户规模下将DRAM命中率从5.22%提升到17.23%，吞吐从256.97提升到373.99 QPS。",
+        "存储感知重计算选择的重计算比例为0.233；结合嵌入访问优化后达到301.8 QPS，比最佳固定比例0.2的277.6 QPS高8.70%，并在同一比例下相比未优化嵌入访问的288.7 QPS提升4.52%。",
+        "NPU重配置的关键动机是GR的Vector需求相对Cube资源更高：基线NPU上的R仅约0.08×到0.31×，而通过重新分配Cube/Vector资源可在面积和功耗预算内改善匹配度。"
+      ],
+      "metrics": [
+        "AUC",
+        "归一化历史KV访问量NKV",
+        "服务吞吐QPS及相对CA加速比",
+        "P99时延与200ms SLO下可持续请求率",
+        "DRAM命中率",
+        "面积归一化Cube/Vector周期比R",
+        "计算单元面积与功耗"
+      ]
+    },
+    "limitations_zh": [
+      "评估主要基于自研C++模拟器，联合建模NPU与HBM/DRAM/SSD，而非真实硬件实测或线上生产部署，实际系统收益仍需部署验证。",
+      "算法与系统实验集中在HSTU系列模型和两个公开数据集（KuaiRand-1K、MovieLens-20M），对其它GR模型结构、更多业务数据和真实线上请求分布的泛化仍需验证。",
+      "大规模吞吐评估中用户历史从KuaiRand-1K采样并扩展至10万用户，保留了原始活动分布，但与真实工业级用户规模与访问模式仍有差异。",
+      "精度评估主要使用AUC与NKV，未展示长期线上业务指标（如CTR、收入或用户留存）的直接结果。"
+    ],
+    "method_zh": "REFORGE由三部分组成。AKR在每个用户历史的局部窗口内按action出现频率选择Top-M action，为每个被选action保留一个action-KV anchor，其余同action位置用索引和位置映射替代并在推理时重建；窗口大小W默认64、M默认4，以限制远距离复用带来的精度损失。item-KV管理先按近期请求频率对用户排序，将高活跃用户的KV优先放入DRAM、其余放入SSD；随后对每个用户枚举重计算item-KV数量k，建立包含KV传输、嵌入读取、Cube、Vector和HBM到核心数据移动的成本模型，以关键路径时延最小化为准则离线选择k，并将重计算释放的DRAM空间用于扩展驻留用户集合；同时把重计算所需嵌入复制到连续地址以优化SSD访问。最后，REFORGE在固定面积与功耗预算下枚举Cube核数、Vector核数和Vector宽度，用成本模型估计每请求Cube/Vector周期并计算R，选择R最接近1的配置。",
+    "problem_zh": "生成式推荐（GR）在长用户历史场景下服务效率受限：全量重计算造成大量在线NPU计算，全量KV缓存则需要为每个用户存储独立的历史KV，在10万用户、8K历史、12层模型下约达38.4 TB，超过HBM和DRAM容量并迫使远程SSD访问；而LLM侧的前缀复用、跨请求KV近似等方法难以利用GR高度个性化、以item和action交错构成的历史KV结构。同时现有NPU偏向LLM的Cube/GEMM资源配比，与GR中Vector操作占比较高的执行特征不匹配。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.8735,
+  "id": "arxiv-2612.40988",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-25T18:37:41.931155Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-24T13:46:23Z",
+  "relevance_score": 0.91,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文提出REFORGE系统，联合优化KV缓存管理与NPU配置，以提升长历史生成式推荐服务的吞吐量。",
+  "targets": [],
+  "tasks": [],
+  "title": "REFORGE: \\underline{Re}thinking KV Management \\underline{for} Efficient \\underline{Ge}nerative Recommendation Serving",
+  "url": "https://arxiv.org/abs/2612.40988v1"
+}

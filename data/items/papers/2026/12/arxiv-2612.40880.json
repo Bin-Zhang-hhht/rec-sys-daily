@@ -1,0 +1,131 @@
+{
+  "abstract": "User behavior sequences, typically logged in chronological order, are fundamental to many e-commerce tasks such as sequential recommendation and purchase intention prediction. However, these sequences are often short, which poses challenges for sequence modeling methods that rely on longer input data to perform well. To address this, recent works have explored augmenting short sequences with pseudo interactions in reverse order. While these approaches show promise, they often overlook guidance from the final task signal, leaving the connection between augmented data and downstream performance ambiguous. In this paper, we propose SARAF: Sequence Augmentation with Reasoning and AI Feedback. SARAF is a novel and model-agnostic framework that leverages large language models (LLMs) to enhance short user sequences. It enriches the data by extracting user and item features from textual context and generates augmented sequences through reasoning. To ensure alignment with downstream tasks, SARAF introduces an AI-based labeler that ranks augmentation candidates for each raw sequence, creating a preference dataset. This dataset is then used to improve augmentation quality through Direct Preference Optimization (DPO). We validate SARAF on multiple public datasets through extensive experiments. Results demonstrate that SARAF effectively addresses the short sequence issue and significantly boosts the performance of state-of-the-art sequential recommendation models. It also consistently outperforms existing augmentation methods, highlighting its potential for data-centric improvements in sequence modeling. User behavior sequences, typically logged in chronological order, are fundamental to many e-commerce tasks such as sequential recommendation and purchase intention prediction. However, these sequences are often short, which poses challenges for sequence modeling methods that rely on longer input data to perform well. To address this, recent works have explored augmenting short sequences with pseudo interactions in reverse order. While these approaches show promise, they often overlook guidance from the final task signal, leaving the connection between augmented data and downstream performance ambiguous. In this paper, we propose SARAF: Sequence Augmentation with Reasoning and AI Feedback. SARAF is a novel and model-agnostic framework that leverages large language models (LLMs) to enhance short user sequences. It enriches the data by extracting user and item features from textual context and generates augmented sequences through reasoning. To ensure alignment with downstream tasks, SARAF introduces an AI-based labeler that ranks augmentation candidates for each raw sequence, creating a preference dataset. This dataset is then used to improve augmentation quality through Direct Preference Optimization (DPO). We validate SARAF on multiple public datasets through extensive experiments. Results demonstrate that SARAF effectively addresses the short sequence issue and significantly boosts the performance of state-of-the-art sequential recommendation models. It also consistently outperforms existing augmentation methods, highlighting its potential for data-centric improvements in sequence modeling.",
+  "arxiv_id": "2612.40880",
+  "authors": [
+    "Zixuan Li",
+    "Yunshan Ma",
+    "Lizi Liao",
+    "Tat-Seng Chua"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对于拥有大量短行为序列和评论文本的电商推荐场景，可将SARAF作为离线数据增强层，为现有序列推荐模型补充伪历史交互，尤其适用于交互信号稀疏的用户群体。",
+      "由于框架设计为模型无关，企业可尝试将其接入现有序列推荐流水线；但落地前需用自身推荐骨干和业务数据复现验证，而不能直接外推论文中的SASRec结果。",
+      "企业可利用现有推荐模型作为AI标注器自动构造偏好数据，减少人工标注成本，并通过DPO把增强生成对齐到点击、购买或下一物品排序等业务目标。",
+      "评论aspect抽取、LLM推理生成和物品目录模糊匹配构成额外数据工程链路；需要评估LLM调用成本、离线批处理时延、匹配阈值对覆盖率和准确率的影响。",
+      "基于序列长度分层评估收益更合理：短序列用户可能获得更高增益，长序列用户则可能不需要激进增强；增强数量应按业务数据调优。",
+      "结构化推理输出可用于增强过程审计和解释，帮助运营或算法团队理解伪交互的生成依据，但不应将其视为真实用户历史。"
+    ],
+    "business_transferability": 0.7,
+    "contributions_zh": [
+      "提出SARAF：一个模型无关的框架，利用大语言模型结合用户与物品的文本上下文，对短用户序列进行反向增强，生成可能的前置交互。",
+      "设计推理感知的指令微调策略，使模型在生成增强序列前产生结构化中间推理，从而提升增强序列的连贯性与可解释性。",
+      "设计基于AI反馈的偏好优化机制：用初步训练好的序列推荐模型作为AI标注器，根据目标物品排名构造偏好对，并通过DPO将增强生成与下游推荐性能对齐。",
+      "在多个真实数据集上验证SARAF对短序列推荐的有效性，并报告其与多种增强基线相比的稳定提升，以及不同序列长度和增强数量下的表现。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 3,
+        "section": "3 Method"
+      },
+      {
+        "page": 3,
+        "section": "3.1 Stage 1: Supervised Fine-tuning for Reverse Augmentation"
+      },
+      {
+        "page": 4,
+        "section": "3.2 Stage 2: Reasoning-Aware Instruction Tuning"
+      },
+      {
+        "page": 5,
+        "section": "3.3 Stage 3: Preference Optimization with AI Feedback"
+      },
+      {
+        "page": 6,
+        "section": "4.1 Experiment Setup"
+      },
+      {
+        "page": 7,
+        "section": "4.2 Main Result"
+      },
+      {
+        "page": 8,
+        "section": "4.3 Ablation Study"
+      },
+      {
+        "page": 9,
+        "section": "5 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "None",
+        "Random",
+        "ASReP",
+        "BARec",
+        "DiffuASR",
+        "RepPad"
+      ],
+      "datasets": [
+        "Amazon Beauty",
+        "Amazon Toys",
+        "Yelp"
+      ],
+      "findings_zh": [
+        "在SASRec骨干模型上，SARAF在Beauty、Toys和Yelp三个数据集的全部报告指标上均优于所有基线。",
+        "Random增强会引入噪声并导致性能下降；ASReP在仅使用训练数据增强的严格设置下表现次优；BARec通过前向约束较ASReP更稳定；DiffuASR在该设置下未表现出此前工作报告的强性能；RepPad仅在Yelp上具有竞争力，可能与Yelp中本地化、重复性行为较多有关。",
+        "SARAF在短序列分组上提升更明显，而在较长序列上与原始SASRec保持可比性能；论文解释为序列越长，交互历史本身提供的信号越充分，增强收益相对下降。",
+        "消融显示：第二阶段引入推理训练后下游性能略有下降；第三阶段DPO不仅能恢复该下降，还能在Stage 1基础上进一步提升。论文认为模拟推理轨迹带来额外建模约束，而AI反馈帮助模型将生成和推理对齐到下游任务。",
+        "增强物品数量存在数据集相关的最优值：Beauty为4、Toys为6、Yelp为10；超过最优值后性能趋于平台或略降，表现出边际收益递减。",
+        "偏好数据构造阶段使用采样以鼓励候选多样性，但DPO训练后确定性贪心解码取得更好性能。"
+      ],
+      "metrics": [
+        "HR@5",
+        "HR@10",
+        "HR@20",
+        "NDCG@5",
+        "NDCG@10",
+        "NDCG@20"
+      ]
+    },
+    "limitations_zh": [
+      "论文声称SARAF模型无关，但实验仅以SASRec作为推荐骨干；未展示与其他序列推荐模型的兼容性结果。",
+      "实验覆盖Amazon Beauty、Amazon Toys和Yelp三个数据集，采用5-core过滤和留一法离线评估；未报告在线A/B测试、延迟或部署成本。",
+      "框架依赖评论文本以及多个LLM调用（Gemini Pro v1抽取aspect特征、gemma-3-27b-it生成推理、Llama-3.1-8B进行LoRA微调），对数据可用性和计算资源有要求。",
+      "推理轨迹由LLM生成，论文明确不假设其唯一正确或权威，仅作为结构化启发式信号；且第二阶段单独引入推理时出现轻微性能下降。",
+      "AI标注器由SASRec实例化，偏好信号受该标注器质量和训练数据范围限制。",
+      "生成的自然语言物品描述需要通过模糊匹配映射回物品ID，匹配阈值是超参数，需在覆盖率和精度之间权衡。",
+      "增强数量是数据集相关超参数；论文将根据序列特征自适应决定增强数量列为未来工作，说明当前方法尚未解决该问题。"
+    ],
+    "method_zh": "SARAF采用三阶段、模型无关的LLM反向增强流程。第一阶段使用长行为序列构造伪监督信号，对Llama-3.1-8B进行LoRA有监督微调，输入为观测到的近期序列及从评论文本中抽取的用户/物品aspect特征，输出为前置交互序列的JSON；aspect特征由Gemini Pro v1从最多100条近期评论中提取，最多3个方面。第二阶段进行推理感知指令微调：用gemma-3-27b-it为训练实例构造推理轨迹，训练模型联合生成推理文本和增强序列，以提升连贯性与可解释性。第三阶段构造偏好数据：对同一输入采样两个候选增强序列，由初步训练的SASRec作为AI标注器，仅使用训练部分序列评估目标下一物品的排名，排名更高者作为偏好样本；随后使用DPO优化增强模型，β设为0.1。生成的物品文本通过模糊匹配映射回物品目录中的离散物品ID。",
+    "problem_zh": "电商等场景中的用户行为序列通常很短，导致依赖较长输入序列的序列推荐模型难以准确建模用户偏好；现有反向增强方法多基于合理性生成伪历史交互，缺乏与下游推荐任务信号的显式对齐，生成过程也较难解释。论文以Yelp为例指出超过50%的序列长度少于5次交互，并提出SARAF框架来缓解短序列问题。",
+    "technical_depth": 0.84
+  },
+  "doi": null,
+  "final_score": 0.881,
+  "id": "arxiv-2612.40880",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-25T18:37:41.931155Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-24T12:18:26Z",
+  "relevance_score": 0.96,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文提出SARAF框架，利用大语言模型推理和AI反馈增强短用户行为序列，并通过偏好优化提升序列推荐性能。",
+  "targets": [],
+  "tasks": [],
+  "title": "SARAF: Review-guided Sequence Augmentation with Reasoning and AI Feedback",
+  "url": "https://arxiv.org/abs/2612.40880v1"
+}

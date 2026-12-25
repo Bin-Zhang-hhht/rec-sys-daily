@@ -1,0 +1,26 @@
+{
+  "blogs": [],
+  "date": "2026-12-26",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.40880",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该论文提出SARAF框架，利用大语言模型推理和AI反馈增强短用户行为序列，并通过偏好优化提升序列推荐性能。"
+    },
+    {
+      "item_id": "arxiv-2612.40988",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该论文提出REFORGE系统，联合优化KV缓存管理与NPU配置，以提升长历史生成式推荐服务的吞吐量。"
+    },
+    {
+      "item_id": "arxiv-2612.36097",
+      "rank": 3,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该论文提出CoRePo方法，通过偏好约束的目标生成优化和受控候选细化提升针对序列推荐系统的投毒攻击真实性与效果。"
+    },
+    {
+      "item_id": "arxiv-2612.36801",
+      "rank": 4,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该论文发布首个大规模B2B工业采购推荐数据集B2B-Parts-Rec，并提供序列推荐评测框架及SASRec与LightGBM结合的重排基线。"
+    }
+  ]
+}
