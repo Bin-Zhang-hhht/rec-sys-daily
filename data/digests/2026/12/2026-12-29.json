@@ -1,0 +1,11 @@
+{
+  "blogs": [],
+  "date": "2026-12-29",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.41137",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该论文提出共享稀疏语义ID的LARS-NTB框架以改进自回归与并行生成式推荐。"
+    }
+  ]
+}

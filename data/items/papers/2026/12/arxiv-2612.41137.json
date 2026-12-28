@@ -1,0 +1,152 @@
+{
+  "abstract": "Semantic IDs (SIDs) allow generative recommenders to share information across items. With only a few tokens per item, each token should capture information that the others miss. Residual quantization can assign multiple tokens to similar attributes, while separate codebooks at successive levels limit token reuse across positions. We propose LARS-NTB, a framework that separates token selection from token ordering. Our tokenizer, LARS, represents each item embedding as a sparse linear combination of vectors from a shared codebook. It jointly estimates their coefficients using the Lasso, which tends to select one of several highly correlated vectors. This can leave room for complementary attributes. Because all positions share one codebook, each token denotes the same vector wherever it appears. Reordering the selected vectors together with their coefficients preserves the reconstruction but changes which items share a prefix. We exploit this flexibility in Near-Tie Branch Balancing (NTB), which reorders tokens to reduce the concentration of frequent items under a few prefixes. Across three datasets, LARS-NTB improves NDCG@10 by 5.08% to 7.91% over the strongest external baselines in autoregressive recommendation and achieves the highest mean NDCG@10 on each dataset in parallel recommendation. On Beauty, later tokens capture additional attributes, and a category mapping learned at the first position transfers to later positions. Semantic IDs (SIDs) allow generative recommenders to share information across items. With only a few tokens per item, each token should capture information that the others miss. Residual quantization can assign multiple tokens to similar attributes, while separate codebooks at successive levels limit token reuse across positions. We propose LARS-NTB, a framework that separates token selection from token ordering. Our tokenizer, LARS, represents each item embedding as a sparse linear combination of vectors from a shared codebook. It jointly estimates their coefficients using the Lasso, which tends to select one of several highly correlated vectors. This can leave room for complementary attributes. Because all positions share one codebook, each token denotes the same vector wherever it appears. Reordering the selected vectors together with their coefficients preserves the reconstruction but changes which items share a prefix. We exploit this flexibility in Near-Tie Branch Balancing (NTB), which reorders tokens to reduce the concentration of frequent items under a few prefixes. Across three datasets, LARS-NTB improves NDCG@10 by 5.08% to 7.91% over the strongest external baselines in autoregressive recommendation and achieves the highest mean NDCG@10 on each dataset in parallel recommendation. On Beauty, later tokens capture additional attributes, and a category mapping learned at the first position transfers to later positions.",
+  "arxiv_id": "2612.41137",
+  "authors": [
+    "Fengshi Zhang",
+    "Cong Xu",
+    "Xiyan Ding",
+    "Wei Zhang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对采用生成式推荐（自回归或并行生成）的平台，可用共享稀疏字典替代逐层独立码本，在同样 3 个 token 预算下提升语义 token 的跨位置复用，并让长尾物品与高频物品共享 token、获得更多监督信号。",
+      "token 选择与排序解耦，使业务方可在不重训生成器、不增加 token 预算的情况下离线优化 ID 顺序，例如按曝光/训练目标频次或前缀负载调整，以缓解热门物品集中在少数前缀造成的生成分支不均衡。",
+      "NTB 的全目录重排成本很低（Beauty 上占离线构造时间 0.71%），适合在商品目录或内容更新后高频重算；Lasso 求解是主要离线成本，需要为更大目录配置并行与增量方案。",
+      "语义探针显示 token 对类别和属性具有可解释性，可用于类目迁移、属性覆盖监控和语义质量审计，帮助排查物品 SID 的同质化与冗余。",
+      "收益并非普遍相同：RPG 在 Beauty 上提升很大，但 Toys/MicroLens50K 的 NDCG@10 提升为 3%–5%，且并行生成的增益可能受预测头设计或候选搜索影响；落地前应在自有目录、嵌入模型和生成骨架上做 A/B 验证。",
+      "长尾结果支持把该方法用于低频但已出现在训练中的商品；对于真正的新品冷启动，仍需额外实验与内容侧兜底策略。"
+    ],
+    "business_transferability": 0.75,
+    "contributions_zh": [
+      "提出 LARS：用统一共享字典与 Lasso 联合稀疏编码选择物品语义原子，在固定 B=3 的 token 预算下减少物品内语义冗余，并使同一 token 可在不同位置表示同一原子，从而支持跨位置语义复用。",
+      "提出支持保持不变的 token 排序视角：证明对已选原子及系数做任意置换不改变支撑与加权重构（Proposition 1），因此可在不改变语义内容的前提下优化生成顺序。",
+      "提出 Near-Tie Branch Balancing（NTB）：固定根 token，在末两位系数幅值接近时交换 token，以降低前缀负载集中度 C2，且不增加 token 预算。",
+      "在 Beauty、Toys、MicroLens50K 上覆盖 TIGER 自回归与 RPG 并行生成，并补充属性覆盖/冗余、类别跨位置迁移、码本质量、长尾物品和消融实验，验证 token 选择与 token 排序两个阶段的独立贡献。"
+    ],
+    "evidence_quality": 0.88,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 3,
+        "section": "4.2 Sparse Coding with a Shared Dictionary"
+      },
+      {
+        "page": 4,
+        "section": "4.4 Near-Tie Branch Balancing"
+      },
+      {
+        "page": 6,
+        "section": "5.2 Autoregressive Recommendation (RQ1)"
+      },
+      {
+        "page": 6,
+        "section": "5.3 Parallel Recommendation (RQ2)"
+      },
+      {
+        "page": 7,
+        "section": "5.4 Semantic Representation Quality (RQ3)"
+      },
+      {
+        "page": 8,
+        "section": "5.5 Long-Tail Recommendation (RQ4)"
+      },
+      {
+        "page": 8,
+        "section": "5.6 Ablation Study (RQ5)"
+      },
+      {
+        "page": 13,
+        "section": "Appendix D.3 Recommendation for Infrequent Items"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "ETEGRec",
+        "LETTER（仅 TIGER 对比）",
+        "DIGER",
+        "R3-VAE",
+        "PQ-KMeans",
+        "RQ-KMeans",
+        "PQ-VAE",
+        "RQ-VAE (STE)",
+        "RQ-VAE (Gumbel)",
+        "RQ-VAE (Rotation)",
+        "RQ-VAE (SimVQ)",
+        "Unified (adapted)",
+        "Cosine Top-3",
+        "OMP Top-3",
+        "Shared Residual",
+        "Random r1–r3 matched swaps",
+        "w/o Frequency",
+        "w/o Near-Tie",
+        "AST-V2 adapted（附录）",
+        "GeoSID-OPQ adapted（附录）"
+      ],
+      "datasets": [
+        "Amazon Beauty",
+        "Amazon Toys",
+        "MicroLens50K"
+      ],
+      "findings_zh": [
+        "自回归 TIGER 下，LARS–NTB 在三数据集均取得最高平均性能，NDCG@10 相对最强外部基线分别提升 6.68%（Beauty）、5.08%（Toys）、7.91%（MicroLens50K）；LARS 单独已在 12 个平均指标中的 11 个超过最强外部基线，NTB 进一步改善全部 12 个平均指标。",
+        "并行 RPG 下，LARS–NTB 在三个数据集均取得最高平均值，NDCG@10 相对最强外部基线分别提升 22.08%、3.41%、4.64%；Toys 上 LARS 为 2.81%，低于 PQ-VAE 的 2.89%，排序后 LARS–NTB 达到 2.99%，显示排序阶段可独立带来收益。",
+        "语义属性分析中，LARS 将 Top-2 有效冗余降至 31.46%（RQ-VAE-STE 为 45.29%），LARS–NTB 取得最高 Top-1/Top-2 覆盖率 57.59%/77.54%；第三个 token 对 LARS 的 Top-1 增量覆盖为 7.24 个百分点，而 Shared Residual 为 3.33 个百分点。",
+        "类别信息分析中，LARS 在 P2/P3 的类别准确率为 94.10%/75.34%，高于 RQ-VAE-STE 的 40.04%/33.26%；把 P1 学到的类别映射迁移到 P2/P3，LARS 为 70.93%/63.41%，Shared Residual 为 42.63%/35.03%。",
+        "码本质量方面，LARS 的 Root LOO-Cos 为 0.8683/0.8711/0.7204，NN20 Set Lift 为 70.97/75.43/31.17，均超过外部最佳值且利用率达 100%；NTB 进一步把三数据集 C2 从 7.67M/3.94M/8.71M 降至 7.27M/3.67M/8.07M，Beauty 上相对 LARS 降低 5.24%。",
+        "长尾（1–5 次训练目标）评估中，在所选检查点上 LARS–NTB 在 TIGER 与 RPG 的全部 12 个低频频指标中排名第一；Toys 的 RPG NDCG@10 从 LARS 的 2.0524% 提升到 LARS–NTB 的 2.4258%。",
+        "消融显示：在固定原子与预算下，NTB 优于保持相同根、支撑、长度和 PAD 模式且交换 545 个物品的 Random r1–r3，并产生更低 C2 与更少重复码（1,098 vs 1,132–1,140）；移除频率权重或 near-tie 约束在六个数据集×骨干组合上均低于 NTB。"
+      ],
+      "metrics": [
+        "HR@5/10（TIGER）",
+        "Recall@5/10（RPG）",
+        "NDCG@5/10",
+        "属性 Coverage（Top-1/Top-2）",
+        "Precision",
+        "Effective redundancy",
+        "Third-token incremental coverage",
+        "类别预测 Accuracy / macro-F1",
+        "Root LOO-Cos",
+        "NN20 Set Lift",
+        "前缀负载 C2",
+        "Vocabulary utilization"
+      ]
+    },
+    "limitations_zh": [
+      "实验仅覆盖 Beauty、Toys、MicroLens50K 三个约 1.2–1.4 万物品规模的数据集，使用冻结的 Sentence-T5-XL 内容嵌入；尚未验证更大商品目录、其他模态嵌入或在线系统。",
+      "主实验限定 B=3 个语义 token、K=768 个原子，λ 与 ρ 的敏感性分析主要在 Beauty 的 RPG 设置下进行，跨数据集的参数稳健性仍有限。",
+      "并行 RPG 的收益可能同时来自预测头目标分配与候选图搜索变化；论文指出尚未用穷举打分与图检索分离这两类效应。",
+      "长尾评估针对训练中已出现 1–5 次的目标物品，且使用选定检查点，作者明确说明所选检查点未衡量多次运行间的波动；这不等于真正的冷启动评估。",
+      "语义属性探针仅基于 Beauty 的 205 个多属性商品及 25 个属性；类别迁移实验会排除低频 token，导致不同方法和位置下可评估的测试物品不完全相同。",
+      "生成器只接收原子索引，系数符号被丢弃；Beauty 上负系数很少且未进入 Top-3，但这意味着方法并未利用符号信息。",
+      "离线构造成本中 Lasso 求解占主导（Beauty 12,101 物品约 24.712 秒），NTB 仅约 0.206 秒（0.71%）；尚未报告大规模在线部署的更新频率与延迟约束。"
+    ],
+    "method_zh": "LARS–NTB 为离线两阶段框架。LARS：对冻结的 Sentence-T5-XL 物品内容嵌入做归一化，用 spherical K-means 在全部物品上学习共享单位原子字典 D∈R^{d×K}（实验 K=768）；对每个物品用 Lasso（Lasso–LARS 求解，λ=0.05）联合估计全部原子系数，保留 |α|>10^{-8} 中系数幅值最大的至多 B=3 个原子索引，形成初始 SID（按幅值降序、索引破平局）。NTB：固定根 token，仅当第二、三个系数幅值比 min/max≥ρ=0.8 时允许交换末两位；以 w_i=1+n_i 为物品权重，对非 PAD 前缀 (g,t) 定义负载 W_s(g,t)，最小化 C2=Σ W^2；当 ΔC2=2w_i(W_b+w_i-W_a)<0 时接受交换，最多 P=30 轮。交换不改变支撑与加权重构，只改变前缀分配。得到的 SID 可供 TIGER（自回归，加消歧后缀）或 RPG（并行预测三个 token，无后缀）使用。",
+    "problem_zh": "在固定语义 token 预算下，现有残差量化（RQ）存在两类问题：同一物品内多个 token 可能重复表达同一属性（语义冗余），且各级独立码本使相同索引在不同位置指向不同 codeword，限制跨位置 token 复用；同时 token 顺序决定自回归前缀共享，按系数排序会使热门物品集中在少数前缀。目标是构建兼具互补属性、可跨位置复用、并缓解前缀负载不均衡的短 SID，并同时适配自回归与并行生成推荐。",
+    "technical_depth": 0.9
+  },
+  "doi": null,
+  "final_score": 0.9009999999999999,
+  "id": "arxiv-2612.41137",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-28T18:32:28.048832Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-24T15:37:35Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文提出共享稀疏语义ID的LARS-NTB框架以改进自回归与并行生成式推荐。",
+  "targets": [],
+  "tasks": [],
+  "title": "Shared Sparse Semantic IDs for Autoregressive and Parallel Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.41137v1"
+}
