@@ -1,0 +1,31 @@
+{
+  "blogs": [],
+  "date": "2026-12-30",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.44000",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文针对生成式推荐中的实时物品过滤问题，提出BADGER码本与查表方法以改善不可用物品屏蔽下的召回。"
+    },
+    {
+      "item_id": "arxiv-2612.42339",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文推出DriftSID-Bench基准，评估生成式推荐中语义ID码本漂移、冷启动与部署性能。"
+    },
+    {
+      "item_id": "arxiv-2612.40566",
+      "rank": 3,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：GenGR提出面向生成式推荐的几何引导重索引、邻域监督与自适应邻域解码，以利用码本局部关系提升排序和泛化表现。"
+    },
+    {
+      "item_id": "arxiv-2612.41843",
+      "rank": 4,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：GR-MARC面向短视频推荐中的长期用户留存优化，结合延迟反馈多归因奖励建模、分组元适应、χ²-DRO与GRPO策略校准，并通过线上A/B测试验证留存提升。"
+    },
+    {
+      "item_id": "arxiv-2612.43684",
+      "rank": 5,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该文提出AR-FedLFT，自适应正则化联邦张量分解用于大规模动态加权有向网络和隐私保护推荐。"
+    }
+  ]
+}

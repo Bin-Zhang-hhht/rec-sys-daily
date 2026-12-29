@@ -1,0 +1,148 @@
+{
+  "abstract": "Long-term user retention is a critical objective in short-video recommendation. However, accurately optimizing retention remains challenging because users exhibit diverse behavioral patterns with different pathways toward long-term engagement. The same interaction signal may reflect different levels of long-term value for different users, making retention attribution difficult under a unified modeling paradigm. Moreover, reliable retention outcomes require a delayed observation window, whereas real-time interactions provide fresh but incomplete feedback, creating an inherent trade-off between label completeness and model responsiveness. To address these challenges, we propose GR-MARC (Group-Robust Multi-Attribution Reward Calibration), a unified framework for long-term retention optimization. GR-MARC leverages a delayed-feedback offline data stream with mature revisit labels to train a multi-attribution reward model, capturing complementary dimensions of long-term user value. To model behavioral heterogeneity, we introduce behavior-based user grouping and group-specific Meta adaptation for personalized reward estimation. Furthermore, group $χ^2$-DRO improves robustness across heterogeneous groups by emphasizing under-optimized populations, while contrastive teacher-student transfer enables knowledge sharing across related groups. To bridge delayed supervision and real-time decision making, GR-MARC calibrates the online policy with offline long-term rewards and optimizes session-level objectives through a GRPO-based calibration mechanism. Offline evaluations on a public benchmark dataset demonstrate improved model performance under chronological replay. Online A/B testing in a production short-video recommendation system further achieves a 0.048% relative improvement in user retention, validating the effectiveness of GR-MARC for real-world long-term value optimization. Long-term user retention is a critical objective in short-video recommendation. However, accurately optimizing retention remains challenging because users exhibit diverse behavioral patterns with different pathways toward long-term engagement. The same interaction signal may reflect different levels of long-term value for different users, making retention attribution difficult under a unified modeling paradigm. Moreover, reliable retention outcomes require a delayed observation window, whereas real-time interactions provide fresh but incomplete feedback, creating an inherent trade-off between label completeness and model responsiveness. To address these challenges, we propose GR-MARC (Group-Robust Multi-Attribution Reward Calibration), a unified framework for long-term retention optimization. GR-MARC leverages a delayed-feedback offline data stream with mature revisit labels to train a multi-attribution reward model, capturing complementary dimensions of long-term user value. To model behavioral heterogeneity, we introduce behavior-based user grouping and group-specific Meta adaptation for personalized reward estimation. Furthermore, group $χ^2$-DRO improves robustness across heterogeneous groups by emphasizing under-optimized populations, while contrastive teacher-student transfer enables knowledge sharing across related groups. To bridge delayed supervision and real-time decision making, GR-MARC calibrates the online policy with offline long-term rewards and optimizes session-level objectives through a GRPO-based calibration mechanism. Offline evaluations on a public benchmark dataset demonstrate improved model performance under chronological replay. Online A/B testing in a production short-video recommendation system further achieves a 0.048% relative improvement in user retention, validating the effectiveness of GR-MARC for real-world long-term value optimization.",
+  "arxiv_id": "2612.41843",
+  "authors": [
+    "Dezhao Yang",
+    "Jingnan Bai",
+    "Xiping Ni",
+    "Yinxiao Yu",
+    "Xiaoshuang Chen"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可直接复用其“离线成熟长期标签训练奖励模型 + 在线实时 session 做相对归一化校准”的双流结构，在无实时留存标签的系统中引入长期价值信号。",
+      "行为倾向预测 + GMM 自适应分组提供了无需人工设阈值的用户分群方案，可用于识别长观看型、互动型、作者偏好型、聚类探索型等不同留存路径的流量。",
+      "group χ²-DRO 能自动为高损失/稀疏群体加权，适合缓解小众人群监督不足与指标公平性问题；但需按业务在整体 AUC（λ=0.5 最优）与最差组 AUC（λ 更小更优）之间做显式取舍。",
+      "会话内相对优势校准把绝对奖励概率转成排序偏好信号，工程上只需在现有 EV 目标上加一项校准损失，改造侵入性低，落地风险较小。",
+      "上线预期应按线上实测幅度设定：本例留存类指标相对收益在 0.05%~0.08% 量级，而互动类指标收益更大（点赞 PV +1.16%），更适合以互动与使用时长作为观测先导指标。"
+    ],
+    "business_transferability": 0.61,
+    "contributions_zh": [
+      "将长期留存导向的推荐形式化为多归因奖励学习问题，并提出群体自适应框架以刻画异质行为偏好与多类再访目标（UP 视频级、UA 作者级、UC 聚类级）。",
+      "提出群体鲁棒且可迁移的学习机制，结合 group χ²-DRO 与对比式教师-学生迁移，在异质且不均衡的监督下提升奖励估计质量。",
+      "提出双流奖励校准机制，通过 session 相对优势把成熟的离线再访奖励与实时策略优化连接起来。",
+      "在 KuaiRand-1K 上做按时间顺序重放的离线评估，并在生产短视频推荐系统中在线 A/B 测试，取得离线预测性能提升与 0.048% 相对留存提升。"
+    ],
+    "evidence_quality": 0.64,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3 Problem Formulation"
+      },
+      {
+        "page": 4,
+        "section": "4.1 Group-Adaptive Meta Network for Multi-Attribution Reward Modeling"
+      },
+      {
+        "page": 5,
+        "section": "4.2 Robust and Transferable Group Representation Learning"
+      },
+      {
+        "page": 6,
+        "section": "4.3 GRPO-Inspired Long-Term Reward Calibration"
+      },
+      {
+        "page": 6,
+        "section": "5.1 Experimental Setup"
+      },
+      {
+        "page": 7,
+        "section": "5.2 Offline Evaluation (RQ1), Table 2"
+      },
+      {
+        "page": 7,
+        "section": "5.3 Online A/B Evaluation (RQ1), Table 3"
+      },
+      {
+        "page": 8,
+        "section": "5.4 Ablation Study (RQ2), Table 4"
+      },
+      {
+        "page": 8,
+        "section": "5.5 Group-level Analysis (RQ3), Figure 5"
+      },
+      {
+        "page": 9,
+        "section": "5.6 Hyperparameter Sensitivity (RQ4), Table 5"
+      },
+      {
+        "page": 9,
+        "section": "6 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "DFM（Chapelle, KDD'14）",
+        "Feedback-shift correction（Yasui et al., 2020）",
+        "DEFER（Gu et al., KDD'21）",
+        "DEFUSE（Chen et al., 2022）",
+        "READER（Li et al., 2026，按任务适配为二分类消费目标）",
+        "Offline-only 训练策略消融",
+        "Online-only 训练策略消融"
+      ],
+      "datasets": [
+        "KuaiRand-1K 公开数据集（2022-04-08 至 2022-05-08，31 天，1,000 用户，4,369,953 视频，11,713,045 曝光）",
+        "生产短视频推荐系统在线 A/B 测试环境"
+      ],
+      "findings_zh": [
+        "离线整体 AUC：GR-MARC 0.7828，优于 Offline-only 0.7792（高 0.0036）与 Online-only 0.7745（高 0.0083），五类延迟反馈基线介于 0.7659 与 0.7801 之间（最优为 READER 0.7801）。",
+        "在线 A/B 测试相对提升：LT7 +0.048%、HLT7 +0.059%、Average App Usage Time +0.080%、Like UV +0.213%、Like PV +1.160%、Follow UV +0.316%、Follow PV +0.818%。",
+        "消融显示各模块均有贡献：去掉多归因 0.7684、去掉 Meta 适配 0.7703、去掉 Group DRO 0.7768、去掉对比迁移 0.7802、去掉 GRPO 校准 0.7726，均低于完整模型 0.7828。",
+        "分组分析显示 Group DRO 在多数行为组上提升性能，尤其对 ERM 下 AUC 较低的组，同时基本保持强组性能。",
+        "λ 敏感性呈权衡：λ=0.5 整体 AUC 最高（0.7828），λ=0.01 时 worst-group AUC 最高（0.7380）但整体降至 0.7760，λ=5.00 时 worst-group AUC 降至 0.7100 且整体 0.7782。"
+      ],
+      "metrics": [
+        "AUC（有效消费预测，按日平均，按时间顺序重放）",
+        "worst-group AUC（分组 AUC）",
+        "LT7（七日留存，按日粒度）",
+        "HLT7（七日留存，按小时粒度）",
+        "Average App Usage Time",
+        "Like UV / Like PV",
+        "Follow UV / Follow PV"
+      ]
+    },
+    "limitations_zh": [
+      "离线评估只在单一公开数据集 KuaiRand-1K（1,000 用户）上进行，泛化性证据有限。",
+      "在线 A/B 的留存相对提升幅度较小（LT7 +0.048%），文中报告的是点估计，未给出置信区间或统计显著性检验。",
+      "离线指标仅为有效消费 AUC，而线上指标为留存与互动，二者评价口径并不一致（文中亦明确说明）。",
+      "GRPO 部分仅借用奖励归一化，省略了 PPO 类的裁剪概率比与参考策略惩罚，作者明确不声称无偏的离策略评估。",
+      "各归因维度权重 α_k 为固定设定，自适应归因权重被列为未来工作。",
+      "作者指出未来需处理行为画像扩展带来的群体稀疏、以及在策略引起的分布漂移下刷新奖励模型并保持训练稳定性。",
+      "READER 原始为连续值目标，与二分类消费目标不一致，为做 AUC 比较必须做任务特定改造，比较公平性受限。",
+      "worst-group AUC 随 λ 增大而单调下降（0.7380→0.7100），说明整体 AUC 与最差组目标之间存在未消除的取舍。"
+    ],
+    "method_zh": "GR-MARC 是连接离线长期奖励学习与实时策略优化的双流框架。离线流取 T-7d 之前的历史交互及其后 7 天成熟的 UP/UA/UC 三类再访标签：先用轻量多任务网络预测用户长观看/点赞/关注等行为倾向（LogLoss 监督），每维用两分量 GMM 自适应划分高低倾向，组合为 2^M 个行为群体（M=3 得 8 组）；共享编码器加组特定 Meta 参数库（按组 ID 查表做组条件变换，非双层元学习）输出多归因再访概率头；针对监督不均衡，将离线奖励学习写成分组 minimax 问题，用 χ² 惩罚约束对抗组权重围绕均匀分布，并通过标量对偶变量 η 化为一维无约束问题（二分求解），得到闭式对抗权重，对高损失组加权；再用一组行为条件教师专家做“适用性感知”的多正例对比蒸馏（同实例内对比，仅对有活跃行为指示的教师取正例，无适用教师的组不参与对比项，仅保留再访监督）。在线流取实时 session 的曝光序列，把预测的三类再访概率加权聚合为 R_{u,i}，在 session 内标准化（sg 阻断梯度）得到 session 相对优势 A_{u,i}，对实时有效观看（EV）概率的 session 内 softmax 分布施加 GRPO 风格校准损失，总损失为 L_RM^DRO + λ1 L_group + λ2 L_contrast + L_EV + λ_GRPO L_GRPO，DRO 重加权仅作用于离线奖励学习，校准梯度不回传奖励模型。",
+    "problem_zh": "短视频推荐中长期留存优化存在两大难点：（1）用户行为偏好异质——有人靠长观看、有人靠点赞关注、有人偏好特定作者或内容簇，同一短期交互信号对不同用户的长期价值含义不同，统一的归因机制难以刻画；同时不同行为群体的留存监督信号数量差异大，高频群体主导优化而稀疏群体学习不足。（2）留存反馈天然延迟——可靠的再访标签需要较长观察窗口，成熟的历史标签滞后于用户兴趣演化，而实时 session 交互新鲜但只是未来满意度的不完整指标，形成标签完整性与模型响应性之间的权衡。",
+    "technical_depth": 0.73
+  },
+  "doi": null,
+  "final_score": 0.8205,
+  "id": "arxiv-2612.41843",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-29T18:38:23.000012Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-25T06:46:16Z",
+  "relevance_score": 0.96,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "GR-MARC面向短视频推荐中的长期用户留存优化，结合延迟反馈多归因奖励建模、分组元适应、χ²-DRO与GRPO策略校准，并通过线上A/B测试验证留存提升。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "GR-MARC: Group-Robust Multi-Attribution Reward Calibration for Long-Term User Retention in Short-Video Recommendation",
+  "url": "https://arxiv.org/abs/2612.41843v1"
+}

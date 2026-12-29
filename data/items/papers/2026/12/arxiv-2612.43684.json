@@ -1,0 +1,121 @@
+{
+  "abstract": "Large-scale dynamic weighted directed networks (DWDNs) encode time-varying interactions in recommender systems, Web services, and online social networks. Latent factorization of tensors (LFT) represents a DWDN as a high-dimensional incomplete tensor and recovers its latent structure through low-rank factors. Conventional LFT requires distributed interaction data to be collected centrally, which can expose private information. Federated learning (FL) provides an alternative by keeping raw data with their owners and coordinating only model updates. Federated LFT applies this paradigm by retaining local factors at clients while coordinating shared factors through a server. However, its uniform regularization coefficient does not account for differences in the amount of training data supporting individual factors. We therefore propose adaptive-regularized federated latent factorization of tensors (AR-FedLFT). AR-FedLFT retains the basic federated LFT architecture and replaces uniform regularization with bounded, data-density-aware penalties. Factors supported by fewer observations receive stronger regularization, while clipping prevents excessive shrinkage. In reported comparisons on Yelp, CDs, Network6a, and Network7a, AR-FedLFT obtains lower RMSE and MAE values than seven representative federated recommendation baselines on all four datasets. These results indicate that AR-FedLFT is a competitive, low-overhead approach to privacy-oriented representation learning in large-scale DWDNs. Large-scale dynamic weighted directed networks (DWDNs) encode time-varying interactions in recommender systems, Web services, and online social networks. Latent factorization of tensors (LFT) represents a DWDN as a high-dimensional incomplete tensor and recovers its latent structure through low-rank factors. Conventional LFT requires distributed interaction data to be collected centrally, which can expose private information. Federated learning (FL) provides an alternative by keeping raw data with their owners and coordinating only model updates. Federated LFT applies this paradigm by retaining local factors at clients while coordinating shared factors through a server. However, its uniform regularization coefficient does not account for differences in the amount of training data supporting individual factors. We therefore propose adaptive-regularized federated latent factorization of tensors (AR-FedLFT). AR-FedLFT retains the basic federated LFT architecture and replaces uniform regularization with bounded, data-density-aware penalties. Factors supported by fewer observations receive stronger regularization, while clipping prevents excessive shrinkage. In reported comparisons on Yelp, CDs, Network6a, and Network7a, AR-FedLFT obtains lower RMSE and MAE values than seven representative federated recommendation baselines on all four datasets. These results indicate that AR-FedLFT is a competitive, low-overhead approach to privacy-oriented representation learning in large-scale DWDNs.",
+  "arxiv_id": "2612.43684",
+  "authors": [
+    "Yaqian Zhan",
+    "Jialan He",
+    "Tianzhu Chen"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "适用于跨客户端或跨机构的推荐系统、Web服务、社交网络和动态加权有向网络建模：原始交互留在本地，有助于降低集中采集敏感数据的合规与隐私风险。",
+      "自适应正则化针对观测稀疏的长尾实体增强惩罚，可能提升推荐、服务QoS估计或动态链路预测中对弱支持实体的预测稳定性，适合数据分布不均是常态的业务场景。",
+      "计数和乘子一次性计算、查询为常数时间，且不新增传输潜在参数或改变渐近训练成本，工程部署的额外模型复杂度较低。",
+      "该方法不能被直接宣称为完整隐私保护方案；生产部署需结合安全聚合、差分隐私或其他防护机制，并评估其额外计算与通信成本。",
+      "上线前需要在自有数据划分和潜秩设置下重新调参并重训基线，避免直接采用论文中跨协议的情景式比较结果作为业务决策依据。"
+    ],
+    "business_transferability": 0.63,
+    "contributions_zh": [
+      "提出AR-FedLFT：一种以训练数据密度确定有界自适应正则系数的联邦张量分解模型，对观测较少的因子施加更强正则化，并通过上下界避免过度收缩。",
+      "将自适应惩罚集成到客户端本地因子更新和服务端共享因子更新中，不新增需要传输的潜在参数，也不改变渐近训练成本。",
+      "在四个动态加权有向网络数据集上评估，报告AR-FedLFT的RMSE和MAE低于七种代表性联邦推荐基线，并通过消融实验识别自适应正则化的作用。"
+    ],
+    "evidence_quality": 0.72,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "I. Introduction"
+      },
+      {
+        "page": 1,
+        "section": "III.B Data-Density-Aware Regularization"
+      },
+      {
+        "page": 1,
+        "section": "III.C Federated Optimization"
+      },
+      {
+        "page": 1,
+        "section": "IV.A Experimental Setup"
+      },
+      {
+        "page": 1,
+        "section": "IV.B Prediction Accuracy Comparison"
+      },
+      {
+        "page": 1,
+        "section": "IV.C Effect of Adaptive Regularization"
+      },
+      {
+        "page": 1,
+        "section": "IV.D Limitations"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "FPMF",
+        "FSVD++",
+        "MetaMF",
+        "FedRec++",
+        "FedPerGNN",
+        "LightFR",
+        "PFedRec"
+      ],
+      "datasets": [
+        "Yelp",
+        "CDs",
+        "Network7a",
+        "Network6a"
+      ],
+      "findings_zh": [
+        "AR-FedLFT在四个数据集、两个指标共八个数据集-指标组合上均取得最低RMSE和MAE，MetaMF是表中表现最强的基线。",
+        "相对MetaMF，AR-FedLFT在Yelp、CDs、Network7a、Network6a上的RMSE分别降低8.29%、9.32%、2.66%、6.53%，MAE分别降低11.95%、16.05%、3.53%、10.29%；CDs提升最大，Network7a提升最小。",
+        "消融实验与统一正则的FedLFT比较时保持预测器、潜秩、学习率和基础正则系数不变；AR-FedLFT在Yelp、CDs、Network7a、Network6a上的MAE分别降低1.22%、3.13%、1.91%、1.52%。",
+        "同一消融中，AR-FedLFT的RMSE在Yelp、CDs、Network6a上分别降低0.01%、0.24%、1.54%，而在Network7a上与FedLFT的RMSE相同（按表中四舍五入数值）。",
+        "消融结果表明自适应正则化主要在MAE上体现收益，同时在三个数据集上带来RMSE改进；论文将其解释为对弱支持因子施加更强惩罚、改善长尾实体估计。",
+        "实验覆盖不同规模和时序长度的数据集：Yelp为611,905条链接、24,277×14,437×8张量；CDs为538,997条链接、23,342×18,261×8；Network7a为2,073,902条链接、46,240×5,699×20；Network6a为416,148条链接、12,475×17,368×7。"
+      ],
+      "metrics": [
+        "RMSE",
+        "MAE"
+      ]
+    },
+    "limitations_zh": [
+      "自适应正则化依赖γ、m_min和m_max等超参数，需要在验证数据上仔细调参，不当设置可能削弱收益。",
+      "与已发表基线的比较是情景式比较，不同方法可能使用不同数据划分和潜秩等评估协议；更严格的结论需要在相同实验配置下重新训练所有基线。",
+      "本地保留原始数据不能防御梯度泄漏攻击；若要获得正式隐私保证，需要引入安全聚合等额外隐私增强技术，并会带来额外计算和通信开销。",
+      "方法不降低通信量：虽然不新增传输的潜在参数，但共享因子传输仍为每选中客户端O((J+K)R)，方法主要针对统计正则化而非通信压缩。",
+      "自适应乘子由训练集计数一次性计算并在训练中固定，不随梯度历史或通信轮次自适应变化。",
+      "论文未提供形式化隐私保证，也未在相同协议下对所有基线进行统一重训。"
+    ],
+    "method_zh": "AR-FedLFT将动态加权有向网络表示为三阶不完全张量，采用CP预测器 x̂_ijk = Σ_r u_ir s_jr t_kr。客户端i保留本地原始交互Ω_i和源实体因子u_i，服务端协调目的实体矩阵S与时间因子矩阵T；训练时服务端下发所需共享因子，客户端仅在本地计算预测误差并更新u_i，只回传与S、T相关的梯度。为构造自适应正则，客户端统计d_i^U及本地的目的/时间计数向量，服务端汇总得到d^S、d^T；对每个模式M∈{U,S,T}，在活跃实体上计算平均计数 d̄^M，并按 m_q^M = clip[(d̄^M / max(1,d_q^M))^γ, m_min, m_max] 生成乘子，有效正则系数为λ_q^M = λ m_q^M。当实体观测数低于均值时乘子大于1，从而增强对弱支持因子的收缩；m_min=1避免削弱良好支持因子的正则，m_max限制过度收缩。乘子由计数统计一次性计算并在训练中固定。梯度更新在原始SGD项上增加λ m_q^M倍因子项；客户端更新u_i并回传共享因子梯度，服务端按本地样本数加权聚合后更新S、T。论文报告的设置为R=32、η=10^-3、λ=10^-4、m_min=1.0、m_max=1.5、γ=0.25。",
+    "problem_zh": "传统张量潜在因子分解（LFT）需要集中收集原始交互数据，存在隐私暴露风险；联邦LFT（FLFT）虽将原始数据保留在客户端，但对所有因子使用统一正则化系数，无法区分被大量观测支持的因子与被少量观测支持的长尾因子，导致弱支持因子更容易过拟合。论文旨在联邦式动态加权有向网络建模中，以有界、数据密度感知的正则化改善这一问题，同时避免额外传输潜在参数和显著训练开销。",
+    "technical_depth": 0.68
+  },
+  "doi": null,
+  "final_score": 0.7190000000000001,
+  "id": "arxiv-2612.43684",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-29T18:38:23.000012Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-27T15:18:51Z",
+  "relevance_score": 0.75,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文提出AR-FedLFT，自适应正则化联邦张量分解用于大规模动态加权有向网络和隐私保护推荐。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Privacy-Preserving Adaptive-Regularized Federated Latent Factorization of Tensors for Large-Scale Dynamic Weighted Directed Networks",
+  "url": "https://arxiv.org/abs/2612.43684v1"
+}

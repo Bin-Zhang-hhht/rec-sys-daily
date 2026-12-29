@@ -1,0 +1,143 @@
+{
+  "abstract": "Generative recommendation casts item retrieval as sequence generation, often representing each item as a semantic identifier (SID) composed of discrete codes from learned codebooks. Within each codebook, proximity between code embeddings provides a basis for identifying related codes. However, standard supervision and decoding overlook these local relationships, limiting information sharing across related codes. In this paper, we propose GenGR, a framework that constructs relationship-aware code indices and incorporates their local neighborhoods into supervision and decoding for improved generalization. Specifically, geometry-guided reindexing constructs these indices by ordering codes within each codebook so that index differences serve as a local proxy for embedding proximity, enabling efficient neighborhood construction. Building on these indices, neighborhood supervision assigns distance-based target weights to related codes while retaining the exact code as the primary target. Adaptive neighborhood decoding uses the same indices to redistribute next-code probabilities before beam expansion, with stronger adjustments when predictions are uncertain. Experiments on three public benchmarks demonstrate improved ranking performance over the compared baselines. Further evaluation shows consistent gains over the evaluated generative baselines on unseen transitions between items observed during training. Generative recommendation casts item retrieval as sequence generation, often representing each item as a semantic identifier (SID) composed of discrete codes from learned codebooks. Within each codebook, proximity between code embeddings provides a basis for identifying related codes. However, standard supervision and decoding overlook these local relationships, limiting information sharing across related codes. In this paper, we propose GenGR, a framework that constructs relationship-aware code indices and incorporates their local neighborhoods into supervision and decoding for improved generalization. Specifically, geometry-guided reindexing constructs these indices by ordering codes within each codebook so that index differences serve as a local proxy for embedding proximity, enabling efficient neighborhood construction. Building on these indices, neighborhood supervision assigns distance-based target weights to related codes while retaining the exact code as the primary target. Adaptive neighborhood decoding uses the same indices to redistribute next-code probabilities before beam expansion, with stronger adjustments when predictions are uncertain. Experiments on three public benchmarks demonstrate improved ranking performance over the compared baselines. Further evaluation shows consistent gains over the evaluated generative baselines on unseen transitions between items observed during training.",
+  "arxiv_id": "2612.40566",
+  "authors": [
+    "Jujia Zhao",
+    "Xinyu Lin",
+    "Suzan Verberne",
+    "Zhaochun Ren"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可直接作为现有 SID 生成式召回/检索链路的轻量增强模块：重索引为一次性离线步骤，训练和在线解码开销增量小，适合先做离线灰度和回放实验。",
+      "对用户历史长尾、物品共现稀疏或需要推荐训练中未直接出现的有向物品转移的业务场景（如短视频、游戏、乐器等）可能更有价值，因为方法强调在已观察物品之间泛化到未见转移。",
+      "在线部署前需基于自身商品/内容语料重建语义与协同码本，并按业务数据调节监督半径、混合权重、邻域大小和最大重分配率，不能直接照搬论文数据集配置。",
+      "由于邻域解码会在模型不确定时扩散概率，适合与现有多路召回和重排结合；应监控是否引入热门码或相似码偏置，并通过线上指标验证净收益。"
+    ],
+    "business_transferability": 0.73,
+    "contributions_zh": [
+      "提出利用码索引显式纳入码本内的局部关系，使索引距离可作为码嵌入邻近性的轻量代理，服务训练监督与解码。",
+      "提出 GenGR 框架，包括几何引导重索引、邻域监督和自适应邻域解码：重索引一次完成并保留物品码字分配，邻域监督按索引距离分配目标权重，解码在束扩展前按预测不确定性重新分配下一码概率。",
+      "在三个公开基准上按统一全排序协议取得全部 12 个数据集-指标比较的最佳结果，并在训练中观察过物品之间的未见转移子集上持续优于所比较的生成式基线；消融与受控实验支持各组件贡献。"
+    ],
+    "evidence_quality": 0.84,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 4,
+        "section": "4.2 Geometry-Guided Reindexing"
+      },
+      {
+        "page": 5,
+        "section": "4.3 Neighborhood Supervision"
+      },
+      {
+        "page": 5,
+        "section": "4.4 Adaptive Neighborhood Decoding"
+      },
+      {
+        "page": 6,
+        "section": "5.2 Main Results (RQ1)"
+      },
+      {
+        "page": 7,
+        "section": "5.4 Generalization to Unseen Transitions (RQ3)"
+      },
+      {
+        "page": 8,
+        "section": "5.5.1 Effect of Geometry-Guided Reindexing"
+      },
+      {
+        "page": 8,
+        "section": "5.5.2 Effect of Neighborhood Supervision"
+      },
+      {
+        "page": 9,
+        "section": "5.5.3 Effect of Adaptive Neighborhood Decoding"
+      },
+      {
+        "page": 9,
+        "section": "5.5.4 Efficiency Analysis"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "BERT4Rec",
+        "GRU4Rec",
+        "LightGCN",
+        "HSTU",
+        "TIGER",
+        "LETTER",
+        "RPG",
+        "ActionPiece",
+        "EAGER",
+        "ETEGRec",
+        "ReSID",
+        "TopoGR"
+      ],
+      "datasets": [
+        "Games（Amazon Reviews'23 视频游戏评论）",
+        "MicroLens-50K（短视频交互）",
+        "Instrument（Amazon Reviews'23 乐器评论）"
+      ],
+      "findings_zh": [
+        "GenGR 在三个数据集的 Hit@5、Hit@10、NDCG@5、NDCG@10 共 12 个比较中均排名第一，并相对第二名具有报告中的统计显著性。",
+        "不同数据集的最强基线不同：Games 上 EAGER 的 NDCG@10 最强，MicroLens-50K 上 BERT4Rec 的 NDCG@10 最强且 HSTU 的 Hit@10 领先生成式基线，Instrument 上 ReSID 最强；GenGR 在这些不同优势基线情形下均取得提升。",
+        "未见转移子集上，GenGR 在三个数据集的 NDCG@10 均优于 HSTU、TIGER、LETTER、ActionPiece、ReSID、TopoGR 六个生成式基线。",
+        "消融显示随机码序、硬监督目标、关闭概率重分配分别会降低指标，说明几何重索引、邻域监督和自适应邻域解码各自有贡献。",
+        "受控监督实验显示 GenGR 的邻域监督优于均匀平滑和随机邻域分配；受控解码实验显示自适应邻域解码优于普通束搜索、固定重分配率、深度固定率和随机邻域。",
+        "重索引使第一层码本中每个码的 8 个嵌入最近邻的中位索引差从 Games 的 74 降至 30、Instrument 的 75 降至 30，表明嵌入邻域在索引空间更局部化。",
+        "有效性方面，四个码本重索引在 CPU 上少于 0.85 秒且只需一次；邻域监督相对硬目标训练时间变化小于 1%；GenGR 在束宽 20 下取得高于普通束宽 20/40/80 的 NDCG@10，且生成时间与普通束宽 20 近似、约为束宽 40 的一半和束宽 80 的四分之一。"
+      ],
+      "metrics": [
+        "Hit Rate@5",
+        "Hit Rate@10",
+        "NDCG@5",
+        "NDCG@10",
+        "用户宏平均全排序评估",
+        "未见转移子集 NDCG@10",
+        "生成时间（ms/instance）"
+      ]
+    },
+    "limitations_zh": [
+      "实验仅覆盖 Games、MicroLens-50K、Instrument 三个离线公开数据集，文中未报告线上 A/B 或工业系统部署结果。",
+      "主表配置使用数据集特定超参数（r、λ、k、β_max），跨业务场景需要重新调参。",
+      "方法依赖已学习的残差量化码本及 SID；码本质量、码本规模或层数变化下的稳健性未在文中系统评估。",
+      "主实验评估 top-5/top-10 的全排序 Hit Rate 与 NDCG，未报告更大截断、多样性、新颖性或业务约束下的表现。",
+      "虽然相关工作讨论 LOHRec 等码级监督方法，但主实验基线未包含该类方法的直接对照。"
+    ],
+    "method_zh": "GenGR 基于残差向量量化得到码本与 SID。几何引导重索引在每个码本内寻找使相邻码嵌入欧氏距离总和最小的码顺序，用多起点最近邻路径加 2-opt 近似求解，并用 |a-b| 作为同码本码嵌入距离的局部代理；该重标号保持物品的量化表示不变。训练时，对目标码 c 构造随索引距离递减的三角邻域分布 q_r，并与精确码 one-hot 目标按 λ 混合，形成邻域监督交叉熵；λ=0 或 r=1 时退化为标准自回归目标。推理时，在束搜索扩展前，按索引距离和高斯核构造概率转移矩阵 P，在 k 近邻内扩散下一码概率；用归一化预测熵 H_m 计算 β_m=β_max H_m^γ，自适应混合原分布与邻域扩散分布，并用对数概率增量修正原始下一码分数，从而在束扩展前引入邻域支持。",
+    "problem_zh": "生成式推荐通常将物品表示为离散语义标识（SID），但标准训练使用 one-hot 监督，束搜索解码也主要依据当前码的分数，未利用同一码本内码嵌入之间的局部邻近关系，导致相关码之间难以共享监督信号与预测支持，进而限制对未见过物品转移的泛化。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.888,
+  "id": "arxiv-2612.40566",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-29T18:38:23.000012Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-24T08:22:32Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "GenGR提出面向生成式推荐的几何引导重索引、邻域监督与自适应邻域解码，以利用码本局部关系提升排序和泛化表现。",
+  "targets": [],
+  "tasks": [],
+  "title": "Generalizable Generative Recommendation with Relationship-Aware Code Indices",
+  "url": "https://arxiv.org/abs/2612.40566v1"
+}

@@ -1,0 +1,120 @@
+{
+  "abstract": "Generative recommenders replace flat million-scale item embedding tables with compact $L$-token Semantic IDs (SIDs) from residual quantization of pretrained content embeddings. Existing offline evaluations share a structural flaw: the SID tokenizer is fit on the full multi-year item catalog before leave-last-one-out splitting, leaking future item distributions and hiding longitudinal codebook drift. We introduce DriftSID-Bench, an open-source, strictly causal 12-window benchmark of 396,166 chronological interactions across 22,993 users and 12,259 items in three permissively licensed domains (fashion, media, knowledge), where 57.3% of items arrive after the $T_4$ tokenizer freeze, yielding 83,304 Day-0 cold-start events. Evaluating four tokenizers and six sequential recommenders across three seeds yields four findings. First, scale-aware orthogonal projection (SRQ-VAE) reduces inter-level residual coupling $|\\cos(e_l, r_{l+1})|$ by $1.9\\times$ to $6.7\\times$ vs. Euclidean RQ-VAE and achieves the lowest out-of-distribution collision rate in all domains. Second, continuous dense retrieval (Dense-SASRec) beats discrete SID models on zero-shot Day-0 cold recall by $1.9\\times$ to $6.7\\times$ as leaf collisions bury cold items behind warm incumbents, whereas discrete prefix-decoded SIDs sharpen Head-Repeat memorization by up to $2.1\\times$ in compact parameter footprints. Third, parallel Multi-Token Prediction with joint listwise ranking loss (MTP-Rank) cuts single-query GPU P99 decode latency by $1.3\\times$ to $2.3\\times$ over 3-step Trie Beam Search while leading discrete SID models on Day-0 cold recall. Fourth, refitting a codebook at $T_8$ mutates over 99% of historical tuples and collapses frozen-recommender accuracy by 34% to 92%, whereas retraining recommender weights over a frozen SRQ-VAE codebook recovers up to 97% of a full joint re-index. Generative recommenders replace flat million-scale item embedding tables with compact $L$-token Semantic IDs (SIDs) from residual quantization of pretrained content embeddings. Existing offline evaluations share a structural flaw: the SID tokenizer is fit on the full multi-year item catalog before leave-last-one-out splitting, leaking future item distributions and hiding longitudinal codebook drift. We introduce DriftSID-Bench, an open-source, strictly causal 12-window benchmark of 396,166 chronological interactions across 22,993 users and 12,259 items in three permissively licensed domains (fashion, media, knowledge), where 57.3% of items arrive after the $T_4$ tokenizer freeze, yielding 83,304 Day-0 cold-start events. Evaluating four tokenizers and six sequential recommenders across three seeds yields four findings. First, scale-aware orthogonal projection (SRQ-VAE) reduces inter-level residual coupling $|\\cos(e_l, r_{l+1})|$ by $1.9\\times$ to $6.7\\times$ vs. Euclidean RQ-VAE and achieves the lowest out-of-distribution collision rate in all domains. Second, continuous dense retrieval (Dense-SASRec) beats discrete SID models on zero-shot Day-0 cold recall by $1.9\\times$ to $6.7\\times$ as leaf collisions bury cold items behind warm incumbents, whereas discrete prefix-decoded SIDs sharpen Head-Repeat memorization by up to $2.1\\times$ in compact parameter footprints. Third, parallel Multi-Token Prediction with joint listwise ranking loss (MTP-Rank) cuts single-query GPU P99 decode latency by $1.3\\times$ to $2.3\\times$ over 3-step Trie Beam Search while leading discrete SID models on Day-0 cold recall. Fourth, refitting a codebook at $T_8$ mutates over 99% of historical tuples and collapses frozen-recommender accuracy by 34% to 92%, whereas retraining recommender weights over a frozen SRQ-VAE codebook recovers up to 97% of a full joint re-index.",
+  "arxiv_id": "2612.42339",
+  "authors": [
+    "Rishabh Misra"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "在线推荐系统应把分词器、标准化、协同子空间和序列模型统一纳入时间点因果切分，避免用未来目录拟合 Semantic-ID 造成离线指标虚高。",
+      "面向新品冷启动的业务线不应只比较生成式 SID 模型，应把连续稠密语义检索作为必须测试的强基线，因为其在本基准的 Day-0 召回上明显领先。",
+      "若业务核心指标是头部商品复购或高频内容消费，离散前缀解码 SID 在较小参数规模下可能提供更高的 Head-Repeat 记忆能力。",
+      "码本一旦上线，不能独立刷新而不更新下游模型：T8 重拟合会改变绝大多数历史 SID 元组，并可能使冻结推荐器准确率下降 34%–92%。",
+      "在需要保持历史 SID 稳定性的生产系统中，更安全的方案是冻结语义码本并重训推荐器；本基准显示该方案可恢复联合重索引约 96%–97% 的收益。",
+      "对延迟敏感的在线服务可优先评估单次并行 MTP-Rank，其在本基准中将 P99 解码延迟降低 1.3×–2.3×，同时在 Day-0 冷启动上优于离散 Trie 解码模型。",
+      "使用协同 SID 或混合 ID 的系统应预期更频繁的码本与模型联合刷新，因为协同投影对目录漂移更敏感，冻结后碰撞和效果退化更明显。"
+    ],
+    "business_transferability": 0.72,
+    "contributions_zh": [
+      "提出 DriftSID-Bench：一个严格因果、12 个时间窗口的开放基准，覆盖 396,166 条按时间排序交互、22,993 名用户和 12,259 个商品，横跨时尚、媒体、知识三个许可明确的数据域。",
+      "设计零未来商品与目标评论泄漏的构建流程：所有分词器、标准化统计、协同 SVD 子空间和序列模型仅用 T1–T4 拟合，并采用时间戳原子窗口边界。",
+      "提供生命周期分层评估，将查询划分为 head_repeat、torso、recent_warm 与 zero-shot day0_cold；基准中 57.3% 的商品在 T4 分词器冻结后到达，并产生 83,304 个 Day-0 冷启动评估事件。",
+      "系统比较 4 种 Semantic-ID 分词器与 6 种序列推荐架构、3 个随机种子，覆盖码本碰撞漂移、残差耦合、OOD 重构、冷启动、Head 记忆、码本变更与 GPU 解码延迟。",
+      "发现尺度感知正交投影 SRQ-VAE 将层间残差耦合降低 1.9×–6.7×，并在各数据域取得最低 OOD 碰撞率；连续稠密检索 Dense-SASRec 在 Day-0 冷启动召回上领先离散 SID 模型 1.9×–6.7×。",
+      "发现离散前缀解码 SID 在紧凑参数规模下可将 Head-Repeat 记忆提升至最多 2.1×；并行 MTP-Rank 相比 3 步 Trie Beam Search 将单查询 GPU P99 延迟降低 1.3×–2.3×。",
+      "量化码本刷新风险：在 T8 重新拟合码本会改变超过 99% 的历史元组，并使冻结模型准确率下降 34%–92%；在冻结 SRQ-VAE 码本上重训推荐模型可恢复完整联合重索引最高 97% 的效果。"
+    ],
+    "evidence_quality": 0.8,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "Section 1 Introduction"
+      },
+      {
+        "page": 1,
+        "section": "Section 2 Longitudinal Corpus Construction"
+      },
+      {
+        "page": 1,
+        "section": "Section 3 Tokenizer Drift Mechanics, Table 1"
+      },
+      {
+        "page": 1,
+        "section": "Section 4 Sequential Recommender Benchmarks, Tables 2-3"
+      },
+      {
+        "page": 1,
+        "section": "Section 6 Limitations and Ethical Considerations"
+      },
+      {
+        "page": 1,
+        "section": "Section 7 Conclusion and Discussion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "分词器：RQ-KMeans、RQ-VAE（λ=1）、SRQ-VAE（SIGER）、Hybrid Collab-SID。",
+        "推荐器：原子 ID SASec、连续语义 Dense-SASRec、TIGER-RQ、参数匹配 SIGER-SRQ、单次并行 3-head MTP-Rank、参数匹配 Hybrid-CollabSID。"
+      ],
+      "datasets": [
+        "fashion：RentTheRunway，50,314 次租赁、5,591 名用户、5,498 件服装，2011–2018，65.1% 截止后目录变化。",
+        "media：IMDb 发行评论，254,424 条带时间戳评论、14,022 名用户、1,570 部作品，1998–2018，36.2% 截止后到达，67,426 个 Day-0 发行事件。",
+        "knowledge：OpenAlex AI，91,428 次按时间排序的阅读与引用交互、3,380 名 AI 研究者、5,191 篇论文，2019–2026，55.4% 截止后目录变化，并强制引用因果性。"
+      ],
+      "findings_zh": [
+        "SRQ-VAE 的层间残差耦合在各域最低，相比欧氏 RQ-VAE 降低 1.9×–6.7×；表中时尚域 |cos| 为 0.0940 对 0.1809，媒体域为 0.0125 对 0.0834，知识域为 0.0127 对 0.0847。",
+        "SRQ-VAE 在三个域的冻结累计碰撞率均最低：时尚 T12 为 66.02%，媒体为 22.10%，知识为 38.64%；Hybrid Collab-SID 冻结后碰撞漂移最大，时尚域增加 36.74 个百分点。",
+        "Dense-SASRec 在 Day-0 冷启动 Recall@10 上领先离散 SID 模型：时尚 0.60 对 TIGER-RQ 的 0.02、SIGER-SRQ 的 0.01；媒体 2.95 对 0.52 与 0.40；知识 1.74 对 0.78 与 0.50。",
+        "离散前缀解码 SID 在 Head-Repeat 记忆上更强：时尚域 TIGER-RQ 为 3.06、SIGER-SRQ 为 2.75，Dense-SASRec 为 1.44；知识域 SIGER-SRQ 为 4.31，高于 Dense-SASRec 的 3.86 与 TIGER-RQ 的 3.69。",
+        "时尚域上 TIGER-RQ 与 SIGER-SRQ 分别达到 23.06% 和 22.47% 的 Day-0 LeafHit@10，但因叶节点碰撞后的商品级排序而出现很低的 Day-0 Recall@10，说明叶命中不等于物品级命中。",
+        "MTP-Rank 相比 3 步 Trie Beam Search 降低 warmed-up 单查询 GPU P99 延迟 1.3×–2.3×，并在 Day-0 召回上领先离散 SID 模型：媒体 1.23、知识 0.92。",
+        "在 T8 重新拟合码本会使冻结模型准确率下降 34%–92%；在冻结 SRQ-VAE 码本上重训模型（F4/T8）可恢复联合重索引（R8/T8）的 96%–97%，媒体为 0.78 对 0.81，知识为 1.01 对 1.04。",
+        "Hybrid-CollabSID 更依赖联合刷新：媒体从 F4/F4 的 0.47 提升到 R8/T8 的 0.96，知识从 0.77 提升到 0.88；但其在知识域 R8/F4 下会由 0.77 骤降至 0.06，显示词汇表变更脆弱性。"
+      ],
+      "metrics": [
+        "累计 Semantic-ID 碰撞率与碰撞漂移（百分点）。",
+        "层间残差耦合 |cos(e_l, r_{l+1})| 与 OOD 重构 MSE 比率。",
+        "整体 NDCG@10、Head-Repeat NDCG@10、warm NDCG@10。",
+        "Day-0 Cold-Start Recall@10 与 Day-0 LeafHit@10。",
+        "单查询 warmed-up P99 解码延迟（ms）。",
+        "T8 码本刷新后的历史元组变更率及下游 NDCG@10 保持率。"
+      ]
+    },
+    "limitations_zh": [
+      "每个数据域的商品规模为 1.5K–5.5K，码本 K 仅为 16 或 24，N/K^3≈0.39，实验可在单 GPU 上完成，但与真实百万级目录仍有规模差距。",
+      "作者指出在十亿参数预训练 LLM 骨干上，前缀条件化束搜索相对因子化 MTP 的质量优势会扩大，因此 MTP 延迟结论不宜直接外推至所有工业设置。",
+      "OpenAlex 按季度采样并按累计引用排序，早期窗口存在幸存者偏差；IMDb 上游记录受学术非商业研究条款约束。",
+      "基准使用伪名化用户键且不含个人可识别信息，但多域许可、上游条款与再分发仍需合规审查。",
+      "实验采用 3 个随机种子，虽给出均值与标准差，但未覆盖更多模型规模、码本大小或更长历史长度。"
+    ],
+    "method_zh": "论文构建三个按时间切分为 T1–T12 的因果数据集，使用 BAAI/bge-small-en-v1.5 生成 384 维商品内容嵌入，并仅在 T1–T4 上做标准化。比较 RQ-KMeans、欧氏 RQ-VAE、尺度感知正交 SRQ-VAE 与 Hybrid Collab-SID 四类 L=3 分词器，评估码本碰撞、层间残差耦合和 OOD MSE。随后在相同严格过去因果约束下训练 6 种匹配的 2 层因果 Transformer 推荐器，覆盖原子 ID、连续语义双塔、Trie 解码 SID、并行 MTP-Rank 与混合协同 SID，并按 head_repeat、torso、recent_warm、day0_cold 分层评估 NDCG@10、Recall@10、Day-0 LeafHit 与 P99 延迟；另以 F4/F4、R8/F4、F4/T8、R8/T8 四种设置检验 T8 码本刷新与模型重训的影响。",
+    "problem_zh": "现有生成式推荐的离线评测常在按用户留最后一次交互切分之前，用整个多年商品目录拟合 Semantic-ID 分词器，造成未来商品分布泄漏，并掩盖课程学习式码本漂移；同时，码本冻结、冷启动、Head 记忆与在线解码延迟之间的生产权衡缺乏统一基准。",
+    "technical_depth": 0.85
+  },
+  "doi": null,
+  "final_score": 0.903,
+  "id": "arxiv-2612.42339",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-29T18:38:23.000012Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-25T19:00:54Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文推出DriftSID-Bench基准，评估生成式推荐中语义ID码本漂移、冷启动与部署性能。",
+  "targets": [],
+  "tasks": [],
+  "title": "DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.42339v1"
+}

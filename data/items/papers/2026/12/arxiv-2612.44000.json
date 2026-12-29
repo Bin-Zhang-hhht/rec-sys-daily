@@ -1,0 +1,158 @@
+{
+  "abstract": "A generative recommender writes the semantic ID of the next item digit by digit with beam search. In production, items sell out, close or leave the catalog at any moment, and the list must not contain them. Deployed systems block the branches that hold no available item, but a surviving branch keeps the probability of its unavailable items, so the beam is spent on the wrong branches and good items are lost. We first show that a simple table repairs most of this loss without any training. It stores how often each item was purchased, and during the search the score of a branch is multiplied by the share of its best available item. With 90% of the items unavailable, the table raises the Recall@10 of six generative recommenders by 10-23% on average and brings TIGER to 98% of what a near-exhaustive search reaches. One table serves all users, however, and in existing codebooks the items of a group are wanted by different users, so the model still has to write every digit. We therefore propose BADGER, which builds a codebook for the table: items share a group only when the same users want them. A second head on the frozen encoder of the deployed model writes the first two digits of the new IDs, and the last digit is read from the table. Any filter is applied without retraining, and unfiltered traffic is still served by the original head. On three catalogs with more than 100k items and these six backbones, BADGER has a higher Recall@10 than blocking in all 90 settings (79 significant), by 8-21% on average without a filter and by 17-33% when 90% of the items are unavailable. It needs 21 decoder positions instead of 41 to 101, and it remains better in 86 settings when blocking gets a beam 2.5 times as wide. On a seventh backbone, whose two decoders lose almost nothing under blocking, the method does not help. A generative recommender writes the semantic ID of the next item digit by digit with beam search. In production, items sell out, close or leave the catalog at any moment, and the list must not contain them. Deployed systems block the branches that hold no available item, but a surviving branch keeps the probability of its unavailable items, so the beam is spent on the wrong branches and good items are lost. We first show that a simple table repairs most of this loss without any training. It stores how often each item was purchased, and during the search the score of a branch is multiplied by the share of its best available item. With 90% of the items unavailable, the table raises the Recall@10 of six generative recommenders by 10-23% on average and brings TIGER to 98% of what a near-exhaustive search reaches. One table serves all users, however, and in existing codebooks the items of a group are wanted by different users, so the model still has to write every digit. We therefore propose BADGER, which builds a codebook for the table: items share a group only when the same users want them. A second head on the frozen encoder of the deployed model writes the first two digits of the new IDs, and the last digit is read from the table. Any filter is applied without retraining, and unfiltered traffic is still served by the original head. On three catalogs with more than 100k items and these six backbones, BADGER has a higher Recall@10 than blocking in all 90 settings (79 significant), by 8-21% on average without a filter and by 17-33% when 90% of the items are unavailable. It needs 21 decoder positions instead of 41 to 101, and it remains better in 86 settings when blocking gets a beam 2.5 times as wide. On a seventh backbone, whose two decoders lose almost nothing under blocking, the method does not help.",
+  "arxiv_id": "2612.44000",
+  "authors": [
+    "Jie Li",
+    "Dudu Luo",
+    "Jiayang Niu",
+    "Ke Deng",
+    "Yongli Ren"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "已上线生成式推荐系统可先只接入购买份额表：无需重训、无需改模型，即可在实时售罄或大批下架时显著减少beam浪费，适合作为低风险线上增强。",
+      "若延迟或算力敏感，可增加轻量第二头并将最后一位改为查表：TIGER类模型从约61降至21个解码位置，搜索可提速约1.4–1.9倍，同时原头保持不变以支持灰度与回滚。",
+      "上线前应基于骨干预测计算 I(U;I|G) 等组内用户信息指标；对系列型、续集型或个人高度定制目录应谨慎，避免错误分组导致召回下降。",
+      "该方法对售罄、高比例下架、库存稀缺等高扰动过滤收益最大；对价格、距离、营业状态等温和元数据过滤，收益更多来自预测改进，应单独做A/B。",
+      "若业务已有强序列模型或共购信号，应将BADGER与ISD/SASRec类重排器组合，并重点覆盖短列表和即时共购场景；同时建立购买日志以更新份额表，并为新品设置专门的曝光与冷启动入口。"
+    ],
+    "business_transferability": 0.8,
+    "contributions_zh": [
+      "揭示实时过滤下blocking的召回损失，并提出在搜索中使用购买份额表：无需训练、适用于任意过滤，且在现有语义ID上即可修复大部分损失。",
+      "证明当组内份额不依赖用户时，带共享表的过滤搜索是精确的；否则误差由组内残留的用户信息 I(U;I|G) 决定。",
+      "提出BADGER：首个面向可过滤搜索设计的码本，用聚合信息瓶颈式合并构造类别与组，使同一组物品被相似用户偏好；最后一位从份额表读取而非解码。",
+      "在冻结已部署模型编码器上增加第二个解码头，只写新ID的前两位；原始头输出不变，可灰度接入且无需重训原模型。",
+      "在七个骨干、三个主要数据集和多种随机及现实过滤下评估，与blocking、共享表、ISD、SASRec、SIDECAR等比较，并报告不适用场景。"
+    ],
+    "evidence_quality": 0.9,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "2 Problem"
+      },
+      {
+        "page": 1,
+        "section": "3 Searching with a Shared Table"
+      },
+      {
+        "page": 1,
+        "section": "4 Method"
+      },
+      {
+        "page": 1,
+        "section": "5.2 Recall under Filters"
+      },
+      {
+        "page": 1,
+        "section": "5.4 What Do the Codebook and the Head Contribute?"
+      },
+      {
+        "page": 1,
+        "section": "5.5 Cost"
+      },
+      {
+        "page": 1,
+        "section": "5.6 Comparison with a Second Recommender"
+      },
+      {
+        "page": 1,
+        "section": "5.7 Where the Method Does Not Help"
+      },
+      {
+        "page": 1,
+        "section": "5.8 New Items"
+      },
+      {
+        "page": 1,
+        "section": "7 Limitations and Conclusion"
+      },
+      {
+        "page": 1,
+        "section": "Appendix G A Dataset on Which the Method Fails"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Blocking（已部署约束搜索规则）",
+        "Table（在现有语义ID上使用购买份额表）",
+        "Limit（已部署TIGER的近穷尽搜索上界）",
+        "Item-Supported Decoding（ISD）配合购买统计或SASRec",
+        "SASRec单独作为序列推荐器",
+        "BADGER + ISD",
+        "SIDECAR认证精确搜索的展开前缀数对比",
+        "消融变体：文本ID读取/写出最后一位、k-means分组、任意组名、训练三位数字、预测表"
+      ],
+      "datasets": [
+        "Amazon Sports（Amazon Reviews 2023；409,772用户、156,235物品、约3.5M购买）",
+        "Amazon Toys（Amazon Reviews 2023；432,264用户、162,035物品、约3.9M购买）",
+        "Yelp Open Dataset（268,658用户、109,340物品、约4.0M购买）",
+        "Goodreads Comics & Graphic（附录G失败案例）"
+      ],
+      "findings_zh": [
+        "在六个单解码器骨干、三个数据集和五类过滤的90个设置中，BADGER的Recall@10全部高于blocking（79个显著）且87个高于Table（69个显著）；平均提升为无过滤8–21%、50%下架11–23%、90%下架17–33%。",
+        "在720个Recall/NDCG与5/10/20/50列表设置中，BADGER有716个高于blocking、705个高于Table，且从不显著更差。",
+        "购买份额表无需训练即可在现有ID上修复搜索：TIGER在90%下架时blocking为7.00%，Table为9.62%，接近Limit的9.79%；无过滤时Table达到上界的98–100%。",
+        "新码本显著降低组内残留用户信息：Sports/Yelp/Toys上BADGER为0.007–0.013 nats，文本码本为0.103–0.133 nats；读取最后一位时，新码本Top-10重叠率为89–94%，文本码本为67–74%。",
+        "文本码本即便共享第二头，读取最后一位时仍落后7–13%，热门物品售罄后落后18–19%；若写出最后一位则需41而非21个解码位置且仍落后1–5%。",
+        "除TIGER外五个骨干上，仅新增第二头平均无增益（-0.1%）；使用BADGER新ID在50个设置中46个提升（35个显著），Sports平均+13.5%、Yelp+5.5%，且只需21而非41–101个解码位置。",
+        "在六类更严苛过滤下，BADGER的Recall@50在72个设置中71个高于blocking（55个显著），Recall@10为69个（43个显著），且从未显著更差。",
+        "blocking将beam从20增至50仍不及BADGER beam 20：BADGER在90个设置中86个更高（67个显著，无显著更低），平均高6–34%。",
+        "成本上TIGER使用BADGER为单请求2.2ms、blocking为4.3ms；64请求beam20为4.7ms对6.4ms，且只需21对61个解码位置。",
+        "与ISD对比：使用购买统计时，短列表ISD更强、长列表BADGER更强；Recall@50中BADGER在90个设置中63个显著更好、至多16个更差，平均高14%。BADGER主要弱于同日共购场景。",
+        "使用SASRec的ISD通常是更强基线，SASRec单独也常优于BADGER；但ISD可在BADGER搜索内叠加，使用统计时Recall@50在全部90个设置提升，使用SASRec时84个提升。",
+        "EAGER上由于双解码器且组很小，blocking几乎不损失，BADGER在15个设置中11个与blocking无显著差异，部分设置低3–4%。",
+        "Goodreads Comics这类系列目录中，用户要的是下一卷而非同组成员，BADGER在10个设置中7个比blocking低3–9%，仅90%下架时更好；组内信息0.118 nats显著高于其他数据集。",
+        "新物品仅在新品页表现更好：无购买记录时Recall@50比blocking高50%（Sports）和39%（Yelp）；混入旧物品后几乎没有购买的新品很难被发现，90%下架时甚至低于blocking。"
+      ],
+      "metrics": [
+        "Recall@5/10/20/50",
+        "NDCG@5/10/20/50",
+        "95%配对bootstrap显著性",
+        "解码器评估位置数",
+        "请求延迟/吞吐",
+        "组内残留用户信息 I(U;I|G)",
+        "模型Top-10与表搜索Top-10重叠率"
+      ]
+    },
+    "limitations_zh": [
+      "不适合系列型目录：如Goodreads Comics，下卷选择高度个人化，同组物品无法共享一个表；使用前应先计算组内残留信息 I(U;I|G)。",
+      "在EAGER这类双解码器强骨干上，blocking几乎不损失，BADGER多数设置无显著提升，且在Sports/Toys的90%下架时低3–4%。",
+      "共享份额表对所有用户相同，无法知道哪些物品会被一起购买；因此在短列表、Toys或热门售罄场景，ISD可能找回更多目标。",
+      "若可部署SASRec等第二推荐器，ISD+SASRec通常强于BADGER；SASRec单独在多数设置也优于BADGER。",
+      "对于价格、营业状态、类别、距离等过滤，blocking损失较小，BADGER相对提升主要来自更好的预测而非搜索修复。",
+      "第二个头不输出物品概率，必须与份额表配合；它主要按类别和组工作，最后一位依赖表。",
+      "新物品无购买记录时在旧物品混合推荐中几乎不可见；需等待购买进入份额表后才能有效推荐。",
+      "骨干均为作者自行实现，部分训练轮数少于原论文建议，绝对Recall可能低于最佳水平；多数骨干和Toys结果仅一次训练，三种子只覆盖第二头的一部分实验。",
+      "实验是约10^5物品规模的离线评估；未在真实线上流量验证。"
+    ],
+    "method_zh": "BADGER由三部分组成。第一，购买份额表：为每个物品存储训练期购买次数 m(i)，节点 n 内物品份额 s_n(i)=m(i)/Σ_{j∈n}m(j)，分支估计为 P(n|u)s_n(i)；过滤只决定查询哪些可用物品，因此同一表可服务任意请求。第二，为表构造码本：在10,000条历史记录上运行骨干并保存 P(i|u)，以 I(U;I|G)=Σ_i P(i)KL(P(U|i)||P(U|g(i))) 为合并代价，在物品20近邻图上做贪心聚合合并，得到一棵树；粗切分得到类别，细切分得到组。组数取保留99.5% I(U;I)的最小数量，类别数取beam=20仍能达到模型精确Top-10约99.5%的最大数量；组名通过共享原型与类内最优一一分配，使同一数字在不同类别中表示相似偏离。第三，第二个头：冻结原编码器，新增解码器写类别和组，训练目标仅为这两位的交叉熵；过滤搜索依次计算 P(c|u)s_c(i) 选B个类别，再计算 P(g|u) 并对可用物品按 P(g|u)s_g(i) 排序，最后一位不解码，共评估1+B个解码位置。新物品无需训练即可按使式(5)增长最小的组加入。",
+    "problem_zh": "生成式推荐用语义ID和beam search生成下一物品，但生产环境中的实时过滤会让大量物品不可用。现有blocking只剪掉完全无可用物品的分支，却保留该分支内不可用物品的概率质量，导致beam被错误分支占用、可用好物品被丢弃。此外，现有码本按文本或嵌入相似性分组，不保证同组物品被同一批用户偏好，因此最后一位仍须由模型解码，且共享表无法准确替代。",
+    "technical_depth": 0.94
+  },
+  "doi": null,
+  "final_score": 0.9440000000000001,
+  "id": "arxiv-2612.44000",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-29T18:38:23.000012Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-27T22:34:10Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该文针对生成式推荐中的实时物品过滤问题，提出BADGER码本与查表方法以改善不可用物品屏蔽下的召回。",
+  "targets": [],
+  "tasks": [],
+  "title": "Blocking Is Not Enough: Real-Time Item Filtering for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.44000v1"
+}
