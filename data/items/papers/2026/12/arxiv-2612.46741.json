@@ -1,0 +1,150 @@
+{
+  "abstract": "Data sparsity is a major challenge for e-commerce recommender systems, particularly for users with short interaction histories and for long-tail items. Its effects on different algorithm families in implicit-feedback Top-$K$ ranking are not fully understood. We benchmark seven methods, namely the Vector Space Model (VSM), item-based $k$-nearest neighbors (ItemKNN), Bayesian Personalized Ranking matrix factorization (BPR-MF), Neural Matrix Factorization (NeuMF), Light Graph Convolution Network (LightGCN), Self-Attentive Sequential Recommendation (SASRec), and a Two-Tower model, against Random and Most Popular (MostPop) baselines on the Amazon Reviews'23 and H\\&M Personalized Fashion Recommendations datasets. Controlled sparsification varies the average number of interactions per user (AIU) in the training data while the users, items, and test set stay fixed. We evaluate Recall and normalized discounted cumulative gain (nDCG) overall and by user activity, item popularity, and interaction imbalance. Most methods improve as data become denser, but by very different amounts. NeuMF, MostPop, and VSM perform relatively well on very sparse data yet improve slowly. At AIU 9 and above, SASRec and LightGCN are the most accurate; SASRec leads on dense data and remains above average on sparse data. NeuMF and SASRec do well for users with very short histories, whereas VSM and ItemKNN are more effective for long-tail items. Imbalanced item interactions can lower performance on less popular items. No algorithm is best in all conditions, so model selection should consider sparsity and the recommendation objective. Data sparsity is a major challenge for e-commerce recommender systems, particularly for users with short interaction histories and for long-tail items. Its effects on different algorithm families in implicit-feedback Top-$K$ ranking are not fully understood. We benchmark seven methods, namely the Vector Space Model (VSM), item-based $k$-nearest neighbors (ItemKNN), Bayesian Personalized Ranking matrix factorization (BPR-MF), Neural Matrix Factorization (NeuMF), Light Graph Convolution Network (LightGCN), Self-Attentive Sequential Recommendation (SASRec), and a Two-Tower model, against Random and Most Popular (MostPop) baselines on the Amazon Reviews'23 and H\\&M Personalized Fashion Recommendations datasets. Controlled sparsification varies the average number of interactions per user (AIU) in the training data while the users, items, and test set stay fixed. We evaluate Recall and normalized discounted cumulative gain (nDCG) overall and by user activity, item popularity, and interaction imbalance. Most methods improve as data become denser, but by very different amounts. NeuMF, MostPop, and VSM perform relatively well on very sparse data yet improve slowly. At AIU 9 and above, SASRec and LightGCN are the most accurate; SASRec leads on dense data and remains above average on sparse data. NeuMF and SASRec do well for users with very short histories, whereas VSM and ItemKNN are more effective for long-tail items. Imbalanced item interactions can lower performance on less popular items. No algorithm is best in all conditions, so model selection should consider sparsity and the recommendation objective.",
+  "arxiv_id": "2612.46741",
+  "authors": [
+    "Phuong-Giang Vu",
+    "Hieu T. Nguyen",
+    "Phuong Le-Hong"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "算法选型应按数据稀疏度分段：AIU 约≤5 时可优先考察 NeuMF、MostPop 或 VSM；AIU 约≥9 时可优先考虑 SASRec 或 LightGCN，并结合业务目标选择。",
+      "若业务重点是长尾物品曝光与成交，内容或局部相似方法（VSM、ItemKNN）更值得测试；若重点是热门物品和整体排序准确率，SASRec、LightGCN 等全局/序列模型更有优势。",
+      "对历史极短但仍有一个交互的新用户，NeuMF、SASRec、VSM 可作为候选，但论文未覆盖真正零历史冷启动，上线前需额外验证。",
+      "不应只看整体 nDCG/Recall：整体指标可能被少数热门物品抬高，需同时监控 Item Gini、物品流行度分组和长尾表现，避免 popularity bias。",
+      "系统可考虑按数据条件切换模型或采用混合推荐，而不是追求单一“最优”模型；同时应保留共享用户-物品覆盖和按时间留一评估，避免评估泄漏。",
+      "论文仅提供离线准确率证据；实际部署还应补充算力成本、响应延迟、在线 A/B 测试和业务指标验证。"
+    ],
+    "business_transferability": 0.68,
+    "contributions_zh": [
+      "构建受控稀疏化基准：保持用户、物品和测试集不变，仅改变训练数据的平均每用户交互数（AIU），以隔离稀疏度影响。",
+      "提出并采用 Protected Leave-One-Out（PLOO）划分，保证每个用户和物品在训练集中至少保留一个交互，同时维持按用户时间顺序留一测试，适配序列模型并支持共享用户-物品空间评估。",
+      "在两个电商数据集上比较 7 类代表性算法与 2 个基线，覆盖内容、邻域、矩阵分解、神经推荐、图神经网络、序列推荐和双塔混合模型。",
+      "除整体 Recall/nDCG 外，进一步按用户活跃度、物品流行度和 Item Gini 进行分组与不均衡分析，并用 Borda count 聚合多条件排名。",
+      "给出按数据稀疏度和推荐目标选择算法的实证建议，并指出不存在所有条件下都最优的单一算法。"
+    ],
+    "evidence_quality": 0.8,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 4,
+        "section": "3.2 Data Preparation and Construction of Experimental Sets"
+      },
+      {
+        "page": 5,
+        "section": "3.4 Controlled Sparsification"
+      },
+      {
+        "page": 6,
+        "section": "3.5 Performance Metrics"
+      },
+      {
+        "page": 7,
+        "section": "4.2 Implementation and Evaluation Setup"
+      },
+      {
+        "page": 8,
+        "section": "4.3.1 Recommendation Accuracy Metrics"
+      },
+      {
+        "page": 10,
+        "section": "4.3.2 Borda Count Scores"
+      },
+      {
+        "page": 11,
+        "section": "4.3.3 Performance Dependence on Item-Interaction Imbalance"
+      },
+      {
+        "page": 13,
+        "section": "4.4.5 Recommendations for Algorithm Selection by Data Condition"
+      },
+      {
+        "page": 14,
+        "section": "5.2 Limitations and Future Work"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Random",
+        "Most Popular (MostPop)",
+        "VSM",
+        "ItemKNN",
+        "BPR-MF",
+        "NeuMF",
+        "LightGCN",
+        "SASRec",
+        "Two-Tower"
+      ],
+      "datasets": [
+        "Amazon Reviews'23（Baby Products 与 Grocery and Gourmet Food 合并，二值化为隐式交互）",
+        "H&M Personalized Fashion Recommendations（2020 年 3 月至 9 月交易数据，作为购买交互）"
+      ],
+      "findings_zh": [
+        "多数算法随 AIU 增加而提升，但提升幅度差异很大；SASRec 在 H&M 上从最低到最高 AIU 约提升七倍，SASRec 与 LightGCN 在 AIU≥9 时整体最准确。",
+        "在 AIU 2–4 的极稀疏条件下，NeuMF、MostPop 和 VSM 相对更强；NeuMF 在 Amazon 的 AIU=2 取得最高 nDCG@20，VSM 在 H&M 的 AIU=2 领先，但二者随 AIU 提升较慢。",
+        "SASRec 在稠密数据上领先且在稀疏数据上仍高于平均水平；在 H&M 上 SASRec 相对 LightGCN 的优势显著，但在 Amazon 上不显著。",
+        "对仅有 1 个训练交互的 U1 用户，NeuMF 表现最佳，SASRec 与 VSM 接近；SASRec 在更高活跃度用户组中通常排名第一，但在低 AIU 下性能并不总是随用户活跃度单调上升。",
+        "长尾物品（Pop1–20）上 VSM 排名第一、ItemKNN 通常紧随其后；在 Pop21+ 热门物品上 SASRec 领先，LightGCN 和 NeuMF 次之；整体准确率最佳的算法不一定是长尾物品最佳算法。",
+        "当 Item Gini 升高时，多个算法（如 SASRec、LightGCN、BPR、Two-Tower、ItemKNN）的整体 nDCG@20 往往上升，但 Pop1–20 下降、Pop21+ 上升；整体提升可能来自少数热门物品上的“通胀”效应。",
+        "多数算法在 Pop1 和 Pop2–5 组表现很低，有时接近或低于随机基线；整体上 nDCG@20 通常随物品流行度增加。",
+        "Borda 排名显示没有算法在所有 AIU 和所有分组下始终最佳；模型选择需同时考虑稀疏度、用户历史长度、物品流行度和推荐目标。"
+      ],
+      "metrics": [
+        "Recall@20",
+        "Recall@50",
+        "nDCG@20",
+        "nDCG@50",
+        "按用户活跃度分组的 nDCG@20",
+        "按物品流行度分组的 nDCG@20",
+        "Borda count",
+        "Item Gini coefficient"
+      ]
+    },
+    "limitations_zh": [
+      "仅覆盖两个电商数据集和七种算法，结论不适合外推到所有电商系统；显著性检验仅基于 5 次重复，且差异的正态性可能不成立。",
+      "稀疏度并非唯一决定因素；在相近 AIU 下同一算法在 H&M 与 Amazon 上表现差异很大，论文未完全分离其他数据特征的影响。",
+      "交互不均衡分析仅使用三个 Item Gini 水平，统计显著性有限。",
+      "k-core 过滤保留的是活跃用户和较流行物品，稀疏化后的用户/物品并非真正冷启动或真正长尾；未评估零交互用户。",
+      "受保护集合 P 对共享用户-物品空间公平比较是必要的，但在最稀疏水平可能占训练交互约 70%，可能偏向选择与用户近期交互相似物品的模型；相关解释仍是假设，需进一步验证。",
+      "超参数仅在最高 AIU 水平做有限网格调优，并复用于所有稀疏度，结果依赖所选配置和实现框架。",
+      "评估为离线准确率导向，未考虑计算成本、可扩展性、响应时间以及推荐对用户行为的影响。",
+      "部分用户组和物品组因测试交互占比不足 0.5% 被标为 N/A，限制了对极端分组的结论。"
+    ],
+    "method_zh": "论文在 Amazon Reviews'23（Baby Products 与 Grocery and Gourmet Food 合并）和 H&M Personalized Fashion Recommendations 两个数据集上构建统一隐式反馈 Top-K 流程。先标准化为 user_id、item_id、timestamp，去重并做 k-core 过滤（Amazon k=15，H&M k=35）；再用 Protected Leave-One-Out（PLOO）构造主训练集与固定测试集，使每个用户最多一个测试交互、每个用户和物品在训练集中至少保留一个交互。随后从受保护集合 A\\P 中按目标 AIU 随机移除交互，生成 T1–T5 五个递减 AIU 的训练集；另用 Head/Tail 基于流行度移除交互，构造与 T4 近似 AIU 但 Item Gini 更低/更高的数据，以分析交互不均衡。每个稀疏化数据集再按 PLOO 划分训练/验证，并用 5 个随机种子生成独立版本。模型训练后在统一测试集上评估 Recall@K、nDCG@K（K=20,50），并计算用户组、物品组、Item Gini 关系及 Borda 排名；显著性采用配对 t 检验与 Holm 校正。",
+    "problem_zh": "电商推荐系统在隐式反馈 Top-K 排序场景下，数据稀疏会显著影响性能，但现有研究多集中于显式评分、固定稀疏度、跨数据集比较或 k-core 过滤；后者会同时改变用户与物品空间，难以隔离“稀疏度”本身的影响。论文因此研究：在固定用户集、物品集和测试集的条件下，不同算法家族随训练数据稀疏度变化的表现，并分析用户短历史、长尾物品和物品交互不均衡的影响。",
+    "technical_depth": 0.7
+  },
+  "doi": null,
+  "final_score": 0.882,
+  "id": "arxiv-2612.46741",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-30T23:40:13.815814Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "collaborative_filtering",
+    "two_tower",
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-29T14:56:18Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文在Amazon Reviews'23与H&M数据集上系统比较多种推荐算法在数据稀疏条件下的Top-K排序表现。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "A Comparative Study of Recommendation Algorithms for E-commerce Under Data Sparsity",
+  "url": "https://arxiv.org/abs/2612.46741v1"
+}

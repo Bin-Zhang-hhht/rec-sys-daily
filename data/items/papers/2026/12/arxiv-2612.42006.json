@@ -1,0 +1,134 @@
+{
+  "abstract": "Large language models (LLMs) have shown remarkable potential in recommendation through explicit reasoning over user behaviors. Meanwhile, accurately capturing the evolution of user interests remains challenging, as heterogeneous interactions may obscure stage-specific preferences, and evidence supporting individual interest states does not necessarily justify their transitions. To address these issues, we propose a noise-tolerant interest-chain distillation framework for LLM-based recommendation systems. Specifically, a Heterogeneous Evidence Profiling method is developed to organize interaction histories into temporal stages by jointly considering temporal, semantic, and feedback cues. Furthermore, a Noise-tolerant Interest-Chain Distillation method is proposed to decouple stage-specific interest inference from inter-stage evolution reasoning, while employing recommendation-guided assessment and uncertainty-aware local refinement to obtain reliable interest chains. Moreover, a Lightweight Interest-Chain Reasoning module is designed to distill the teacher LLM's reasoning capabilities into compact state and edge generators, enabling efficient interest-chain generation without repeated teacher reasoning. Extensive experiments and further analyses on MovieLens-1M and Amazon-Book demonstrate consistent improvements over existing competitive baselines. Large language models (LLMs) have shown remarkable potential in recommendation through explicit reasoning over user behaviors. Meanwhile, accurately capturing the evolution of user interests remains challenging, as heterogeneous interactions may obscure stage-specific preferences, and evidence supporting individual interest states does not necessarily justify their transitions. To address these issues, we propose a noise-tolerant interest-chain distillation framework for LLM-based recommendation systems. Specifically, a Heterogeneous Evidence Profiling method is developed to organize interaction histories into temporal stages by jointly considering temporal, semantic, and feedback cues. Furthermore, a Noise-tolerant Interest-Chain Distillation method is proposed to decouple stage-specific interest inference from inter-stage evolution reasoning, while employing recommendation-guided assessment and uncertainty-aware local refinement to obtain reliable interest chains. Moreover, a Lightweight Interest-Chain Reasoning module is designed to distill the teacher LLM's reasoning capabilities into compact state and edge generators, enabling efficient interest-chain generation without repeated teacher reasoning. Extensive experiments and further analyses on MovieLens-1M and Amazon-Book demonstrate consistent improvements over existing competitive baselines.",
+  "arxiv_id": "2612.42006",
+  "authors": [
+    "Jing Gao",
+    "Zhi Cai",
+    "Ji-ao Zhang",
+    "Fangyuan Luo",
+    "Heng Deng",
+    "Fuzhen Li",
+    "Zhixiang Yang",
+    "Youru Li"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "可将兴趣链生成器作为可扩展的个性化推荐中间层：线上使用冻结的轻量生成器构建兴趣状态与演化边，避免每次都调用大教师模型。",
+      "以行为证据约束 LLM 生成、再用推荐任务正确性筛选合成监督，可作为企业使用 LLM 生成训练数据的质量控制思路，降低误归因和过度泛化风险。",
+      "兴趣状态与演化边提供可追溯的阶段偏好解释，有利于推荐解释、运营分析和人工审核；但需保留证据引用与有效性检查。",
+      "时间—语义—反馈联合分段适合交互节奏和主题变化明显的业务场景；若用户行为噪声大，应重点监控高异质性人群和反馈冲突场景。",
+      "由于教师筛选与修复成本较高，业务落地更适合离线批量构建监督语料，并针对高价值用户或关键品类进行局部修复与人工抽检。"
+    ],
+    "business_transferability": 0.65,
+    "contributions_zh": [
+      "提出异构证据画像方法，联合时间间隔、语义对比和反馈变化三类线索对用户交互历史进行自适应分段，为阶段级兴趣推断组织局部证据。",
+      "提出噪声容忍兴趣链蒸馏方法，将阶段兴趣状态推断与跨阶段演化边推断解耦，并通过证据约束生成、推荐引导评估和不确定性感知的局部修复筛选可靠兴趣链。",
+      "设计轻量兴趣链推理模块，将教师 LLM 的兴趣链生成能力蒸馏到独立的状态生成器和边生成器，使推荐训练与推理阶段无需重复教师评估或修复即可构建兴趣链。",
+      "在 MovieLens-1M 和 Amazon-Book 上验证推荐性能、分段策略、消融、证据支持率与生成效率，结果表明自适应分段、教师蒸馏和演化边建模均带来增益。"
+    ],
+    "evidence_quality": 0.9,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3 Methodology"
+      },
+      {
+        "page": 6,
+        "section": "4 Experiments"
+      },
+      {
+        "page": 7,
+        "section": "4.2 Overall Performance"
+      },
+      {
+        "page": 8,
+        "section": "4.3 Ablation Study"
+      },
+      {
+        "page": 9,
+        "section": "4.4 In-depth Analysis"
+      },
+      {
+        "page": 11,
+        "section": "4.5 Efficiency and Interpretability Analysis"
+      },
+      {
+        "page": 13,
+        "section": "5 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "MF",
+        "LightGCN",
+        "SASRec",
+        "gSASRec",
+        "TALLRec",
+        "CoLLM",
+        "ThinkRec"
+      ],
+      "datasets": [
+        "MovieLens-1M (ML-1M)",
+        "Amazon-Book (Book)"
+      ],
+      "findings_zh": [
+        "NICD 在八个数据集—指标组合中六项排名第一；在 ML-1M 上相对各指标最强基线，UAUC 与 NDCG@5 分别提升约 0.99% 和 0.95%，在 Book 上 AUC 相对提升 2.19%。",
+        "按用户活跃度与证据异质性分层后，在高异质性的高活跃 Book 用户中，NICD 在四项指标上均领先七个基线；在低异质性组中，ThinkRec 和 TALLRec 在 UAUC、NDCG@5、MAP@5 上优于 NICD。",
+        "消融显示，去掉自适应分段使 ML-1M 的 UAUC 下降 2.68 个百分点，去掉多阶段建模下降 1.10 个百分点，去掉教师链蒸馏下降 1.85 个百分点。",
+        "局部链修复将推荐裁判的 ROC-AUC 从 0.6025 提升到 0.6899（ML-1M），并将教师语料接受率从 60.25% 提升到 69.05%；在 Book 上分别为 0.6376 到 0.6675、60.90% 到 69.03%。",
+        "证据支持分析中，蒸馏使状态声明的联合支持分从 82.97% 提升到 91.08%，演化边声明从 68.55% 提升到 73.68%。",
+        "效率分析显示，与 72B-AWQ 教师相比，7B 学生生成器在状态任务上节省 83.28% 的时间，在边任务上节省 78.55% 的时间。"
+      ],
+      "metrics": [
+        "AUC",
+        "UAUC",
+        "NDCG@5",
+        "MAP@5",
+        "Judge ROC-AUC",
+        "教师链接受率",
+        "联合证据支持分",
+        "生成任务吞吐与时间节省"
+      ]
+    },
+    "limitations_zh": [
+      "论文承认残余的行为异质性、模糊证据和无证据支持的推断仍是兴趣链可靠性的挑战。",
+      "教师链筛选依赖推荐裁判且只在离线训练样本上执行；局部修复后 ML-1M 与 Book 的链接受率约为 69%，仍有大量候选链被拒绝。",
+      "高活跃用户中，低证据异质性组里 NICD 的 UAUC、NDCG@5、MAP@5 不及 ThinkRec/TALLRec；其优势主要体现在高异质性组。",
+      "实验仅覆盖 MovieLens-1M 与 Amazon-Book 两个数据集，未报告在线 A/B 或真实生产部署结果。",
+      "方法包含 72B 教师、14B 推荐裁判和两个 7B LoRA 学生生成器，离线构建教师链与局部修复的计算成本较高。"
+    ],
+    "method_zh": "NICD 先基于时间、语义、反馈三类边界信号为每个候选交互位置打分，并在满足连续性与段长约束下选择分段边界；每个阶段构建包含物品语义、反馈及段内共性与对比线索的证据包。教师 LLM 针对各阶段证据用多个提示视图生成兴趣状态候选，再基于相邻阶段状态与过渡证据生成演化边候选。候选链由推荐裁判根据目标物品语义与链内容预测训练标签，只有格式/结构有效且预测与观测标签一致的链才被接受。被拒绝的链按生成不确定性对节点与替代候选排序，先尝试替换演化边，再尝试替换状态并重新生成相邻边，在有限预算内接受首个通过评估的链。最终将接受链中的“局部证据→兴趣状态”和“相邻状态及过渡证据→演化边”样本分别用于 LoRA 微调 Qwen2.5-7B 状态生成器和边生成器；推荐阶段冻结生成器，用其构建并渲染兴趣链作为推荐模型输入。",
+    "problem_zh": "用户兴趣随时间演化，但交互历史中的时间、语义与反馈信号存在异构性，固定计数或固定时间窗分段会掩盖阶段内与跨阶段的偏好结构；同时，教师 LLM 生成兴趣状态与演化边时可能误归因反馈、过度泛化或推断缺乏证据的转变，直接蒸馏会引入噪声，需要证据约束、质量筛选和轻量化的兴趣链推理。",
+    "technical_depth": 0.85
+  },
+  "doi": null,
+  "final_score": 0.885,
+  "id": "arxiv-2612.42006",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2026-12-30T23:40:13.815814Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-25T09:52:52Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "该论文提出噪声容忍的兴趣链蒸馏框架，利用异质证据与时序阶段建模提升基于LLM的推荐系统效果。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Noise-tolerant Interest-Chain Distillation from Heterogeneous Evidence for LLM-based Recommendation Systems",
+  "url": "https://arxiv.org/abs/2612.42006v1"
+}

@@ -1,0 +1,16 @@
+{
+  "blogs": [],
+  "date": "2026-12-31",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.42006",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该论文提出噪声容忍的兴趣链蒸馏框架，利用异质证据与时序阶段建模提升基于LLM的推荐系统效果。"
+    },
+    {
+      "item_id": "arxiv-2612.46741",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：该论文在Amazon Reviews'23与H&M数据集上系统比较多种推荐算法在数据稀疏条件下的Top-K排序表现。"
+    }
+  ]
+}
