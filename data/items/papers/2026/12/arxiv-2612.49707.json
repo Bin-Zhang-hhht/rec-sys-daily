@@ -1,0 +1,153 @@
+{
+  "abstract": "Interactive recommender systems clarify users' current needs and adapt recommendations through active feedback. However, free-form interaction makes it difficult for systems to anticipate how possible responses will update their belief about the user, while requiring users to recall, organize, and articulate preferences that may not yet be clearly formed. To address these challenges, we propose ChoiceRec, a choice-based framework that presents explicit high-level intent hypotheses and asks users to select the one that best matches their current goal. This constrained response space lets users recognize a preferred intent rather than formulate it from scratch and allows the system to anticipate the effect of each choice before asking a question. ChoiceRec maintains a Bayesian latent intent memory, constructs decision-sensitive alternatives from recommendation boundaries and memory uncertainty, uses value of information to decide when to ask, and incorporates each choice through a Laplace posterior update. Across three public datasets, ChoiceRec consistently outperforms SOTA baselines in both ranking performance and interaction effectiveness. Interactive recommender systems clarify users' current needs and adapt recommendations through active feedback. However, free-form interaction makes it difficult for systems to anticipate how possible responses will update their belief about the user, while requiring users to recall, organize, and articulate preferences that may not yet be clearly formed. To address these challenges, we propose ChoiceRec, a choice-based framework that presents explicit high-level intent hypotheses and asks users to select the one that best matches their current goal. This constrained response space lets users recognize a preferred intent rather than formulate it from scratch and allows the system to anticipate the effect of each choice before asking a question. ChoiceRec maintains a Bayesian latent intent memory, constructs decision-sensitive alternatives from recommendation boundaries and memory uncertainty, uses value of information to decide when to ask, and incorporates each choice through a Laplace posterior update. Across three public datasets, ChoiceRec consistently outperforms SOTA baselines in both ranking performance and interaction effectiveness.",
+  "arxiv_id": "2612.49707",
+  "authors": [
+    "Jujia Zhao",
+    "Ruihao Yu",
+    "Xin Xin",
+    "Zhumin Chen",
+    "Suzan Verberne",
+    "Zhaochun Ren"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "适合嵌入电商、视频、音乐等推荐流：用“三选一加NONE”的轻量多选题替代自由文本澄清，可降低用户表达成本并获得更易解释的反馈。",
+      "VOI问询门槛可用于控制打扰频率和交互预算；业务方需要按场景校准提问成本，以平衡推荐收益与会话效率。",
+      "意图记忆和不确定性分数可直接支持探索式重排，在用户偏好不清晰时保留潜在相关方向，适用于新会话或意图漂移明显的场景。",
+      "将大模型教师蒸馏为本地小模型可降低在线生成成本，但仍需建设问题生成监督数据、质量抽检和回退机制。",
+      "离线结果显示高歧义会话的澄清收益更大，可用于优先触发交互；上线前应通过真实用户试点验证点击、满意度、留存和打扰率，避免仅依据模拟指标决策。"
+    ],
+    "business_transferability": 0.7,
+    "contributions_zh": [
+      "提出基于选择的交互范式：用显式高层意图假设的多选题替代开放式偏好表述，让用户通过识别和选择当前目标来反馈。",
+      "提出ChoiceRec框架，将“问什么”“何时问”和“如何根据用户选择更新贝叶斯潜在意图记忆”整合为决策感知的交互推荐流程。",
+      "在三个公开数据集上验证其在排序性能与交互有效性上优于基线，并通过消融、意图细化分析、交互保真度评估和运行效率分析验证关键组件。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "3 Problem Formulation"
+      },
+      {
+        "page": 3,
+        "section": "4.2 What to Ask: Decision-Sensitive Choice Construction"
+      },
+      {
+        "page": 4,
+        "section": "4.3 When to Ask: Value of Information Decision"
+      },
+      {
+        "page": 4,
+        "section": "4.4 Memory Update and Recommendation"
+      },
+      {
+        "page": 5,
+        "section": "5.1 Experimental Setup"
+      },
+      {
+        "page": 6,
+        "section": "5.2 Overall Effectiveness and Efficiency (RQ1)"
+      },
+      {
+        "page": 6,
+        "section": "5.3 Component and Parameter Analysis (RQ2)"
+      },
+      {
+        "page": 7,
+        "section": "5.4 In-Depth Analyses"
+      },
+      {
+        "page": 10,
+        "section": "A.7 Interaction Fidelity Details"
+      },
+      {
+        "page": 11,
+        "section": "A.8 Numerically Equivalent VOI Acceleration"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "NCF",
+        "SASRec",
+        "TIGER",
+        "MCMIPL",
+        "PEBOL",
+        "MACRS",
+        "AFL",
+        "TAIRA",
+        "InteRecAgent",
+        "MACRec",
+        "iAgent"
+      ],
+      "datasets": [
+        "Amazon Book",
+        "MovieLens 1M",
+        "LastFM"
+      ],
+      "findings_zh": [
+        "ChoiceRec在三个数据集的所有排序指标上均取得最佳结果；相对各数据集最强基线，NDCG@10提升27.0%至222.7%。",
+        "交互路径指标也全面提升；PR@10相对最强基线提升40.0%至220.3%，AR更低，表明更早命中或更少失败。",
+        "消融显示决策敏感物品选择、Preserve/Boundary/Explore组件、VOI时机、完整协方差更新、显式澄清和不确定性排序奖励均对性能有贡献；在近似相同提问预算下，VOI优于固定问询日程。",
+        "在LastFM按初始偏好歧义度分组后，澄清增益随低、中、高歧义度上升（NDCG@5的G分别为0.0495、0.0522、0.0591；NDCG@10为0.0545、0.0564、0.0667）。",
+        "离线日志回放中，人机选择一致率与人人一致率接近；人机一致率约93.51%至96.25%，平均Cohen's κ约0.901至0.946。",
+        "运行效率上，ChoiceRec在Book、MovieLens、LastFM的每会话平均端到端时间分别为9.40、6.74、3.23秒；在三个数据集均快于PEBOL、MACRec和AFL，但Book上略慢于MACRS。",
+        "蒸馏后的Qwen2.5-1.5B-Instruct与DeepSeek教师在300个留出样本上模式通过率均为100%，语义通过率和辅助BGE相似度接近。"
+      ],
+      "metrics": [
+        "Recall@5",
+        "Recall@10",
+        "NDCG@5",
+        "NDCG@10",
+        "PR@5",
+        "PR@10",
+        "AR@5",
+        "AR@10",
+        "端到端每会话运行时间",
+        "人机/人人选择一致率与Cohen's κ/Fleiss' κ",
+        "生成题目的模式通过率、硬约束通过率、语义通过率和BGE相似度"
+      ]
+    },
+    "limitations_zh": [
+      "评估基于离线用户模拟器，模拟目标由系统不可见的未来验证/测试交互构造，不能完全代表真实用户的即时意图与长期行为。",
+      "交互保真度通过固定日志状态的离线回放和少量人工标注验证，未报告真实线上A/B测试或生产部署结果。",
+      "数据预处理仅保留正交互，并要求用户至少20次、物品至少5次交互；对冷启动用户、稀疏物品和负反馈场景的泛化能力未被验证。",
+      "意图被假定为物品嵌入空间中的高斯潜在向量，并采用Laplace近似处理非共轭softmax后验，可能引入近似误差；真实意图是否服从该结构未被证明。",
+      "VOI依赖提问成本0.35、Monte Carlo样本数、探索权重和多个温度/阈值等超参数；虽然做了局部敏感性分析，跨业务场景的最优配置仍需重新校准。",
+      "蒸馏生成器和用户模拟仍依赖离线数据与额外标注/教师流程，实际部署的数据维护、延迟、隐私和用户疲劳成本未完整评估。"
+    ],
+    "method_zh": "ChoiceRec维护高斯潜在意图记忆M_t=(μ_t,Σ_t)，初始μ由历史物品嵌入均值归一化得到，初始协方差为各向同性。问什么：每轮从当前排名选取Preserve（头部）、Boundary（排名截断附近）和Explore（高方向不确定性）物品，对选中物品做K-Means聚类并以聚类原型表示意图假设，再按角色选择不同聚类并加入固定NONE选项；仅在需要提问时调用由DeepSeek教师蒸馏、经QLoRA微调的Qwen2.5-1.5B-Instruct生成自然语言选项。何时问：用原型与潜在意图的softmax计算可能选择概率，对当前高斯信念做Monte Carlo边缘化，计算熵与期望信息增益，并以VOI=IG-c_ask决定是否提问。如何更新：将用户选择视为softmax似然证据，用Laplace近似求后验众数和局部曲率更新均值和协方差；选择NONE时保持均值并扩大协方差。更新后的意图记忆用于计算物品得分（意图对齐度加不确定性探索项）并重排推荐列表。",
+    "problem_zh": "现有交互式推荐依赖开放式对话或用户显式控制，用户需回忆并组织尚未清晰的偏好，而对系统而言，自由文本反馈难以可靠解释，也难以预判每种可能回答会如何改变用户意图信念。论文要解决的是：如何在降低用户表达成本的同时，用语义清晰、可预期更新的反馈完成偏好澄清，并决定何时值得提问。",
+    "technical_depth": 0.93
+  },
+  "doi": null,
+  "final_score": 0.854,
+  "id": "arxiv-2612.49707",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2027-01-01T18:43:21.432977Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-31T03:48:07Z",
+  "relevance_score": 0.88,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "提出ChoiceRec交互推荐框架，以显式高层意图假设的多选题让用户选择当前目标，并用贝叶斯潜在意图记忆、信息价值和拉普拉斯后验更新决定何时提问及如何更新信念。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "Eliciting User Intent through Adaptive Multiple-Choice Questions for Interactive Recommendation",
+  "url": "https://arxiv.org/abs/2612.49707v1"
+}

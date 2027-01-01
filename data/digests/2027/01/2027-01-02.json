@@ -1,0 +1,41 @@
+{
+  "blogs": [],
+  "date": "2027-01-02",
+  "papers": [
+    {
+      "item_id": "arxiv-2612.48404",
+      "rank": 1,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：KAD提出面向工业生成式召回的LLM统一框架，通过WideTuning扩展适配能力、软令牌与InterGate压缩长用户画像、GRBeam实现高吞吐宽束语义ID生成，并在快手电商广告A/B测试中带来2.23%收入提升。"
+    },
+    {
+      "item_id": "arxiv-2612.49730",
+      "rank": 2,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：提出SURF框架，在预训练图Transformer骨干上加入全邻域节点签名、关系条件结构算子与分数融合，在不更新共享骨干且保持索引化大规模检索的前提下提升链路预测MRR。"
+    },
+    {
+      "item_id": "arxiv-2612.48268",
+      "rank": 3,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：SwiftDiff提出单次前向的扩散生成式推荐框架，用并行分支的用户条件混合预测JUMP与FlashJUMP高效全目录打分，并以历史感知倾斜HAT细化偏好分布，大幅降低延迟。"
+    },
+    {
+      "item_id": "arxiv-2612.49878",
+      "rank": 4,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：提出B-Alive训练目标，使生成式推荐中目标语义标识路径在束搜索各深度尽量存活，在四个基准上提升召回并加速解码，微信A/B测试中提升广告收入2.7%。"
+    },
+    {
+      "item_id": "arxiv-2612.49707",
+      "rank": 5,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：提出ChoiceRec交互推荐框架，以显式高层意图假设的多选题让用户选择当前目标，并用贝叶斯潜在意图记忆、信息价值和拉普拉斯后验更新决定何时提问及如何更新信念。"
+    },
+    {
+      "item_id": "arxiv-2612.50459",
+      "rank": 6,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：系统研究权重空间编程在推荐系统中的应用，提出WSP4Rec框架，通过原则引导的编程器和评审器在零数据、零前向约束下实现可控且样本高效的推荐偏好调整。"
+    },
+    {
+      "item_id": "arxiv-2612.48366",
+      "rank": 7,
+      "recommendation_reason_zh": "与推荐系统研究方向相关：CMR针对长序列推荐提出内容锚定的选择性记忆检索方法，在固定读取预算下以受控对比组织读取，并用离线冻结的内容键保证跨目录迁移与读取稳定性。"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "abstract": "Pretrained large language models (LLMs) offer new opportunities for industrial generative retrieval by generating semantic identifiers (SIDs) directly from user context. However, adapting them to production systems presents three challenges: acquiring domain knowledge and recommendation capabilities while preserving general-purpose abilities, effectively leveraging long textual user profiles under limited input budgets, and supporting high-throughput candidate generation. To address these challenges, we propose KAD, a unified LLM-based framework for industrial generative retrieval. First, WideTuning expands pretrained feed-forward networks with trainable channels to provide additional adaptation capacity. Combined with multi-task continued pretraining and retrieval supervised fine-tuning, it supports SID grounding, domain knowledge acquisition, and personalized retrieval while aiming to limit degradation of pretrained capabilities. Second, we compress long global user profiles into a small set of soft tokens and introduce InterGate, a lightweight interaction-driven gating mechanism that dynamically weights each soft token through intermediate-layer residual fusion. Third, GRBeam enables efficient wide-beam SID generation for hybrid-attention LLMs by exploiting stateless suffix replay to reduce decoding-state memory overhead. An online A/B test on Kuaishou shows that KAD increases revenue by 2.23% in e-commerce advertising scenarios. KAD is now deployed across these scenarios on the Kuaishou App, serving over 400 million users daily. Project page: https://github.com/Greek-Guardian/KADllm. Pretrained large language models (LLMs) offer new opportunities for industrial generative retrieval by generating semantic identifiers (SIDs) directly from user context. However, adapting them to production systems presents three challenges: acquiring domain knowledge and recommendation capabilities while preserving general-purpose abilities, effectively leveraging long textual user profiles under limited input budgets, and supporting high-throughput candidate generation. To address these challenges, we propose KAD, a unified LLM-based framework for industrial generative retrieval. First, WideTuning expands pretrained feed-forward networks with trainable channels to provide additional adaptation capacity. Combined with multi-task continued pretraining and retrieval supervised fine-tuning, it supports SID grounding, domain knowledge acquisition, and personalized retrieval while aiming to limit degradation of pretrained capabilities. Second, we compress long global user profiles into a small set of soft tokens and introduce InterGate, a lightweight interaction-driven gating mechanism that dynamically weights each soft token through intermediate-layer residual fusion. Third, GRBeam enables efficient wide-beam SID generation for hybrid-attention LLMs by exploiting stateless suffix replay to reduce decoding-state memory overhead. An online A/B test on Kuaishou shows that KAD increases revenue by 2.23% in e-commerce advertising scenarios. KAD is now deployed across these scenarios on the Kuaishou App, serving over 400 million users daily. Project page: https://github.com/Greek-Guardian/KADllm.",
+  "arxiv_id": "2612.48404",
+  "authors": [
+    "Zida Liang",
+    "Shuhang Chen",
+    "Wencai Ye",
+    "Chaoyi Wang",
+    "Wenbin Luo",
+    "Wenjin Wu",
+    "Peng Jiang"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "在大型电商广告检索中，KAD已通过在线A/B验证可同时提升收入和订单支付率，且对低活跃用户增益更大，适合用于中长尾和低活跃用户的召回激活。",
+      "WideTuning以较小可训练参数量完成SID grounding和领域适配，有利于在保留通用LLM能力的同时构建可复用的广告基础模型，降低多任务适配的优化器状态和存储成本。",
+      "将长用户画像压缩为少量软token并在中间层动态融合，可避免长文本prompt带来的吞吐损失，适合画像极长、近期行为不足以表达长期兴趣的个性化检索系统。",
+      "GRBeam通过牺牲有限重算换取更低持久解码状态内存，使宽束候选生成在混合注意力LLM上更可控；对内存受限但需要数百候选的在线/近线检索具有直接价值。",
+      "近线预计算候选并缓存的架构把LLM推理移出在线关键路径，适合高并发广告系统；但需要库存Trie、版本化快照、候选缓存和在线过滤排序链路协同建设。",
+      "该方案对平台数据规模、行为画像质量、混合注意力模型和定制推理内核依赖较强，适合具备大规模LLM服务能力的团队，较小团队采用时需重点评估工程复杂度和收益。"
+    ],
+    "business_transferability": 0.82,
+    "contributions_zh": [
+      "提出KAD统一框架，将领域与SID适配、用户画像条件化、宽束候选生成和近线推理整合到工业生成式广告检索流程中。",
+      "提出WideTuning：在SwiGLU前馈网络中间层增加可训练通道，在多任务继续预训练阶段冻结原有参数，只训练新增FFN通道和新增SID词表行，以较低参数开销学习SID grounding和领域知识，随后通过检索SFT进行个性化适配。",
+      "提出InterGate：将长全局用户画像离线压缩为4个软token，并在中间层通过残差融合，用当前位置隐藏状态对每个软token分别计算sigmoid门控，从而在不延长输入序列的情况下，使不同SID前缀可强调画像中的不同兴趣。",
+      "提出GRBeam：面向混合注意力LLM的宽束SID推理引擎，通过保留共享预填充状态并对短SID后缀进行无状态重放，减少每个束独立维护循环状态的内存开销，同时利用兄弟束共享首token计算和共享前缀注意力降低重算成本。",
+      "在Kuaishou电商广告场景完成离线实验、系统基准和在线A/B测试：在线实验显示收入提升2.23%、订单支付率提升2.68%，并已部署到每日服务超过4亿用户的场景。"
+    ],
+    "evidence_quality": 0.8,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 4,
+        "section": "3.1 Domain Adaptation with WideTuning"
+      },
+      {
+        "page": 5,
+        "section": "3.2 Personalized Retrieval with InterGate"
+      },
+      {
+        "page": 6,
+        "section": "3.3 GRBeam: An Inference Engine for SID Beam Search"
+      },
+      {
+        "page": 7,
+        "section": "4.1 Effects of Continued Pretraining"
+      },
+      {
+        "page": 8,
+        "section": "4.2 Effectiveness of User Profile Fusion"
+      },
+      {
+        "page": 9,
+        "section": "4.3 Serving Efficiency"
+      },
+      {
+        "page": 9,
+        "section": "4.4 Online A/B Test"
+      },
+      {
+        "page": 12,
+        "section": "Appendix B Continued Pretraining Data Mixture"
+      },
+      {
+        "page": 15,
+        "section": "Appendix C.3 Number of Soft Tokens per Profile"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "原始Qwen3.5-0.8B检查点",
+        "LoRA（r=32、r=64）与全参数微调",
+        "直接SFT、双向SID-文本预训练后SFT、完整预训练混合数据后SFT",
+        "无长画像、长画像全文输入、Prefix、Suffix、Residual Fusion与InterGate",
+        "vLLM原生beam driver、OneLA、GRBeam及其累计消融配置",
+        "在线A/B对照流量"
+      ],
+      "datasets": [
+        "Kuaishou电商广告交互与行为数据及多任务继续预训练的12个数据源",
+        "商品描述、视频字幕、商品字幕、用户描述、用户SID及语义/协同邻居列表等内部数据",
+        "通用语言排练数据：OpenOneRec通用指令数据、Opus Reasoning、BELLE中文对话",
+        "384条商品描述评测集（192条已见商品、192条未见商品）",
+        "通用能力评测：MMLU、C-Eval valid、HellaSwag、WinoGrande、ARC-Challenge",
+        "单GPU服务基准：Qwen3.5多个规模，32条500-token合成提示、每请求256束、每层4096类，以及400–600 token混合长度批次",
+        "Kuaishou电商广告在线A/B测试：10%流量、约4000万以上用户"
+      ],
+      "findings_zh": [
+        "WideTuning在参考配置下只增加3.34M骨干参数，而LoRA r=32增加12.78M、r=64增加25.56M、全量微调可训练498.11M；WideTuning的L1-2 Hit@128为0.174，高于全量微调0.117、LoRA r=64的0.101和LoRA r=32的0.075，L1为0.506。",
+        "WideTuning在五个通用基准上总体接近原始检查点：MMLU 0.484对0.482、HellaSwag 0.393对0.389、WinoGrande 0.576对0.576、ARC-Challenge 0.340对0.333，但C-Eval为0.451对0.494，显示仍有能力退化。",
+        "第12层新增通道门控在广告任务提示末尾均值为0.437–0.477，而通用文本仅0.007；随SID位置变化，说明新增通道参与任务和SID位置相关，而非恒定开启。",
+        "在384条商品描述上，禁用WideTuning分支（α=0）仅得到1个两级命中，α=1恢复136个，α=1.5降为102个，表明新增分支携带检索所需信息，但更大贡献并不稳定提升召回。",
+        "继续预训练显著提升个性化检索：直接SFT的Full-SID Hit@128为0.110，双向SID-文本预训练后SFT为0.197，完整预训练混合数据后SFT为0.304。",
+        "长画像全文平均增加409.1个文本token，使Hit@128从0.288升至0.301，但吞吐从85.13降至52.43 req/s；4个软token的Prefix、Suffix、Residual Fusion和InterGate分别达到0.315、0.320、0.327、0.335。",
+        "InterGate相对Residual Fusion将Full-SID Hit@128从0.327提高到0.335（+2.45%），吞吐从82.95降至79.92 req/s（约-3.65%）；若编码阶段和SID解码阶段都允许访问软token，Hit@128为0.335，而完全不访问为0.308。",
+        "GRBeam在两token SID、五个模型规模上相对所评估的OneLA配置降低30–44%峰值设备内存，吞吐下降不超过1.2%；27B模型上为12.33对12.47 req/s、64.1对94.7 GiB。",
+        "在0.8B三token SID上，GRBeam相对OneLA使用5.73对9.11 GiB（少37%），吞吐为134.8对144.3 req/s（低6.6%）；另一组单GPU试验中平均端到端延迟236.8对220.6 ms，但活跃分配峰值内存少46.7%。",
+        "累计系统消融显示，从vLLM原生beam到自定义前缀共享beam driver，吞吐从0.24升至87.39 req/s；无状态解码将峰值内存从42.30降至6.30 GiB；SID专用头进一步降至5.57 GiB；跨束查询分块将延迟从381.9降至334.7 ms、吞吐升至95.61 req/s。",
+        "在线A/B测试中，KAD使整体收入提升2.23%、订单支付率提升2.68%；低活跃用户提升3.18%/4.71%，中活跃用户1.96%/2.82%，高活跃用户0.83%/1.57%，低活跃人群相对收益更大。"
+      ],
+      "metrics": [
+        "L1 Hit@128、L1-2 Hit@128、Full-SID Hit@128",
+        "通用能力基准得分（MMLU、C-Eval、HellaSwag、WinoGrande、ARC-Challenge）",
+        "新增/可训练骨干参数量",
+        "吞吐量（req/s）、批延迟（ms）、峰值设备内存（GiB）及活跃分配内存",
+        "WideTuning门控均值、注意力质量占比、InterGate门控距离、目标SID对数概率增益",
+        "在线收入提升、订单支付率提升"
+      ]
+    },
+    "limitations_zh": [
+      "WideTuning与LoRA/全量微调的对比缺少匹配训练预算和方差估计，作者明确称无法据此进行更强受控比较。",
+      "继续预训练研究支持分阶段监督的整体收益，但未单独隔离WideTuning或预训练混合中各个组件的贡献。",
+      "通用能力保留并非完全无损：C-Eval从0.494降至0.451；虽然冻结原始权重在理论上可关闭新增分支，但扩展词表上的归一化以及后续全参数SFT仍可能改变原有行为。",
+      "GRBeam的无状态后缀重放代价随SID深度呈二次增长，作者指出对更长输出可能代价较高；其优势主要来自长共享上下文和极短SID后缀这一特定工作负载。",
+      "生产SID专用输出头改变了softmax归一化集合，可能改变哪些父路径存活；虽然作者称在用于验证的输入上top-k一致，但明确说明该一致性不保证适用于其他输入或检查点。",
+      "在线A/B实验仅覆盖Kuaishou电商广告场景和10%流量，外推到其他广告形态、推荐场景或平台仍需验证。",
+      "完整生产系统依赖专有库存Trie、快照管理、紧凑输出头和近线候选缓存，公开包主要提供模型适配器与约束接口，因此完整复现存在工程门槛。",
+      "画像效用位置分析是在单独的Global Cross-Attention模型上进行的干预研究，不一定直接等同于KAD中的InterGate行为。"
+    ],
+    "method_zh": "KAD采用两阶段训练加近线推理。第一阶段为多任务继续预训练：用WideTuning扩展每个SwiGLU FFN的中间宽度，冻结原始参数，仅训练新增通道和新增SID词表行；训练任务包括商品描述与商品SID双向生成、用户描述与用户SID双向生成、语义/协同邻居列表、短视频到商品/创作者/兴趣点等电商文本任务，并混入通用指令、推理和对话数据以保留通用能力。第二阶段为检索监督微调：从继续预训练检查点初始化，更新全部LLM参数，根据用户近期广告交互、购物行为和电商文本预测下一次互动广告的SID。对长全局用户画像，先用嵌入模型离线编码，再由可训练token adapter映射为4个软token；InterGate在第15层用当前隐藏状态和软token的交互门控，将加权软token残差注入隐藏状态，且不占用输入序列长度。推理时采用近线管线：GRBeam基于共享预填充状态和SID后缀无状态重放执行宽束搜索，结合库存Trie约束、SID专用输出头、前缀共享注意力和跨束查询分块，生成排序后的SID列表并缓存候选供在线过滤和排序。",
+    "problem_zh": "工业广告生成式检索希望直接利用预训练LLM从用户上下文生成语义ID（SID），但在生产系统中面临三类核心问题：一是让LLM获得目录知识、SID语义关联和推荐能力，同时尽量不破坏其通用语言能力；二是在有限输入预算下有效利用很长的全局用户画像；三是在严格延迟和吞吐约束下，为混合注意力LLM进行高吞吐、宽束SID候选生成。",
+    "technical_depth": 0.92
+  },
+  "doi": null,
+  "final_score": 0.925,
+  "id": "arxiv-2612.48404",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2027-01-01T18:43:21.432977Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-30T13:07:31Z",
+  "relevance_score": 1.0,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "KAD提出面向工业生成式召回的LLM统一框架，通过WideTuning扩展适配能力、软令牌与InterGate压缩长用户画像、GRBeam实现高吞吐宽束语义ID生成，并在快手电商广告A/B测试中带来2.23%收入提升。",
+  "targets": [],
+  "tasks": [
+    "retrieval"
+  ],
+  "title": "From Pretrained LLMs to Industrial Generative Retrieval: Adaptation, Personalization, and Efficiency",
+  "url": "https://arxiv.org/abs/2612.48404v1"
+}

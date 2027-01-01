@@ -1,0 +1,174 @@
+{
+  "abstract": "In real-world recommendation systems, link prediction often takes the form of retrieval: identifying relevant items or entities from massive candidate populations. Graph Foundation Models (GFMs) can share predictive knowledge across relationships, tasks, and graph domains, but must capture diverse structural linking patterns while preserving efficient indexed retrieval. We identify three bottlenecks in retrieval-compatible GFMs: neighborhood sampling can discard predictive structural evidence, standard similarity readouts restrict its use, and shared structural mechanisms can suffer negative transfer across relationships. We introduce SURF, which augments a pretrained graph-transformer backbone (HGT by default) with precomputed full-neighborhood node signatures, lightweight relation-conditioned structural operators, and score fusion. Each domain-relationship task adapts and combines structural evidence without updating the shared backbone. By restricting relation-dependent computation to the query side, SURF preserves reusable candidate representations and indexed retrieval without online graph traversal or query-candidate-specific neural computation. We show that suitable signature channels and lightweight query-side operators can express neighborhood-overlap and finite random-walk heuristics. Across 16 datasets, SURF improves MRR over its HGT backbone on 14 under sampled large-candidate retrieval, including all six held-out domains after adaptation. On three real-world production tasks, SURF achieves 73.4-183.6% relative MRR gains across three backbones, each evaluated on over one billion query-candidate pairs. These results demonstrate that structural expressivity and large-scale indexed retrieval need not be competing objectives for GFMs. In real-world recommendation systems, link prediction often takes the form of retrieval: identifying relevant items or entities from massive candidate populations. Graph Foundation Models (GFMs) can share predictive knowledge across relationships, tasks, and graph domains, but must capture diverse structural linking patterns while preserving efficient indexed retrieval. We identify three bottlenecks in retrieval-compatible GFMs: neighborhood sampling can discard predictive structural evidence, standard similarity readouts restrict its use, and shared structural mechanisms can suffer negative transfer across relationships. We introduce SURF, which augments a pretrained graph-transformer backbone (HGT by default) with precomputed full-neighborhood node signatures, lightweight relation-conditioned structural operators, and score fusion. Each domain-relationship task adapts and combines structural evidence without updating the shared backbone. By restricting relation-dependent computation to the query side, SURF preserves reusable candidate representations and indexed retrieval without online graph traversal or query-candidate-specific neural computation. We show that suitable signature channels and lightweight query-side operators can express neighborhood-overlap and finite random-walk heuristics. Across 16 datasets, SURF improves MRR over its HGT backbone on 14 under sampled large-candidate retrieval, including all six held-out domains after adaptation. On three real-world production tasks, SURF achieves 73.4-183.6% relative MRR gains across three backbones, each evaluated on over one billion query-candidate pairs. These results demonstrate that structural expressivity and large-scale indexed retrieval need not be competing objectives for GFMs.",
+  "arxiv_id": "2612.49730",
+  "authors": [
+    "João Pedro Rodrigues Mattos",
+    "Donald Loveland",
+    "Shubham Vij",
+    "Kyle Montemayor",
+    "Matthew Kolodner",
+    "Arlei Silva",
+    "Neil Shah",
+    "Yozen Liu"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对推荐检索系统，SURF提供一种“冻结GFM骨干+离线全邻域结构签名+查询侧轻量融合”的增强路径：在线仅需查询向量构建和MIPS/ANN检索，无需在线图遍历或逐对神经推理，适合超大规模候选与严格延迟场景。",
+      "多关系/多场景推荐可用任务局部结构算子低成本特化：默认每任务仅11个可训练标量，可在不更新共享骨干的情况下适配不同关系的结构连接模式，并缓解跨关系共享导致的负迁移。",
+      "工程上需要投资离线签名流水线、候选向量索引与增量更新机制；主要成本是签名存储、索引膨胀和图快照更新，需优先考虑签名压缩与增量刷新。",
+      "上线策略可先采用RMS校准后的等权融合，生产验证曾以此取得73.4%–183.6%的相对MRR提升；再在数据充足时学习任务级融合权重，但需防止过拟合与任务退化。",
+      "该方法的业务收益可能很大，但生产任务被匿名化且为单次运行估计，且并非所有数据集都提升；落地前应在目标业务关系上做离线消融和线上A/B测试，重点验证结构信号是否覆盖骨干盲区。",
+      "若现有系统已使用向量索引，SURF的查询-候选内积分解可复用同一候选索引跨关系检索，改造重点在离线签名与查询侧编译，而不必把图推理嵌入在线打分路径。"
+    ],
+    "business_transferability": 0.82,
+    "contributions_zh": [
+      "提出SURF：在冻结的图Transformer骨干（默认HGT）上加入预计算的全邻域节点结构签名、轻量关系条件结构算子和分数融合；通过查询侧算子与候选侧固定表示的内积分解，保持可索引检索且无需在线图遍历或查询-候选对级神经计算。",
+      "从理论上刻画基于签名的评分机制可表示的结构函数，说明合适签名通道与关系条件算子可恢复加权共同邻居（CN/RA/AA）与有限随机游走等经典启发式，并给出非正交哈希标识符下的近似误差界。",
+      "在16个数据集和两种骨干上验证结构适配对检索兼容GFM的提升，包括6个held-out域适配后的结果；在生产数据上对3种骨干、3个任务、每个骨干超过10亿查询-候选对进行评估，9个骨干-任务组合的MRR与Hits@1均提升，聚合相对MRR提升73.4%–183.6%。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 4,
+        "section": "4.1 Backbone representations and structural signatures"
+      },
+      {
+        "page": 4,
+        "section": "4.2 Relation-conditioned structural adaptation"
+      },
+      {
+        "page": 5,
+        "section": "4.3 Training and indexed retrieval"
+      },
+      {
+        "page": 5,
+        "section": "4.4 Structural expressivity"
+      },
+      {
+        "page": 6,
+        "section": "5.1 Academic benchmark setup"
+      },
+      {
+        "page": 6,
+        "section": "5.2 Link-prediction performance"
+      },
+      {
+        "page": 7,
+        "section": "5.3 Real-world evaluation on production data"
+      },
+      {
+        "page": 7,
+        "section": "5.4 Structural adaptation ablations"
+      },
+      {
+        "page": 8,
+        "section": "5.5 Preprocessing and retrieval costs"
+      },
+      {
+        "page": 9,
+        "section": "6 Conclusion (Limitations)"
+      },
+      {
+        "page": 14,
+        "section": "Appendix A Additional structural diagnostics and ablations"
+      },
+      {
+        "page": 20,
+        "section": "Appendix G.6 ANN recall, latency, and index footprint"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "AnyGraph",
+        "GraphBFF",
+        "GraphGPS",
+        "HGT",
+        "ULTRA（采样成对实现；大候选评估受24小时限制）",
+        "未增强的HGT/GraphBFF/GraphGPS骨干",
+        "校准后的Common Neighbors与Adamic-Adar启发式增强基线（附录G.3）"
+      ],
+      "datasets": [
+        "amazon-book",
+        "fitness",
+        "goodreads",
+        "movielens-10m",
+        "ogbl-biokg",
+        "rel-amazon",
+        "rel-hm",
+        "rel-stack",
+        "rel-trial",
+        "yelp2018",
+        "amazon-text (held-out)",
+        "gowalla (held-out)",
+        "ogbl-wikikg2 (held-out)",
+        "photo (held-out)",
+        "rel-avito (held-out)",
+        "steam-text (held-out)",
+        "生产子图任务A–C（匿名化）"
+      ],
+      "findings_zh": [
+        "以HGT为默认骨干，在16个数据集的采样大候选检索协议下，SURF在14/16个数据集上提升MRR，包括全部6个held-out域适配后的数据集；Goodreads MRR从0.47%升至31.80%，Fitness从2.66%升至24.44%，Amazon-Text从1.06%升至39.02%。Rel-Amazon与Rel-HM的MRR下降，但Hits@1均提升。",
+        "生产数据上，GraphBFF、HGT、GraphGPS在3个任务的全部9个骨干-任务组合中MRR与Hits@1均提升；聚合相对MRR提升为GraphBFF +103.5%、HGT +183.6%、GraphGPS +73.4%，每骨干评估1.105 billion个查询-候选对（每正样本4092个固定负样本）。",
+        "GraphBFF累积消融：加入全图签名、关系读出、任务局部校准融合后，宏平均MRR在采样全候选协议下从0.91%升至13.57%，在平衡负样本协议下从61.93%升至92.81%，并在32个数据集-协议组合中的27个取得最高MRR。",
+        "在ogbl-biokg的51种关系上，关系特定结构模型优于数据集级结构模型：HGT的MRR从3.366%升至3.621%，GraphBFF从3.143%升至3.995%；关系特定核在51种关系中的38种优于数据集级核。",
+        "RMS校准与学习融合均有贡献：去除RMS校准使HGT/GraphBFF的MRR分别下降2.54/1.97个百分点；学习融合权重相对等权融合将10数据集宏平均MRR从0.2553提升至0.3129（GraphBFF）和从0.1983提升至0.3164（HGT）。",
+        "结构-only评分在10数据集宏平均MRR为0.3641，高于完整SURF的0.3129（GraphBFF）与0.3164（HGT）；骨干贡献具有任务依赖性，在Fitness、Goodreads和Rel-Stack等任务上与结构信号互补。",
+        "检索延迟：10万候选下SURF精确MIPS与top-100选择为68.5 ms，ULTRA按128候选批次外推约633.8 s；未调优HNSW为0.253 ms但未做质量匹配。ANN实验中，语义优先检索后SURF重排可在100k候选、重排深度10,000时达到97.9% Recall@100、35.8 ms。",
+        "单独扩展GraphBFF不能弥合结构融合差距：在模型、数据和优化步数扫描中，SURF(GraphBFF)的数据集宏平均MRR为29.2%–31.4%，而仅骨干为1.0%–16.2%；25k步时仅骨干为8.69%，SURF为30.61%。"
+      ],
+      "metrics": [
+        "MRR",
+        "Hits@1 (H@1)",
+        "Hits@10（生产任务）",
+        "相对提升lift（%）",
+        "检索延迟（ms/s）",
+        "ANN Recall@100",
+        "平衡负样本协议下的MRR/H@1"
+      ]
+    },
+    "limitations_zh": [
+      "缓存签名会增大节点表示和检索索引；图更新需要刷新受影响节点的签名，且签名构建需要高效访问观测消息图。",
+      "目标域适配使用训练数据，可能需要模式特定的输入适配器；任务局部结构拟合不能消除共享骨干继承的迁移局限。",
+      "生产任务身份与绝对指标因保密被隐去，生产结果为单次运行点估计；且生产上验证选择的融合检查点为等权（各1/3）校准融合，而非学习到的不等权重。",
+      "提升并非普遍：Rel-Amazon和Rel-HM等数据集的MRR下降；需要按任务验证结构信号与骨干的互补性。",
+      "签名宽度存在存储-质量权衡：将签名宽度从1024降至128会带来明显MRR损失，且候选池越大损失越明显。",
+      "学术主实验采用采样候选协议（10%测试正样本和10%兼容候选），生产评估也使用每正样本4092个固定负样本；并未实际评估十亿候选索引，部署级索引内存、延迟与召回优化超出本文范围。"
+    ],
+    "method_zh": "SURF将预训练图Transformer骨干的节点嵌入与离线预计算的结构签名结合。对每个节点，从完整观测图计算H=2的log-count Bloom签名：以哈希标识符矩阵R初始化，按Z_raw^(l)=log(1+A Z_raw^(l-1))迭代得到1跳与2跳通道，并构造原始与逐通道L2归一化两个分支。每个domain-relationship任务学习一个H×H通道混合矩阵K_{d,r}，仅作用于查询签名Z_u，结构分数为Σ_{i,j}(K_{d,r})_{ij}<z_u^(i), z_v^(j)>，可学习同跳与跨跳交互。最终分数将冻结骨干内积分数、原始结构分数、L2结构分数分别用训练集正负样本分数差的RMS尺度ρ校准后，以softmax学习的三路权重λ融合。训练分阶段：先固定骨干和签名，分别用softplus成对排序损失拟合两个结构分支的4个核系数；再计算各分量RMS校准尺度；最后只拟合3个融合logit。默认H=2时每任务共11个可训练标量。推理时将任务相关变换全部编译进查询向量q_d(u,r)，候选向量c(v)保持与关系无关并由h_v与两类签名拼接组成，分数仍为q_d(u,r)^T c(v)，从而可用精确MIPS或ANN索引，每个图快照的候选索引可跨关系复用。",
+    "problem_zh": "面向推荐系统的大规模候选检索式链接预测：图基础模型需要在共享表示的同时，捕获关系相关的结构证据（如共同邻居、路径等），并保留离线缓存候选向量与MIPS索引以支持低延迟检索。现有检索兼容GFM存在三类瓶颈：邻域采样可能丢失预测性结构证据；标准相似度读出限制结构证据的使用方式；跨关系共享结构机制可能产生负迁移。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.9165,
+  "id": "arxiv-2612.49730",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2027-01-01T18:43:21.432977Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-31T04:03:22Z",
+  "relevance_score": 0.97,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "提出SURF框架，在预训练图Transformer骨干上加入全邻域节点签名、关系条件结构算子与分数融合，在不更新共享骨干且保持索引化大规模检索的前提下提升链路预测MRR。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [
+    "retrieval",
+    "link_prediction"
+  ],
+  "title": "SURF: Expressive Structural Adaptation for Billion-Scale Link Prediction with Graph Foundation Models",
+  "url": "https://arxiv.org/abs/2612.49730v1"
+}

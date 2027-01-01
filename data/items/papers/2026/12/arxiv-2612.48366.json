@@ -1,0 +1,146 @@
+{
+  "abstract": "Long interaction histories are cheap to store and expensive to read. A user's record may hold thousands of entries, most of which bear on none of the next clicks, and every identifier in it is tied to the catalog that issued it. We study next-item prediction under a limited readout budget. The reader must read cheaply, keeping only B earlier entries in memory, and the rule it learns for reading them must carry over to a new catalog, where only the offline keys are rebuilt. No current recommender meets both demands, so gains from longer histories stay unattributable and retrieval does not survive a catalog change. We propose Content-Anchored Selective Memory Retrieval (CMR), a method for sequential recommendation that organizes the readout over a fixed budget as a controlled comparison and anchors the most selective readout on content keys that are frozen and built offline from interaction data. The controlled comparison makes the gain attributable to reading or to selection, the frozen keys make a catalog change cost only their rebuilding, and the content anchoring keeps the readout stable where learned identifier keys degenerate. On the Amazon Books and Yelp18 check-in datasets, CMR outperforms all baselines, and the code is available at https://github.com/wpb2007/CMR. Long interaction histories are cheap to store and expensive to read. A user's record may hold thousands of entries, most of which bear on none of the next clicks, and every identifier in it is tied to the catalog that issued it. We study next-item prediction under a limited readout budget. The reader must read cheaply, keeping only B earlier entries in memory, and the rule it learns for reading them must carry over to a new catalog, where only the offline keys are rebuilt. No current recommender meets both demands, so gains from longer histories stay unattributable and retrieval does not survive a catalog change. We propose Content-Anchored Selective Memory Retrieval (CMR), a method for sequential recommendation that organizes the readout over a fixed budget as a controlled comparison and anchors the most selective readout on content keys that are frozen and built offline from interaction data. The controlled comparison makes the gain attributable to reading or to selection, the frozen keys make a catalog change cost only their rebuilding, and the content anchoring keeps the readout stable where learned identifier keys degenerate. On the Amazon Books and Yelp18 check-in datasets, CMR outperforms all baselines, and the code is available at https://github.com/wpb2007/CMR.",
+  "arxiv_id": "2612.48366",
+  "authors": [
+    "Pinbo Wang",
+    "Zhijie Lai",
+    "Yimei Zhang",
+    "Ruiji Xu",
+    "Linan Zhu",
+    "Zhi Liu",
+    "Guojiang Shen",
+    "Xiangjie Kong",
+    "Xiao Han"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "固定 R+B 读出预算适合超长用户历史场景，可作为控制在线服务计算与记忆访问成本的产品化约束。",
+      "把记忆读取与选择性检索拆成可对照实验，有助于业务团队把线上收益归因到“读更早历史”还是“更会选历史”，从而决定是否投入记忆库。",
+      "内容键离线构建并冻结，目录更新时可只重建键而保留查询投影与门控；但窗口编码器仍需重训，业务落地应把键重建与编码器再训练分开评估。",
+      "随机投影对照已取得较大增益，说明不应把所有提升归因于内容语义；上线前应同时测试参数化检索器与内容键的边际价值。",
+      "论文未提供在线收益与成本数据，业务迁移前需要补充延迟、吞吐、目录刷新频率和跨目录冷启动验证。"
+    ],
+    "business_transferability": 0.55,
+    "contributions_zh": [
+      "将长历史读出组织为受控比较：以 R 限制注意力窗口、B 限制记忆库容量，并用 uniform 与 none 作为对照，将收益拆分为读取较早历史的 Δ_info 与在记忆中选择的 Δ_sel。",
+      "选择性分支锚定在训练前离线构建并冻结的内容键上；目录变化时只重建键，查询投影与门控保留，论文将其表述为以零域内参数迁移读取规则。",
+      "在 Amazon Books 与 Yelp18 签到数据上，CMR 在全词表排序下优于八个基线；论文称 64 个成对比较经 Holm 逐步校正后仍全部显著。"
+    ],
+    "evidence_quality": 0.65,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 2,
+        "section": "2 Preliminaries"
+      },
+      {
+        "page": 3,
+        "section": "3.2 Controlled readout strategies"
+      },
+      {
+        "page": 3,
+        "section": "3.3 Content-anchored retrieval and scoring"
+      },
+      {
+        "page": 4,
+        "section": "4.3 Experimental setup"
+      },
+      {
+        "page": 4,
+        "section": "4.4 Statistical significance"
+      },
+      {
+        "page": 4,
+        "section": "4.5 Main results"
+      },
+      {
+        "page": 4,
+        "section": "4.6 Content-anchored retrieval"
+      },
+      {
+        "page": 4,
+        "section": "4.8 Ablation experiments"
+      },
+      {
+        "page": 5,
+        "section": "5 Related work"
+      },
+      {
+        "page": 5,
+        "section": "6 Conclusion"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "BERT4Rec",
+        "SRGNN",
+        "SimGCL",
+        "Linear pooling [6]",
+        "Input augmentation [4]",
+        "SINE-style [3]",
+        "STOSA-style [5]"
+      ],
+      "datasets": [
+        "Amazon Books (2014)：52,639 用户、91,599 物品；405,904 / 26,320 / 26,319 条训练/验证/测试样本。",
+        "Yelp18 check-in：31,668 用户、38,048 物品；243,841 / 15,834 / 15,834 条训练/验证/测试样本。"
+      ],
+      "findings_zh": [
+        "主结果中 CMR 在两个数据集的所有指标列均为最高。Books 上 HR@10 为 0.0351，最强基线 Linear pooling 为 0.0114，提升 +208%；Check-ins 上为 0.0190，最强基线 SINE-style 为 0.0076，提升 +150%。",
+        "受控读出链在 Books 上为 content-i2i 0.0331 > uniform 0.0166 > none 0.0044，在 Check-ins 上为 0.0182 > 0.0082 > 0.0071；论文称两个数据集的该排序均成立且比较显著。",
+        "随机投影对照在 Books 上达到 0.0280，已远高于 uniform 的 0.0163；共现内容键进一步升至 0.0351，说明参数化读出本身贡献较大，内容结构提供额外增量。",
+        "温度分析显示内容温度 τ_c 在 Books 约收敛至 0.13、Check-ins 约 0.125–0.128；sim 策略的温度在 Books 发散至约 1,267，softmax 接近平坦，选择性退化。门控值收敛在 0.50–0.73，none 下固定为 0。",
+        "消融中完整模型为 0.0351；门控固定 0.5 为 0.0332，硬 one-hot 记忆权重为 0.0328，去掉查询投影为 0.0317，冻结检索温度为 0.0338，随机投影键为 0.0280，uniform 为 0.0163，无记忆为 0.0050（约下降 86%）。",
+        "单因素扫描显示训练轮数影响最大（40/80/160 轮为 0.0148/0.0283/0.0351），B 在 256 时达到峰值，R=10 最优，T=0.3 最优，2 层优于 4 层，dropout 0.1 优于 0.3，per-item 门控显著降至 0.0126。",
+        "i2i 是主要下游键基；i2v 在 Books 上有一个种子崩溃。Check-ins 上用前半历史拟合的键基可匹配全历史键基，而用近期半段拟合会下降约 40%，说明提供键的历史时段很重要。",
+        "统计检验中，CMR 对八个基线在 HR@5、HR@10、NDCG@10、MRR@10 的 64 个单元格均显著；每个指标族内做 Holm 逐步校正后仍全部显著。"
+      ],
+      "metrics": [
+        "全词表 HR@5",
+        "全词表 HR@10",
+        "全词表 NDCG@10",
+        "全词表 MRR@10"
+      ]
+    },
+    "limitations_zh": [
+      "仅在两个离线数据集上做全词表下一物品预测，未报告在线 A/B、真实服务延迟、显存/内存成本或吞吐评估。",
+      "“跨目录迁移”主要由机制设计支撑：新目录重建内容键、保留查询投影与门控，但窗口编码器仍需重训；论文未给出在新目录上仅重建键后的完整端到端迁移实验。",
+      "部分基线为简化或适配版本：SINE-style、STOSA-style 为简化实现，BERT4Rec 被改为单次下一物品打分且文中称其结构与 SASRec 等价，这可能影响比较公平性。",
+      "Table 1 的 CMR 行为单次运行（Books 为全历史运行，Check-ins 为一个 P160 种子），而 Table 2 为两种子均值；i2v 还出现种子崩溃，说明结果对随机种子和训练设置存在敏感性。",
+      "随机投影键已达到 0.0280，内容键的额外增益为 0.0280→0.0351；因此“内容锚定”的净贡献需要与参数化读出能力分开解读。",
+      "Table 2 与 Table 4 的 none/uniform 数值因协议不同略有差异（0.0044 vs 0.0050、0.0166 vs 0.0163），且主协议 T=0.2 与扫描中 T=0.3 达到 0.0351 的叙述存在需要核对的表述不一致。"
+    ],
+    "method_zh": "CMR 将历史 H 拆为最近 r=min(R,n) 条构成的上下文窗口 H^c 与更早的 B 条记忆库 H^m。窗口经物品嵌入、位置编码和两层因果 Transformer 编码，最后有效位置的隐状态作为查询 q。记忆库条目嵌入 e_bj 按权重 w_j 聚合为记忆向量 m=Σ w_j e_bj。读出策略包括：none（m=0，仅窗口）、uniform（对有效记忆等权）、sim（用可学习物品嵌入作键并按 q 与键的相似度 softmax 加权）、content（用冻结内容键 c_bj，经可学习投影 W_q 将 q 映射到内容空间后计算 softmax 权重，含可学习温度 τ_c）及 random-projection 对照。打分头用可学习标量门 g=σ(θ_g) 融合窗口与记忆：score(i)=(q·e_i+g m·e_i)/T，并在完整词表上以交叉熵训练。内容键 i2i 为 PPMI 归一化的物品共现谱嵌入（共现窗口 40，最多 6000 物品做完整 SVD 后截断），i2v 为 skip-gram item2vec 输入/输出向量平均（上下文窗口 5）；二者仅用训练集离线预计算、冻结、行归一化并将第 0 行置零。",
+    "problem_zh": "长序列推荐中，用户历史可达数千条，但服务端读取成本高、注意力计算随长度平方增长；同时，现有记忆检索方案多依赖物品标识符或单一目录下拟合的嵌入，目录变化后键空间失效。论文要解决的是：在固定读出预算下，仅让最近 R 条进入注意力、至多 B 条较早交互进入记忆库，并把“读取记忆”和“选择性检索”的收益分开归因，同时让选择性读出规则在目录变化时只需重建离线键即可延续。",
+    "technical_depth": 0.7
+  },
+  "doi": null,
+  "final_score": 0.8049999999999999,
+  "id": "arxiv-2612.48366",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2027-01-01T18:43:21.432977Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "sequence_modeling"
+  ],
+  "published_at": "2026-12-30T12:35:27Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "CMR针对长序列推荐提出内容锚定的选择性记忆检索方法，在固定读取预算下以受控对比组织读取，并用离线冻结的内容键保证跨目录迁移与读取稳定性。",
+  "targets": [],
+  "tasks": [],
+  "title": "CMR: Content-Anchored Selective Memory Retrieval for Long-Sequence Recommendation",
+  "url": "https://arxiv.org/abs/2612.48366v1"
+}

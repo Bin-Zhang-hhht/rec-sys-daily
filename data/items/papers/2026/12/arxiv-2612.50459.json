@@ -1,0 +1,180 @@
+{
+  "abstract": "Weight-space programming (WSP) enables large language models (LLMs) to directly interpret and modify neural network weights, yet its practical utility remains underexplored. This capability is particularly appealing for recommender systems, where platform objectives (e.g., mitigating popularity bias) often evolve faster than user feedback accumulates. We first systematically investigate WSP for recommendation and uncover an editability-controllability gap. While LLMs can steer learned preferences, they struggle to precisely control these changes while preserving personalization. To bridge this gap, we exploit the statistical information inherent in the very sparse-dense coupling that complicates selective intervention and derive four Weight-Space Reasoning Principles governing edit localization, directional decoupling, magnitude control, and behavioral reachability. These principles underpin WSP4Rec, a theory-guided, LLM-driven framework that pairs a Principle-Guided Programmer with a Principle-Guided Critic under zero-data and zero-forward constraints. Experiments across two real-world domains and six heterogeneous architectures highlight its controllability, sample efficiency, and composability. Weight-space programming (WSP) enables large language models (LLMs) to directly interpret and modify neural network weights, yet its practical utility remains underexplored. This capability is particularly appealing for recommender systems, where platform objectives (e.g., mitigating popularity bias) often evolve faster than user feedback accumulates. We first systematically investigate WSP for recommendation and uncover an editability-controllability gap. While LLMs can steer learned preferences, they struggle to precisely control these changes while preserving personalization. To bridge this gap, we exploit the statistical information inherent in the very sparse-dense coupling that complicates selective intervention and derive four Weight-Space Reasoning Principles governing edit localization, directional decoupling, magnitude control, and behavioral reachability. These principles underpin WSP4Rec, a theory-guided, LLM-driven framework that pairs a Principle-Guided Programmer with a Principle-Guided Critic under zero-data and zero-forward constraints. Experiments across two real-world domains and six heterogeneous architectures highlight its controllability, sample efficiency, and composability.",
+  "arxiv_id": "2612.50459",
+  "authors": [
+    "Hongxu Ma",
+    "Hanchen Yang",
+    "Chenghou Jin",
+    "Jiaqi Wang",
+    "Wenqi Rao",
+    "Han Zhou",
+    "Bingzhe Yu",
+    "Renliang Qian",
+    "Jihong Guan",
+    "Peng Jiang",
+    "Qingpeng Cai",
+    "Shuigeng Zhou"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "适用于目标变化快、反馈积累慢的场景：平台可在新目标提出后直接修改模型权重，而不必等待新标签和完整训练流程，适合时效性强的运营目标。",
+      "控制可下沉到模型参数而非仅依赖重排规则：WSP4Rec可影响检索阶段的候选暴露，减少对推理时规则打分的依赖，并保留模型内部个性化能力。",
+      "需要把PGC式复核和约束做成上线前治理流程：以目标增益、AUC、LogLoss等约束审查编辑，避免局部权重修改造成全局排序或校准退化。",
+      "多目标能力可复用单目标编辑，但不应无条件叠加：平均组合JSR低于单目标，三目标仅40%，生产环境需做组合验证、回滚与监控。",
+      "适合离线或低频批次式目标适配，而非请求级在线决策：LLM推理耗时较高，应结合推理强度、成本和业务时效做预算配置。",
+      "需配套曝光公平与长期生态监测：权重直接改变曝光分布，业务方应关注流行度偏差、内容机会和长期用户影响。"
+    ],
+    "business_transferability": 0.58,
+    "contributions_zh": [
+      "首次系统研究推荐场景下的权重空间编程（WSP），在零数据、零前向和受限工具条件下评估可读性、可编辑性与可控性，并揭示可编辑性—可控性差距。",
+      "从稀疏—稠密耦合中提炼四条权重空间推理原则：编辑定位、方向解耦、幅度控制和行为可达性，并给出相应命题、界与证明。",
+      "提出WSP4Rec：由原则引导的程序员（PGP）与原则引导的评论员（PGC）组成的理论引导、LLM驱动框架，PGC可选择保留、缩放或重设计权重更新。",
+      "在两个真实数据集、六种异构架构（五种判别式与TIGER生成式）上验证可控性、样本效率、跨LLM泛化与可组合性。",
+      "显示独立编程的权重更新可按加法组合用于多目标控制，无需联合优化；并比较权重编辑与后验打分规则在排序与检索阶段的表现。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 1,
+        "section": "1 Introduction"
+      },
+      {
+        "page": 3,
+        "section": "3.2 Readability: Can LLMs Read Rec Weights?"
+      },
+      {
+        "page": 4,
+        "section": "3.3 Editability: Can LLMs Reprogram Rec Weights? / The Editability–Controllability Gap"
+      },
+      {
+        "page": 5,
+        "section": "4.2 Weight-Space Reasoning Principles"
+      },
+      {
+        "page": 6,
+        "section": "4.3 Dual-Stage Weight-Space Programming"
+      },
+      {
+        "page": 7,
+        "section": "5.1 Experimental Setup"
+      },
+      {
+        "page": 7,
+        "section": "5.2 Overall Performance"
+      },
+      {
+        "page": 9,
+        "section": "5.3 Ablation Studies"
+      },
+      {
+        "page": 10,
+        "section": "5.4 Generalization to Generative Recommendation"
+      },
+      {
+        "page": 10,
+        "section": "5.5 Composability of WSP4Rec"
+      },
+      {
+        "page": 11,
+        "section": "5.6 WSP4Rec vs. Scoring Rules"
+      },
+      {
+        "page": 12,
+        "section": "5.7 Case Study"
+      },
+      {
+        "page": 15,
+        "section": "Appendix A.3 Magnitude Control"
+      },
+      {
+        "page": 17,
+        "section": "Appendix B.4 Control Tasks and Evaluation"
+      },
+      {
+        "page": 13,
+        "section": "Impact Statement"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "Full-FT",
+        "Head-FT",
+        "LoRA-FT",
+        "Logit-Anchored FT",
+        "Objective-Aware FT",
+        "Fixed Terminal",
+        "Deterministic Multi-Layer",
+        "Weight-Blind",
+        "Unguided WSP",
+        "Linear Bias（排序阶段后验规则）",
+        "Bounded Tanh（排序阶段后验规则）",
+        "Re-rank@20/50/100与Full-Catalog Bias（检索阶段重排/全目录偏置规则）"
+      ],
+      "datasets": [
+        "MIND-large（新闻推荐；训练938,640、验证78,584、测试78,683次曝光）",
+        "KuaiRec（短视频推荐；训练158,452、验证16,946、测试16,185个会话）",
+        "MIND-large与KuaiRec上的偏好偏置子集（用于可读性/可编辑性分析）"
+      ],
+      "findings_zh": [
+        "可读性：LLM在闭集、开集和等价置换下均达到100%偏好识别；全局谱 scrambling 后降至28%，接近20%随机基线，说明其利用参数间结构关系而非仅权重范数/谱统计。",
+        "可编辑性不等于可控性：无引导WSP在15个跨偏好任务上方向正确率100%、JSR 80.0%；在45个全数据任务上全部有正向增益，但仅29/45达到JSR（64.4%），显示目标达成与个性化保持之间存在差距。",
+        "主结果：WSP4Rec在MIND-large达93.3% JSR、KuaiRec达88.9% JSR，分别高于各自最强基线20.0和13.3个百分点；在全部10个数据集—架构组合上JSR最高。",
+        "样本效率：在MIND-large，少样本微调从16到1,024条标注时最佳JSR仅从66.7%升至73.3%；WSP4Rec在无标注下达到93.3% JSR。",
+        "计算成本：WSP4Rec平均每编辑耗时1,310.0秒，高于微调约9.5–10.6秒；但无需等待反馈；将推理强度从Ultra降至High可减时32.4%并保持86.7% JSR。",
+        "组件消融：Unguided WSP为64.4% JSR；加原则PGP升至75.6%；仅给无引导WSP加Critique无提升，而PGP+PGC升至93.3% JSR。",
+        "原则消融：移除任一原则会使JSR下降31.1–40.0个百分点；各消融变体的Hit率高于无引导WSP，但AUC下降更大、JSR更低，显示四项原则需联合使用。",
+        "泛化：在七个LLM上，WSP4Rec相对无引导WSP平均提升JSR 17.1个百分点，PGC对每个模型均有提升；在TIGER生成式推荐上达77.8%（MIND-large）和88.9%（KuaiRec）JSR。",
+        "可组合性：独立权重更新相加后，WSP4Rec平均组合JSR为58.3%，高于Unguided WSP的43.3%；三目标组合从20.0%提升至40.0%。",
+        "对比打分规则：排序阶段WSP4Rec达93.3% JSR（Bounded Tanh为66.7%、Linear Bias为60.0%）；检索阶段平均Beyond@20为14.00%，高于Full-Catalog Bias的9.02%，且无需验证集调参或推理时规则打分。",
+        "案例：在流行度去偏中，PGC识别PGP初始编辑的符号错误并重设计，使目标胜率增益从-28.50个百分点转为+15.84个百分点，同时满足两项性能约束。"
+      ],
+      "metrics": [
+        "Joint Success Rate（JSR，主指标：同时满足目标增益与AUC/LogLoss约束的比例）",
+        "Target Hit Rate（Hit，达到最小胜率增益τ的比例）",
+        "ΔB_I：指令偏好项相对对照项的匹配对胜率变化，平局计半胜",
+        "ΔAUC与ΔLogLoss",
+        "Beyond@20：Top-10中位于原始Top-20之外的物品比例",
+        "Share@10与Hit@10（检索阶段补充指标）",
+        "编辑耗时与token数"
+      ]
+    },
+    "limitations_zh": [
+      "计算成本明显更高：论文报告WSP4Rec每编辑1,310.0秒，而使用1,024条标注的微调约9.5–10.6秒；其优势是无需等待反馈，但LLM推理开销仍是部署约束。",
+      "效果依赖LLM能力与推理预算：不同模型上的无引导表现差异较大；Low/Medium推理强度的JSR低于High/Ultra，PGC虽普遍提升但仍受推理强度影响。",
+      "理论原则提供的是静态界与代理：检查点本身不直接给出胜率p、匹配对间隔标准差σ_M或相关协方差，LLM只能在多个可能值间比较，无法在编辑前观测真实模型响应。",
+      "实验覆盖范围有限：验证集中在MIND-large、KuaiRec和六种架构，未展示大规模工业在线部署、超大规模模型或长期生态影响。",
+      "多目标组合虽优于基线，但绝对成功率仍有限：平均组合JSR为58.3%，三目标组合JSR为40.0%。",
+      "与后验打分规则相比存在指标权衡：检索实验中Full-Catalog Bias在ST/RI上的Hit@10更高，RI的Share@10也更高；WSP4Rec并非在所有检索指标上占优。",
+      "论文影响声明指出，直接编辑推荐权重可能影响大规模用户群的曝光分布，公平性与长期生态影响仍需进一步考虑。"
+    ],
+    "method_zh": "WSP4Rec在仅分析静态权重、零交互数据、零前向传播的条件下，由同一LLM的独立会话完成两阶段权重编程。PGP读取检查点和架构，依据四条原则分析偏好编码路径、候选干预位点、方向与幅度，输出更新Δθ及设计理由R。PGC独立复核该更新，用同一组原则估计目标增益与个性化/校准风险，并选择KEEP、RESCALE或REDESIGN，得到θ'=θ+Δθ。四条原则分别约束：LayerNorm与传播路径对编辑信号的衰减/放大（编辑定位）；用嵌入Gram矩阵界定量化方向导致的排序翻转风险（方向解耦）；用匹配对胜率目标反推所需均值偏移并分析二元LogLoss漂移（幅度控制）；用仿射打分头可达增益界判断是否需上游编辑（行为可达性）。多目标时可直接将独立更新相加。",
+    "problem_zh": "平台推荐目标（如抑制流行度偏差、提升短标题或近期兴趣）可能快于用户反馈积累；现有系统多用后验规则与重排调整曝光，未改动上游检索/排序模型参数。同时，推荐模型多为稀疏嵌入与稠密权重耦合的混合架构，局部权重编辑可能影响全局个性化排序与概率校准，形成“可编辑但不可控”的差距。论文研究在零数据、零前向约束下，LLM能否读取并可控地重编程推荐模型权重。",
+    "technical_depth": 0.93
+  },
+  "doi": null,
+  "final_score": 0.8445,
+  "id": "arxiv-2612.50459",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2027-01-01T18:43:21.432977Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [],
+  "published_at": "2026-12-31T13:21:55Z",
+  "relevance_score": 0.91,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "系统研究权重空间编程在推荐系统中的应用，提出WSP4Rec框架，通过原则引导的编程器和评审器在零数据、零前向约束下实现可控且样本高效的推荐偏好调整。",
+  "targets": [
+    "content"
+  ],
+  "tasks": [],
+  "title": "WSP4Rec: Towards Controllable Weight-Space Programming for Recommender Systems",
+  "url": "https://arxiv.org/abs/2612.50459v1"
+}

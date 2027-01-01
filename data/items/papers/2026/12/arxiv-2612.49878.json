@@ -1,0 +1,199 @@
+{
+  "abstract": "Generative recommenders retrieve items by decoding their semantic identifiers with beam search. Cross-entropy training rewards the likelihood of the complete identifier. Yet beam search keeps at most $B$ prefixes alive at each step, so a single weak prefix can eliminate a target even when its overall likelihood is high. We introduce B-Alive, a training objective that promotes survival of the target path throughout decoding. At each depth, we compare the target prefix with the $B$-th best competitor across all retained parents. We show that the largest of these cumulative score gaps along the path determines whether the target survives. B-Alive turns this bottleneck gap into a smooth path loss. A lightweight proxy estimates the pruning boundary without an extra backbone pass and doubles as a draft model for faster decoding. We show that the loss yields a token-weighted cross-entropy gradient and bound the weight error from proxy scoring on a fixed frontier by $\\mathcal{O}(\\sqrtε)$, where $ε$ bounds the accumulated KL divergence. Across four benchmarks, two backbones, and three beam widths, B-Alive achieves the best Recall in all 24 settings, by up to 18.2%, while decoding 14%-32% faster. In a 7-day A/B test on the WeChat MiniApp Platform, B-Alive increased ad revenue by 2.7% in the generative retrieval branch. Generative recommenders retrieve items by decoding their semantic identifiers with beam search. Cross-entropy training rewards the likelihood of the complete identifier. Yet beam search keeps at most $B$ prefixes alive at each step, so a single weak prefix can eliminate a target even when its overall likelihood is high. We introduce B-Alive, a training objective that promotes survival of the target path throughout decoding. At each depth, we compare the target prefix with the $B$-th best competitor across all retained parents. We show that the largest of these cumulative score gaps along the path determines whether the target survives. B-Alive turns this bottleneck gap into a smooth path loss. A lightweight proxy estimates the pruning boundary without an extra backbone pass and doubles as a draft model for faster decoding. We show that the loss yields a token-weighted cross-entropy gradient and bound the weight error from proxy scoring on a fixed frontier by $\\mathcal{O}(\\sqrtε)$, where $ε$ bounds the accumulated KL divergence. Across four benchmarks, two backbones, and three beam widths, B-Alive achieves the best Recall in all 24 settings, by up to 18.2%, while decoding 14%-32% faster. In a 7-day A/B test on the WeChat MiniApp Platform, B-Alive increased ad revenue by 2.7% in the generative retrieval branch.",
+  "arxiv_id": "2612.49878",
+  "authors": [
+    "Zishang Chen",
+    "Chunhao Tian",
+    "Caihua Yang",
+    "Shoujun Liu",
+    "Wei Wang",
+    "Haijie Gu",
+    "Qi Qi"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "对广告/推荐系统的生成式召回分支是低成本改造：只需替换训练损失并引入轻量代理，不改主干架构、不需要教师模型，即可在现有beam decode流程中直接受益。",
+      "按业务beam预算定制训练宽度：若线上常用B=10（低成本），应按窄束训练以最大化前缀存活率，避免用宽束训练后在窄束上解码造成明显损失。",
+      "推理侧可用同一代理作为草稿模型做推测解码，获得额外14%–32%的QPS或时延收益，且代理已为训练目标服务，边际部署成本低。",
+      "上线需关注行为指标与排序质量的分层影响：主要提升命中/召回（剪枝率大幅下降、CTR+5.66%、广告收入+2.7%），但在部分场景下NDCG和头部排序可能小幅下降，应持续监控。",
+      "代理规模可按性价比选择：在额外FLOPs为0.5%–1.2%的区间增加规模收益最大，超过该区间收益递减，适合按ROI设定代理预算。",
+      "训练成本可控：训练FLOPs增加个位数百分比，但若业务对step时间敏感（如高频重训），需评估代理与束搜索带来的额外时间开销，必要时以宽度/规模折中。",
+      "因为目标函数显式建模beam宽度与剪枝边界，可在多个beam预算下分别训练并线上按流量分层选择；束宽较紧的场景收益最大。",
+      "该方案已在微信小程序平台广告生成式召回分支验证，说明可迁移到大规模工业推荐链路，但需结合自身流量做A/B并行验证。",
+      "工程实现需要合法SID前缀树、单次主干前向收集目标路径分布与历史表征、以及独立优化器的代理模块；对已有TIGER/Llama式SID生成管线改造成本较低，但需额外的代理维护与监控。",
+      "长期看，模型会强调在边界附近容易失去的前缀；若过度偏向边界样本，可能偏离头部相关性，需要与显式排序/重排模块配合使用。"
+    ],
+    "business_transferability": 0.78,
+    "contributions_zh": [
+      "证明目标是否能在束搜索中存活，等价于其到全前沿中第B个最佳竞争者的瓶颈差距（沿路径各深度差距的最大值）是否非正，从而显式刻画累积、跨父节点、宽度相关的剪枝边界。",
+      "提出B-Alive：把瓶颈差距松弛为平滑路径损失，并加入交叉熵目标；该损失带有阈值门控、深度分配和前序token信用三项因子。",
+      "设计在线对齐的轻量前沿代理q_phi，用单次主干前向传播估计剪β边界，避免训练时运行完整束搜索，并可作为草稿模型加速解码。",
+      "推导B-Alive的梯度等价于token加权交叉熵，并在给定代理前沿的条件下，用累积KL散度（O(sqrt(sum epsilon_t))）界定各token权重的误差。",
+      "在四数据集、两主干、三个束宽共24个设置中全部取得最佳Recall，并在微信小程序平台7天A/B测试中带来广告收入提升。"
+    ],
+    "evidence_quality": 0.82,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 2,
+        "section": "1. Introduction"
+      },
+      {
+        "page": 3,
+        "section": "2. Related Work / Table 1"
+      },
+      {
+        "page": 4,
+        "section": "3.2 Training-Inference Inconsistency (Eqs. 3-5)"
+      },
+      {
+        "page": 5,
+        "section": "4.1 Pruning Risk as a Bottleneck Gap (Prop. 1, Eq. 7)"
+      },
+      {
+        "page": 6,
+        "section": "4.2 A Smooth Path Loss (Eqs. 8-10)"
+      },
+      {
+        "page": 7,
+        "section": "4.3 Estimating the Competition Boundary (Eqs. 11-13)"
+      },
+      {
+        "page": 8,
+        "section": "4.4 B-Alive as Token-Weighted Cross-Entropy (Props. 2-3, Eqs. 14-17)"
+      },
+      {
+        "page": 9,
+        "section": "5.1 Experimental Setup"
+      },
+      {
+        "page": 10,
+        "section": "5.2 Overall Performance / Table 2"
+      },
+      {
+        "page": 11,
+        "section": "5.3 Ablation Study / Figure 2"
+      },
+      {
+        "page": 12,
+        "section": "5.4 Target Pruning"
+      },
+      {
+        "page": 12,
+        "section": "5.5 Beam-Width Matching"
+      },
+      {
+        "page": 13,
+        "section": "5.6 Proxy Fidelity and Efficiency"
+      },
+      {
+        "page": 13,
+        "section": "5.7 Industrial Deployment"
+      },
+      {
+        "page": 14,
+        "section": "6. Conclusion"
+      },
+      {
+        "page": 19,
+        "section": "Appendix C.3 Proof of Proposition 3"
+      },
+      {
+        "page": 20,
+        "section": "Appendix D.1 Datasets and Training Protocol / Table 3"
+      },
+      {
+        "page": 23,
+        "section": "Appendix E.3 Exact Full-Catalog Ranking / Table 5"
+      },
+      {
+        "page": 24,
+        "section": "Appendix E.4 Training Cost / Table 7"
+      },
+      {
+        "page": 25,
+        "section": "Appendix E.5 Speculative Decoding / Table 8"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "CE",
+        "IGD",
+        "MSL",
+        "S-DPO",
+        "BEAR",
+        "APAO^{pt}（pointwise APAO）",
+        "APAO^{pw}（pairwise，用于成本比较）",
+        "Decoder reuse oracle（q_phi=p_theta）"
+      ],
+      "datasets": [
+        "Office（Amazon Reviews）",
+        "Grocery（Amazon Reviews）",
+        "Beauty（Amazon Reviews）",
+        "Yelp"
+      ],
+      "findings_zh": [
+        "在4个数据集×2个主干×3个束宽共24个Recall设置中B-Alive全部最优：相对最强基线平均提升3.83%（TIGER）与6.68%（Llama），最高+18.16%（Llama/Office R@10）。",
+        "束宽越窄收益越大：B=10时平均相对提升9.04%（Llama）与5.62%（TIGER），B=40时降为3.88%与2.59%，与“窄束抬高边界”的分析一致。",
+        "NDCG在24个设置中22个最优，另两个（TIGER/Grocery N@20 5.14 vs BEAR 5.15；Llama/Yelp N@40 2.29 vs S-DPO 2.35）略有下降。",
+        "剪枝率PR@B在所有主干与束宽下最低，相对最强基线降低约40.9%–45.6%（TIGER）与51.6%–55.2%（Llama）；仅在Llama/Office B=20例外（17.98% vs APAO^{pt} 17.89%）。",
+        "消融显示每一部分都必要：去掉sigmoid改用hinge平均降幅最大（-0.98至-1.92点）；固定阈值、贪心尾部、批次均值权重、联合打乱与压力打乱均下降。",
+        "宽度匹配：训练与解码宽度一致时最优，错配代价明显（B_tr=40在B_dec=10解码使R@10相对降15.4%）。",
+        "代理保真度：代理规模增大使边界MAE从0.40降至0.14、R@20从8.77%升至9.46%；默认代理以2.7%额外FLOPs恢复oracle相对CE增益的96%（+1.90 vs +1.98）。",
+        "成本与加速：训练FLOPs仅增约1.9%–4.3%（Llama）与4.1%–7.6%（TIGER）；推测解码使单请求推理加速22%–32%（TIGER）与14%–29%（Llama）。",
+        "微信小程序平台5%广告流量7天A/B测试（α=0.05）显著提升：广告收入+2.7%、CTR+5.66%、GMV(Normal)+1.81%。",
+        "全目录精确排序（无束搜索）下B-Alive仍取得最高平均Recall与平均NDCG第一/并列第一，说明对齐束搜索未带来整体排序惩罚；但Llama/Yelp上BEAR在各截断均领先。"
+      ],
+      "metrics": [
+        "Recall@B（B=10/20/40）",
+        "NDCG@B",
+        "Pruning rate PR@B（精确全目录top-B但被剪枝的比例）",
+        "边界MAE",
+        "训练FLOPs与step时间",
+        "单请求解码延迟加速比",
+        "在线A/B：广告收入、CTR、GMV(Normal)"
+      ]
+    },
+    "limitations_zh": [
+      "在Llama/Yelp的精确全目录排序中BEAR在Recall与NDCG各截断均领先；Yelp+Llama上B-Alive全目录R@20（4.59%）低于BEAR（4.75%），仅在下游束搜索中反超。",
+      "NDCG在两个设置中略低于基线，作者解释为B-Alive更偏向剪枝边界附近的样本而非头部排序。",
+      "代理能力有限导致边界估计有偏：需要按代理规模换取精度，2×规模才追平oracle但FLOP开销显著上升，继续增大收益递减。",
+      "对训练束宽敏感：需按目标B_tr训练，用不同宽度解码会有明显性能损失，部署中需为不同束宽维护专用模型。",
+      "训练step时间仍有1.29×–1.75×（TIGER上更明显）的开销，尽管FLOPs增幅有限。",
+      "推测解码在精确算术下等价，但浮点舍入可能在近平分前缀处改变顺序；Yelp等大语料加速幅度最小（TIGER +22.2%，Llama +14.2%）。",
+      "在线验证仅覆盖5%广告流量、7天、单一业务分支，结论的统计与场景外推范围有限。",
+      "方法依赖目标路径的合法性（合法SID前缀树）以及代理对目标路径分布的在线对齐；当边界不可得时损失退化为普通交叉熵。",
+      "论文未报告在ID唯一性弱、标识符更长或候选目录级结构差异较大场景下的敏感性分析。",
+      "消融实验主要在Llama、Office、B=20、seed 42单一配置下进行，跨主干跨数据集的消融覆盖有限。",
+      "整体结论基于三个随机种子（42–44），部分设置标准差较大（如TIGER/Office R@10 ±0.45），小差异的稳健性有限。"
+    ],
+    "method_zh": "B-Alive把目标路径的剪枝风险转化为单一量：对每个深度t，取全前沿候选集（所有仍保留父节点的扩展）中第B大的累计分数作为边界b_t，与目标前缀累计分数S_t(y)作差得到差距δ_t；目标存活当且仅当沿路径最大差距非正。训练中将b_t做stop-gradient处理，差距写成d_t=sg(b_t)-S_t(y)，再用温度τ的光滑最大值和logistic函数得到平滑路径损失P=σ(Z)，与交叉熵相加为L_CE+λP。边界由轻量在线前沿代理q_phi估计：目标前缀用主干教师强制分布p_θ，其余前缀用q_phi，代理以KL(p_t||q_t)在线对齐，训练中仅需一次主干前向。对P求导可得等价加权交叉熵，权重w_j=1+Tλ·P(1-P)/a·Π_j，分别对应哪些样本、哪些深度、哪些token；推理时代理还可作为推测解码的草稿模型加速束搜索。",
+    "problem_zh": "生成式推荐用束搜索逐个解码语义标识符（SID），但训练时使用教师强制交叉熵。交叉熵奖励完整SID的似然，因此较弱的早期前缀可能被较强的后续token弥补；而束搜索每步只保留至多B个前缀，一旦前缀被剪掉就无法再恢复。文中指出有超过80%的正样本在整体概率上排名靠前却在解码结束前被剪枝。这种训练-推理不一致使前缀存活成为检索的关键问题。",
+    "technical_depth": 0.88
+  },
+  "doi": null,
+  "final_score": 0.897,
+  "id": "arxiv-2612.49878",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2027-01-01T18:43:21.432977Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-31T06:19:29Z",
+  "relevance_score": 0.96,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "提出B-Alive训练目标，使生成式推荐中目标语义标识路径在束搜索各深度尽量存活，在四个基准上提升召回并加速解码，微信A/B测试中提升广告收入2.7%。",
+  "targets": [],
+  "tasks": [],
+  "title": "Across the Beam, Along the Path: Learning to Survive Beam Search in Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.49878v1"
+}

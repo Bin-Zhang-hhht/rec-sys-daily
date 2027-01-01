@@ -1,0 +1,155 @@
+{
+  "abstract": "The dominant generative recommenders rely on serial decoding. They either emit discrete semantic identifiers (SIDs) autoregressively or recover them via multi-step denoising. Discrete diffusion improves generation consistency under bidirectional context. Yet inference remains sequential, requiring repeated backbone evaluations and incurring growing computational costs as the number of denoising steps or beam width increases. To address this, we propose SwiftDiff, a one-pass diffusion framework that shifts the modeling of cross-position dependence from serial denoising depth to parallel width. At its core, Joint User-Conditioned Mixture Prediction (JUMP) models the joint SID distribution through a user-conditioned mixture of parallel branches sharing a single backbone evaluation. FlashJUMP enables efficient full-catalog scoring through fused GPU operators, while History-Aware Tilting (HAT) further refines the distribution toward preferences learned from historical behavior. On six Amazon benchmarks, SwiftDiff achieves superior accuracy at orders-of-magnitude lower latency. Moreover, JUMP generalizes well as a plug-and-play decoder, accelerating three diffusion backbones by 23-140$\\times$ without accuracy loss. The dominant generative recommenders rely on serial decoding. They either emit discrete semantic identifiers (SIDs) autoregressively or recover them via multi-step denoising. Discrete diffusion improves generation consistency under bidirectional context. Yet inference remains sequential, requiring repeated backbone evaluations and incurring growing computational costs as the number of denoising steps or beam width increases. To address this, we propose SwiftDiff, a one-pass diffusion framework that shifts the modeling of cross-position dependence from serial denoising depth to parallel width. At its core, Joint User-Conditioned Mixture Prediction (JUMP) models the joint SID distribution through a user-conditioned mixture of parallel branches sharing a single backbone evaluation. FlashJUMP enables efficient full-catalog scoring through fused GPU operators, while History-Aware Tilting (HAT) further refines the distribution toward preferences learned from historical behavior. On six Amazon benchmarks, SwiftDiff achieves superior accuracy at orders-of-magnitude lower latency. Moreover, JUMP generalizes well as a plug-and-play decoder, accelerating three diffusion backbones by 23-140$\\times$ without accuracy loss.",
+  "arxiv_id": "2612.48268",
+  "authors": [
+    "Siran Chen",
+    "Songming Zhang",
+    "Yunqi Mi",
+    "Yuxiao Luo",
+    "Beibei Kong",
+    "Lei Cheng",
+    "Chengxiang Zhuo",
+    "Zang Li"
+  ],
+  "deep_reading": {
+    "analysis_basis": "mineru_full_text",
+    "business_implications_zh": [
+      "适用于低延迟、高并发的推荐场景：单次骨干前向即可完成全目录精确top-k评分，Industrial上0.35ms的单请求延迟可降低多轮扩散与束搜索的GPU成本。",
+      "可作为现有扩散推荐骨干的即插即用解码器改造，三种骨干上23–140倍加速且精度不降或提升，迁移与试验成本较低。",
+      "模型规模不膨胀：13.4M/9.2M参数量低于TIGER和BARGE却取得更高精度，适合成本敏感部署。",
+      "N=16与N=32精度接近且N=16延迟更低，可按线上SLA在宽度与精度间配置；未来可按用户历史兴趣模式动态剪枝。",
+      "上线需配套候选检索/分块剪枝以应对百万级目录，并建立SID码本更新、新品编码与重训练流程；同时审计隐私、公平性与曝光偏差。",
+      "唯一SID可避免OPQ代码碰撞造成的SID级指标虚高，业务评估应以item级Recall/NDCG和真实排序结果为准。"
+    ],
+    "business_transferability": 0.74,
+    "contributions_zh": [
+      "提出SwiftDiff单遍扩散推荐框架，将SID码的跨位置依赖从串行深度转移到并行宽度，无需迭代去噪或束搜索。",
+      "提出JUMP：N个并行分支共享一次骨干前向，由用户条件门控混合各分支的逐位置SID分布，等价于N分量非负CP分解；并从理论上分析因子化差距、表示秩和保持top-k所需的排序宽度。",
+      "提出HAT：用历史SID匹配核与近期/早期偏好池化对联合分布做指数倾斜，细化候选级排序且不增加骨干调用。",
+      "提出FlashJUMP：复用历史KV状态，融合QKV/FFN与打分算子，在GPU上分块完成全目录精确联合评分和top-k合并。",
+      "采用球面正交子空间量化构造唯一SID；在六个Amazon基准上取得最优精度，并证明JUMP/FlashJUMP可作为即插即用解码器使三种扩散骨干加速23–140倍且不损失或提升精度。"
+    ],
+    "evidence_quality": 0.86,
+    "evidence_refs": [
+      {
+        "page": 1,
+        "section": "Abstract"
+      },
+      {
+        "page": 3,
+        "section": "Section 3.2 Joint User-conditioned Mixture Prediction"
+      },
+      {
+        "page": 4,
+        "section": "Section 3.3 History-Aware Tilting"
+      },
+      {
+        "page": 5,
+        "section": "Section 3.4 FlashJUMP: Efficient Joint Inference"
+      },
+      {
+        "page": 5,
+        "section": "Section 4.2 Overall Performance; Tables 1-2"
+      },
+      {
+        "page": 6,
+        "section": "Section 4.3 Generality and Efficiency of JUMP; Tables 3-4"
+      },
+      {
+        "page": 6,
+        "section": "Section 4.4 Ablation; Table 5 and Figure 6"
+      },
+      {
+        "page": 18,
+        "section": "Appendix C.5 Code Collisions and Evaluation Granularity; Table 11"
+      },
+      {
+        "page": 19,
+        "section": "Appendix D Limitations and Future Work"
+      }
+    ],
+    "experiments": {
+      "baselines": [
+        "SASRec",
+        "TIGER",
+        "HSTU",
+        "VQ-Rec",
+        "ActionPiece",
+        "RPG",
+        "DiffGRM",
+        "BARGE",
+        "FLASH",
+        "AST-V2",
+        "DiffuRec",
+        "LETTER",
+        "LC-Rec",
+        "LLaDA-Rec",
+        "ANR-DiffRec",
+        "JevRec",
+        "SPRINT（代码碰撞附录对比）"
+      ],
+      "datasets": [
+        "Beauty (Amazon Reviews 2014)",
+        "Sports and Outdoors (Amazon Reviews 2014)",
+        "Toys and Games (Amazon Reviews 2014)",
+        "Industrial and Scientific (Amazon Reviews 2023)",
+        "Musical Instruments (Amazon Reviews 2023)",
+        "Video Games (Amazon Reviews 2023)",
+        "KuaiRec（长历史附录实验）"
+      ],
+      "findings_zh": [
+        "SwiftDiff在六个数据集、四个指标上均优于自回归与扩散推荐基线；相对最强已发表基线，Beauty的R@5/R@10提升6.8%/6.7%，Instruments的R@5/N@10提升14.0%/12.5%，Games的R@5/N@10提升10.7%/10.1%。",
+        "Industrial上单请求延迟0.35ms（N=32）或0.33ms（N=16），参数量13.4M或9.2M，少于TIGER的22.7M和BARGE的19.9M，同时取得最高Recall@10与NDCG@10。",
+        "JUMP作为即插即用解码器：LLaDA-Rec的R@10由0.0710升至0.0757、延迟由20.02ms降至0.37ms；DiffGRM由0.0876升至0.0885、延迟由17.60ms降至0.77ms；DiffuRec延迟由121.61ms降至0.87ms且精度基本持平；整体加速23–140倍。",
+        "批量大小128时相对串行扩散/束搜索的加速可达82–247倍（最多6.4ms）；Instruments全57,439用户测试集上SwiftDiff耗时1.15s，LLaDA-Rec为196.8s、DiffGRM为48.3s。",
+        "宽度消融显示：N=1独立预测的Recall@10比四步LLaDA-Rec低23%，N=4追平，N=32在该骨干上高5.4%，N=64无进一步增益；删除分支会使指标单调下降，按门控权重保留高权重分支反而最差。",
+        "组件消融：N=1的R@10/N@10为0.0492/0.0269，item-softmax为0.0450/0.0254，去HAT为0.0515/0.0278，去球面正交码为0.0528/0.0294；去FlashJUMP指标不变但延迟由0.35ms升至4.28ms，即FlashJUMP带来12.2倍加速；完整模型比四步LLaDA-Rec快57倍。",
+        "FlashJUMP优化路径在Beauty的22,363个测试历史上，22,354个保留完全相同的有序top-10，22,361个保留同一top-10集合，正样本top-10排名无人变化，说明优化路径在严格间隔下保持排序。",
+        "长历史实验中，KuaiRec上w=32或64的滑动窗口与200条历史的全局注意力相当，历史增至2,000项仍稳定；历史从200增至2,000时编码延迟在全局注意力下由2.02ms升至44.98ms，滑动窗口下仅由1.62ms升至9.38ms。",
+        "代码碰撞分析显示SPRINT默认OPQ在Beauty/Sports/Toys分别有20.9%/25.7%/20.2%的项目共享代码，top-10码平均覆盖34.3/60.6/32.9个项目；改用无碰撞码后其N@10降至0.0255/0.0119/0.0293，而SwiftDiff为0.0562/0.0326/0.0582。",
+        "附录协同增强实验显示，引入聚合用户交互的协同信息后，六个数据集R@10提升5.29%–15.86%，N@10提升5.44%–19.42%。"
+      ],
+      "metrics": [
+        "Recall@5",
+        "NDCG@5",
+        "Recall@10",
+        "NDCG@10",
+        "单请求延迟（ms，batch size 1）",
+        "批量吞吐/延迟（batch size 128）",
+        "模型参数量",
+        "SID级与item级NDCG@10（代码碰撞分析）"
+      ]
+    },
+    "limitations_zh": [
+      "SwiftDiff需精确评分所有候选，计算成本随商品目录规模线性增长；万级目录可保持亚毫秒，但百万级目录需要前置候选检索或按块剪枝。",
+      "联合分布定义在给定商品集的固定SID码上，新商品必须先分配码，商品集大幅变化时需要重新编码。",
+      "分支宽度N是所有用户共享的单一超参数；虽然Proposition 3给出保持top-k至多需要k个分支的上界并展望按历史剪枝，但当前主方案未做用户级宽度分配。",
+      "评估仅限公开基准上的离线下一项预测，未报告在线A/B或生产流量验证。",
+      "影响声明指出，更快更强的个性化可能带来隐私、过滤气泡/曝光偏差，以及代表性不足或新到商品因码本偏置或更新不及时而处于劣势的风险。"
+    ],
+    "method_zh": "SwiftDiff把用户历史SID与D个掩码目标位置送入四层双向Transformer，一次前向得到共享目标表示；JUMP用用户条件门控π(h)混合N个并行分支，每个分支给出逐位置SID分布p_mj，联合码概率q(c|h)=Σ_m π_m(h)∏_j p_mj(c_j|h)。HAT在联合概率上乘以exp(u(h,i))，其中u由带符号历史匹配核和基于近期/早期历史池化的偏好项组成，并保持各候选的分支责任度。FlashJUMP复用历史键值、只计算目标位置最后一层查询/FFN，并以分块融合CUDA算子完成逐分支完整SID对数似然累加、logsumexp归约和HAT项累加，从而精确检索top-k。训练分两阶段：先按骨干的去噪目标预训练，再在全部目标位置掩码的设置下联合微调骨干、JUMP和HAT，损失为L_item+λ_SID L_SID。",
+    "problem_zh": "扩散推荐器依赖串行解码、多轮去噪和束搜索，推理成本随去噪轮数或束宽增长；已有轨迹加速方法又把被模仿的串行过程当作目标，质量受其上限约束。离散SID扩散还需在单次前向中建模码位间联合依赖，并高效完成全目录精确评分。",
+    "technical_depth": 0.92
+  },
+  "doi": null,
+  "final_score": 0.8975,
+  "id": "arxiv-2612.48268",
+  "kind": "paper",
+  "llm": {
+    "degraded": false,
+    "generated_at": "2027-01-01T18:43:21.432977Z",
+    "model": "deepseek-flash"
+  },
+  "methods": [
+    "large_language_model"
+  ],
+  "published_at": "2026-12-30T11:28:02Z",
+  "relevance_score": 0.95,
+  "scenarios": [],
+  "source": "arxiv",
+  "summary_zh": "SwiftDiff提出单次前向的扩散生成式推荐框架，用并行分支的用户条件混合预测JUMP与FlashJUMP高效全目录打分，并以历史感知倾斜HAT细化偏好分布，大幅降低延迟。",
+  "targets": [],
+  "tasks": [],
+  "title": "Replacing Serial Denoising with Parallel Mixtures for Generative Recommendation",
+  "url": "https://arxiv.org/abs/2612.48268v1"
+}
